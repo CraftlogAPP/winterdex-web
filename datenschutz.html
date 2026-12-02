@@ -64,7 +64,7 @@
     </header>
 
     <h1>Datenschutzerklärung</h1>
-    <p class="stand">Stand: 28.11.2026 · Gilt für die mobile App „WinterDex", die Nutzung im Browser (dashboard.dexware.app) und diese Website.</p>
+    <p class="stand">Stand: 02.12.2026 · Gilt für die mobile App „WinterDex", die Nutzung im Browser (dashboard.dexware.app) und diese Website.</p>
 
     <h2>1. Verantwortlicher</h2>
     <p>
@@ -79,6 +79,7 @@
       <li>Standort wird <strong>nur beim Dokumentieren eines Einsatzes</strong> und <strong>während einer von Ihnen gestarteten Streckenfahrt</strong> gespeichert — sonst nie. In der geöffneten Tour und beim Öffnen der Objekt-Liste nutzt die App ihn nur auf Ihrem Gerät (Ankunft am Objekt bzw. Hinweis „Du bist bei …“), ohne ihn zu speichern oder zu übermitteln.</li>
       <li>Ihre Daten liegen in Ihrem Konto (EU-Rechenzentrum) und gehören Ihnen.</li>
       <li>Konto-Löschung jederzeit direkt in der App (Einstellungen → Konto löschen).</li>
+      <li>Kunden-Link (Pro, freiwillig): Ihr Auftraggeber sieht die Nachweise eines Objekts ohne Konto — ohne GPS-Koordinaten, ohne Notizen, Mitarbeiternamen nur, wenn Sie sie einschalten.</li>
     </ul>
 
     <h2>3. Welche Daten wir verarbeiten</h2>
@@ -363,6 +364,37 @@
       Kartendienste bereitzustellen). Soweit Sie Daten Dritter erfassen (z. B. Adressen Ihrer Auftraggeber), übermitteln
       wir sie in Ihrem Auftrag (siehe <a href="avv.html">Auftragsverarbeitungsvertrag</a>).</p>
 
+    <h3>k) Kunden-Link für Ihren Auftraggeber</h3>
+    <p>Mit WinterDex Pro können Inhaber und Verwalter eines Betriebs je Objekt einen geheimen Link erzeugen und an ihren
+      Auftraggeber (z. B. Hausverwaltung, Eigentümer, Gemeinde) weitergeben. Wer den Link öffnet, sieht im Browser ohne Konto
+      die dokumentierten Einsätze dieses einen Objekts: Datum und Uhrzeit, Maßnahme, Streumittel, Wetterlage zum
+      Einsatzzeitpunkt, ob der GPS-Stempel am Objekt bestätigt wurde, Fotos, Prüfcode und Server-Eingang sowie Name und
+      Anschrift von Objekt und Betrieb (mit Pro-Branding das Logo). Nicht angezeigt werden GPS-Koordinaten und Fahrspuren,
+      Notizen, Storno-Begründungen, Kontaktdaten und — sofern der Betrieb nicht ausdrücklich „Kürzel“ oder „Name“ einschaltet
+      — die Namen der Mitarbeitenden.</p>
+    <ul>
+      <li><strong>Weitergabe auf Ihre Weisung:</strong> Mit dem Erzeugen und Weitergeben des Links weisen Sie uns an, diese
+        Angaben jedem bereitzustellen, der den Link kennt. Geben Sie ihn nur an Personen weiter, die die Nachweise sehen
+        sollen. Sie können ihn jederzeit widerrufen oder neu erzeugen (der bisherige gilt dann sofort nicht mehr) und ein
+        Ablaufdatum setzen. Endet WinterDex Pro, zeigt der Link nach einer Nachfrist von 3 Tagen nur noch „Nachweise ruhen
+        derzeit“.</li>
+      <li><strong>Mitarbeiternamen:</strong> Schaltet der Betrieb Kürzel oder Namen ein, informiert er seine Beschäftigten
+        darüber (siehe <a href="avv.html">Auftragsverarbeitungsvertrag</a>, § 4a).</li>
+      <li><strong>Beim Abruf</strong> speichern wir je Link nur die Zahl der Abrufe und den Zeitpunkt des letzten Abrufs
+        (sichtbar für Inhaber und Verwalter des Betriebs). Zum Schutz vor dem Durchprobieren von Links verarbeiten wir die
+        IP-Adresse des Aufrufs (bei IPv6 nur den Netzbereich /64) ausschließlich als gesalzenen Prüfwert für eine
+        Abrufbegrenzung und löschen ihn nach spätestens zwei Tagen. Name, E-Mail-Adresse oder sonstige Angaben der
+        aufrufenden Person erheben wir nicht. Fotos werden über Links ausgeliefert, die nach 15 Minuten ungültig werden. Die
+        Seite setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und wird nicht von Suchmaschinen erfasst.</li>
+      <li><strong>Technik:</strong> Die Seite liegt unter dashboard.dexware.app (Auslieferung über GitHub Pages, siehe
+        Buchstabe d2). Der geheime Teil des Links steht hinter „#“ und wird vom Browser nicht an GitHub übertragen; die
+        Nachweise liefert eine Server-Funktion bei Supabase (Edge Function, EU-Region Frankfurt).</li>
+    </ul>
+    <p>Rechtsgrundlage: Für den Betrieb Art. 6 Abs. 1 lit. b DSGVO (Erfüllung des Winterdienst-Vertrags mit dem
+      Auftraggeber) bzw. lit. f DSGVO (berechtigtes Interesse am Nachweis gegenüber dem Auftraggeber); wir verarbeiten
+      diese Daten in seinem Auftrag (Art. 28 DSGVO, <a href="avv.html">Auftragsverarbeitungsvertrag</a>). Für die
+      Abrufbegrenzung Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch).</p>
+
     <h2>4. Auftragsverarbeiter &amp; Empfänger</h2>
     <ul>
       <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapur; Datenbank &amp; Anmeldung; Datenregion EU/Frankfurt; EU-Standardvertragsklauseln) — speichert Konto-, Objekt- und Einsatzdaten; ermittelt außerdem mit einer Server-Funktion (Edge Function, ausgeführt ebenfalls in der EU-Region Frankfurt) die Straßennamen zu Fahrten (Buchstabe j).</li>
@@ -403,6 +435,7 @@
       <li><strong>Paddle</strong> (Paddle.com Market Limited, Vereinigtes Königreich; eigenständig verantwortlich; Angemessenheitsbeschluss der EU-Kommission) — nur bei einem Kauf im Browser (Buchstabe g): Verkäufer, Bestellvorgang und Zahlungsabwicklung; erhält die E-Mail-Adresse und die Kauf-Kennung Ihres Kontos, die im Bestellvorgang eingegebenen Daten und technisch bedingt Ihre IP-Adresse. RevenueCat erhält bei einem Kauf im Browser ebenfalls die E-Mail-Adresse Ihres Kontos.</li>
       <li><strong>Brevo</strong> (Sendinblue SAS, Frankreich) — Versand von Anmelde-, Bestätigungs- und Passwort-Mails.</li>
       <li><strong>Resend</strong> (Plus Five Five, Inc., USA) — Versand der Wochen- und Monatsübersichten per E-Mail; EU-Standardvertragsklauseln.</li>
+      <li><strong>Auftraggeber des Betriebs</strong> (nur wenn Inhaber oder Verwalter einen Kunden-Link erzeugen und weitergeben, Buchstabe k) — sehen die dort genannten Angaben zu dem jeweiligen Objekt.</li>
     </ul>
     <p>Nutzung im Browser (Dexware-Dashboard, „Vor Ort“): siehe
       <a href="https://dexware.app/datenschutz.html">dexware.app/datenschutz.html</a>, Abschnitt 6a.</p>
@@ -423,6 +456,9 @@
       das Protokoll der Mitteilungen und Wetterereignisse nach spätestens 13 Monaten.
       Der Hinweis „… ist dort“ (Buchstabe c) wird spätestens 30 Minuten nach dem letzten Lebenszeichen der App gelöscht,
       der Verlauf der Runden (Beginn, Name) nach 400 Tagen.
+      Kunden-Links (Buchstabe k): Ein widerrufener oder abgelaufener Link bleibt als gesperrter Eintrag (mit Zahl und
+      Zeitpunkt des letzten Abrufs) bis zur Löschung des Objekts bzw. Ihres Kontos erhalten, damit derselbe Link nie wieder
+      gültig wird; die Prüfwerte der Abrufbegrenzung löschen wir nach spätestens zwei Tagen.
       Gesetzliche Aufbewahrungspflichten bleiben unberührt.</p>
 
     <h2>6. Ihre Rechte</h2>
