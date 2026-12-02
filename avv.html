@@ -60,7 +60,7 @@
     </header>
 
     <h1>Auftrags&shy;verarbeitungs&shy;vertrag (AVV)</h1>
-    <p class="stand">gemäß Art. 28 DSGVO · Stand: 27.11.2026</p>
+    <p class="stand">gemäß Art. 28 DSGVO · Stand: 02.12.2026</p>
 
     <div class="note">Dieser Vertrag gilt zwischen dem Nutzer als <strong>Verantwortlichem</strong> und dem Anbieter als
       <strong>Auftragsverarbeiter</strong>, soweit der Nutzer mit WinterDex personenbezogene Daten Dritter verarbeitet. Er ist
@@ -75,7 +75,9 @@
     <h2>§ 2 Gegenstand, Dauer, Art und Zweck</h2>
     <p>Gegenstand ist die Bereitstellung von WinterDex für die Dokumentation von Winterdienst-Einsätzen (Räumen und Streuen). Der Anbieter verarbeitet die Daten ausschließlich
       zur Erbringung dieses Dienstes (Speichern, Synchronisieren, Anzeigen, Erstellen von Berichten, Versand von Glätte- und Wetter-Hinweisen per Push-Mitteilung an Geräte des Betriebs (Glätte-Frühwarnung,
-      Schnee-Wecker, Wetter-Guide) und Anzeige der versandten Hinweise in einer Mitteilungsliste, Zuordnung von Wetter-, Analyse- und Warndaten zu Einsätzen und Fahrten (Wetterverlauf) sowie Versand von
+      Schnee-Wecker, Wetter-Guide) und Anzeige der versandten Hinweise in einer Mitteilungsliste, Zuordnung von Wetter-, Analyse- und Warndaten zu Einsätzen und Fahrten (Wetterverlauf),
+      Bereitstellung der Nachweise eines Objekts an Personen, denen der Nutzer einen von ihm erzeugten Kunden-Link
+      weitergibt (Kunden-Link) sowie Versand von
       Fälligkeits- und Monatsübersichten per E-Mail an die Nutzer des Betriebs; abbestellbar). Die Dauer
       entspricht der Laufzeit der Nutzung; die Kündigung richtet sich nach den AGB.</p>
 
@@ -90,11 +92,13 @@
       <li>Angaben zu Objekten und Auftraggebern (Name, Anschrift, Kartenpunkt)</li>
       <li>Push-Kennungen, Plattform, App-Version, gewählte Mitteilungsarten und deren Einstellungen (z. B. Menge, Zeitfenster und Zeitpunkt des Schnee-Weckers) und Zustellstatus je Gerät (nur solange Push-Mitteilungen auf dem Gerät eingeschaltet sind)</li>
       <li>Protokoll der Glätte- und Wetter-Hinweise je Betrieb (Zeit, Art, Titel, Kurzfassung und Text, Anzahl der Geräte, Status), das den Mitgliedern des Betriebs als Mitteilungsliste angezeigt wird (ohne Angabe, ob eine Mitteilung geöffnet oder angesehen wurde)</li>
+      <li>Kunden-Links je Objekt (geheimer Schlüssel, Einstellungen zur Anzeige von Mitarbeiternamen und zum Ablauf, Zahl und Zeitpunkt des letzten Abrufs) sowie — zur Begrenzung der Abrufe — gesalzene Prüfwerte der IP-Adressen der Aufrufe (bei IPv6 nur des Netzbereichs /64), höchstens zwei Tage</li>
     </ul>
     <p>Betroffene Personen:</p>
     <ul>
       <li>Beschäftigte und Beauftragte des Verantwortlichen (Winterdienst-Personal, Team-Mitglieder)</li>
       <li>Ansprechpartner von Auftraggebern</li>
+      <li>Personen, die einen vom Nutzer weitergegebenen Kunden-Link aufrufen (nur Prüfwert der IP-Adresse und Zeitpunkt)</li>
       <li>Personen, die zufällig auf Fotos abgebildet sind</li>
     </ul>
 
@@ -123,6 +127,10 @@
       Einzelbetriebe mit nur einem Konto senden ihn nicht). Der Hinweis „… ist dort“ dient nur der Abstimmung im Team, um
       doppelte Einsätze zu vermeiden. WinterDex speichert dazu keine Koordinaten und keinen Verlauf und stellt keine
       Auswertung bereit, wer wann wo war. Der Nutzer informiert die Beschäftigten darüber.</p>
+    <p>Gibt der Nutzer einen Kunden-Link an einen Auftraggeber weiter, sieht dieser die Nachweise des Objekts ohne Namen
+      der Beschäftigten, solange der Nutzer nicht ausdrücklich „Kürzel“ oder „Name“ einschaltet. Schaltet er sie ein, ist
+      er dafür verantwortlich, dass dafür eine Rechtsgrundlage besteht (z. B. eine Pflicht gegenüber dem Auftraggeber),
+      und informiert die Beschäftigten vorher darüber.</p>
 
     <h2>§ 5 Pflichten des Anbieters</h2>
     <ul>
@@ -148,7 +156,7 @@
         technisch gesperrt.</li>
       <li>Datensicherung: eigene Sicherungskopien des Anbieters (keine Sicherung durch den Hosting-Dienstleister); sie
         werden nach spätestens 30 Tagen überschrieben, Kopien außerhalb des Arbeitsplatzes nur verschlüsselt.</li>
-      <li>Datenminimierung: Ortung nur beim Dokumentieren und während einer von der Person selbst gestarteten Streckenfahrt; in der geöffneten Tour wertet die App die Position nur auf dem Gerät aus (Ankunft am Objekt), ohne sie zu speichern oder zu übermitteln; keine Ortung außerhalb davon. Der Hinweis „… ist dort“ enthält keine Koordinaten und wird spätestens 30 Minuten nach dem letzten Lebenszeichen der App gelöscht. Push-Mitteilungen ohne Namen oder Adressen von Objekten und Strecken; an Wetterdienste nur gerundete Koordinaten (an Open-Meteo zusätzlich eine gerundete Höhe) ohne Kennungen.</li>
+      <li>Datenminimierung: Ortung nur beim Dokumentieren und während einer von der Person selbst gestarteten Streckenfahrt; in der geöffneten Tour wertet die App die Position nur auf dem Gerät aus (Ankunft am Objekt), ohne sie zu speichern oder zu übermitteln; keine Ortung außerhalb davon. Der Hinweis „… ist dort“ enthält keine Koordinaten und wird spätestens 30 Minuten nach dem letzten Lebenszeichen der App gelöscht. Push-Mitteilungen ohne Namen oder Adressen von Objekten und Strecken; an Wetterdienste nur gerundete Koordinaten (an Open-Meteo zusätzlich eine gerundete Höhe) ohne Kennungen. Kunden-Link: nur ein Objekt je Link, ohne Koordinaten, Fahrspuren, Notizen und Storno-Begründungen, Mitarbeiternamen nur, wenn der Nutzer sie einschaltet; Fotos über 15 Minuten gültige Links; widerrufbar, mit optionalem Ablaufdatum; keine Wirkung mehr, wenn das Abo endet (nach 3 Tagen Nachfrist); IP-Adressen der Aufrufe nur als gesalzener Prüfwert für höchstens zwei Tage.</li>
     </ul>
 
     <h2>§ 7 Unterauftragsverarbeiter</h2>
