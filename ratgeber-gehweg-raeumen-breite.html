@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gehweg räumen: wie breit, wohin mit dem Schnee? | WinterDex</title>
+  <meta name="description" content="Wie breit muss der Gehweg geräumt sein, wie oft nachräumen, wohin mit dem Schnee? BGH-Faustregel, Beispiele aus vier Städten und § 93 StVO für Österreich." />
+  <meta name="theme-color" content="#0A1520" />
+  <!-- seo:start -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/ratgeber-gehweg-raeumen-breite.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Gehweg räumen: wie breit, wie oft und wohin mit dem Schnee?" />
+  <meta property="og:description" content="Wie breit muss der Gehweg geräumt sein, wie oft nachräumen, wohin mit dem Schnee? BGH-Faustregel, Beispiele aus vier Städten und § 93 StVO für Österreich." />
+  <meta property="og:url" content="https://winterdex.dexware.app/ratgeber-gehweg-raeumen-breite.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gehweg räumen: wie breit, wie oft und wohin mit dem Schnee?" />
+  <meta name="twitter:description" content="Wie breit muss der Gehweg geräumt sein, wie oft nachräumen, wohin mit dem Schnee? BGH-Faustregel, Beispiele aus vier Städten und § 93 StVO für Österreich." />
+  <meta name="twitter:image" content="https://winterdex.dexware.app/og-image.png" />
+  <!-- seo:end -->
+  <meta name="robots" content="all" />
+
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --surface2: #0E1C2B; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA;
+      --blue: #0284C7; --blue-light: #38BDF8; --glow: rgba(56,189,248,.16);
+      --accent: #FB923C; --green: #22C55E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(1100px 620px at 15% -120px, rgba(56,189,248,.18), transparent 65%),
+        radial-gradient(900px 600px at 95% 0%, rgba(2,132,199,.16), transparent 62%),
+        radial-gradient(800px 520px at 50% 115%, rgba(56,189,248,.08), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+      mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    a { color: #7DCBF7; }
+
+    /* Schneefall (dezent, nur ohne Reduced-Motion) */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .snow i { position: absolute; top: -12px; border-radius: 50%; background: rgba(228,238,247,.55);
+      animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(105vh) translateX(6vw); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+    /* Sticky glass header */
+    .sitehead {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10,21,32,.72);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    header { padding: 14px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 38px; height: 38px; background: linear-gradient(150deg, var(--blue-light), var(--blue) 55%, #0A2540);
+      border-radius: 10px; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(2,132,199,.4); }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; color: var(--text); }
+    header nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+    header nav a { color: var(--muted); text-decoration: none; }
+    header nav a:hover { color: var(--blue-light); }
+
+    /* Article */
+    .badge { display: inline-block; background: rgba(56,189,248,.12); color: var(--blue-light);
+      border: 1px solid rgba(56,189,248,.3);
+      font-size: 12.5px; font-weight: 700; letter-spacing: .3px; padding: 6px 13px; border-radius: 99px; margin-bottom: 18px; }
+    .article-head { padding: 54px 0 8px; }
+    h1 { font-size: clamp(28px, 4.8vw, 46px); font-weight: 850; letter-spacing: -1.1px; line-height: 1.12; }
+    h1 .hl { background: linear-gradient(120deg, #A5E3FF, var(--blue-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin-top: 18px; font-size: 18px; color: var(--muted); }
+    .meta { margin-top: 16px; font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .meta .dot { opacity: .5; }
+
+    article { padding: 30px 0 10px; }
+    article h2 { font-size: clamp(22px, 3.4vw, 29px); font-weight: 850; letter-spacing: -0.6px; margin: 40px 0 10px; }
+    article h3 { font-size: 18px; font-weight: 750; margin: 26px 0 6px; }
+    article p { font-size: 16.5px; color: #D3E1EE; margin-bottom: 14px; }
+    article ul, article ol { margin: 4px 0 18px; padding-left: 4px; list-style: none; }
+    article li { font-size: 16px; color: #CDDBEA; padding: 5px 0 5px 26px; position: relative; }
+    article ul li::before { content: "❄"; color: var(--blue-light); position: absolute; left: 0; font-size: 13px; top: 8px; }
+    article ol { counter-reset: li; }
+    article ol li { counter-increment: li; }
+    article ol li::before { content: counter(li); color: var(--blue-light); font-weight: 800; position: absolute; left: 0; top: 5px; font-size: 14px; }
+    strong { color: var(--text); font-weight: 750; }
+
+    .toc { background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin: 26px 0; }
+    .toc .t { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--blue-light); margin-bottom: 10px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+    .toc li { counter-increment: toc; padding: 4px 0 4px 26px; position: relative; font-size: 15px; }
+    .toc li::before { content: counter(toc); color: var(--blue-light); font-weight: 800; position: absolute; left: 0; top: 4px; font-size: 13px; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    .callout { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-left: 3px solid var(--blue-light);
+      border-radius: 14px; padding: 18px 20px; margin: 22px 0; }
+    .callout::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(340px 160px at 100% 0%, var(--glow), transparent 70%); opacity: .8; }
+    .callout > * { position: relative; }
+    .callout .cl-t { font-weight: 750; margin-bottom: 4px; color: var(--text); }
+    .callout p { font-size: 15px; margin-bottom: 0; color: var(--muted); }
+
+    /* Checklist card */
+    .checklist { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px 24px 12px; margin: 22px 0; }
+    .checklist::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(340px 160px at 100% 0%, var(--glow), transparent 70%); opacity: .9; }
+    .checklist > * { position: relative; }
+    .checklist h3 { margin-top: 0; }
+    .checklist ul li::before { content: "✓"; color: var(--green); font-weight: 800; top: 6px; }
+
+    /* FAQ */
+    .faq { margin-top: 12px; }
+    .faq details { background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 14px; padding: 4px 20px; margin-bottom: 12px; }
+    .faq details[open] { border-color: var(--blue-light); }
+    .faq summary { list-style: none; cursor: pointer; font-weight: 700; font-size: 16.5px;
+      padding: 16px 30px 16px 0; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 2px; top: 14px; font-size: 22px; color: var(--blue-light); font-weight: 400; transition: transform .2s ease; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { font-size: 15.5px; color: var(--muted); padding-bottom: 16px; margin-bottom: 0; }
+
+    /* CTA */
+    .cta { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(56,189,248,.12), var(--surface2)); border: 2px solid var(--blue-light);
+      border-radius: 22px; padding: 32px 30px; margin: 40px 0 10px;
+      box-shadow: 0 0 0 1px rgba(56,189,248,.3), 0 24px 60px rgba(2,132,199,.16); }
+    .cta h3 { font-size: 24px; font-weight: 850; letter-spacing: -.5px; margin-bottom: 10px; }
+    .cta p { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
+    .btn { display: inline-block; color: #06283a; font-weight: 750; font-size: 16px;
+      padding: 13px 26px; border-radius: 12px; text-decoration: none;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue));
+      box-shadow: 0 10px 30px rgba(2,132,199,.4);
+      transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(2,132,199,.5); }
+
+    .disclaimer { font-size: 13px; color: var(--muted); margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border); }
+
+    footer { border-top: 1px solid var(--border); margin-top: 30px; padding: 26px 0 46px;
+      display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--blue-light); }
+
+    /* Tabellen */
+    .tbl-wrap { overflow-x: auto; margin: 18px 0 22px; border: 1px solid var(--border); border-radius: 14px;
+      background: linear-gradient(180deg, var(--surface), var(--surface2)); }
+    .tbl { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+    .tbl th, .tbl td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .tbl th { color: var(--blue-light); font-size: 12.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+    .tbl td { color: #CDDBEA; }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    @media (max-width: 560px) { .tbl td:first-child { white-space: normal; } }
+  </style>
+
+
+  <style>
+    /* Ratgeber-Ergänzungen (Tabelle, Kurzantwort, Weiterlesen) — neutral, passt zu hellem und dunklem Design */
+    .rg-scroll { overflow-x: auto; margin: 10px 0 22px; -webkit-overflow-scrolling: touch; }
+    .rg-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; min-width: 520px; }
+    .rg-table th, .rg-table td { border: 1px solid rgba(127,127,127,.32); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .rg-table th { background: rgba(127,127,127,.12); font-weight: 800; }
+    .rg-kurz { border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 16px 18px; margin: 18px 0 24px; background: rgba(127,127,127,.07); }
+    .rg-kurz > b:first-child { display: block; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; opacity: .8; }
+    .rg-kurz ul { margin: 6px 0 0; padding-left: 20px; }
+    .rg-kurz li { margin-bottom: 5px; }
+    .rg-quellen { font-size: 14px; opacity: .9; }
+    .rg-quellen li { font-size: 14px !important; margin-bottom: 4px; }
+    .rg-weiter { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 12px 0 26px; }
+    .rg-weiter a { display: block; border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: 12px 14px; text-decoration: none; font-weight: 700; }
+    .rg-weiter a span { display: block; font-weight: 400; font-size: 13.5px; opacity: .75; margin-top: 2px; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gehweg räumen: wie breit, wie oft und wohin mit dem Schnee – Regeln aus Deutschland, Österreich und der Schweiz","description":"Wie breit muss der Gehweg geräumt sein, wie oft nachräumen, wohin mit dem Schnee? BGH-Faustregel, Beispiele aus vier Städten und § 93 StVO für Österreich.","inLanguage":"de","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"publisher":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://winterdex.dexware.app/ratgeber-gehweg-raeumen-breite.html"},"image":"https://winterdex.dexware.app/og-image.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://winterdex.dexware.app/ratgeber-raeum-streupflicht.html"},{"@type":"ListItem","position":3,"name":"Gehweg räumen: Breite und Schnee","item":"https://winterdex.dexware.app/ratgeber-gehweg-raeumen-breite.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie breit muss ich den Gehweg räumen?","acceptedAnswer":{"@type":"Answer","text":"So breit, dass zwei Fußgänger vorsichtig aneinander vorbeigehen können. Der Bundesgerichtshof hielt dafür etwa 1 bis 1,20 Meter für erforderlich, 0,80 Meter für zu wenig (Urteil vom 9. Oktober 2003, III ZR 8/03). Viele Städte schreiben feste Breiten vor, etwa Köln 1,50 Meter, Berlin 1,50 Meter oder 1 Meter je nach Straße, Hamburg mindestens 1 Meter. In Österreich gilt § 93 StVO: der Gehsteig entlang der ganzen Liegenschaft, ohne Gehsteig der Straßenrand auf 1 Meter."}},{"@type":"Question","name":"Darf ich den Schnee auf die Straße schieben?","acceptedAnswer":{"@type":"Answer","text":"In der Regel nicht. Die Satzungen sehen meist vor, den Schnee am fahrbahnseitigen Rand des Gehwegs anzuhäufen, ohne Rinnsteine, Abläufe, Hydranten, Haltestellen oder Radwege zu blockieren. In Österreich braucht das Ablagern von Schnee aus Häusern oder Grundstücken auf die Straße eine Bewilligung der Behörde (§ 93 Abs. 6 StVO)."}},{"@type":"Question","name":"Wie oft muss ich bei Dauerschneefall räumen?","acceptedAnswer":{"@type":"Answer","text":"Innerhalb der Pflichtzeit so oft, wie es nötig ist, damit der Gehweg sicher begehbar bleibt; die Münchner Verordnung etwa verlangt, das Räumen bis 20 Uhr so oft zu wiederholen, wie es erforderlich ist. Pausenloses Räumen bei anhaltendem starkem Schneefall verlangt niemand, nach dem Ende des Schneefalls muss es aber zügig gehen."}},{"@type":"Question","name":"Muss ich auch den Radweg räumen?","acceptedAnswer":{"@type":"Answer","text":"Das regelt die Satzung. Köln verlangt bei gemeinsamen Geh- und Radwegen eine Räumbreite von 2 Metern, Berlin verbietet, Schnee auf Radwegen abzulagern. Ob der Anlieger einen getrennten Radweg räumen muss, steht in der örtlichen Satzung."}},{"@type":"Question","name":"Wie halte ich fest, wie breit geräumt wurde?","acceptedAnswer":{"@type":"Answer","text":"Mit einem Eintrag je Runde: Uhrzeit, Fläche, Maßnahme, Streugut und Wetterlage, dazu ein Foto des geräumten Gehwegs. Bei langen Gehwegen und Straßen zeigt eine GPS-Strecke, welcher Abschnitt wann geräumt wurde."}}]}</script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <div class="sitehead">
+    <div class="wrap">
+      <header>
+        <span class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+            <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+          </svg>
+        </span>
+        <a class="brand" href="index.html">WinterDex</a>
+        <nav>
+          <a href="index.html">Start</a>
+          <a href="index.html#funktionen">Funktionen</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article-head">
+      <span class="badge">Ratgeber · Praxis</span>
+      <h1>Gehweg räumen: <span class="hl">wie breit</span>, wie oft und wohin mit dem Schnee?</h1>
+      <p class="land-hinweis" style="margin:16px 0 20px;padding:12px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14.5px;line-height:1.55"><strong>Gilt für welches Land?</strong> Dieser Ratgeber behandelt <strong>Deutschland, Österreich und die Schweiz</strong>; die Details regelt fast immer die Gemeinde.</p>
+      <p class="lead">Dass der Gehweg geräumt sein muss, wissen die meisten. Aber reicht ein schmaler Streifen? Muss man bei Dauerschneefall alle halbe Stunde raus? Und wohin mit dem Schnee, wenn rechts die Straße und links die Einfahrt ist? Hier stehen die Antworten mit Beispielen aus Berlin, Hamburg, München und Köln, dazu die Regeln für Österreich und die Schweiz.</p>
+      <div class="meta">
+        <span>Lesezeit ca. 6 Minuten</span>
+        <span class="dot">·</span>
+        <span>Stand: Dezember 2026</span>
+        <span class="dot">·</span>
+        <span>Für Eigentümer, Hausbetreuung, Winterdienste und Mieter</span>
+      </div>
+    </div>
+
+    <article>
+      <div class="toc">
+        <div class="t">Auf dieser Seite</div>
+        <ol>
+          <li><a href="#kurz">Das Wichtigste in 30 Sekunden</a></li>
+          <li><a href="#breite">Wie breit räumen?</a></li>
+          <li><a href="#staedte">Beispiele aus vier Städten</a></li>
+          <li><a href="#oft">Wie oft räumen und nachstreuen?</a></li>
+          <li><a href="#wohin">Wohin mit dem Schnee?</a></li>
+          <li><a href="#at-ch">Österreich und Schweiz</a></li>
+          <li><a href="#nachweis">Festhalten, was geräumt wurde</a></li>
+          <li><a href="#faq">Häufige Fragen</a></li>
+        </ol>
+      </div>
+
+      <h2 id="kurz">Das Wichtigste in 30 Sekunden</h2>
+      <div class="checklist">
+        <h3>Gehweg räumen auf einen Blick</h3>
+        <ul>
+          <li><strong>Breite:</strong> so, dass zwei Fußgänger aneinander vorbeikommen, nach dem BGH etwa 1 bis 1,20 m. Viele Städte schreiben 1 bis 1,50 m vor.</li>
+          <li><strong>Wie oft:</strong> innerhalb der Pflichtzeit so oft wie nötig; bei anhaltendem starkem Schneefall erst, wenn es etwas bringt.</li>
+          <li><strong>Wohin:</strong> an den fahrbahnseitigen Rand des Gehwegs, nicht auf Fahrbahn, Radweg, Rinnstein, Abläufe, Hydranten oder Haltestellen.</li>
+          <li><strong>Österreich:</strong> Gehsteig entlang der ganzen Liegenschaft, ohne Gehsteig 1 m Straßenrand; Schnee auf die Straße nur mit Bewilligung.</li>
+          <li><strong>Maßgeblich:</strong> die Satzung oder Verordnung deiner Gemeinde.</li>
+        </ul>
+      </div>
+
+      <h2 id="breite">Wie breit räumen?</h2>
+      <p>Ein Gehweg muss nicht in voller Breite schneefrei sein. Der Bundesgerichtshof verlangt einen Streifen, „der es zwei Fußgängern gestattet, vorsichtig aneinander vorbeizugehen“; dafür dürfte nach dem Gericht eine Breite von <strong>1 bis 1,20 Metern</strong> erforderlich sein, 0,80 Meter hielt es für zu gering (Urteil vom 9. Oktober 2003, III ZR 8/03). Viele Satzungen legen eine feste Breite fest, die dann gilt. An Eingängen, Treppen, Haltestellen und Übergängen zur Fahrbahn sollte die geräumte Fläche durchgehend anschließen, sonst endet der sichere Weg an der Bordsteinkante.</p>
+
+      <h2 id="staedte">Beispiele aus vier Städten</h2>
+      <p>So unterschiedlich regeln es große Städte (Auszug, Stand der jeweils verlinkten Fassung):</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Stadt</th><th>Breite</th><th>Schnee über Nacht: geräumt bis</th><th>Salz</th></tr></thead>
+          <tbody>
+            <tr><td>Berlin</td><td>1,5 m oder 1 m, je nach Straße</td><td>7 Uhr, sonn- und feiertags 9 Uhr</td><td>Auftaumittel verboten</td></tr>
+            <tr><td>Hamburg</td><td>erforderliche Breite, mindestens 1 m</td><td>8.30 Uhr, sonn- und feiertags 9.30 Uhr</td><td>Tausalz verboten</td></tr>
+            <tr><td>München</td><td>„in ausreichender Breite“</td><td>werktags 7 Uhr, sonn- und feiertags 8 Uhr; bis 20 Uhr so oft wie nötig wiederholen</td><td>Streusalz untersagt</td></tr>
+            <tr><td>Köln</td><td>1,50 m, bei Geh- und Radweg 2,00 m</td><td>7 Uhr, sonn- und feiertags 9 Uhr</td><td>grundsätzlich verboten</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ausnahmen beim Salz, etwa bei Eisregen, und die Regeln weiterer Städte stehen im Ratgeber <a href="ratgeber-streusalz-verbot.html">Streusalz: erlaubt oder verboten?</a>, die Uhrzeiten im Ratgeber <a href="ratgeber-streupflicht-uhrzeiten.html">Streupflicht-Uhrzeiten</a>.</p>
+
+      <h2 id="oft">Wie oft räumen und nachstreuen?</h2>
+      <p>Die Morgenfrist ist nur der Anfang. Innerhalb der Pflichtzeit muss der Gehweg sicher begehbar bleiben: Schneit es tagsüber weiter oder friert Tauwasser wieder an, muss erneut geräumt und gestreut werden. Die Münchner Verordnung sagt es ausdrücklich: Das Räumen ist bis 20 Uhr so oft zu wiederholen, wie es zur Verhütung von Gefahren erforderlich ist.</p>
+      <p>Bei <strong>anhaltendem starkem Schneefall</strong> verlangt niemand pausenloses Schippen; Streuen, das sofort wieder zugeschneit wird, wäre zwecklos. Nach dem Ende des Schneefalls muss es aber zügig gehen. Bei Glätte durch Reif oder Eisregen kann schon ein einzelner Kontrollgang den Unterschied machen, siehe <a href="ratgeber-glaette-ohne-schnee.html">Streupflicht ohne Schnee</a>.</p>
+
+      <h2 id="wohin">Wohin mit dem Schnee?</h2>
+      <p>Die meisten Satzungen sagen: an den Rand des Gehwegs zur Fahrbahn hin, so, dass der Verkehr nicht behindert wird. Was frei bleiben muss, ist ähnlich geregelt:</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Stadt</th><th>Schnee anhäufen</th><th>frei halten</th></tr></thead>
+          <tbody>
+            <tr><td>Berlin</td><td>am fahrbahnseitigen Rand des Gehwegs</td><td>Rinnsteine und Einflussöffnungen, Einfahrten, Haltestellen, Radwege, Behindertenparkplätze; Hydranten freimachen</td></tr>
+            <tr><td>Hamburg</td><td>am Außenrand des Gehwegs, ohne den Verkehr zu behindern</td><td>Haltestellen und Überwege; Unterflurhydranten müssen erkennbar bleiben</td></tr>
+            <tr><td>Köln</td><td>auf dem an die Fahrbahn grenzenden Teil des Gehwegs</td><td>Einläufe, Hydranten und Baumscheiben</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <div class="cl-t">Vor der Saison festlegen</div>
+        <p>Bei Wohnanlagen, Märkten und Betrieben lohnt es sich, vor dem ersten Schnee mit dem Auftraggeber oder der Verwaltung festzulegen, wohin der Schnee kommt: nicht auf Stellplätze, die gebraucht werden, nicht vor Notausgänge, nicht auf Abläufe, an denen Tauwasser sonst über den Gehweg läuft und nachts gefriert.</p>
+      </div>
+
+      <h2 id="at-ch">Österreich und Schweiz</h2>
+      <p><strong>Österreich:</strong> Im Ortsgebiet müssen Liegenschaftseigentümer die Gehsteige und Gehwege, die nicht weiter als 3 Meter entfernt sind, <strong>entlang der ganzen Liegenschaft</strong> von 6 bis 22 Uhr von Schnee säubern und bei Schnee und Glatteis bestreuen. „Ist ein Gehsteig (Gehweg) nicht vorhanden, so ist der Straßenrand in der Breite von 1 m zu säubern und zu bestreuen“ (§ 93 Abs. 1 StVO). Wasserablaufgitter und Rinnsale dürfen nicht verlegt werden (Abs. 3). Und: „Zum Ablagern von Schnee aus Häusern oder Grundstücken auf die Straße ist eine Bewilligung der Behörde erforderlich“ (Abs. 6). Mehr im Ratgeber <a href="ratgeber-schneeraeumung-oesterreich.html">Schneeräumung in Österreich</a>.</p>
+      <p><strong>Schweiz:</strong> Wer das Trottoir räumt, regelt die Gemeinde; in Zürich und Bern die Stadt, in Basel seit dem Winter 2025/26 der Kanton, andernorts die Anstösser. Der Hauseigentümerverband hält fest, dass Schnee nicht auf öffentlichen Grund wie Trottoir oder Strasse geschippt werden darf. Mehr im Ratgeber <a href="ratgeber-schneeraeumung-schweiz.html">Schneeräumung in der Schweiz</a>.</p>
+
+      <h2 id="nachweis">Festhalten, was geräumt wurde</h2>
+      <p>Nach einem Sturz geht es oft um Details: War der Streifen breit genug, war der Übergang zur Fahrbahn frei, wann wurde zuletzt nachgestreut? Festhalten sollte man je Runde Uhrzeit, Fläche, Maßnahme, Streugut und Wetterlage, dazu ein Foto, das den geräumten Weg zeigt. Bei langen Gehwegen und Straßen hilft eine aufgezeichnete Strecke, die zeigt, welcher Abschnitt wann geräumt wurde. Vorlage: <a href="ratgeber-streuprotokoll-vorlage.html">Streuprotokoll-Vorlage</a>.</p>
+
+      <div class="cta">
+        <h3>Gehwege als Strecke per GPS, jede Runde mit Foto</h3>
+        <p>Mit WinterDex fährst oder gehst du Gehwege und Straßen als Strecke per GPS ab; die App zeigt die Abdeckung in Prozent und ausgelassene Abschnitte. Jeder Einsatz an einem Objekt wird mit Uhrzeit, GPS-Standort, Wetterlage und Foto festgehalten, auch ein Kontrollgang ohne Maßnahme, und lässt sich nachträglich nicht mehr ändern. Räumen und streuen musst du weiterhin selbst, WinterDex hält fest, was getan wurde. Der Einstieg ist kostenlos.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;referrer=utm_source%3Dwinterdex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3Dgehweg-raeumen-breite">WinterDex im Play Store →</a>
+      </div>
+
+      <h2 id="faq">Häufige Fragen</h2>
+      <div class="faq">
+        <details>
+          <summary>Wie breit muss ich den Gehweg räumen?</summary>
+          <p>So breit, dass zwei Fußgänger vorsichtig aneinander vorbeigehen können. Der Bundesgerichtshof hielt dafür etwa 1 bis 1,20 Meter für erforderlich, 0,80 Meter für zu wenig (Urteil vom 9. Oktober 2003, III ZR 8/03). Viele Städte schreiben feste Breiten vor, etwa Köln 1,50 Meter, Berlin 1,50 Meter oder 1 Meter je nach Straße, Hamburg mindestens 1 Meter. In Österreich gilt § 93 StVO: der Gehsteig entlang der ganzen Liegenschaft, ohne Gehsteig der Straßenrand auf 1 Meter.</p>
+        </details>
+        <details>
+          <summary>Darf ich den Schnee auf die Straße schieben?</summary>
+          <p>In der Regel nicht. Die Satzungen sehen meist vor, den Schnee am fahrbahnseitigen Rand des Gehwegs anzuhäufen, ohne Rinnsteine, Abläufe, Hydranten, Haltestellen oder Radwege zu blockieren. In Österreich braucht das Ablagern von Schnee aus Häusern oder Grundstücken auf die Straße eine Bewilligung der Behörde (§ 93 Abs. 6 StVO).</p>
+        </details>
+        <details>
+          <summary>Wie oft muss ich bei Dauerschneefall räumen?</summary>
+          <p>Innerhalb der Pflichtzeit so oft, wie es nötig ist, damit der Gehweg sicher begehbar bleibt; die Münchner Verordnung etwa verlangt, das Räumen bis 20 Uhr so oft zu wiederholen, wie es erforderlich ist. Pausenloses Räumen bei anhaltendem starkem Schneefall verlangt niemand, nach dem Ende des Schneefalls muss es aber zügig gehen.</p>
+        </details>
+        <details>
+          <summary>Muss ich auch den Radweg räumen?</summary>
+          <p>Das regelt die Satzung. Köln verlangt bei gemeinsamen Geh- und Radwegen eine Räumbreite von 2 Metern, Berlin verbietet, Schnee auf Radwegen abzulagern. Ob der Anlieger einen getrennten Radweg räumen muss, steht in der örtlichen Satzung.</p>
+        </details>
+        <details>
+          <summary>Wie halte ich fest, wie breit geräumt wurde?</summary>
+          <p>Mit einem Eintrag je Runde: Uhrzeit, Fläche, Maßnahme, Streugut und Wetterlage, dazu ein Foto des geräumten Gehwegs. Bei langen Gehwegen und Straßen zeigt eine GPS-Strecke, welcher Abschnitt wann geräumt wurde.</p>
+        </details>
+      </div>
+
+      <h2 id="quellen" style="font-size:20px">Quellen</h2>
+      <ul>
+        <li><a href="https://lexetius.com/2003,2576" rel="noopener">BGH, Urteil vom 9. Oktober 2003 – III ZR 8/03 (Räumbreite Gehweg)</a></li>
+        <li><a href="https://media.frag-den-staat.de/files/foi/845928/strreing-be.pdf" rel="noopener">Berlin: Straßenreinigungsgesetz (StrReinG), § 3</a></li>
+        <li><a href="https://dokumente.hamburg.de/resource/blob/159732/abee3a02e166a0faf5afe09688f5d137/d-auszug-hwg-data.pdf" rel="noopener">Hamburg: Hamburgisches Wegegesetz, § 31 (Auszug)</a></li>
+        <li><a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/230/version1/0.html" rel="noopener">München: Straßenreinigungs- und -sicherungsverordnung, § 5</a></li>
+        <li><a href="https://www.stadt-koeln.de/mediaasset/content/satzungen/strassenreinigungssatzung_20251217.pdf" rel="noopener">Köln: Straßenreinigungssatzung vom 17.12.2025, § 5</a></li>
+        <li><a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10011336&amp;Paragraf=93" rel="noopener">§ 93 StVO 1960 – RIS</a></li>
+        <li><a href="https://www.hev-schweiz.ch/eigentum/baubereich/haftung/haftung-schneeraeumung" rel="noopener">HEV Schweiz: Haftung bei der Schneeräumung</a></li>
+      </ul>
+
+      <p class="disclaimer">
+        Hinweis: Diese Informationen sind allgemein gehalten und ersetzen keine Rechtsberatung im Einzelfall. Maßgeblich ist die Satzung bzw. Verordnung deiner Gemeinde in der aktuellen Fassung; die Beispiele zeigen nur, wie unterschiedlich es geregelt ist.
+      </p>
+    </article>
+
+    <footer>
+      <span>© 2026 WinterDex · Dexware</span>
+      <nav>
+        <a href="index.html">Start</a>
+        <a href="ratgeber-raeum-streupflicht.html">Ratgeber</a>
+        <a href="ratgeber-streuprotokoll-vorlage.html">Streuprotokoll-Vorlage</a>
+        <a href="ratgeber-streupflicht-uhrzeiten.html">Streupflicht-Uhrzeiten</a>
+        <a href="ratgeber-schneeraeumung-oesterreich.html">Österreich: § 93 StVO</a>
+        <a href="ratgeber-winterdienst-hausverwaltung.html">Hausverwaltungen</a>
+        <a href="ratgeber-winterdienst-gemeinde.html">Gemeinden</a>
+        <a href="ratgeber-dachlawinen-eiszapfen.html">Dachlawinen und Eiszapfen</a>
+        <a href="ratgeber-glatteis-unfall-haftung.html">Glatteis-Unfall: Haftung und Beweise</a>
+        <a href="ratgeber-raeumpflicht-mieter.html">Räumpflicht für Mieter</a>
+        <a href="ratgeber-streusalz-verbot.html">Streusalz: erlaubt?</a>
+        <a href="ratgeber-winterdienst-abrechnen.html">Winterdienst abrechnen</a>
+        <a href="ratgeber-winterdienst-nachweis-anfordern.html">Nachweise anfordern</a>
+        <a href="ratgeber-winterdienst-tourenplan.html">Tourenplan</a>
+        <a href="ratgeber-glaette-ohne-schnee.html">Glätte ohne Schnee</a>
+        <a href="ratgeber-streupflicht-parkplatz-firmengelaende.html">Parkplatz und Firmengelände</a>
+        <a href="ratgeber-gehweg-raeumen-breite.html">Gehweg räumen: Breite und Schnee</a>
+        <a href="ratgeber-glaettewarnung-warnstufen.html">Glättewarnung und Warnstufen</a>
+        <a href="ratgeber-schneeraeumung-schweiz.html">Schneeräumung in der Schweiz</a>
+        <a href="ratgeber-schneetag-gemeinde-bauhof.html">Schneetag im Bauhof</a>
+        <a href="ratgeber-schneetag-winterdienst.html">Schneetag</a>
+        <a href="ratgeber-winterdienst-haftung-dienstleister.html">Haftung der Winterdienst-Firma</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="konto-loeschung.html">Konto löschen</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        var host = document.querySelector('.snow');
+        for (var i = 0; i < 26; i++) {
+          var f = document.createElement('i');
+          var size = 2 + Math.random() * 3;
+          f.style.width = size + 'px';
+          f.style.height = size + 'px';
+          f.style.left = (Math.random() * 100) + 'vw';
+          f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+          f.style.animationDuration = (9 + Math.random() * 14) + 's';
+          f.style.animationDelay = (-Math.random() * 20) + 's';
+          host.appendChild(f);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
