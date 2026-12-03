@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Winterdienst-Firma: Haftung, Vertrag, Nachweis | WinterDex</title>
+  <meta name="description" content="Wer den Winterdienst übernimmt, haftet selbst: BGH-Urteile, § 93 Abs. 5 StVO, Mitarbeiter und Subunternehmer, Vertrag, Versicherung und Nachweis." />
+  <meta name="theme-color" content="#0A1520" />
+  <!-- seo:start -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/ratgeber-winterdienst-haftung-dienstleister.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Haftung im Winterdienst: was Dienstleister wissen müssen" />
+  <meta property="og:description" content="Wer den Winterdienst übernimmt, haftet selbst: BGH-Urteile, § 93 Abs. 5 StVO, Mitarbeiter und Subunternehmer, Vertrag, Versicherung und Nachweis." />
+  <meta property="og:url" content="https://winterdex.dexware.app/ratgeber-winterdienst-haftung-dienstleister.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Haftung im Winterdienst: was Dienstleister wissen müssen" />
+  <meta name="twitter:description" content="Wer den Winterdienst übernimmt, haftet selbst: BGH-Urteile, § 93 Abs. 5 StVO, Mitarbeiter und Subunternehmer, Vertrag, Versicherung und Nachweis." />
+  <meta name="twitter:image" content="https://winterdex.dexware.app/og-image.png" />
+  <!-- seo:end -->
+  <meta name="robots" content="all" />
+
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --surface2: #0E1C2B; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA;
+      --blue: #0284C7; --blue-light: #38BDF8; --glow: rgba(56,189,248,.16);
+      --accent: #FB923C; --green: #22C55E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(1100px 620px at 15% -120px, rgba(56,189,248,.18), transparent 65%),
+        radial-gradient(900px 600px at 95% 0%, rgba(2,132,199,.16), transparent 62%),
+        radial-gradient(800px 520px at 50% 115%, rgba(56,189,248,.08), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+      mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    a { color: #7DCBF7; }
+
+    /* Schneefall (dezent, nur ohne Reduced-Motion) */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .snow i { position: absolute; top: -12px; border-radius: 50%; background: rgba(228,238,247,.55);
+      animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(105vh) translateX(6vw); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+    /* Sticky glass header */
+    .sitehead {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10,21,32,.72);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    header { padding: 14px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 38px; height: 38px; background: linear-gradient(150deg, var(--blue-light), var(--blue) 55%, #0A2540);
+      border-radius: 10px; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(2,132,199,.4); }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; color: var(--text); }
+    header nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+    header nav a { color: var(--muted); text-decoration: none; }
+    header nav a:hover { color: var(--blue-light); }
+
+    /* Article */
+    .badge { display: inline-block; background: rgba(56,189,248,.12); color: var(--blue-light);
+      border: 1px solid rgba(56,189,248,.3);
+      font-size: 12.5px; font-weight: 700; letter-spacing: .3px; padding: 6px 13px; border-radius: 99px; margin-bottom: 18px; }
+    .article-head { padding: 54px 0 8px; }
+    h1 { font-size: clamp(28px, 4.8vw, 46px); font-weight: 850; letter-spacing: -1.1px; line-height: 1.12; }
+    h1 .hl { background: linear-gradient(120deg, #A5E3FF, var(--blue-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin-top: 18px; font-size: 18px; color: var(--muted); }
+    .meta { margin-top: 16px; font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .meta .dot { opacity: .5; }
+
+    article { padding: 30px 0 10px; }
+    article h2 { font-size: clamp(22px, 3.4vw, 29px); font-weight: 850; letter-spacing: -0.6px; margin: 40px 0 10px; }
+    article h3 { font-size: 18px; font-weight: 750; margin: 26px 0 6px; }
+    article p { font-size: 16.5px; color: #D3E1EE; margin-bottom: 14px; }
+    article ul, article ol { margin: 4px 0 18px; padding-left: 4px; list-style: none; }
+    article li { font-size: 16px; color: #CDDBEA; padding: 5px 0 5px 26px; position: relative; }
+    article ul li::before { content: "❄"; color: var(--blue-light); position: absolute; left: 0; font-size: 13px; top: 8px; }
+    article ol { counter-reset: li; }
+    article ol li { counter-increment: li; }
+    article ol li::before { content: counter(li); color: var(--blue-light); font-weight: 800; position: absolute; left: 0; top: 5px; font-size: 14px; }
+    strong { color: var(--text); font-weight: 750; }
+
+    .toc { background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin: 26px 0; }
+    .toc .t { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--blue-light); margin-bottom: 10px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+    .toc li { counter-increment: toc; padding: 4px 0 4px 26px; position: relative; font-size: 15px; }
+    .toc li::before { content: counter(toc); color: var(--blue-light); font-weight: 800; position: absolute; left: 0; top: 4px; font-size: 13px; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    .callout { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-left: 3px solid var(--blue-light);
+      border-radius: 14px; padding: 18px 20px; margin: 22px 0; }
+    .callout::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(340px 160px at 100% 0%, var(--glow), transparent 70%); opacity: .8; }
+    .callout > * { position: relative; }
+    .callout .cl-t { font-weight: 750; margin-bottom: 4px; color: var(--text); }
+    .callout p { font-size: 15px; margin-bottom: 0; color: var(--muted); }
+
+    /* Checklist card */
+    .checklist { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px 24px 12px; margin: 22px 0; }
+    .checklist::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(340px 160px at 100% 0%, var(--glow), transparent 70%); opacity: .9; }
+    .checklist > * { position: relative; }
+    .checklist h3 { margin-top: 0; }
+    .checklist ul li::before { content: "✓"; color: var(--green); font-weight: 800; top: 6px; }
+
+    /* FAQ */
+    .faq { margin-top: 12px; }
+    .faq details { background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 14px; padding: 4px 20px; margin-bottom: 12px; }
+    .faq details[open] { border-color: var(--blue-light); }
+    .faq summary { list-style: none; cursor: pointer; font-weight: 700; font-size: 16.5px;
+      padding: 16px 30px 16px 0; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 2px; top: 14px; font-size: 22px; color: var(--blue-light); font-weight: 400; transition: transform .2s ease; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { font-size: 15.5px; color: var(--muted); padding-bottom: 16px; margin-bottom: 0; }
+
+    /* CTA */
+    .cta { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(56,189,248,.12), var(--surface2)); border: 2px solid var(--blue-light);
+      border-radius: 22px; padding: 32px 30px; margin: 40px 0 10px;
+      box-shadow: 0 0 0 1px rgba(56,189,248,.3), 0 24px 60px rgba(2,132,199,.16); }
+    .cta h3 { font-size: 24px; font-weight: 850; letter-spacing: -.5px; margin-bottom: 10px; }
+    .cta p { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
+    .btn { display: inline-block; color: #06283a; font-weight: 750; font-size: 16px;
+      padding: 13px 26px; border-radius: 12px; text-decoration: none;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue));
+      box-shadow: 0 10px 30px rgba(2,132,199,.4);
+      transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(2,132,199,.5); }
+
+    .disclaimer { font-size: 13px; color: var(--muted); margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border); }
+
+    footer { border-top: 1px solid var(--border); margin-top: 30px; padding: 26px 0 46px;
+      display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--blue-light); }
+
+    /* Tabellen */
+    .tbl-wrap { overflow-x: auto; margin: 18px 0 22px; border: 1px solid var(--border); border-radius: 14px;
+      background: linear-gradient(180deg, var(--surface), var(--surface2)); }
+    .tbl { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+    .tbl th, .tbl td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .tbl th { color: var(--blue-light); font-size: 12.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+    .tbl td { color: #CDDBEA; }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    @media (max-width: 560px) { .tbl td:first-child { white-space: normal; } }
+  </style>
+
+
+  <style>
+    /* Ratgeber-Ergänzungen (Tabelle, Kurzantwort, Weiterlesen) — neutral, passt zu hellem und dunklem Design */
+    .rg-scroll { overflow-x: auto; margin: 10px 0 22px; -webkit-overflow-scrolling: touch; }
+    .rg-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; min-width: 520px; }
+    .rg-table th, .rg-table td { border: 1px solid rgba(127,127,127,.32); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .rg-table th { background: rgba(127,127,127,.12); font-weight: 800; }
+    .rg-kurz { border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 16px 18px; margin: 18px 0 24px; background: rgba(127,127,127,.07); }
+    .rg-kurz > b:first-child { display: block; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; opacity: .8; }
+    .rg-kurz ul { margin: 6px 0 0; padding-left: 20px; }
+    .rg-kurz li { margin-bottom: 5px; }
+    .rg-quellen { font-size: 14px; opacity: .9; }
+    .rg-quellen li { font-size: 14px !important; margin-bottom: 4px; }
+    .rg-weiter { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 12px 0 26px; }
+    .rg-weiter a { display: block; border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: 12px 14px; text-decoration: none; font-weight: 700; }
+    .rg-weiter a span { display: block; font-weight: 400; font-size: 13.5px; opacity: .75; margin-top: 2px; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Haftung im Winterdienst: was Winterdienst-Firmen, Hausmeisterdienste und Hausbetreuer wissen müssen","description":"Wer den Winterdienst übernimmt, haftet selbst: BGH-Urteile, § 93 Abs. 5 StVO, Mitarbeiter und Subunternehmer, Vertrag, Versicherung und Nachweis.","inLanguage":"de","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"publisher":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://winterdex.dexware.app/ratgeber-winterdienst-haftung-dienstleister.html"},"image":"https://winterdex.dexware.app/og-image.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://winterdex.dexware.app/ratgeber-raeum-streupflicht.html"},{"@type":"ListItem","position":3,"name":"Haftung der Winterdienst-Firma","item":"https://winterdex.dexware.app/ratgeber-winterdienst-haftung-dienstleister.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Haftet die Winterdienst-Firma selbst, wenn jemand stürzt?","acceptedAnswer":{"@type":"Answer","text":"Ja. In Deutschland haftet, wer die Räum- und Streupflicht übernommen hat, nach dem Bundesgerichtshof selbst aus unerlaubter Handlung, auch wenn der Vertrag unwirksam ist; entscheidend ist die tatsächliche Übernahme (Urteil vom 22. Januar 2008, VI ZR 126/07). In Österreich tritt, wer die Pflichten nach § 93 StVO durch Vertrag übernimmt, an die Stelle des Eigentümers (§ 93 Abs. 5 StVO), auch zivilrechtlich."}},{"@type":"Question","name":"Ist der Auftraggeber damit aus der Haftung?","acceptedAnswer":{"@type":"Answer","text":"Nein. In Deutschland bleiben beim Auftraggeber Kontroll- und Überwachungspflichten: Er muss sich durch Stichproben ein Bild machen und selbst handeln, wenn er merkt, dass die Firma ausbleibt. Ein vermietender Eigentümer muss sich gegenüber seinem Mieter das Verschulden des Hausmeisterdienstes außerdem vertraglich zurechnen lassen (BGH, VIII ZR 250/23)."}},{"@type":"Question","name":"Kann ich die Haftung im Vertrag ausschließen?","acceptedAnswer":{"@type":"Answer","text":"Für Personenschäden nicht wirksam in Allgemeinen Geschäftsbedingungen: § 309 Nr. 7 a BGB verbietet Ausschluss oder Begrenzung der Haftung für Verletzungen von Leben, Körper und Gesundheit schon bei einfacher Fahrlässigkeit, Nr. 7 b für sonstige Schäden bei grober Fahrlässigkeit. Gegenüber dem Gestürzten, der gar nicht Vertragspartner ist, hilft eine Klausel ohnehin nicht."}},{"@type":"Question","name":"Darf ich Subunternehmer einsetzen?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn der Vertrag es nicht ausschließt. Für deren Fehler stehst du gegenüber deinem Auftraggeber aber wie für eigene ein (§ 278 BGB, in Österreich § 1313a ABGB). In Österreich hat der Verwaltungsgerichtshof entschieden, dass ein Vertrag zwischen dem Übernehmer und einem Dritten kein Rechtsgeschäft im Sinne des § 93 Abs. 5 StVO ist; die verwaltungsstrafrechtliche Verantwortung lässt sich so nicht an den Subunternehmer weiterreichen."}},{"@type":"Question","name":"Ist eine Betriebshaftpflichtversicherung Pflicht?","acceptedAnswer":{"@type":"Answer","text":"Eine gesetzliche Versicherungspflicht für Winterdienst-Betriebe haben wir nicht gefunden. Auftraggeber können sie aber im Vertrag verlangen. Ohne Versicherung trägt der Betrieb das Risiko eines Personenschadens selbst. Lass dir vom Versicherer schriftlich bestätigen, dass Räum- und Streuarbeiten für Dritte mitversichert sind."}}]}</script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <div class="sitehead">
+    <div class="wrap">
+      <header>
+        <span class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+            <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+          </svg>
+        </span>
+        <a class="brand" href="index.html">WinterDex</a>
+        <nav>
+          <a href="index.html">Start</a>
+          <a href="index.html#funktionen">Funktionen</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article-head">
+      <span class="badge">Ratgeber · Für Winterdienst-Firmen und Hausbetreuung</span>
+      <h1>Haftung im Winterdienst: was <span class="hl">Dienstleister</span> wissen müssen</h1>
+      <p class="land-hinweis" style="margin:16px 0 20px;padding:12px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14.5px;line-height:1.55"><strong>Gilt für welches Land?</strong> Dieser Ratgeber behandelt <strong>Deutschland und Österreich</strong>; wo sich die Regeln unterscheiden, steht es dabei. Für die Schweiz siehe <a href="ratgeber-schneeraeumung-schweiz.html">Schneeräumung in der Schweiz</a>.</p>
+      <p class="lead">Wer für Hausverwaltungen, Eigentümer oder Betriebe räumt und streut, übernimmt nicht nur Arbeit, sondern auch Haftung. Hier steht, wann die Winterdienst-Firma selbst haftet, was beim Auftraggeber bleibt, wie es mit Mitarbeitern und Subunternehmern aussieht, was in den Vertrag gehört und warum am Ende oft der Nachweis entscheidet.</p>
+      <div class="meta">
+        <span>Lesezeit ca. 8 Minuten</span>
+        <span class="dot">·</span>
+        <span>Stand: Dezember 2026</span>
+        <span class="dot">·</span>
+        <span>Für Winterdienst-Firmen, Hausmeisterdienste, Hausbetreuung und GaLaBau</span>
+      </div>
+    </div>
+
+    <article>
+      <div class="toc">
+        <div class="t">Auf dieser Seite</div>
+        <ol>
+          <li><a href="#kurz">Das Wichtigste in 30 Sekunden</a></li>
+          <li><a href="#de">Deutschland: wer übernimmt, haftet selbst</a></li>
+          <li><a href="#auftraggeber">Was beim Auftraggeber bleibt</a></li>
+          <li><a href="#team">Mitarbeiter und Subunternehmer</a></li>
+          <li><a href="#at">Österreich: § 93 Abs. 5 StVO</a></li>
+          <li><a href="#vertrag">Was in den Vertrag gehört</a></li>
+          <li><a href="#versicherung">Versicherung und Verjährung</a></li>
+          <li><a href="#nachweis">Am Ende zählt der Nachweis</a></li>
+          <li><a href="#faq">Häufige Fragen</a></li>
+        </ol>
+      </div>
+
+      <h2 id="kurz">Das Wichtigste in 30 Sekunden</h2>
+      <div class="checklist">
+        <h3>Haftung auf einen Blick</h3>
+        <ul>
+          <li><strong>Übernommen ist übernommen:</strong> Wer die Räum- und Streupflicht tatsächlich übernimmt, haftet Gestürzten gegenüber selbst, in Deutschland wie in Österreich.</li>
+          <li><strong>Gewerbliche Dienste:</strong> Gerichte legen an Profis einen strengeren Maßstab an als an private Anlieger.</li>
+          <li><strong>Team und Subunternehmer:</strong> Fehler der eigenen Leute werden dem Betrieb im Vertrag wie eigene zugerechnet.</li>
+          <li><strong>Vertrag:</strong> Flächen, Zeiten, Maßnahmen, Kontrollgänge, Meldeweg bei Ausfall und Nachweis schriftlich festlegen. Haftungsausschlüsse für Personenschäden sind in AGB unwirksam.</li>
+          <li><strong>Nachweis:</strong> Wer nicht belegen kann, dass kontrolliert und gestreut wurde, hat vor Gericht schlechte Karten.</li>
+        </ul>
+      </div>
+
+      <h2 id="de">Deutschland: wer übernimmt, haftet selbst</h2>
+      <p>Die Räum- und Streupflicht folgt aus der allgemeinen Verkehrssicherungspflicht (§ 823 BGB) und aus der Satzung der Gemeinde. Sie lässt sich vertraglich auf eine Firma übertragen. Der Bundesgerichtshof hat dazu im <strong>Urteil vom 22. Januar 2008 (VI ZR 126/07)</strong> festgehalten:</p>
+      <ul>
+        <li>Wer die Verkehrssicherungspflicht übernimmt, haftet <strong>selbst aus unerlaubter Handlung</strong>. Seine Pflicht ist „nicht abgeleiteter Natur“.</li>
+        <li>Entscheidend ist die <strong>tatsächliche Übernahme</strong>. Die eigene Haftung greift auch dann, wenn der Vertrag unwirksam ist.</li>
+        <li>Die Übertragung muss <strong>klar und eindeutig</strong> vereinbart sein; dann verkürzen sich die Pflichten des ursprünglich Verantwortlichen auf Kontrolle und Überwachung.</li>
+        <li>In den Schutz des Winterdienstvertrags hat der BGH die Mieter des Hauses einbezogen: Die Sicherung des Hauszugangs bei Glätte ist Aufgabe des Vermieters, und die Übertragung soll gerade den Mietern zugutekommen.</li>
+      </ul>
+      <div class="callout">
+        <div class="cl-t">Profis werden strenger gemessen</div>
+        <p>Das Amtsgericht München hat eine gewerbliche Winterdienst-Firma zu 3.000 € Schmerzensgeld verurteilt, weil sie nicht belegen konnte, dass am Unfallmorgen kontrolliert worden war. Wer den Winterdienst gewerblich ausübt, unterliegt nach dem Gericht im Vergleich mit privaten Anliegern erhöhten Sorgfaltspflichten (Urteil vom 8. August 2018, 154 C 20100/17, rechtskräftig).</p>
+      </div>
+
+      <h2 id="auftraggeber">Was beim Auftraggeber bleibt</h2>
+      <p>Für die Firma ist wichtig zu wissen, was ihr Auftraggeber weiter tun muss, denn daraus entstehen Rückfragen, Stichproben und Nachweis-Anforderungen:</p>
+      <ul>
+        <li><strong>Überwachen:</strong> Der ursprünglich Verpflichtete bleibt zur Überwachung verpflichtet und muss sich durch stichprobenartige Kontrollen ein Bild machen (so etwa OLG Nürnberg, Urteil vom 15. Juli 2020, 2 U 3776/19).</li>
+        <li><strong>Selbst handeln, wenn die Firma ausbleibt:</strong> Das Landgericht Köln hat einen Betreiber haften lassen, der rund 90 Minuten wusste, dass die beauftragte Firma nicht kam, und nichts unternahm; er hätte selbst tätig werden müssen (Urteil vom 18. Dezember 2023, 15 O 169/23).</li>
+        <li><strong>Vermieter gegenüber Mietern:</strong> Ein vermietender Wohnungseigentümer muss sich das Verschulden des von der Eigentümergemeinschaft beauftragten Hausmeisterdienstes im Mietverhältnis zurechnen lassen wie eigenes (BGH, Urteil vom 6. August 2025, VIII ZR 250/23).</li>
+      </ul>
+      <p>Darum fordern Hausverwaltungen Einsatznachweise an. Wie eine solche Anfrage aussieht, zeigt der Ratgeber <a href="ratgeber-winterdienst-nachweis-anfordern.html">Einsatznachweise anfordern</a>, die Sicht der Verwaltung <a href="ratgeber-winterdienst-hausverwaltung.html">Winterdienst für Hausverwaltungen</a>.</p>
+
+      <h2 id="team">Mitarbeiter und Subunternehmer</h2>
+      <p>Räumen tun selten die Inhaber selbst. Rechtlich wird dabei unterschieden:</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Verhältnis</th><th>Deutschland</th><th>Österreich</th></tr></thead>
+          <tbody>
+            <tr><td>gegenüber dem Auftraggeber (Vertrag)</td><td>Verschulden von Mitarbeitern und Subunternehmern wird zugerechnet „in gleichem Umfang … wie eigenes Verschulden“ (§ 278 BGB)</td><td>Haftung für Erfüllungsgehilfen „wie für sein eigenes“ Verschulden (§ 1313a ABGB)</td></tr>
+            <tr><td>gegenüber dem Gestürzten (Delikt)</td><td>Haftung für Verrichtungsgehilfen mit Entlastung, wenn Auswahl und Leitung sorgfältig waren (§ 831 BGB)</td><td>Haftung für Besorgungsgehilfen bei einer untüchtigen oder wissentlich gefährlichen Person (§ 1315 ABGB)</td></tr>
+            <tr><td>Subunternehmer</td><td>zulässig, wenn der Vertrag es nicht ausschließt; Zurechnung nach § 278 BGB</td><td>Vertrag zwischen Übernehmer und Drittem ist kein Rechtsgeschäft nach § 93 Abs. 5 StVO; die Strafverantwortung bleibt beim Übernehmer (VwGH 83/02/0160); zivilrechtlich Zurechnung nach § 1313a ABGB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Praktisch heißt das: Mitarbeiter einweisen (Flächen, Reihenfolge, Streumittel, Kontrollgang), Einweisung festhalten und Subunternehmer so führen wie das eigene Team. Wie eine Einweisung und Vertretung im Tourenplan aussieht, steht im Ratgeber <a href="ratgeber-winterdienst-tourenplan.html">Winterdienst-Tourenplan</a>.</p>
+
+      <h2 id="at">Österreich: § 93 Abs. 5 StVO</h2>
+      <p>Im Ortsgebiet müssen Liegenschaftseigentümer die Gehsteige entlang der Liegenschaft von 6 bis 22 Uhr räumen und bei Schnee und Glatteis bestreuen (§ 93 Abs. 1 StVO). Diese Pflicht lässt sich übertragen: „Wird durch ein Rechtsgeschäft eine Verpflichtung nach Abs. 1 bis 3 übertragen, tritt in einem solchen Falle der durch das Rechtsgeschäft Verpflichtete an die Stelle des Eigentümers“ (§ 93 Abs. 5 StVO).</p>
+      <ul>
+        <li><strong>Auch zivilrechtlich:</strong> Wer die Pflichten übernimmt, tritt nach der Rechtsprechung des OGH auch für die Haftung an die Stelle des Eigentümers (RIS-Justiz RS0023328).</li>
+        <li><strong>Schon leichte Fahrlässigkeit genügt:</strong> § 93 Abs. 1 StVO ist ein Schutzgesetz (RS0027561). Anrainer und Übernehmer sind keine Wegehalter im Sinne des § 1319a ABGB (RS0030023); die dort vorgesehene Beschränkung auf grobe Fahrlässigkeit hilft ihnen nicht.</li>
+        <li><strong>Strafe:</strong> Die Verantwortung nach der StVO geht mit über; auch Verwaltungsstrafen treffen dann den Übernehmer.</li>
+      </ul>
+      <p>Mehr zu Flächen, Uhrzeiten und Dächern im Ratgeber <a href="ratgeber-schneeraeumung-oesterreich.html">Schneeräumung in Österreich: § 93 StVO</a>.</p>
+
+      <h2 id="vertrag">Was in den Vertrag gehört</h2>
+      <p>Ein guter Vertrag schützt beide Seiten, weil klar ist, wer wann was tut. Diese Punkte gehören hinein:</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Punkt</th><th>Was konkret</th></tr></thead>
+          <tbody>
+            <tr><td>Flächen</td><td>jede Fläche einzeln, am besten mit Lageplan: Gehweg, Zugang, Treppen, Müllplatz, Parkplatz, Zufahrt</td></tr>
+            <tr><td>Zeiten</td><td>Pflichtzeiten nach Satzung bzw. § 93 StVO, dazu Schichtbeginn oder Öffnungszeiten des Objekts</td></tr>
+            <tr><td>Maßnahmen</td><td>räumen, streuen, Kontrollgänge bei Frost, Nachstreuen, Abendrunde; erlaubte Streumittel</td></tr>
+            <tr><td>Ausfall</td><td>Meldeweg und Telefonnummer, wenn ein Einsatz nicht rechtzeitig möglich ist, damit der Auftraggeber selbst handeln kann</td></tr>
+            <tr><td>Subunternehmer</td><td>erlaubt oder nur mit Zustimmung</td></tr>
+            <tr><td>Nachweis</td><td>jeder Einsatz mit Datum, Uhrzeit, Fläche, Maßnahme und Wetter; Herausgabe auf Anfrage oder monatlich</td></tr>
+            <tr><td>Versicherung</td><td>Betriebshaftpflicht mit Deckung für Winterdienst, Nachweis auf Anfrage</td></tr>
+            <tr><td>Vergütung</td><td>Pauschale, je Einsatz oder gemischt; siehe <a href="ratgeber-winterdienst-abrechnen.html">Winterdienst abrechnen</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <div class="cl-t">Haftungsklauseln: wo die Grenze liegt</div>
+        <p>In Allgemeinen Geschäftsbedingungen sind Ausschluss oder Begrenzung der Haftung für Verletzungen von Leben, Körper und Gesundheit bei fahrlässiger Pflichtverletzung unwirksam (§ 309 Nr. 7 a BGB), für sonstige Schäden bei grober Fahrlässigkeit (Nr. 7 b). Gegenüber Passanten, die nicht Vertragspartner sind, wirkt eine Klausel ohnehin nicht.</p>
+      </div>
+
+      <h2 id="versicherung">Versicherung und Verjährung</h2>
+      <p>Eine gesetzliche Pflicht zur Betriebshaftpflicht für Winterdienst-Betriebe haben wir nicht gefunden; Versicherungspflichten gibt es für bestimmte Berufe wie das Bewachungsgewerbe. Auftraggeber können sie aber vertraglich verlangen, und ein Personenschaden kann einen kleinen Betrieb ohne Versicherung überfordern. Lass dir schriftlich bestätigen, dass Räum- und Streuarbeiten für Dritte mitversichert sind, auch mit Subunternehmern.</p>
+      <p><strong>Verjährung:</strong> In Deutschland verjähren Schadenersatzansprüche in der Regel nach drei Jahren, gerechnet ab dem Schluss des Jahres, in dem der Geschädigte vom Schaden und vom Schuldner erfahren hat (§§ 195, 199 BGB). In Österreich gilt eine Frist von drei Jahren ab Kenntnis von Schaden und Schädiger (§ 1489 ABGB). Einsatznachweise sollten mindestens so lange aufbewahrt werden.</p>
+
+      <h2 id="nachweis">Am Ende zählt der Nachweis</h2>
+      <p>Im Münchner Fall verlor die Firma, weil sie die behauptete Morgenkontrolle nicht belegen konnte. Ein Protokoll ersetzt keine Arbeit vor Ort, aber ohne Aufzeichnung steht Aussage gegen Aussage, oft Monate nach dem Sturz. Festhalten sollte man <strong>je Objekt und Runde</strong>: Datum und Uhrzeit, Fläche, Maßnahme (geräumt, gestreut oder kontrolliert, nichts nötig), Streumittel, Wetterlage und Name, möglichst zeitnah und nicht nachträglich gesammelt. Was in einen Eintrag gehört, zeigt die <a href="ratgeber-streuprotokoll-vorlage.html">Streuprotokoll-Vorlage</a>; wer nach einem Unfall was beweisen muss, steht in <a href="ratgeber-glatteis-unfall-haftung.html">Glatteis-Unfall: Wer haftet?</a></p>
+
+      <div class="cta">
+        <h3>Jeder Einsatz mit Uhrzeit, Standort und Wetter, für jeden Auftraggeber</h3>
+        <p>In WinterDex legst du die Objekte deiner Auftraggeber mit ihren Pflichtzeiten an. Jeder Einsatz wird mit Uhrzeit, GPS-Standort, Wetterlage und Foto festgehalten, auch ein Kontrollgang ohne Maßnahme. Einträge lassen sich nachträglich weder bearbeiten noch löschen, ein Storno geht nur mit Begründung. Gehwege und Straßen fährst du als Strecke per GPS ab. Mit Pro arbeitet dein Team per Team-Code im selben Betrieb, und der Nachweis kommt als PDF je Objekt, Monat oder Saison mit deinem Logo. Räumen und streuen musst du weiterhin selbst, WinterDex hält fest, was getan wurde. Der Einstieg ist kostenlos.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;referrer=utm_source%3Dwinterdex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3Dwinterdienst-haftung-dienstleister">WinterDex im Play Store →</a>
+      </div>
+
+      <h2 id="faq">Häufige Fragen</h2>
+      <div class="faq">
+        <details>
+          <summary>Haftet die Winterdienst-Firma selbst, wenn jemand stürzt?</summary>
+          <p>Ja. In Deutschland haftet, wer die Räum- und Streupflicht übernommen hat, nach dem Bundesgerichtshof selbst aus unerlaubter Handlung, auch wenn der Vertrag unwirksam ist; entscheidend ist die tatsächliche Übernahme (Urteil vom 22. Januar 2008, VI ZR 126/07). In Österreich tritt, wer die Pflichten nach § 93 StVO durch Vertrag übernimmt, an die Stelle des Eigentümers (§ 93 Abs. 5 StVO), auch zivilrechtlich.</p>
+        </details>
+        <details>
+          <summary>Ist der Auftraggeber damit aus der Haftung?</summary>
+          <p>Nein. In Deutschland bleiben beim Auftraggeber Kontroll- und Überwachungspflichten: Er muss sich durch Stichproben ein Bild machen und selbst handeln, wenn er merkt, dass die Firma ausbleibt. Ein vermietender Eigentümer muss sich gegenüber seinem Mieter das Verschulden des Hausmeisterdienstes außerdem vertraglich zurechnen lassen (BGH, VIII ZR 250/23).</p>
+        </details>
+        <details>
+          <summary>Kann ich die Haftung im Vertrag ausschließen?</summary>
+          <p>Für Personenschäden nicht wirksam in Allgemeinen Geschäftsbedingungen: § 309 Nr. 7 a BGB verbietet Ausschluss oder Begrenzung der Haftung für Verletzungen von Leben, Körper und Gesundheit schon bei einfacher Fahrlässigkeit, Nr. 7 b für sonstige Schäden bei grober Fahrlässigkeit. Gegenüber dem Gestürzten, der gar nicht Vertragspartner ist, hilft eine Klausel ohnehin nicht.</p>
+        </details>
+        <details>
+          <summary>Darf ich Subunternehmer einsetzen?</summary>
+          <p>Ja, wenn der Vertrag es nicht ausschließt. Für deren Fehler stehst du gegenüber deinem Auftraggeber aber wie für eigene ein (§ 278 BGB, in Österreich § 1313a ABGB). In Österreich hat der Verwaltungsgerichtshof entschieden, dass ein Vertrag zwischen dem Übernehmer und einem Dritten kein Rechtsgeschäft im Sinne des § 93 Abs. 5 StVO ist; die verwaltungsstrafrechtliche Verantwortung lässt sich so nicht an den Subunternehmer weiterreichen.</p>
+        </details>
+        <details>
+          <summary>Ist eine Betriebshaftpflichtversicherung Pflicht?</summary>
+          <p>Eine gesetzliche Versicherungspflicht für Winterdienst-Betriebe haben wir nicht gefunden. Auftraggeber können sie aber im Vertrag verlangen. Ohne Versicherung trägt der Betrieb das Risiko eines Personenschadens selbst. Lass dir vom Versicherer schriftlich bestätigen, dass Räum- und Streuarbeiten für Dritte mitversichert sind.</p>
+        </details>
+      </div>
+
+      <h2 id="quellen" style="font-size:20px">Quellen</h2>
+      <ul>
+        <li><a href="https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&amp;Datum=22.01.2008&amp;Aktenzeichen=VI%20ZR%20126/07" rel="noopener">BGH, Urteil vom 22. Januar 2008 – VI ZR 126/07 (Übernahme der Streupflicht) – dejure.org</a></li>
+        <li><a href="https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2025/2025187.html" rel="noopener">BGH, Urteil vom 6. August 2025 – VIII ZR 250/23, Pressemitteilung 187/2025</a></li>
+        <li><a href="https://www.justiz.bayern.de/gerichte-und-behoerden/amtsgerichte/muenchen/presse/2019/03.php" rel="noopener">AG München, Urteil vom 8. August 2018 – 154 C 20100/17, Pressemitteilung</a></li>
+        <li><a href="https://www.beck-aktuell.de/daily/meldung/detail/lg-koeln-unternehmen-haftung-glaetteunfall-ausbleiben-fachfirma" rel="noopener">LG Köln, Urteil vom 18. Dezember 2023 – 15 O 169/23 (beck-aktuell)</a></li>
+        <li><a href="https://www.ra-kotz.de/verkehrssicherungspflicht-schienennetzbetreiber-winterdienstpflicht-haltestellen.htm" rel="noopener">OLG Nürnberg, Urteil vom 15. Juli 2020 – 2 U 3776/19 (Wiedergabe)</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/bgb/__278.html" rel="noopener">§ 278 BGB – gesetze-im-internet.de</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/bgb/__309.html" rel="noopener">§ 309 BGB – gesetze-im-internet.de</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/bgb/__831.html" rel="noopener">§ 831 BGB – gesetze-im-internet.de</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/bgb/__199.html" rel="noopener">§ 199 BGB – gesetze-im-internet.de</a></li>
+        <li><a href="https://verwaltung.bund.de/leistungsverzeichnis/DE/rechte-und-pflichten/102835435" rel="noopener">Bundesportal: Berufshaftpflichtversicherung, Pflicht für bestimmte Berufe</a></li>
+        <li><a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10011336&amp;Paragraf=93" rel="noopener">§ 93 StVO 1960 – RIS</a></li>
+        <li><a href="https://www.ris.bka.gv.at/Dokumente/Justiz/JJR_19780607_OGH0002_0010OB00625_7800000_003/JJR_19780607_OGH0002_0010OB00625_7800000_003.html" rel="noopener">OGH, RIS-Justiz RS0023328 (Übernehmer tritt an die Stelle des Eigentümers)</a></li>
+        <li><a href="https://www.ris.bka.gv.at/Dokumente/Justiz/JJR_19810218_OGH0002_0030OB00512_8000000_001/JJR_19810218_OGH0002_0030OB00512_8000000_001.html" rel="noopener">OGH, RIS-Justiz RS0030023 (Anrainer kein Wegehalter)</a></li>
+        <li><a href="https://www.ris.bka.gv.at/Dokumente/Justiz/JJR_19800423_OGH0002_0060OB00550_8000000_001/JJR_19800423_OGH0002_0060OB00550_8000000_001.html" rel="noopener">OGH, RIS-Justiz RS0027561 (§ 93 StVO als Schutzgesetz)</a></li>
+        <li><a href="https://ris.bka.gv.at/Dokumente/Vwgh/JWR_1983020160_19830909X02/JWR_1983020160_19830909X02.pdf" rel="noopener">VwGH 9. September 1983, 83/02/0160 (Weitergabe an Dritte) – RIS</a></li>
+        <li><a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001622&amp;Paragraf=1313a" rel="noopener">§ 1313a ABGB – RIS</a></li>
+        <li><a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001622&amp;Paragraf=1315" rel="noopener">§ 1315 ABGB – RIS</a></li>
+        <li><a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001622&amp;Paragraf=1489" rel="noopener">§ 1489 ABGB – RIS</a></li>
+      </ul>
+
+      <p class="disclaimer">
+        Hinweis: Diese Informationen sind allgemein gehalten und ersetzen keine Rechtsberatung im Einzelfall. Maßgeblich sind eure Verträge, die Satzung bzw. Verordnung der Gemeinde und die konkreten Umstände vor Ort. Bei einem konkreten Schadensfall hilft eine Anwältin, ein Anwalt oder der Versicherer weiter.
+      </p>
+    </article>
+
+    <footer>
+      <span>© 2026 WinterDex · Dexware</span>
+      <nav>
+        <a href="index.html">Start</a>
+        <a href="ratgeber-raeum-streupflicht.html">Ratgeber</a>
+        <a href="ratgeber-streuprotokoll-vorlage.html">Streuprotokoll-Vorlage</a>
+        <a href="ratgeber-streupflicht-uhrzeiten.html">Streupflicht-Uhrzeiten</a>
+        <a href="ratgeber-schneeraeumung-oesterreich.html">Österreich: § 93 StVO</a>
+        <a href="ratgeber-winterdienst-hausverwaltung.html">Hausverwaltungen</a>
+        <a href="ratgeber-winterdienst-gemeinde.html">Gemeinden</a>
+        <a href="ratgeber-dachlawinen-eiszapfen.html">Dachlawinen und Eiszapfen</a>
+        <a href="ratgeber-glatteis-unfall-haftung.html">Glatteis-Unfall: Haftung und Beweise</a>
+        <a href="ratgeber-raeumpflicht-mieter.html">Räumpflicht für Mieter</a>
+        <a href="ratgeber-streusalz-verbot.html">Streusalz: erlaubt?</a>
+        <a href="ratgeber-winterdienst-abrechnen.html">Winterdienst abrechnen</a>
+        <a href="ratgeber-winterdienst-nachweis-anfordern.html">Nachweise anfordern</a>
+        <a href="ratgeber-winterdienst-tourenplan.html">Tourenplan</a>
+        <a href="ratgeber-glaette-ohne-schnee.html">Glätte ohne Schnee</a>
+        <a href="ratgeber-streupflicht-parkplatz-firmengelaende.html">Parkplatz und Firmengelände</a>
+        <a href="ratgeber-gehweg-raeumen-breite.html">Gehweg räumen: Breite und Schnee</a>
+        <a href="ratgeber-glaettewarnung-warnstufen.html">Glättewarnung und Warnstufen</a>
+        <a href="ratgeber-schneeraeumung-schweiz.html">Schneeräumung in der Schweiz</a>
+        <a href="ratgeber-schneetag-gemeinde-bauhof.html">Schneetag im Bauhof</a>
+        <a href="ratgeber-schneetag-winterdienst.html">Schneetag</a>
+        <a href="ratgeber-winterdienst-haftung-dienstleister.html">Haftung der Winterdienst-Firma</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="konto-loeschung.html">Konto löschen</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        var host = document.querySelector('.snow');
+        for (var i = 0; i < 26; i++) {
+          var f = document.createElement('i');
+          var size = 2 + Math.random() * 3;
+          f.style.width = size + 'px';
+          f.style.height = size + 'px';
+          f.style.left = (Math.random() * 100) + 'vw';
+          f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+          f.style.animationDuration = (9 + Math.random() * 14) + 's';
+          f.style.animationDelay = (-Math.random() * 20) + 's';
+          host.appendChild(f);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
