@@ -255,6 +255,15 @@
       gehen dabei nur gerundete Koordinaten ohne Uhrzeit oder Personenbezug an die Wetterdienste) sowie für Protokoll,
       Zustellbelege und Geräte-Übersicht (berechtigtes Interesse Ihres Betriebs und unseres, nachvollziehen zu können,
       welche Mitteilungen versandt wurden und ob sie ankommen). Speicherdauer: siehe Abschnitt 5.</p>
+    <p>Nutzen Sie WinterDex in der Sammel-App „Dexware – Prüfung &amp; Doku“, gilt dasselbe mit diesen Unterschieden: Das
+      Push-Token gehört zur Dexware-App (eigene Kennung bei Expo und Google Firebase Cloud Messaging, für alle Werkzeuge der
+      Dexware-App dieselbe). Zum Gerät speichern wir zusätzlich, dass es WinterDex in der Dexware-App nutzt, damit unser
+      Server die Mitteilungen getrennt von der WinterDex-App zustellt. Die Mitteilungen beginnen dort mit „WinterDex:“; als
+      technische Angabe geht zusätzlich der Name des Werkzeugs mit, damit die Dexware-App sie WinterDex zuordnet und beim
+      Antippen WinterDex öffnet. Ausschalten können Sie die Mitteilungen auch in der Dexware-App unter Einstellungen →
+      Benachrichtigungen (Schalter WinterDex): Dann — und wenn Sie sich in der Dexware-App von WinterDex abmelden — meldet
+      die App das Gerät ab, und das Push-Token wird bei uns gelöscht. Siehe auch die
+      <a href="https://dexware.app/datenschutz.html">Datenschutzerklärung der Dexware-App</a>.</p>
     <h3>g) Käufe, Dexware Suite und Empfehlungsprogramm</h3>
     <p>Abonnements werden über Google Play bzw. den Apple App Store abgewickelt; die Stores verarbeiten Zahlungsdaten in
       eigener Verantwortung, wir erhalten keine Zahlungsdaten. Zur Verwaltung des Kaufstatus nutzen wir RevenueCat. Damit
