@@ -41,6 +41,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 
 ## Was WinterDex nicht ist
 
+- Keine Behörden-App: WinterDex ist ein privates Produkt von Dexware und nicht mit Behörden, Gemeinden oder Wetterdiensten verbunden.
 - Keine Rechtsberatung: WinterDex dokumentiert. Räumen, Streuen und Kontrollieren bleibt bei der Person oder Firma, die die Pflicht trägt.
 - Keine Fahrzeug-Telematik oder Disposition: WinterDex dokumentiert Einsätze und Strecken, es steuert keine Streufahrzeuge.
 - Eine iPhone-App im App Store gibt es noch nicht; am iPhone und iPad läuft WinterDex im Browser (Einsätze erfassen und Strecken fahren).
