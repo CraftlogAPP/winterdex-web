@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Streuprotokoll online ausfüllen – gratis als PDF | WinterDex</title>
+  <meta name="description" content="Räum- und Streuprotokoll kostenlos online ausfüllen: Einsätze eintragen, als PDF speichern oder drucken. Ohne Anmeldung, Daten bleiben auf deinem Gerät." />
+  <meta name="theme-color" content="#0A1520" />
+  <!-- seo:start -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/streuprotokoll-online.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Streuprotokoll online ausfüllen und als PDF speichern" />
+  <meta property="og:description" content="Räum- und Streuprotokoll kostenlos online ausfüllen: Einsätze eintragen, als PDF speichern oder drucken. Ohne Anmeldung, Daten bleiben auf deinem Gerät." />
+  <meta property="og:url" content="https://winterdex.dexware.app/streuprotokoll-online.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Streuprotokoll online ausfüllen und als PDF speichern" />
+  <meta name="twitter:description" content="Räum- und Streuprotokoll kostenlos online ausfüllen: Einsätze eintragen, als PDF speichern oder drucken. Ohne Anmeldung, Daten bleiben auf deinem Gerät." />
+  <meta name="twitter:image" content="https://winterdex.dexware.app/og-image.png" />
+  <!-- seo:end -->
+  <meta name="robots" content="all" />
+
+  <!-- Open Graph -->
+
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --surface2: #0E1C2B; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA;
+      --blue: #0284C7; --blue-light: #38BDF8; --glow: rgba(56,189,248,.16);
+      --accent: #FB923C; --green: #22C55E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(1100px 620px at 15% -120px, rgba(56,189,248,.18), transparent 65%),
+        radial-gradient(900px 600px at 95% 0%, rgba(2,132,199,.16), transparent 62%),
+        radial-gradient(800px 520px at 50% 115%, rgba(56,189,248,.08), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+      mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    a { color: #7DCBF7; }
+
+    /* Schneefall (dezent, nur ohne Reduced-Motion) */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .snow i { position: absolute; top: -12px; border-radius: 50%; background: rgba(228,238,247,.55);
+      animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(105vh) translateX(6vw); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+    /* Sticky glass header */
+    .sitehead {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10,21,32,.72);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    header { padding: 14px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 38px; height: 38px; background: linear-gradient(150deg, var(--blue-light), var(--blue) 55%, #0A2540);
+      border-radius: 10px; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(2,132,199,.4); }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; color: var(--text); }
+    header nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+    header nav a { color: var(--muted); text-decoration: none; }
+    header nav a:hover { color: var(--blue-light); }
+
+    /* Article */
+    .badge { display: inline-block; background: rgba(56,189,248,.12); color: var(--blue-light);
+      border: 1px solid rgba(56,189,248,.3);
+      font-size: 12.5px; font-weight: 700; letter-spacing: .3px; padding: 6px 13px; border-radius: 99px; margin-bottom: 18px; }
+    .article-head { padding: 54px 0 8px; }
+    h1 { font-size: clamp(28px, 4.8vw, 46px); font-weight: 850; letter-spacing: -1.1px; line-height: 1.12; }
+    h1 .hl { background: linear-gradient(120deg, #A5E3FF, var(--blue-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin-top: 18px; font-size: 18px; color: var(--muted); }
+    .meta { margin-top: 16px; font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .meta .dot { opacity: .5; }
+
+    article { padding: 30px 0 10px; }
+    article h2 { font-size: clamp(22px, 3.4vw, 29px); font-weight: 850; letter-spacing: -0.6px; margin: 40px 0 10px; }
+    article h3 { font-size: 18px; font-weight: 750; margin: 26px 0 6px; }
+    article p { font-size: 16.5px; color: #D3E1EE; margin-bottom: 14px; }
+    article ul, article ol { margin: 4px 0 18px; padding-left: 4px; list-style: none; }
+    article li { font-size: 16px; color: #CDDBEA; padding: 5px 0 5px 26px; position: relative; }
+    article ul li::before { content: "❄"; color: var(--blue-light); position: absolute; left: 0; font-size: 13px; top: 8px; }
+    article ol { counter-reset: li; }
+    article ol li { counter-increment: li; }
+    article ol li::before { content: counter(li); color: var(--blue-light); font-weight: 800; position: absolute; left: 0; top: 5px; font-size: 14px; }
+    strong { color: var(--text); font-weight: 750; }
+
+    .toc { background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin: 26px 0; }
+    .toc .t { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--blue-light); margin-bottom: 10px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+    .toc li { counter-increment: toc; padding: 4px 0 4px 26px; position: relative; font-size: 15px; }
+    .toc li::before { content: counter(toc); color: var(--blue-light); font-weight: 800; position: absolute; left: 0; top: 4px; font-size: 13px; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    .callout { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-left: 3px solid var(--blue-light);
+      border-radius: 14px; padding: 18px 20px; margin: 22px 0; }
+    .callout::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(340px 160px at 100% 0%, var(--glow), transparent 70%); opacity: .8; }
+    .callout > * { position: relative; }
+    .callout .cl-t { font-weight: 750; margin-bottom: 4px; color: var(--text); }
+    .callout p { font-size: 15px; margin-bottom: 0; color: var(--muted); }
+
+    /* Checklist card */
+    .checklist { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px 24px 12px; margin: 22px 0; }
+    .checklist::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(340px 160px at 100% 0%, var(--glow), transparent 70%); opacity: .9; }
+    .checklist > * { position: relative; }
+    .checklist h3 { margin-top: 0; }
+    .checklist ul li::before { content: "✓"; color: var(--green); font-weight: 800; top: 6px; }
+
+    /* FAQ */
+    .faq { margin-top: 12px; }
+    .faq details { background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 14px; padding: 4px 20px; margin-bottom: 12px; }
+    .faq details[open] { border-color: var(--blue-light); }
+    .faq summary { list-style: none; cursor: pointer; font-weight: 700; font-size: 16.5px;
+      padding: 16px 30px 16px 0; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 2px; top: 14px; font-size: 22px; color: var(--blue-light); font-weight: 400; transition: transform .2s ease; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { font-size: 15.5px; color: var(--muted); padding-bottom: 16px; margin-bottom: 0; }
+
+    /* CTA */
+    .cta { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(56,189,248,.12), var(--surface2)); border: 2px solid var(--blue-light);
+      border-radius: 22px; padding: 32px 30px; margin: 40px 0 10px;
+      box-shadow: 0 0 0 1px rgba(56,189,248,.3), 0 24px 60px rgba(2,132,199,.16); }
+    .cta h3 { font-size: 24px; font-weight: 850; letter-spacing: -.5px; margin-bottom: 10px; }
+    .cta p { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
+    .btn { display: inline-block; color: #06283a; font-weight: 750; font-size: 16px;
+      padding: 13px 26px; border-radius: 12px; text-decoration: none;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue));
+      box-shadow: 0 10px 30px rgba(2,132,199,.4);
+      transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(2,132,199,.5); }
+
+    .disclaimer { font-size: 13px; color: var(--muted); margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border); }
+
+    footer { border-top: 1px solid var(--border); margin-top: 30px; padding: 26px 0 46px;
+      display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--blue-light); }
+    /* Vorlage-Tabelle */
+    .sheet { background: #fff; color: #111; border-radius: 14px; padding: 22px; margin: 22px 0; overflow-x: auto; }
+    .sheet h3 { color: #111; margin: 0 0 4px; font-size: 18px; }
+    .sheet .sub { font-size: 13px; color: #444; margin-bottom: 12px; }
+    .sheet .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 13px; margin-bottom: 12px; }
+    .sheet .fields span { border-bottom: 1px solid #999; padding: 6px 0 2px; }
+    .sheet table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 12.5px; }
+    .sheet th, .sheet td { border: 1px solid #777; padding: 6px 5px; text-align: left; vertical-align: top; }
+    .sheet th { background: #e9f3fa; font-weight: 700; }
+    .sheet td { height: 30px; }
+    .sheet .legend { font-size: 12px; color: #444; margin-top: 10px; }
+    .printbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 8px 0 4px; }
+    .btn2 { display: inline-block; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 12px; cursor: pointer;
+      background: transparent; color: var(--blue-light); border: 1.5px solid var(--blue-light); font-family: inherit; }
+    .btn2:hover { background: rgba(56,189,248,.1); }
+    @media (max-width: 560px) { .sheet .fields { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff !important; }
+      body::before, .snow, .sitehead, .article-head, article > *:not(.sheet), footer { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      article { padding: 0; }
+      .sheet { border-radius: 0; padding: 0; margin: 0; }
+      .sheet table { min-width: 0; }
+      @page { size: A4 landscape; margin: 12mm; }
+    }
+  
+    /* Werkzeug Streuprotokoll online */
+    .tool { position: relative; background: linear-gradient(180deg, var(--surface), var(--surface2)); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px 22px 18px; margin: 22px 0; }
+    .tool h2 { margin: 6px 0 12px; font-size: 21px; }
+    .tool h2 .nr { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 50%;
+      background: rgba(56,189,248,.15); color: var(--blue-light); font-size: 15px; vertical-align: 2px; }
+    .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .tgrid .voll { grid-column: 1 / -1; }
+    .tgrid.drei { grid-template-columns: 1fr 1fr 1fr; }
+    .tf label { display: block; font-size: 13.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .tf label small { font-weight: 500; opacity: .85; }
+    .tf input, .tf select { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: #0B1826;
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+    .tf input:focus, .tf select:focus { outline: 2px solid var(--blue-light); outline-offset: 1px; border-color: transparent; }
+    .tf select { appearance: auto; }
+    .tf input[type="date"], .tf input[type="time"] { color-scheme: dark; }
+    .tbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+    .tbtn { font: inherit; font-weight: 750; font-size: 16px; padding: 12px 22px; border-radius: 12px; cursor: pointer; border: 0;
+      color: #06283a; background: linear-gradient(135deg, var(--blue-light), var(--blue)); box-shadow: 0 10px 30px rgba(2,132,199,.35); min-height: 46px; }
+    .tbtn:hover { filter: brightness(1.06); }
+    .tbtn.leise { background: transparent; color: var(--blue-light); border: 1.5px solid var(--blue-light); box-shadow: none; }
+    .tbtn.warn { background: transparent; color: #FCA5A5; border: 1.5px solid rgba(252,165,165,.6); box-shadow: none; }
+    .tbtn.warn.scharf { background: #B91C1C; color: #fff; border-color: #B91C1C; }
+    .tmeld { font-size: 14.5px; color: var(--muted); min-height: 1.4em; margin-top: 10px; }
+    .tmeld.ok { color: #86EFAC; }
+    .tmeld.fehler { color: #FCA5A5; }
+    .tmeld button { font: inherit; font-weight: 700; color: var(--blue-light); background: none; border: 0; cursor: pointer; text-decoration: underline; padding: 0 4px; }
+    .tspeicher { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .sheet .kopf { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; font-size: 13px; margin-bottom: 12px; }
+    .sheet .kopf div { border-bottom: 1px solid #999; padding: 6px 0 2px; min-height: 28px; }
+    .sheet .kopf b { color: #333; font-weight: 600; margin-right: 6px; }
+    .sheet td.leer { color: #666; font-style: italic; text-align: center; height: 46px; }
+    .sheet td.weg { width: 34px; text-align: center; }
+    .sheet td.weg button { font: inherit; font-size: 15px; line-height: 1; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+      border: 1px solid #bbb; background: #fff; color: #9b1c1c; }
+    .sheet .unter { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; font-size: 13px; }
+    .sheet .unter div { border-top: 1px solid #555; padding-top: 4px; color: #333; }
+    .sheet .fuss { font-size: 11.5px; color: #555; margin-top: 14px; }
+    .sheet td { height: auto; }
+    @media (max-width: 640px) { .tgrid, .tgrid.drei { grid-template-columns: 1fr; } .sheet .kopf, .sheet .unter { grid-template-columns: 1fr; } }
+    @media print { .tool, .no-print, .sheet th.weg, .sheet td.weg { display: none !important; } .sheet { color: #000; } }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Streuprotokoll online (WinterDex)","url":"https://winterdex.dexware.app/streuprotokoll-online.html","description":"Räum- und Streuprotokoll kostenlos online ausfüllen: Einsätze eintragen, als PDF speichern oder drucken. Ohne Anmeldung, Daten bleiben auf deinem Gerät.","applicationCategory":"BusinessApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"datePublished":"2026-12-09","dateModified":"2026-12-09"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://winterdex.dexware.app/ratgeber-raeum-streupflicht.html"},{"@type":"ListItem","position":3,"name":"Streuprotokoll online","item":"https://winterdex.dexware.app/streuprotokoll-online.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist das Streuprotokoll wirklich kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung. Du trägst deine Einsätze ein und speicherst das Protokoll als PDF oder druckst es aus."}},{"@type":"Question","name":"Wo werden meine Einträge gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nur im Browser auf deinem Gerät, damit sie beim nächsten Besuch noch da sind. An uns oder an andere wird nichts übertragen. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind die Einträge nicht mehr da. Speichere das Protokoll deshalb regelmäßig als PDF."}},{"@type":"Question","name":"Reicht ein selbst ausgefülltes Protokoll als Nachweis?","acceptedAnswer":{"@type":"Answer","text":"Ein zeitnah und sauber geführtes Protokoll ist deutlich besser als keines. Es hat aber dieselbe Schwäche wie Papier: Uhrzeit und Ort trägst du selbst ein. Im Streitfall kann die Gegenseite anzweifeln, dass die Einträge zur angegebenen Zeit entstanden sind. Mehr dazu im Ratgeber Glatteis-Unfall: wer haftet ."}},{"@type":"Question","name":"Kann ich das Protokoll am Handy ausfüllen?","acceptedAnswer":{"@type":"Answer","text":"Ja, die Seite funktioniert am Handy, Tablet und PC. Für das PDF tippst du auf „Als PDF speichern“ und wählst im Druckfenster „Als PDF speichern“. Am iPhone geht das über das Druckfenster und dann „Teilen“."}},{"@type":"Question","name":"Was kann die WinterDex-App mehr?","acceptedAnswer":{"@type":"Answer","text":"In der App hält jeder Einsatz Uhrzeit und GPS-Standort automatisch fest, die Wetterlage kommt mit Quellenangabe dazu, Fotos werden im Eintrag gespeichert und Einträge lassen sich nachträglich nicht ändern, Storno nur mit Begründung. Die App ist für 2 Objekte dauerhaft gratis, das PDF hat dann ein Wasserzeichen."}}]}</script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <div class="sitehead">
+    <div class="wrap">
+      <header>
+        <span class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+            <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+          </svg>
+        </span>
+        <a class="brand" href="index.html">WinterDex</a>
+        <nav>
+          <a href="index.html">Start</a>
+          <a href="index.html#funktionen">Funktionen</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article-head">
+      <span class="badge">Kostenloses Werkzeug · ohne Anmeldung</span>
+      <h1>Streuprotokoll <span class="hl">online ausfüllen</span> und als PDF speichern</h1>
+      <p class="lead">
+        Einsätze eintragen, fertig: Unten entsteht dein Räum- und Streuprotokoll, das du als PDF speicherst oder druckst.
+        Kostenlos und ohne Konto. Deine Einträge bleiben auf deinem Gerät.
+      </p>
+      <div class="meta">
+        <span>Kostenlos</span>
+        <span class="dot">·</span>
+        <span>Ohne Anmeldung</span>
+        <span class="dot">·</span>
+        <span>Für Hausmeisterservices, Vermieter, Hausverwaltungen &amp; Winterdienste</span>
+      </div>
+    </div>
+
+    <article>
+      <form class="tool" id="t-kopf" autocomplete="on" onsubmit="return false">
+        <h2><span class="nr">1</span>Objekt</h2>
+        <div class="tgrid">
+          <div class="tf voll"><label for="k-objekt">Objekt / Adresse</label><input id="k-objekt" data-k="objekt" maxlength="120" placeholder="z. B. Lindenstraße 12, 80331 München" /></div>
+          <div class="tf voll"><label for="k-flaechen">Zu räumende Flächen</label><input id="k-flaechen" data-k="flaechen" maxlength="160" placeholder="z. B. Gehweg vorne, Hauseingang, Zufahrt Garagen" /></div>
+          <div class="tf"><label for="k-verantw">Verantwortlich <small>(Firma / Person)</small></label><input id="k-verantw" data-k="verantwortlich" maxlength="100" /></div>
+          <div class="tf"><label for="k-auftrag">Auftraggeber / Hausverwaltung <small>(optional)</small></label><input id="k-auftrag" data-k="auftraggeber" maxlength="100" /></div>
+          <div class="tf"><label for="k-saison">Saison</label><input id="k-saison" data-k="saison" maxlength="20" /></div>
+        </div>
+      </form>
+
+      <form class="tool" id="t-einsatz" autocomplete="off" novalidate>
+        <h2><span class="nr">2</span>Einsatz eintragen</h2>
+        <div class="tgrid drei">
+          <div class="tf"><label for="e-datum">Datum</label><input id="e-datum" type="date" required /></div>
+          <div class="tf"><label for="e-zeit">Uhrzeit</label><input id="e-zeit" type="time" required /></div>
+          <div class="tf"><label for="e-massnahme">Maßnahme</label><select id="e-massnahme" required><option value="">Bitte wählen</option><option value="Geräumt und gestreut">Geräumt und gestreut</option><option value="Geräumt">Geräumt</option><option value="Gestreut">Gestreut</option><option value="Kontrolle, nichts nötig">Kontrolle – keine Glätte, nichts nötig</option></select></div>
+          <div class="tf"><label for="e-flaeche">Fläche <small>(optional)</small></label><input id="e-flaeche" maxlength="80" list="e-flaechen" placeholder="z. B. Gehweg vorne" /><datalist id="e-flaechen"></datalist></div>
+          <div class="tf"><label for="e-mittel">Streumittel</label><select id="e-mittel"><option value="">– kein Streumittel –</option><option value="Splitt">Splitt</option><option value="Sand">Sand</option><option value="Granulat">Granulat</option><option value="Salz">Salz</option><option value="Sole">Sole</option><option value="Sonstiges">Sonstiges</option></select></div>
+          <div class="tf"><label for="e-menge">Menge <small>(optional)</small></label><input id="e-menge" maxlength="40" placeholder="z. B. 2 Eimer, 15 kg" /></div>
+          <div class="tf"><label for="e-wetter">Wetter</label><select id="e-wetter" required><option value="">Bitte wählen</option><option value="Schneefall">Schneefall</option><option value="Schnee liegt">Schnee liegt</option><option value="Glätte / Eis">Glätte / Eis</option><option value="Reif">Reif</option><option value="Eisregen">Eisregen</option><option value="Schneematsch">Schneematsch</option><option value="Kein Niederschlag">Kein Niederschlag</option></select></div>
+          <div class="tf"><label for="e-temp">Temperatur in °C <small>(optional)</small></label><input id="e-temp" type="text" maxlength="6" placeholder="z. B. -3" /></div>
+          <div class="tf"><label for="e-name">Name</label><input id="e-name" maxlength="60" autocomplete="name" required /></div>
+          <div class="tf voll"><label for="e-notiz">Bemerkung <small>(optional)</small></label><input id="e-notiz" maxlength="140" placeholder="z. B. Glätte nur im Schatten, Zufahrt zweimal gestreut" /></div>
+        </div>
+        <div class="tbar">
+          <button class="tbtn" type="submit">Einsatz hinzufügen</button>
+          <button class="tbtn leise" type="button" id="e-jetzt">Uhrzeit auf jetzt</button>
+        </div>
+        <p class="tmeld" id="e-meld" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="tool no-print" id="t-aktionen">
+        <h2><span class="nr">3</span>Speichern</h2>
+        <p style="margin-bottom:0">Unten siehst du dein Protokoll. Speichere es regelmäßig als PDF: Das ist deine Sicherung, falls die Browserdaten gelöscht werden.</p>
+        <div class="tbar">
+          <button class="tbtn" type="button" id="a-pdf">Als PDF speichern / drucken</button>
+          <button class="tbtn leise" type="button" id="a-csv">Als Tabelle (CSV, Excel)</button>
+          <button class="tbtn warn" type="button" id="a-leeren">Alle Einsätze löschen</button>
+        </div>
+        <p class="tmeld" id="a-meld" role="status" aria-live="polite"></p>
+        <p class="tspeicher" id="a-speicher">Deine Einträge speichert nur dein Browser auf diesem Gerät. Es wird nichts an uns übertragen.</p>
+      </div>
+
+      <div class="sheet" id="protokoll">
+        <h3>Räum- und Streuprotokoll · Winterdienst</h3>
+        <div class="sub" id="p-sub">Saison</div>
+        <div class="kopf">
+          <div><b>Objekt / Adresse:</b><span id="p-objekt"></span></div>
+          <div><b>Verantwortlich:</b><span id="p-verantw"></span></div>
+          <div><b>Flächen:</b><span id="p-flaechen"></span></div>
+          <div><b>Auftraggeber:</b><span id="p-auftrag"></span></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Datum</th><th>Uhrzeit</th><th>Fläche</th><th>Maßnahme</th><th>Streumittel &amp; Menge</th><th>Wetter / Temp.</th><th>Name</th><th>Bemerkung</th><th class="weg"><span class="no-print" aria-hidden="true"></span></th></tr>
+          </thead>
+          <tbody id="p-zeilen">
+            <tr><td class="leer" colspan="9">Noch keine Einsätze. Trag oben den ersten ein.</td></tr>
+          </tbody>
+        </table>
+        <div class="unter">
+          <div>Datum, Unterschrift Verantwortliche/r</div>
+          <div>Gesehen: Datum, Unterschrift Auftraggeber</div>
+        </div>
+        <p class="fuss">Erstellt mit dem kostenlosen Streuprotokoll von WinterDex (winterdex.dexware.app). Alle Angaben wurden von Hand eingetragen.</p>
+      </div>
+
+      <div class="callout">
+        <div class="cl-t">Was ein Protokoll zum Selbstausfüllen nicht kann</div>
+        <p>Uhrzeit, Ort und Wetter trägst du hier selbst ein, genau wie auf Papier. Im Streitfall kann die Gegenseite fragen,
+        ob die Einträge wirklich zur angegebenen Zeit entstanden sind. In der WinterDex-App hält jeder Einsatz Uhrzeit und
+        GPS-Standort automatisch fest, die Wetterlage kommt mit Quellenangabe dazu, und Einträge lassen sich nachträglich nicht ändern.</p>
+      </div>
+
+      <div class="checklist">
+        <h3>So hat dein Protokoll den meisten Wert</h3>
+        <ul>
+          <li>Jede Runde einzeln eintragen, bei anhaltendem Schneefall also mehrere Einträge am Tag.</li>
+          <li>Auch Kontrollen ohne Glätte eintragen. Sie zeigen, dass jemand vor Ort war.</li>
+          <li>Zeitnah eintragen, am besten direkt nach dem Einsatz.</li>
+          <li>Regelmäßig als PDF speichern und mehrere Jahre aufbewahren. Warum, steht in der <a href="ratgeber-streuprotokoll-vorlage.html">Streuprotokoll-Vorlage</a>.</li>
+          <li>Welche Zeiten bei dir gelten, steht in der Satzung deiner Gemeinde. Überblick: <a href="ratgeber-streupflicht-uhrzeiten.html">Streupflicht-Uhrzeiten</a>.</li>
+        </ul>
+      </div>
+
+      <h2 id="faq">Häufige Fragen</h2>
+      <div class="faq">
+        <details>
+          <summary>Ist das Streuprotokoll wirklich kostenlos?</summary>
+          <p>Ja. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung. Du trägst deine Einsätze ein und speicherst das Protokoll als PDF oder druckst es aus.</p>
+        </details>
+        <details>
+          <summary>Wo werden meine Einträge gespeichert?</summary>
+          <p>Nur im Browser auf deinem Gerät, damit sie beim nächsten Besuch noch da sind. An uns oder an andere wird nichts übertragen. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind die Einträge nicht mehr da. Speichere das Protokoll deshalb regelmäßig als PDF.</p>
+        </details>
+        <details>
+          <summary>Reicht ein selbst ausgefülltes Protokoll als Nachweis?</summary>
+          <p>Ein zeitnah und sauber geführtes Protokoll ist deutlich besser als keines. Es hat aber dieselbe Schwäche wie Papier: Uhrzeit und Ort trägst du selbst ein. Im Streitfall kann die Gegenseite anzweifeln, dass die Einträge zur angegebenen Zeit entstanden sind. Mehr dazu im Ratgeber <a href="ratgeber-glatteis-unfall-haftung.html">Glatteis-Unfall: wer haftet</a>.</p>
+        </details>
+        <details>
+          <summary>Kann ich das Protokoll am Handy ausfüllen?</summary>
+          <p>Ja, die Seite funktioniert am Handy, Tablet und PC. Für das PDF tippst du auf „Als PDF speichern“ und wählst im Druckfenster „Als PDF speichern“. Am iPhone geht das über das Druckfenster und dann „Teilen“.</p>
+        </details>
+        <details>
+          <summary>Was kann die WinterDex-App mehr?</summary>
+          <p>In der App hält jeder Einsatz Uhrzeit und GPS-Standort automatisch fest, die Wetterlage kommt mit Quellenangabe dazu, Fotos werden im Eintrag gespeichert und Einträge lassen sich nachträglich nicht ändern, Storno nur mit Begründung. Die App ist für 2 Objekte dauerhaft gratis, das PDF hat dann ein Wasserzeichen.</p>
+        </details>
+      </div>
+
+      <div class="cta">
+        <h3>Lieber automatisch dokumentieren?</h3>
+        <p>WinterDex hält jeden Einsatz mit Uhrzeit, GPS-Standort, Wetterlage und Fotos fest und macht daraus ein PDF je Objekt oder Monat. Für 2 Objekte dauerhaft gratis. Am iPhone läuft WinterDex <a href="index.html#iphone">im Browser</a>.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;referrer=utm_source%3Dwinterdex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3Dstreuprotokoll-online">WinterDex im Play Store →</a>
+      </div>
+
+      <p class="disclaimer">
+        Hinweis: Dieses Werkzeug und die Informationen sind allgemein gehalten und ersetzen keine Rechtsberatung im Einzelfall.
+        Maßgeblich sind die örtliche Satzung, dein Vertrag und die konkreten Umstände.
+      </p>
+    </article>
+
+    <footer>
+      <span>© 2026 WinterDex · Dexware</span>
+      <nav>
+        <a href="index.html">Start</a>
+        <a href="ratgeber-raeum-streupflicht.html">Ratgeber</a>
+        <a href="ratgeber-streuprotokoll-vorlage.html">Streuprotokoll-Vorlage</a>
+        <a href="streuprotokoll-online.html">Streuprotokoll online</a>
+        <a href="ratgeber-streupflicht-uhrzeiten.html">Streupflicht-Uhrzeiten</a>
+        <a href="ratgeber-schneeraeumung-oesterreich.html">Österreich: § 93 StVO</a>
+        <a href="ratgeber-raeumpflicht-mieter.html">Räumpflicht für Mieter</a>
+        <a href="ratgeber-glatteis-unfall-haftung.html">Glatteis-Unfall: Haftung</a>
+        <a href="ratgeber-dachlawinen-eiszapfen.html">Dachlawinen und Eiszapfen</a>
+        <a href="ratgeber-streusalz-verbot.html">Streusalz: erlaubt?</a>
+        <a href="ratgeber-winterdienst-abrechnen.html">Winterdienst abrechnen</a>
+        <a href="ratgeber-winterdienst-gemeinde.html">Winterdienst in Gemeinden</a>
+        <a href="ratgeber-winterdienst-hausverwaltung.html">Winterdienst für Hausverwaltungen</a>
+        <a href="ratgeber-winterdienst-nachweis-anfordern.html">Nachweise anfordern</a>
+        <a href="ratgeber-winterdienst-tourenplan.html">Tourenplan</a>
+        <a href="ratgeber-glaette-ohne-schnee.html">Glätte ohne Schnee</a>
+        <a href="ratgeber-streupflicht-parkplatz-firmengelaende.html">Parkplatz und Firmengelände</a>
+        <a href="ratgeber-gehweg-raeumen-breite.html">Gehweg räumen: Breite und Schnee</a>
+        <a href="ratgeber-glaettewarnung-warnstufen.html">Glättewarnung und Warnstufen</a>
+        <a href="ratgeber-schneeraeumung-schweiz.html">Schneeräumung in der Schweiz</a>
+        <a href="ratgeber-schneetag-gemeinde-bauhof.html">Schneetag im Bauhof</a>
+        <a href="ratgeber-schneetag-winterdienst.html">Schneetag</a>
+        <a href="ratgeber-winterdienst-haftung-dienstleister.html">Haftung der Winterdienst-Firma</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="konto-loeschung.html">Konto löschen</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        var host = document.querySelector('.snow');
+        for (var i = 0; i < 26; i++) {
+          var f = document.createElement('i');
+          var size = 2 + Math.random() * 3;
+          f.style.width = size + 'px';
+          f.style.height = size + 'px';
+          f.style.left = (Math.random() * 100) + 'vw';
+          f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+          f.style.animationDuration = (9 + Math.random() * 14) + 's';
+          f.style.animationDelay = (-Math.random() * 20) + 's';
+          host.appendChild(f);
+        }
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      var KEY = 'winterdex.streuprotokoll.v1';
+      var $ = function (id) { return document.getElementById(id); };
+      var speicherOk = true;
+      var stand = { kopf: {}, eintraege: [], name: '' };
+      try {
+        var roh = window.localStorage.getItem(KEY);
+        if (roh) {
+          var s = JSON.parse(roh);
+          if (s && typeof s === 'object') {
+            stand.kopf = s.kopf && typeof s.kopf === 'object' ? s.kopf : {};
+            stand.eintraege = Array.isArray(s.eintraege) ? s.eintraege.filter(function (e) { return e && typeof e === 'object'; }) : [];
+            stand.name = typeof s.name === 'string' ? s.name : '';
+          }
+        }
+      } catch (e) { speicherOk = false; }
+      function sichern() {
+        if (!speicherOk) return;
+        try { window.localStorage.setItem(KEY, JSON.stringify(stand)); } catch (e) { speicherOk = false; speicherHinweis(); }
+      }
+      function speicherHinweis() {
+        if (speicherOk) return;
+        var p = $('a-speicher');
+        p.textContent = 'Dein Browser lässt gerade kein Speichern zu (z. B. privates Fenster). Sichere das Protokoll vor dem Schließen als PDF.';
+        p.style.color = '#FCA5A5';
+      }
+      function zwei(n) { return (n < 10 ? '0' : '') + n; }
+      // Datum immer aus der Ortszeit bilden (nie toISOString: das wäre UTC und nachts der falsche Tag)
+      function heute() { var d = new Date(); return d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate()); }
+      function jetzt() { var d = new Date(); return zwei(d.getHours()) + ':' + zwei(d.getMinutes()); }
+      function saisonVorschlag() { var d = new Date(), j = d.getFullYear(), m = d.getMonth() + 1; var a = m >= 7 ? j : j - 1; return a + '/' + String(a + 1).slice(2); }
+      function datumDe(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+      function txt(v) { return v == null ? '' : String(v); }
+      function esc(v) { return txt(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function tempText(t) { if (t === '' || t == null || isNaN(Number(t))) return ''; return String(t).replace('.', ',') + ' °C'; }
+      function sortiert() { return stand.eintraege.slice().sort(function (a, b) { var x = txt(a.datum) + txt(a.zeit), y = txt(b.datum) + txt(b.zeit); return x < y ? -1 : x > y ? 1 : 0; }); }
+
+      // Kopf (Objekt)
+      var kopfFelder = document.querySelectorAll('#t-kopf [data-k]');
+      if (!stand.kopf.saison) stand.kopf.saison = saisonVorschlag();
+      Array.prototype.forEach.call(kopfFelder, function (el) {
+        el.value = txt(stand.kopf[el.getAttribute('data-k')]);
+        el.addEventListener('input', function () { stand.kopf[el.getAttribute('data-k')] = el.value; sichern(); zeichnen(); });
+      });
+
+      function flaechenListe() {
+        var dl = $('e-flaechen'); dl.innerHTML = '';
+        txt(stand.kopf.flaechen).split(/[,;]/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 12).forEach(function (f) {
+          var o = document.createElement('option'); o.value = f; dl.appendChild(o);
+        });
+      }
+
+      function zeichnen() {
+        var k = stand.kopf;
+        $('p-sub').textContent = 'Saison ' + (txt(k.saison) || '____') + ' · Stand ' + datumDe(heute());
+        $('p-objekt').textContent = txt(k.objekt);
+        $('p-verantw').textContent = txt(k.verantwortlich);
+        $('p-flaechen').textContent = txt(k.flaechen);
+        $('p-auftrag').textContent = txt(k.auftraggeber);
+        var liste = sortiert(), html = '';
+        if (!liste.length) html = '<tr><td class="leer" colspan="9">Noch keine Einsätze. Trag oben den ersten ein.</td></tr>';
+        liste.forEach(function (e) {
+          var mittel = [txt(e.mittel), txt(e.menge)].filter(Boolean).join(', ');
+          var wetter = [txt(e.wetter), tempText(e.temp)].filter(Boolean).join(', ');
+          html += '<tr><td>' + esc(datumDe(e.datum)) + '</td><td>' + esc(e.zeit) + '</td><td>' + esc(e.flaeche) + '</td><td>' + esc(e.massnahme) +
+            '</td><td>' + esc(mittel) + '</td><td>' + esc(wetter) + '</td><td>' + esc(e.name) + '</td><td>' + esc(e.notiz) +
+            '</td><td class="weg"><button type="button" data-weg="' + esc(e.id) + '" aria-label="Einsatz vom ' + esc(datumDe(e.datum)) + ' ' + esc(e.zeit) + ' löschen" title="Löschen">✕</button></td></tr>';
+        });
+        $('p-zeilen').innerHTML = html;
+        flaechenListe();
+      }
+
+      // Einsatz eintragen
+      var f = $('t-einsatz'), meld = $('e-meld');
+      function felderZuruecksetzen() {
+        $('e-datum').value = heute(); $('e-zeit').value = jetzt();
+        $('e-menge').value = ''; $('e-notiz').value = ''; $('e-temp').value = '';
+        if (stand.name && !$('e-name').value) $('e-name').value = stand.name;
+      }
+      function melden(el, t, art) { el.textContent = t; el.className = 'tmeld' + (art ? ' ' + art : ''); }
+      $('e-jetzt').addEventListener('click', function () { $('e-datum').value = heute(); $('e-zeit').value = jetzt(); });
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var e = {
+          id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          datum: $('e-datum').value, zeit: $('e-zeit').value, massnahme: $('e-massnahme').value,
+          flaeche: $('e-flaeche').value.trim(), mittel: $('e-mittel').value, menge: $('e-menge').value.trim(),
+          wetter: $('e-wetter').value, temp: $('e-temp').value.trim(), name: $('e-name').value.trim(), notiz: $('e-notiz').value.trim()
+        };
+        var fehlt = [];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(e.datum)) fehlt.push('Datum');
+        if (!/^\d{2}:\d{2}$/.test(e.zeit)) fehlt.push('Uhrzeit');
+        if (!e.massnahme) fehlt.push('Maßnahme');
+        if (!e.wetter) fehlt.push('Wetter');
+        if (!e.name) fehlt.push('Name');
+        if (fehlt.length) { melden(meld, 'Bitte noch ausfüllen: ' + fehlt.join(', ') + '.', 'fehler'); return; }
+        var tz = e.temp.replace(',', '.').replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/°?c?$/i, '');
+        if (e.temp !== '' && (!/^-?\d{1,2}(\.\d)?$/.test(tz) || Number(tz) < -50 || Number(tz) > 40)) { melden(meld, 'Die Temperatur bitte als Zahl eintragen, z. B. -3 oder 1,5.', 'fehler'); return; }
+        e.temp = e.temp === '' ? '' : String(Number(tz));
+        stand.eintraege.push(e);
+        stand.name = e.name;
+        sichern(); zeichnen(); felderZuruecksetzen();
+        var hinweis = /gestreut/i.test(e.massnahme) && !e.mittel ? ' Tipp: Beim Streuen auch das Streumittel angeben.' : '';
+        melden(meld, 'Eingetragen: ' + datumDe(e.datum) + ', ' + e.zeit + ' Uhr, ' + e.massnahme + '.' + hinweis, 'ok');
+      });
+
+      // Löschen mit Rückgängig
+      var aMeld = $('a-meld'), zuletzt = null, zuletztTimer = null;
+      $('p-zeilen').addEventListener('click', function (ev) {
+        var b = ev.target.closest ? ev.target.closest('button[data-weg]') : null;
+        if (!b) return;
+        var id = b.getAttribute('data-weg'), i = -1;
+        stand.eintraege.forEach(function (e, j) { if (e.id === id) i = j; });
+        if (i < 0) return;
+        zuletzt = stand.eintraege.splice(i, 1);
+        sichern(); zeichnen();
+        aMeld.className = 'tmeld';
+        aMeld.innerHTML = 'Einsatz gelöscht. <button type="button" id="a-undo">Rückgängig</button>';
+        clearTimeout(zuletztTimer);
+        zuletztTimer = setTimeout(function () { zuletzt = null; aMeld.textContent = ''; }, 8000);
+      });
+      aMeld.addEventListener('click', function (ev) {
+        if (!ev.target || ev.target.id !== 'a-undo' || !zuletzt) return;
+        stand.eintraege = stand.eintraege.concat(zuletzt); zuletzt = null;
+        sichern(); zeichnen(); melden(aMeld, 'Wiederhergestellt.', 'ok');
+      });
+
+      // Alle löschen: zweimal tippen (kein Browser-Dialog)
+      var leeren = $('a-leeren'), scharfTimer = null;
+      leeren.addEventListener('click', function () {
+        if (!stand.eintraege.length) { melden(aMeld, 'Es gibt noch keine Einsätze.', ''); return; }
+        if (!leeren.classList.contains('scharf')) {
+          leeren.classList.add('scharf'); leeren.textContent = 'Wirklich alle ' + stand.eintraege.length + ' löschen?';
+          clearTimeout(scharfTimer);
+          scharfTimer = setTimeout(function () { leeren.classList.remove('scharf'); leeren.textContent = 'Alle Einsätze löschen'; }, 5000);
+          return;
+        }
+        clearTimeout(scharfTimer);
+        zuletzt = stand.eintraege; stand.eintraege = [];
+        leeren.classList.remove('scharf'); leeren.textContent = 'Alle Einsätze löschen';
+        sichern(); zeichnen();
+        aMeld.className = 'tmeld';
+        aMeld.innerHTML = 'Alle Einsätze gelöscht. <button type="button" id="a-undo">Rückgängig</button>';
+        clearTimeout(zuletztTimer);
+        zuletztTimer = setTimeout(function () { zuletzt = null; aMeld.textContent = ''; }, 10000);
+      });
+
+      // PDF / Drucken: Dateiname über den Seitentitel
+      var titelAlt = document.title;
+      function dateiName() { var o = txt(stand.kopf.objekt).replace(/[^\wäöüÄÖÜß -]+/g, '').trim().slice(0, 40); return 'Streuprotokoll' + (o ? ' ' + o : '') + ' ' + datumDe(heute()); }
+      $('a-pdf').addEventListener('click', function () {
+        if (!stand.eintraege.length) { melden(aMeld, 'Trag zuerst einen Einsatz ein. Eine leere Vorlage gibt es in der Streuprotokoll-Vorlage.', 'fehler'); return; }
+        document.title = dateiName();
+        window.print();
+      });
+      window.addEventListener('afterprint', function () { document.title = titelAlt; });
+
+      // CSV (Semikolon + BOM, damit Excel Umlaute und Spalten richtig liest)
+      $('a-csv').addEventListener('click', function () {
+        if (!stand.eintraege.length) { melden(aMeld, 'Trag zuerst einen Einsatz ein.', 'fehler'); return; }
+        // Formel-Schutz für Excel (=, +, -, @ am Anfang), aber negative Zahlen wie -2,5 bleiben Zahlen
+        var q = function (v) { var s = txt(v); if (/^[=+\-@\t\r]/.test(s) && !/^-\d+(,\d+)?$/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+        var k = stand.kopf, zeilen = [
+          ['Objekt', k.objekt], ['Flächen', k.flaechen], ['Verantwortlich', k.verantwortlich], ['Auftraggeber', k.auftraggeber], ['Saison', k.saison], [],
+          ['Datum', 'Uhrzeit', 'Fläche', 'Maßnahme', 'Streumittel', 'Menge', 'Wetter', 'Temperatur °C', 'Name', 'Bemerkung']
+        ];
+        sortiert().forEach(function (e) { zeilen.push([datumDe(e.datum), e.zeit, e.flaeche, e.massnahme, e.mittel, e.menge, e.wetter, txt(e.temp).replace('.', ','), e.name, e.notiz]); });
+        var csv = '\ufeff' + zeilen.map(function (r) { return r.map(q).join(';'); }).join('\r\n');
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = dateiName().replace(/\s+/g, '-') + '.csv';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        melden(aMeld, 'Tabelle heruntergeladen.', 'ok');
+      });
+
+      speicherHinweis();
+      felderZuruecksetzen();
+      zeichnen();
+    })();
+  </script>
+</body>
+</html>
