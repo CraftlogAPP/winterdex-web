@@ -67,6 +67,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - Was bedeutet „Glätte gemessen“? Vorhersagen übersehen manchmal leichten Nieselregen oder Nebelnässe bei Frost, und gerade daraus entsteht oft gefährliches Glatteis. WinterDex prüft deshalb zusätzlich die Messwerte der Wetterstationen in der Nähe deiner Objekte, in Österreich bis 15 km, in Deutschland und der Schweiz bis 25 km entfernt und auf ähnlicher Höhe.
 - Woher kommen die Wetterdaten? Die Vorhersagen kommen von staatlichen Wetterdiensten: Für die Karte „Heute Nacht“, die Glätte-Frühwarnung und den Schnee-Wecker rechnet WinterDex in Österreich mit den Vorhersagen von GeoSphere Austria, in Deutschland und der Schweiz mit denen des Deutschen Wetterdienstes (Modell ICON-D2), in der Schweiz zusätzlich mit Messwerten von MeteoSchweiz.
 - Wofür zahle ich bei Pro 69,99 € im Jahr? Für alles, was ein Betrieb mit mehreren Objekten braucht: unbegrenzt Objekte und Strecken, ein Team mit bis zu 20 Mitarbeitern, die Glätte-Frühwarnung per Push und PDF-Nachweise mit deinem Logo.
+- Was mache ich im Sommer? Deine Objekte und Nachweise bleiben in WinterDex, im Herbst geht es nahtlos weiter. Für Grünpflege, Reinigung und Kehrdienst gibt es ObjektDex mit derselben Bedienung: Leistungen mit Turnus abhaken, Fotos, Mängel und ein PDF mit Soll/Ist für den Auftraggeber.
 - Alle Antworten: https://winterdex.dexware.app/#faq
 
 ## Seiten
