@@ -167,7 +167,7 @@
         technisch gesperrt.</li>
       <li>Datensicherung: eigene Sicherungskopien des Anbieters (keine Sicherung durch den Hosting-Dienstleister); sie
         werden nach spätestens 30 Tagen überschrieben, Kopien außerhalb des Arbeitsplatzes nur verschlüsselt.</li>
-      <li>Datenminimierung: Ortung nur beim Dokumentieren und während einer von der Person selbst gestarteten Streckenfahrt; in der geöffneten Tour wertet die App die Position nur auf dem Gerät aus (Ankunft am Objekt), ohne sie zu speichern oder zu übermitteln; keine Ortung außerhalb davon. Der Hinweis „… ist dort“ enthält keine Koordinaten und wird spätestens 30 Minuten nach dem letzten Lebenszeichen der App gelöscht. Push-Mitteilungen ohne Namen oder Adressen von Objekten und Strecken; an Wetterdienste nur gerundete Koordinaten (an Open-Meteo zusätzlich eine gerundete Höhe) ohne Kennungen. Kunden-Link: nur ein Objekt je Link, ohne Koordinaten, Fahrspuren, Notizen und Storno-Begründungen, Mitarbeiternamen nur, wenn der Nutzer sie einschaltet; Fotos über 15 Minuten gültige Links; widerrufbar, mit optionalem Ablaufdatum; keine Wirkung mehr, wenn das Abo endet (nach 3 Tagen Nachfrist); IP-Adressen der Aufrufe nur als gesalzener Prüfwert für höchstens zwei Tage.</li>
+      <li>Datenminimierung: Ortung nur beim Dokumentieren und während einer von der Person selbst gestarteten Streckenfahrt; in der geöffneten Tour wertet die App die Position nur auf dem Gerät aus (Ankunft am Objekt), ohne sie zu speichern oder zu übermitteln; keine Ortung außerhalb davon. Der Hinweis „… ist dort“ enthält keine Koordinaten und wird spätestens 30 Minuten nach dem letzten Lebenszeichen der App gelöscht. Push-Mitteilungen ohne Namen oder Adressen von Objekten und Strecken; an Wetterdienste nur gerundete Koordinaten (an Open-Meteo zusätzlich eine gerundete Höhe, an den DWD für die amtlichen Warnungen die öffentlichen Kennungen der Gemeinden), sonst ohne Kennungen. Kunden-Link: nur ein Objekt je Link, ohne Koordinaten, Fahrspuren, Notizen und Storno-Begründungen, Mitarbeiternamen nur, wenn der Nutzer sie einschaltet; Fotos über 15 Minuten gültige Links; widerrufbar, mit optionalem Ablaufdatum; keine Wirkung mehr, wenn das Abo endet (nach 3 Tagen Nachfrist); IP-Adressen der Aufrufe nur als gesalzener Prüfwert für höchstens zwei Tage.</li>
     </ul>
 
     <h2>§ 7 Unterauftragsverarbeiter</h2>
@@ -202,12 +202,14 @@
         4 Punkte je aktiver Strecke und – ohne aktive Strecke – bis zu 4 Punkte aus den Fahrten der letzten 30 Tage).
         Neu ermittelte Höhen berechnet der Anbieter selbst aus dem Copernicus-Höhenmodell auf seinem Server, ohne Abfrage
         bei Dritten; bereits gespeicherte Höhen nutzt er weiter.</li>
-      <li>Deutscher Wetterdienst (DWD), Bundesoberbehörde, Offenbach am Main (Wetterdaten und Zuordnung zur Gemeinde für
-        Orte in Deutschland) — vom Server des Anbieters je Rasterfeld einmal nur dessen Mitte (auf etwa 1 km gerundet, wie
+      <li>Deutscher Wetterdienst (DWD), Bundesoberbehörde, Offenbach am Main (Wetterdaten, amtliche Warnungen und Zuordnung
+        zur Gemeinde für Orte in Deutschland) — vom Server des Anbieters je Rasterfeld einmal nur dessen Mitte (auf etwa 1 km gerundet, wie
         bei GeoSphere Austria; zur Auffrischung nach 180 Tagen, ohne Treffer nach 30 Tagen erneut), damit Gemeinde und
         Höhenlage des Rasterfelds bekannt sind, ohne Namen, Adressen oder Kennungen. Die Schneefall-Vorhersagen
         (NowCastMIX) lädt der Server ohne jede Ortsangabe herunter, die Stationsvorhersagen (MOSMIX) und Messwerte je
-        Wetterstation nur mit deren öffentlicher Kennung (welche Stationen, ergibt sich aus der ungefähren Lage der Orte).</li>
+        Wetterstation nur mit deren öffentlicher Kennung (welche Stationen, ergibt sich aus der ungefähren Lage der Orte).
+        Die Straßenwettervorhersage (SWSMOS) lädt der Server als eine Datei für alle Stationen herunter; die amtlichen
+        Warnungen fragt er je Gemeinde ab, nur mit den öffentlichen Kennungen der Gemeinden, in denen Orte liegen.</li>
       <li>MeteoSchweiz, Bundesamt für Meteorologie und Klimatologie, Zürich (aktuelle Messwerte der Wetterstationen für Orte
         in der Schweiz) — der Server des Anbieters lädt nur eine Datei mit den Messwerten aller Stationen herunter;
         MeteoSchweiz erhält keine Daten aus dem Auftrag.</li>

@@ -189,8 +189,10 @@
       Gerät übermittelt dafür die Koordinaten des Einsatzorts an unseren Server; erst dieser rundet sie auf die Mitte
       eines Rasters von etwa 1 km. Der Deutsche Wetterdienst erhält dabei je Rasterfeld nur einmal dessen Mitte (zur
       Auffrischung gelegentlich erneut), damit wir die zugehörige Gemeinde und ihre Höhenlage kennen; seine
-      Schneefall-Vorhersagen und die Vorhersagen einzelner Wetterstationen lädt unser Server herunter, ohne Ihre Orte zu
-      übermitteln (je Station nur deren öffentliche Kennung). Für Orte in der Schweiz nutzt unser Server zusätzlich die
+      Schneefall-Vorhersagen, seine Straßenwettervorhersage und die Vorhersagen einzelner Wetterstationen lädt unser
+      Server herunter, ohne Ihre Orte zu übermitteln (je Station nur deren öffentliche Kennung). Seine amtlichen Warnungen
+      fragt unser Server je Gemeinde ab; dabei erhält der Deutsche Wetterdienst nur die öffentlichen Kennungen der
+      Gemeinden, in denen Ihre Orte liegen. Für Orte in der Schweiz nutzt unser Server zusätzlich die
       aktuellen Messwerte der Wetterstationen von MeteoSchweiz; er lädt sie als eine Datei für alle Stationen herunter,
       MeteoSchweiz erhält dabei keine Angaben zu Ihren Orten. Zur laufenden Kontrolle der Treffsicherheit lädt unser
       Server außerdem Messwerte öffentlicher Wetterstationen von GeoSphere Austria und vom Deutschen Wetterdienst – nur
@@ -247,7 +249,8 @@
       zum Nachweis genutzt. Für diese Orte fragt der Server Wetterdaten bei GeoSphere Austria, beim Deutschen
       Wetterdienst und bei Open-Meteo ab und nutzt für Orte in der Schweiz zusätzlich Messwerte von MeteoSchweiz (nur auf
       etwa 1 km gerundete Koordinaten, an Open-Meteo dazu die auf 25 m gerundete Höhe, an den Deutschen Wetterdienst nur
-      einmal je Rasterfeld dessen Mitte, an MeteoSchweiz keine Ortsangaben, siehe Buchstabe e); fehlt einem
+      einmal je Rasterfeld dessen Mitte und für die amtlichen Warnungen die Kennungen der Gemeinden, an MeteoSchweiz
+      keine Ortsangaben, siehe Buchstabe e); fehlt einem
       Objekt der Kartenpunkt, sucht er ihn aus der Adresse (Buchstabe j).</p>
     <p>Über die Mitteilungen und die zugehörigen Wetterereignisse führen wir je Betrieb ein Protokoll (Zeitpunkt, Art,
       Titel, Kurzfassung und Text, Zahl der Geräte, Status) — auch für Mitteilungen, die während der Einführung nur zur Prüfung erzeugt
@@ -266,7 +269,7 @@
       Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (die Mitteilungen sind Teil der Pro-Leistung); zusätzlich Art. 6
       Abs. 1 lit. f DSGVO für die Nutzung einzelner Fahrt-Punkte als Warn-Orte (berechtigtes Interesse an einer
       rechtzeitigen Warnung im eigenen Einsatzgebiet — ein mit dem Nachweis vereinbarer Zweck, Art. 6 Abs. 4 DSGVO; es
-      gehen dabei nur gerundete Koordinaten ohne Uhrzeit oder Personenbezug an die Wetterdienste) sowie für Protokoll,
+      gehen dabei nur gerundete Koordinaten bzw. Gemeinde-Kennungen ohne Uhrzeit oder Personenbezug an die Wetterdienste) sowie für Protokoll,
       Zustellbelege und Geräte-Übersicht (berechtigtes Interesse Ihres Betriebs und unseres, nachvollziehen zu können,
       welche Mitteilungen versandt wurden und ob sie ankommen). Speicherdauer: siehe Abschnitt 5.</p>
     <p><strong>Gratis-Kostprobe der Glätte-Warnung:</strong> Betriebe ohne Pro können in der App unter „Mitteilungen“
@@ -444,8 +447,10 @@
         Koordinaten und die auf 25 m gerundete Höhe (Einsatzorte; für die Glätte-Frühwarnung Objekte sowie einzelne Punkte
         von Strecken bzw. Fahrten). Höhenangaben fragt unser Server bei Open-Meteo nicht mehr ab (Buchstabe e).</li>
       <li><strong>Deutscher Wetterdienst</strong> (Bundesoberbehörde, Offenbach am Main, Deutschland; eigenständig
-        verantwortlich) — Wetterdaten und Zuordnung zur Gemeinde für Orte in Deutschland; erhält von unserem Server
-        ausschließlich je Rasterfeld einmal dessen Mitte (auf etwa 1 km gerundet) ohne Namen, Adressen oder Kennungen;
+        verantwortlich) — Wetterdaten, amtliche Warnungen und Zuordnung zur Gemeinde für Orte in Deutschland; erhält von
+        unserem Server ausschließlich je Rasterfeld einmal dessen Mitte (auf etwa 1 km gerundet) und für die amtlichen
+        Warnungen die öffentlichen Kennungen der betroffenen Gemeinden, jeweils ohne Namen, Adressen oder Kennungen Ihres
+        Betriebs;
         Vorhersagen und Messwerte lädt unser Server ohne Ortsangabe herunter, je Wetterstation nur mit deren öffentlicher
         Kennung (Buchstabe e).</li>
       <li><strong>OpenStreetMap Foundation</strong> (Vereinigtes Königreich; eigenständig verantwortlich; Angemessenheitsbeschluss
