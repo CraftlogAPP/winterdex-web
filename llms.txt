@@ -31,6 +31,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
   - Team (bis 50 Mitarbeiter): 29,99 € im Monat · 99,99 € im Jahr (ganze Saison)
   - Team XL (bis 100 Mitarbeiter): 39,99 € im Monat · 129,99 € im Jahr (ganze Saison)
   - Kommunal (über 100 Mitarbeiter): Angebot · auf Rechnung
+- Ganzjahres-Paket WinterDex + ObjektDex: ein Abo für Pro in beiden Apps, 27,99 € im Monat oder 119,99 € im Jahr (einzeln zusammen 149,98 € im Jahr); Team bis 50 Mitarbeiter je App 43,99 € im Monat oder 179,99 € im Jahr. Kombi-Preis für Jahreskunden der anderen App, solange deren Jahresabo läuft: ObjektDex Pro 49,99 € im Jahr (Team 79,99 €) für WinterDex-Jahreskunden, WinterDex Pro 39,99 € im Jahr (Team 59,99 €) für ObjektDex-Jahreskunden. Abschluss in der WinterDex- oder ObjektDex-App über Google Play; das Paket (nicht der Kombi-Preis) gibt es auch im Dexware-Dashboard im Browser (Zahlung über Paddle); gilt für das Konto mit derselben E-Mail-Adresse in beiden Apps.
 - Preise für Neukunden inkl. MwSt., Abo jederzeit kündbar.
 
 ## Wetterdaten
@@ -68,6 +69,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - Woher kommen die Wetterdaten? Die Vorhersagen kommen von staatlichen Wetterdiensten: Für die Karte „Heute Nacht“, die Glätte-Frühwarnung und den Schnee-Wecker rechnet WinterDex in Österreich mit den Vorhersagen von GeoSphere Austria, in Deutschland und der Schweiz mit denen des Deutschen Wetterdienstes (Modell ICON-D2), in der Schweiz zusätzlich mit Messwerten von MeteoSchweiz.
 - Wofür zahle ich bei Pro 69,99 € im Jahr? Für alles, was ein Betrieb mit mehreren Objekten braucht: unbegrenzt Objekte und Strecken, ein Team mit bis zu 20 Mitarbeitern, die Glätte-Frühwarnung per Push und PDF-Nachweise mit deinem Logo.
 - Was mache ich im Sommer? Deine Objekte und Nachweise bleiben in WinterDex, im Herbst geht es nahtlos weiter. Für Grünpflege, Reinigung und Kehrdienst gibt es ObjektDex mit derselben Bedienung: Leistungen mit Turnus abhaken, Fotos, Mängel und ein PDF mit Soll/Ist für den Auftraggeber.
+- Ich brauche WinterDex und ObjektDex – gibt es ein Paket? Ja: Das Ganzjahres-Paket schaltet WinterDex Pro und ObjektDex Pro mit einem Abo frei – 119,99 € im Jahr (einzeln zusammen 149,98 €) oder 27,99 € im Monat, als Team bis 50 Mitarbeiter je App 179,99 € im Jahr oder 43,99 € im Monat.
 - Alle Antworten: https://winterdex.dexware.app/#faq
 
 ## Seiten
