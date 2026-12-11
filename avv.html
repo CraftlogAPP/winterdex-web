@@ -60,7 +60,7 @@
     </header>
 
     <h1>Auftrags&shy;verarbeitungs&shy;vertrag (AVV)</h1>
-    <p class="stand">gemäß Art. 28 DSGVO · Stand: 10.12.2026</p>
+    <p class="stand">gemäß Art. 28 DSGVO · Stand: 11.12.2026</p>
 
     <div class="note">Dieser Vertrag gilt zwischen dem Nutzer als <strong>Verantwortlichem</strong> und dem Anbieter als
       <strong>Auftragsverarbeiter</strong>, soweit der Nutzer mit WinterDex personenbezogene Daten Dritter verarbeitet. Er ist
@@ -77,7 +77,7 @@
       zur Erbringung dieses Dienstes (Speichern, Synchronisieren, Anzeigen, Erstellen von Berichten, Versand von Glätte- und Wetter-Hinweisen per Push-Mitteilung an Geräte des Betriebs (Glätte-Frühwarnung,
       Schnee-Wecker, Wetter-Guide) und Anzeige der versandten Hinweise in einer Mitteilungsliste, Zuordnung von Wetter-, Analyse- und Warndaten zu Einsätzen und Fahrten (Wetterverlauf),
       Bereitstellung der Nachweise eines Objekts an Personen, denen der Nutzer einen von ihm erzeugten Kunden-Link
-      weitergibt (Kunden-Link) sowie Versand von
+      weitergibt (Kunden-Link), Prüfung von Nachweisen auf Unverändertheit durch Personen, die einen Prüfcode aus einem vom Nutzer weitergegebenen Bericht kennen (Prüfseite), sowie Versand von
       Fälligkeits- und Monatsübersichten per E-Mail an die Nutzer des Betriebs; abbestellbar). Die Dauer
       entspricht der Laufzeit der Nutzung; die Kündigung richtet sich nach den AGB.</p>
 
@@ -94,12 +94,14 @@
       <li>Push-Kennungen, Plattform, App (WinterDex-App oder Sammel-App Dexware), App-Version, gewählte Mitteilungsarten und deren Einstellungen (z. B. Menge, Zeitfenster und Zeitpunkt des Schnee-Weckers) und Zustellstatus je Gerät (nur solange Push-Mitteilungen auf dem Gerät eingeschaltet sind)</li>
       <li>Protokoll der Glätte- und Wetter-Hinweise je Betrieb (Zeit, Art, Titel, Kurzfassung und Text, Anzahl der Geräte, Status), das den Mitgliedern des Betriebs als Mitteilungsliste angezeigt wird (ohne Angabe, ob eine Mitteilung geöffnet oder angesehen wurde)</li>
       <li>Kunden-Links je Objekt (geheimer Schlüssel, Einstellungen zur Anzeige von Mitarbeiternamen und zum Ablauf, Zahl und Zeitpunkt des letzten Abrufs) sowie — zur Begrenzung der Abrufe — gesalzene Prüfwerte der IP-Adressen der Aufrufe (bei IPv6 nur des Netzbereichs /64), höchstens zwei Tage</li>
+      <li>Prüfcodes von Berichten (Prüfcode des ganzen Berichts, Prüfcodes bzw. Kennungen der enthaltenen Einträge, Objekt, Zeitraum-Bezeichnung, Zeitpunkt, erstellendes Konto), Prüfsummen (SHA-256) der Fotos ohne Bildinhalt und die freiwillige Angabe „Zustand vor Ort“ sowie — zur Begrenzung der Abrufe der Prüfseite — gesalzene Prüfwerte der IP-Adressen der Aufrufe (bei IPv6 nur des Netzbereichs /64), höchstens zwei Tage</li>
     </ul>
     <p>Betroffene Personen:</p>
     <ul>
       <li>Beschäftigte und Beauftragte des Verantwortlichen (Winterdienst-Personal, Team-Mitglieder)</li>
       <li>Ansprechpartner von Auftraggebern</li>
       <li>Personen, die einen vom Nutzer weitergegebenen Kunden-Link aufrufen (nur Prüfwert der IP-Adresse und Zeitpunkt)</li>
+      <li>Personen, die auf der Prüfseite einen Prüfcode prüfen (nur Prüfwert der IP-Adresse und Zeitpunkt; der eingegebene Code wird nicht gespeichert)</li>
       <li>Personen, die zufällig auf Fotos abgebildet sind</li>
     </ul>
 
@@ -142,6 +144,7 @@
       der Beschäftigten, solange der Nutzer nicht ausdrücklich „Kürzel“ oder „Name“ einschaltet. Schaltet er sie ein, ist
       er dafür verantwortlich, dass dafür eine Rechtsgrundlage besteht (z. B. eine Pflicht gegenüber dem Auftraggeber),
       und informiert die Beschäftigten vorher darüber.</p>
+    <p>Die Prüfseite (winterdex.dexware.app/pruefen) zeigt zu einem eingegebenen Prüfcode nur, ob der Nachweis unverändert ist, und Eckdaten zum Abgleich mit dem Bericht: Datum und Uhrzeit, Maßnahme, „Zustand vor Ort“, ob ein GPS-Stempel am Objekt vorliegt, Zahl und Prüfsummen der Fotos, einen Storno-Vermerk und den Ort des Objekts grob als Postleitzahl und Ort. Namen von Beschäftigten, Betrieb oder Objekt, Straße, Notizen, Fotos und Koordinaten zeigt sie nicht. Prüfen kann nur, wer den Prüfcode aus einem Bericht kennt, den der Nutzer weitergegeben hat.</p>
 
     <h2>§ 5 Pflichten des Anbieters</h2>
     <ul>
