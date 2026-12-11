@@ -80,6 +80,7 @@
       <li>Ihre Daten liegen in Ihrem Konto (EU-Rechenzentrum) und gehören Ihnen.</li>
       <li>Konto-Löschung jederzeit direkt in der App (Einstellungen → Konto löschen).</li>
       <li>Kunden-Link (Pro, freiwillig): Ihr Auftraggeber sieht die Nachweise eines Objekts ohne Konto — ohne GPS-Koordinaten, ohne Notizen, Mitarbeiternamen nur, wenn Sie sie einschalten.</li>
+      <li>Prüfseite: Wer einen Prüfcode aus einem Ihrer Berichte kennt, kann ohne Konto prüfen, ob der Nachweis unverändert ist — angezeigt werden nur Eckdaten wie Datum, Maßnahme und Ort grob, ohne Namen und ohne Adresse (Buchstabe l).</li>
     </ul>
 
     <h2>3. Welche Daten wir verarbeiten</h2>
@@ -98,6 +99,11 @@
       Diese Daten dienen dem Nachweis der Erfüllung der Räum- und Streupflicht (Beweiszweck).
       Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO (berechtigtes Interesse an nachvollziehbarer
       Dokumentation).</p>
+    <p><strong>Prüfcode, Foto-Prüfsummen und Zustand vor Ort.</strong> Beim Eingang bildet der Server über die Nachweisfelder
+      eines Einsatzes bzw. einer Fahrt einen Prüfcode (SHA-256). Bei neueren Einträgen fließen zusätzlich eine Prüfsumme
+      (SHA-256) jedes Fotos ein, die die App vor dem Hochladen auf dem Gerät berechnet (ein Zahlenwert ohne Bildinhalt), sowie
+      die freiwillige Angabe „Zustand vor Ort“ (trocken, nass, Reif/Glätte, Schnee oder Eisregen). Rechtsgrundlage wie oben;
+      Zweck ist, dass sich ein Nachweis später als unverändert prüfen lässt (Buchstabe l).</p>
     <p><strong>Abstimmung im Team.</strong> Mitglieder Ihres Betriebs sehen in der App, wann ein Objekt zuletzt
       dokumentiert wurde und von wem (Name aus „Dokumentiert von“), sowie wer eine neue Runde gestartet hat (Name und
       Uhrzeit). Öffnet ein Mitglied das Einsatz-Formular eines Objekts oder kommt es in der Tour dort an, sehen die
@@ -433,6 +439,35 @@
       diese Daten in seinem Auftrag (Art. 28 DSGVO, <a href="avv.html">Auftragsverarbeitungsvertrag</a>). Für die
       Abrufbegrenzung Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch).</p>
 
+    <h3 id="pruefseite">l) Öffentliche Prüfseite für Nachweise</h3>
+    <p>Auf <a href="pruefen/">winterdex.dexware.app/pruefen</a> kann jeder, der einen Prüfcode aus einem WinterDex-Nachweis
+      kennt (z. B. Auftraggeber, Versicherung oder Gericht, dem der Betrieb den Bericht gegeben hat), ohne Konto prüfen, ob der
+      Eintrag unverändert beim Server liegt. Die PDF-Berichte enthalten dafür einen QR-Code und den Hinweis auf die Seite.</p>
+    <ul>
+      <li><strong>Angezeigt werden</strong> nur: ob der Eintrag unverändert ist, Datum und Uhrzeit (Beginn, Ende, Server-Eingang),
+        Maßnahme, „Zustand vor Ort“, ob ein GPS-Stempel am Objekt vorliegt (ohne Koordinaten), Zahl der Fotos und ihre
+        Prüfsummen (ohne Bilder), ein Storno-Vermerk mit Datum (ohne Begründung) sowie der Ort des Objekts grob als
+        Postleitzahl und Ort. Bei Strecken-Fahrten gefahrene Länge und Abdeckung, ohne Fahrweg und ohne Streckennamen; bei
+        Wetter-Belegen der Kurzsatz zur Wetterlage. Nicht angezeigt werden Namen von Mitarbeitenden, Betrieb oder Objekt,
+        Straße und Hausnummer, Notizen, Fotos und Koordinaten.</li>
+      <li><strong>Bericht-Prüfcode:</strong> Erstellt ein Mitglied in der App einen Objekt-Bericht oder ein Fahrtenbuch, speichern
+        wir den Prüfcode des ganzen Berichts zusammen mit den Prüfcodes (bzw. Kennungen) der enthaltenen Einträge, dem Objekt,
+        der Zeitraum-Bezeichnung (z. B. „Dezember 2026“), dem Zeitpunkt und dem erstellenden Konto. So zeigt die Prüfseite auch
+        für den ganzen Bericht, ob alle Einträge unverändert sind. Ohne Netz entsteht der Bericht ohne diesen Eintrag.</li>
+      <li><strong>Beim Abruf</strong> speichern wir den eingegebenen Code nicht. Zum Schutz vor dem Durchprobieren von Codes
+        verarbeiten wir die IP-Adresse des Aufrufs (bei IPv6 nur den Netzbereich /64) ausschließlich als gesalzenen Prüfwert
+        für eine Abrufbegrenzung und löschen ihn nach spätestens zwei Tagen. Die Seite setzt keine Cookies und nutzt keine
+        Analyse- oder Werbedienste.</li>
+      <li><strong>Technik:</strong> Die Seite gehört zu dieser Website (GitHub Pages, siehe Abschnitt 8). Ein Prüfcode aus dem
+        QR-Code steht hinter „#“ und wird vom Browser nicht an GitHub übertragen; die Prüfung übernimmt eine Datenbank-Funktion
+        bei Supabase (EU-Region Frankfurt); Supabase verarbeitet dabei technisch bedingt Ihre IP-Adresse in seinen Server-Protokollen. Wählen Sie auf der Seite ein Foto zum Vergleich aus, berechnet Ihr Browser die
+        Prüfsumme auf Ihrem Gerät; das Foto wird nicht übertragen.</li>
+    </ul>
+    <p>Rechtsgrundlage: Für den Betrieb Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse daran, dass Empfänger eines
+      Nachweises dessen Unverändertheit selbst prüfen können); wir verarbeiten diese Daten in seinem Auftrag (Art. 28 DSGVO,
+      <a href="avv.html">Auftragsverarbeitungsvertrag</a>). Für die Abrufbegrenzung Art. 6 Abs. 1 lit. f DSGVO (Schutz vor
+      Missbrauch).</p>
+
     <h2>4. Auftragsverarbeiter &amp; Empfänger</h2>
     <ul>
       <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapur; Datenbank &amp; Anmeldung; Datenregion EU/Frankfurt; EU-Standardvertragsklauseln) — speichert Konto-, Objekt- und Einsatzdaten; ermittelt außerdem mit einer Server-Funktion (Edge Function, ausgeführt ebenfalls in der EU-Region Frankfurt) die Straßennamen zu Fahrten (Buchstabe j).</li>
@@ -477,6 +512,7 @@
       <li><strong>Resend</strong> (Plus Five Five, Inc., USA) — Versand der Wochen- und Monatsübersichten per E-Mail; EU-Standardvertragsklauseln.</li>
       <li><strong>Google</strong> (Gmail; Google Ireland Ltd., Irland, und Google LLC, USA; EU-US Data Privacy Framework) — Versand der Vorstellungs-Mail an Gemeinden und Postfach für Antworten an support@dexware.app (Abschnitt 9).</li>
       <li><strong>Auftraggeber des Betriebs</strong> (nur wenn Inhaber oder Verwalter einen Kunden-Link erzeugen und weitergeben, Buchstabe k) — sehen die dort genannten Angaben zu dem jeweiligen Objekt.</li>
+      <li><strong>Wer einen Prüfcode kennt</strong> (z. B. Empfänger eines Berichts, Buchstabe l) — sieht auf der Prüfseite die dort genannten Eckdaten, ohne Namen und ohne Adresse.</li>
     </ul>
     <p>Nutzung im Browser (Dexware-Dashboard, „Vor Ort“): siehe
       <a href="https://dexware.app/datenschutz.html">dexware.app/datenschutz.html</a>, Abschnitt 6a.</p>
@@ -501,6 +537,8 @@
       Kunden-Links (Buchstabe k): Ein widerrufener oder abgelaufener Link bleibt als gesperrter Eintrag (mit Zahl und
       Zeitpunkt des letzten Abrufs) bis zur Löschung des Objekts bzw. Ihres Kontos erhalten, damit derselbe Link nie wieder
       gültig wird; die Prüfwerte der Abrufbegrenzung löschen wir nach spätestens zwei Tagen.
+      Bericht-Prüfcodes (Buchstabe l) bleiben wie die Einsätze bis zur Löschung Ihres Kontos gespeichert; die Prüfwerte
+      der Abrufbegrenzung der Prüfseite löschen wir nach spätestens zwei Tagen.
       Gesetzliche Aufbewahrungspflichten bleiben unberührt.</p>
 
     <h2>6. Ihre Rechte</h2>

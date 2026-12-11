@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nachweis prüfen | WinterDex</title>
+  <meta name="description" content="WinterDex-Nachweis prüfen: Prüfcode aus dem PDF eingeben oder QR-Code scannen. Die Seite zeigt, ob der Eintrag unverändert beim Server liegt. Ohne Anmeldung." />
+  <meta name="theme-color" content="#0A1520" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/pruefen/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="WinterDex-Nachweis prüfen" />
+  <meta property="og:description" content="Prüfcode aus dem PDF eingeben oder QR-Code scannen: Die Seite zeigt, ob der Eintrag unverändert beim Server liegt." />
+  <meta property="og:url" content="https://winterdex.dexware.app/pruefen/" />
+  <meta property="og:image" content="https://winterdex.dexware.app/og-image.png" />
+  <meta name="referrer" content="no-referrer" />
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --surface2: #0E1C2B; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA;
+      --blue: #0284C7; --blue-light: #38BDF8; --glow: rgba(56,189,248,.16);
+      --green: #22C55E; --green-soft: rgba(34,197,94,.12); --red: #F87171; --red-soft: rgba(248,113,113,.12);
+      --amber: #FBBF24; --amber-soft: rgba(251,191,36,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(1100px 620px at 15% -120px, rgba(56,189,248,.16), transparent 65%),
+        radial-gradient(900px 600px at 95% 0%, rgba(2,132,199,.14), transparent 62%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+    a { color: #7DCBF7; }
+    .sitehead { position: sticky; top: 0; z-index: 50; background: rgba(10,21,32,.78);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
+    header { padding: 14px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 38px; height: 38px; background: linear-gradient(150deg, var(--blue-light), var(--blue) 55%, #0A2540);
+      border-radius: 10px; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(2,132,199,.4); }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; color: var(--text); }
+    header nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+    header nav a { color: var(--muted); text-decoration: none; }
+    header nav a:hover { color: var(--blue-light); }
+
+    .kopf { padding: 46px 0 6px; }
+    .badge { display: inline-block; background: rgba(56,189,248,.12); color: var(--blue-light); border: 1px solid rgba(56,189,248,.3);
+      font-size: 12.5px; font-weight: 700; letter-spacing: .3px; padding: 6px 13px; border-radius: 99px; margin-bottom: 16px; }
+    h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 850; letter-spacing: -1px; line-height: 1.15; }
+    h1 .hl { background: linear-gradient(120deg, #A5E3FF, var(--blue-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin-top: 14px; font-size: 17px; color: var(--muted); }
+
+    .karte { position: relative; background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin: 24px 0; }
+    label.t { display: block; font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .eingabe { display: flex; gap: 10px; flex-wrap: wrap; }
+    .eingabe input { flex: 1 1 260px; font: inherit; font-size: 17px; letter-spacing: .5px; color: var(--text); background: #0B1826;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; min-height: 52px;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+    .eingabe input:focus { outline: 2px solid var(--blue-light); outline-offset: 1px; border-color: transparent; }
+    .knopf { font: inherit; font-weight: 750; font-size: 16.5px; padding: 12px 26px; border-radius: 12px; cursor: pointer; border: 0; min-height: 52px;
+      color: #06283a; background: linear-gradient(135deg, var(--blue-light), var(--blue)); box-shadow: 0 10px 30px rgba(2,132,199,.35);
+      transition: transform .12s ease, filter .12s ease; }
+    .knopf:hover { filter: brightness(1.06); }
+    .knopf:active { transform: scale(.97); }
+    .knopf[disabled] { opacity: .7; cursor: progress; }
+    .hilfe { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+
+    #ergebnis:empty { display: none; }
+    .erg { border-radius: 18px; padding: 22px; margin: 18px 0; border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--surface), var(--surface2)); animation: rein .28s ease-out; }
+    @keyframes rein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .erg { animation: none; } .knopf { transition: none; } }
+    .erg.gut { border-color: rgba(34,197,94,.55); background: linear-gradient(180deg, var(--green-soft), var(--surface2)); }
+    .erg.schlecht { border-color: rgba(248,113,113,.6); background: linear-gradient(180deg, var(--red-soft), var(--surface2)); }
+    .erg.hinweis { border-color: rgba(251,191,36,.5); background: linear-gradient(180deg, var(--amber-soft), var(--surface2)); }
+    .erg h2 { font-size: 21px; font-weight: 800; letter-spacing: -.3px; display: flex; gap: 10px; align-items: flex-start; }
+    .erg h2 .zeichen { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; margin-top: 1px; }
+    .gut h2 .zeichen { background: var(--green); color: #052e16; }
+    .schlecht h2 .zeichen { background: var(--red); color: #450a0a; }
+    .hinweis h2 .zeichen { background: var(--amber); color: #422006; }
+    .neutral h2 .zeichen { background: var(--border); color: var(--text); }
+    .erg p { margin-top: 8px; color: #D3E1EE; font-size: 15.5px; }
+    .erg .satz { font-size: 16.5px; color: var(--text); }
+    dl.daten { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin-top: 14px; font-size: 15px; }
+    dl.daten dt { color: var(--muted); }
+    dl.daten dd { color: var(--text); }
+    @media (max-width: 520px) { dl.daten { grid-template-columns: 1fr; gap: 0; } dl.daten dd { margin-bottom: 8px; } }
+    .code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 13px; color: var(--muted); word-break: break-all; }
+    .vermerk { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 14.5px; background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.35); color: #FDE68A; }
+    .zahlen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .zahl { font-size: 13.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border); background: rgba(255,255,255,.03); }
+    .zahl.g { color: #86EFAC; border-color: rgba(34,197,94,.45); }
+    .zahl.r { color: #FCA5A5; border-color: rgba(248,113,113,.5); }
+    .zahl.a { color: #FDE68A; border-color: rgba(251,191,36,.45); }
+    details.liste { margin-top: 14px; }
+    details.liste summary { cursor: pointer; font-weight: 700; color: var(--blue-light); padding: 6px 0; }
+    table.eintr { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    table.eintr th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    table.eintr td { padding: 7px 8px; border-bottom: 1px solid rgba(34,55,75,.6); vertical-align: top; }
+    .st { font-weight: 700; }
+    .tabelle { overflow-x: auto; }
+    @media (max-width: 560px) { .c-nr, .c-code { display: none; } }
+    .st.g { color: #86EFAC; } .st.r { color: #FCA5A5; } .st.a { color: #FDE68A; } .st.n { color: var(--muted); }
+
+    .foto { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .foto h3 { font-size: 16px; font-weight: 750; }
+    .foto p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .datei { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+      padding: 10px 18px; border-radius: 12px; color: var(--blue-light); border: 1.5px solid var(--blue-light); background: transparent; min-height: 46px; }
+    .datei:hover { background: rgba(56,189,248,.1); }
+    .datei input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .foto-erg { margin-top: 10px; font-size: 15px; min-height: 1.4em; }
+    .foto-erg.g { color: #86EFAC; } .foto-erg.r { color: #FCA5A5; }
+
+    .info h2 { font-size: 22px; font-weight: 850; letter-spacing: -.4px; margin: 34px 0 8px; }
+    .info p, .info li { font-size: 15.5px; color: #CDDBEA; }
+    .info p { margin-bottom: 12px; }
+    .info ul { list-style: none; margin: 4px 0 14px; }
+    .info li { padding: 4px 0 4px 24px; position: relative; }
+    .info li::before { content: "✓"; color: var(--green); font-weight: 800; position: absolute; left: 0; top: 4px; }
+    .spinner { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(56,189,248,.3); border-top-color: var(--blue-light);
+      animation: dreh .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
+    @keyframes dreh { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+    footer { border-top: 1px solid var(--border); margin-top: 36px; padding: 24px 0 44px;
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--blue-light); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>
+</head>
+<body>
+  <div class="sitehead">
+    <div class="wrap">
+      <header>
+        <span class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+            <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+          </svg>
+        </span>
+        <a class="brand" href="/">WinterDex</a>
+        <nav>
+          <a href="/">Start</a>
+          <a href="/datenschutz.html">Datenschutz</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="kopf">
+      <span class="badge">Nachweis prüfen · ohne Anmeldung</span>
+      <h1>WinterDex-Nachweis <span class="hl">prüfen</span></h1>
+      <p class="lead">
+        Du hast einen Winterdienst-Nachweis aus WinterDex erhalten, etwa als Versicherung, Hausverwaltung oder Gericht?
+        Gib den Prüfcode aus dem PDF ein oder scanne den QR-Code. Die Seite zeigt, ob der Eintrag unverändert beim Server liegt.
+      </p>
+    </div>
+
+    <form class="karte" id="form" autocomplete="off" novalidate>
+      <label class="t" for="code">Prüfcode</label>
+      <div class="eingabe">
+        <input id="code" name="code" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="200"
+               placeholder="z. B. 3f9a1c0b72de" aria-describedby="code-hilfe" />
+        <button class="knopf" id="knopf" type="submit">Prüfen</button>
+      </div>
+      <p class="hilfe" id="code-hilfe">
+        Der Prüfcode des ganzen Berichts steht unten im PDF, der eines Eintrags in der Tabelle (12 Zeichen genügen).
+        Er besteht aus den Ziffern 0–9 und den Buchstaben a–f; Leerzeichen und Zeilenumbrüche sind egal.
+      </p>
+    </form>
+
+    <div id="ergebnis" aria-live="polite"></div>
+
+    <section class="info">
+      <h2>So funktioniert die Prüfung</h2>
+      <p>
+        Jeder Einsatz bekommt beim Eingang auf dem Server einen Prüfcode: eine SHA-256-Prüfsumme über alle Nachweisfelder
+        (Zeiten, Maßnahme, GPS-Stempel, Fotos, Wetterlage, Notiz). Eine spätere Änderung ist technisch gesperrt;
+        Korrekturen gibt es nur als gekennzeichnetes Storno mit Begründung. Bei neueren Einträgen steht zusätzlich die
+        Prüfsumme jedes Fotos im Prüfcode.
+      </p>
+      <p>
+        Beim Prüfen rechnet der Server den Prüfcode aus den gespeicherten Daten neu und vergleicht ihn mit dem Code beim
+        Eingang. Stimmen beide überein, wurde der Eintrag seit dem Eingang nicht verändert.
+      </p>
+      <ul>
+        <li>Angezeigt werden nur Datum, Uhrzeit, Maßnahme, Zustand vor Ort und der Ort grob (Postleitzahl und Ort).</li>
+        <li>Keine Namen, keine Adresse, keine Fotos, keine Notizen.</li>
+        <li>Der eingegebene Code wird nicht gespeichert. Gegen massenhaftes Ausprobieren zählt der Server die Abfragen je Netz kurz mit, nur als verschlüsselter Wert.</li>
+      </ul>
+      <p>
+        Die Prüfung bestätigt, dass die Daten seit dem Eingang beim Server unverändert sind. Ob die Angaben selbst zutreffen,
+        kann sie nicht bestätigen. Dafür stehen GPS-Stempel, Fotos und Wetterdaten im Bericht.
+      </p>
+      <p>
+        Fragen zu einem Nachweis beantwortet der ausführende Betrieb. Fragen zur Prüfung:
+        <a href="mailto:support@dexware.app">support@dexware.app</a>.
+      </p>
+    </section>
+
+    <footer>
+      <span>© 2026 WinterDex · Dexware</span>
+      <nav>
+        <a href="/">Start</a>
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      // Öffentliche Prüfung (Supabase-RPC nachweis_pruefen): ohne Anmeldung, gedrosselt, nur Ja/Nein + Eckdaten.
+      // Der öffentliche anon-Schlüssel darf nur diese Prüfung (alles andere ist für anon gesperrt).
+      var API = 'https://nppmhxpnynziuavvqmvd.supabase.co/rest/v1/rpc/nachweis_pruefen';
+      var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wcG1oeHBueW56aXVhdnZxbXZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5MzYyNDksImV4cCI6MjA5ODUxMjI0OX0.OzKb4TrZHM4CMLABT3ek9Vtm3UsSqbJK0hUXGj-opFw';
+
+      var MASSNAHME = { cleared: 'Geräumt', gritted: 'Gestreut', cleared_gritted: 'Geräumt + gestreut', checked_no_action: 'Kontrolliert, keine Maßnahme nötig' };
+      var ZUSTAND = { trocken: 'Trocken', nass: 'Nass', glaette: 'Reif/Glätte', schnee: 'Schnee', eisregen: 'Eisregen' };
+      var GPS = { vor_ort: 'GPS-Stempel am Objekt', gps: 'GPS-Stempel vorhanden', ohne: 'ohne GPS-Stempel' };
+      var STATUS = {
+        unveraendert: ['unverändert', 'g'], storniert: ['storniert (dokumentiert)', 'a'], veraendert: ['verändert', 'r'],
+        fehlt: ['nicht mehr vorhanden', 'r'], nicht_uebertragen: ['beim Erstellen noch nicht übertragen', 'n'],
+        spaeter_uebertragen: ['später übertragen', 'n'], ohne_pruefcode: ['ohne Prüfcode (vor Einführung)', 'n']
+      };
+
+      var form = document.getElementById('form');
+      var feld = document.getElementById('code');
+      var knopf = document.getElementById('knopf');
+      var aus = document.getElementById('ergebnis');
+      var letzte = null;
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+      }
+      function sauber(s) { return String(s || '').toLowerCase().replace(/[^0-9a-f]/g, ''); }
+      function zone(r) { return (r && r.zone) || 'Europe/Vienna'; }
+      function fmt(iso, z, nurDatum) {
+        if (!iso) return '—';
+        var d = new Date(iso);
+        if (isNaN(d)) return '—';
+        var o = nurDatum ? { day: '2-digit', month: '2-digit', year: 'numeric' } : { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+        try { o.timeZone = z; return d.toLocaleString('de-DE', o) + (nurDatum ? '' : ' Uhr'); }
+        catch (e) { delete o.timeZone; return d.toLocaleString('de-DE', o) + (nurDatum ? '' : ' Uhr'); }
+      }
+      function zeit(iso, z) {
+        try { return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: z }); }
+        catch (e) { return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+      }
+      function tag(iso, z) { return fmt(iso, z, true); }
+      function zeile(k, v) { return v ? '<dt>' + esc(k) + '</dt><dd>' + v + '</dd>' : ''; }
+      function karte(art, zeichen, titel, inhalt) {
+        return '<div class="erg ' + art + '"><h2><span class="zeichen" aria-hidden="true">' + zeichen + '</span><span>' + esc(titel) + '</span></h2>' + inhalt + '</div>';
+      }
+      function zeitraum(r, z) {
+        if (!r.beginn) return '';
+        var t = tag(r.beginn, z) + ', ' + zeit(r.beginn, z);
+        if (r.ende && r.ende !== r.beginn) t += (tag(r.ende, z) === tag(r.beginn, z) ? '–' + zeit(r.ende, z) : ' bis ' + fmt(r.ende, z).replace(' Uhr', '')) ;
+        return t + ' Uhr';
+      }
+      function fotosText(r) {
+        var n = r.fotos || 0;
+        if (!n) return 'keine';
+        var mit = Array.isArray(r.foto_pruefsummen) && r.foto_pruefsummen.some(function (h) { return typeof h === 'string'; });
+        return n + (n === 1 ? ' Foto' : ' Fotos') + (mit ? ' · Prüfsumme jedes Fotos im Prüfcode' : '');
+      }
+
+      function einsatzKarte(r) {
+        var z = zone(r);
+        var fahrt = r.art === 'fahrt';
+        if (!r.unveraendert) {
+          return karte('schlecht', '✕', 'Dieser Eintrag stimmt nicht mehr mit seinem Prüfcode überein',
+            '<p>Die gespeicherten Daten wurden nach dem Eingang beim Server verändert. Der Eintrag taugt in dieser Form nicht als Nachweis. ' +
+            'Bitte wende dich an den ausführenden Betrieb oder an <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>' +
+            '<dl class="daten">' + zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>');
+        }
+        var wo = r.ort ? ' bei einem Objekt in ' + esc(r.ort) : '';
+        var satz = (fahrt ? 'Strecken-Fahrt am ' : 'Einsatz am ') + esc(tag(r.beginn, z)) + ' um ' + esc(zeit(r.beginn, z)) + ' Uhr' + (fahrt ? '' : wo) + ', erfasst mit WinterDex.';
+        var dl = '<dl class="daten">' +
+          zeile('Zeit', esc(zeitraum(r, z))) +
+          zeile('Maßnahme', esc(MASSNAHME[r.massnahme] || r.massnahme || '')) +
+          zeile('Zustand vor Ort', r.zustand ? esc(ZUSTAND[r.zustand] || r.zustand) : '') +
+          (fahrt ? zeile('Gefahren', r.laenge_m != null ? esc((r.laenge_m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' km') : '') +
+                   zeile('Abdeckung', r.abdeckung != null ? esc(Math.round(r.abdeckung) + ' % der Strecke') : '')
+                 : zeile('Ort (grob)', r.ort ? esc(r.ort) : '') + zeile('GPS', esc(GPS[r.gps] || ''))) +
+          zeile('Fotos', esc(fotosText(r))) +
+          zeile('Beim Server eingegangen', esc(fmt(r.eingang, z))) +
+          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') +
+          '</dl>';
+        var verm = '';
+        if (r.storniert) verm += '<div class="vermerk">Storniert' + (r.storniert_am ? ' am ' + esc(fmt(r.storniert_am, z)) : '') + '. Der Eintrag bleibt dokumentiert, zählt aber nicht als Einsatz.</div>';
+        if (r.nachgetragen) verm += '<div class="vermerk">Nachträglich erfasst: ohne GPS-Beginn und erst mehr als 15 Minuten nach dem Ende übertragen.</div>';
+        return karte('gut', '✓', 'Dieser Nachweis ist unverändert', '<p class="satz">' + satz + '</p>' + dl + verm + fotoBlock(r));
+      }
+
+      function wetterKarte(r) {
+        var z = zone(r);
+        if (!r.unveraendert) {
+          return karte('schlecht', '✕', 'Dieser Wetter-Beleg stimmt nicht mehr mit seinem Prüfcode überein',
+            '<p>Die gespeicherten Daten wurden nach dem Erstellen verändert.</p>');
+        }
+        var zu = r.zu ? (r.zu.art === 'fahrt' ? 'Strecken-Fahrt' : 'Einsatz') + ' am ' + esc(fmt(r.zu.beginn, z)) + (r.zu.ort ? ' · ' + esc(r.zu.ort) : '') : '';
+        return karte('gut', '✓', 'Dieser Wetter-Beleg ist unverändert',
+          '<p class="satz">' + esc(r.kurz || '') + '</p><dl class="daten">' +
+          zeile('Zeitraum', esc(fmt(r.von, z)) + ' bis ' + esc(fmt(r.bis, z))) +
+          zeile('Gehört zu', zu) +
+          zeile('Erstellt', esc(fmt(r.erstellt, z))) +
+          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>' +
+          (r.neuere_fassung ? '<div class="vermerk">Zu diesem Einsatz gibt es eine neuere Fassung des Wetter-Belegs (z. B. nach dem Eintreffen genauerer Messwerte).</div>' : '') +
+          (r.zu && r.zu.code ? '<p><a href="#' + esc(r.zu.code) + '" data-code="' + esc(r.zu.code) + '">Zugehörigen Eintrag prüfen</a></p>' : ''));
+      }
+
+      function berichtKarte(r) {
+        var z = zone(r);
+        var alle = r.alle_unveraendert;
+        var titel = alle ? 'Alle ' + r.anzahl + ' Einträge dieses Berichts sind unverändert' : 'Nicht alle Einträge dieses Berichts sind unverändert';
+        if (alle && (r.storniert_n || r.offen_n)) titel = 'Bericht geprüft: kein Eintrag verändert';
+        var zahlen = '<div class="zahlen">' +
+          '<span class="zahl g">' + r.unveraendert_n + ' unverändert</span>' +
+          (r.storniert_n ? '<span class="zahl a">' + r.storniert_n + ' storniert (dokumentiert)</span>' : '') +
+          (r.veraendert_n ? '<span class="zahl r">' + r.veraendert_n + ' verändert</span>' : '') +
+          (r.fehlt_n ? '<span class="zahl r">' + r.fehlt_n + ' nicht mehr vorhanden</span>' : '') +
+          (r.offen_n ? '<span class="zahl">' + r.offen_n + ' ohne Prüfcode im Bericht</span>' : '') + '</div>';
+        var dl = '<dl class="daten">' +
+          zeile('Bericht', esc(r.bezeichnung || '')) +
+          zeile('Ort (grob)', r.ort ? esc(r.ort) : '') +
+          zeile('Einsätze von – bis', r.von ? esc(tag(r.von, z)) + ' – ' + esc(tag(r.bis, z)) : '') +
+          zeile('Bericht erstellt', esc(fmt(r.erstellt, z))) +
+          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>';
+        var zeilen = (r.eintraege || []).map(function (e) {
+          var s = STATUS[e.status] || [e.status, 'n'];
+          var was = e.massnahme ? esc(MASSNAHME[e.massnahme] || e.massnahme) + (e.zustand ? ' · ' + esc(ZUSTAND[e.zustand] || e.zustand) : '') : (e.art === 'fahrt' ? 'Strecken-Fahrt' : '');
+          return '<tr><td class="c-nr">' + e.nr + '</td><td>' + (e.beginn ? esc(fmt(e.beginn, z)) : '—') + '</td><td>' + was + '</td><td class="code c-code">' + esc(e.code || '') +
+            '</td><td class="st ' + s[1] + '">' + esc(s[0]) + '</td></tr>';
+        }).join('');
+        var liste = zeilen ? '<details class="liste"' + ((r.eintraege || []).length <= 12 || !alle ? ' open' : '') + '><summary>Einträge einzeln (' + r.anzahl + ')</summary>' +
+          '<div class="tabelle"><table class="eintr"><thead><tr><th class="c-nr">Nr.</th><th>Beginn</th><th>Maßnahme</th><th class="c-code">Prüfcode</th><th>Status</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>' +
+          (r.gekuerzt ? '<p class="hilfe">Gezeigt werden die ersten 1000 Einträge; gezählt sind alle.</p>' : '') + '</details>' : '';
+        var text = alle
+          ? '<p>Der Bericht wurde mit WinterDex erstellt und beim Server hinterlegt. Kein enthaltener Eintrag wurde seit dem Eingang verändert.' +
+            (r.offen_n ? ' Einträge „ohne Prüfcode im Bericht“ waren beim Erstellen noch nicht übertragen bzw. stammen aus der Zeit vor dem Prüfcode.' : '') + '</p>'
+          : '<p>Mindestens ein Eintrag stimmt nicht mehr mit seinem Prüfcode überein oder ist nicht mehr vorhanden. Bitte wende dich an den ausführenden Betrieb.</p>';
+        return karte(alle ? 'gut' : 'schlecht', alle ? '✓' : '✕', titel, text + zahlen + dl + liste);
+      }
+
+      // Originalfoto vergleichen: Prüfsumme im Browser rechnen (das Foto verlässt das Gerät nicht)
+      function fotoBlock(r) {
+        if (!Array.isArray(r.foto_pruefsummen) || !r.foto_pruefsummen.some(function (h) { return typeof h === 'string'; }) || !(window.crypto && crypto.subtle)) return '';
+        return '<div class="foto"><h3>Originalfoto vergleichen (freiwillig)</h3>' +
+          '<p>Hast du ein Foto zu diesem Einsatz als Originaldatei, etwa über den Kunden-Link? Wähle es aus: Die Prüfsumme wird nur hier im Browser berechnet, das Foto wird nicht hochgeladen. ' +
+          'Verkleinerte oder weitergeleitete Kopien (z. B. aus Messenger-Apps) haben eine andere Prüfsumme.</p>' +
+          '<label class="datei">Foto auswählen<input type="file" accept="image/jpeg,image/*" id="foto-datei" /></label>' +
+          '<div class="foto-erg" id="foto-erg" aria-live="polite"></div></div>';
+      }
+      function fotoVerbinden(r) {
+        var inp = document.getElementById('foto-datei');
+        var erg = document.getElementById('foto-erg');
+        if (!inp) return;
+        inp.addEventListener('change', function () {
+          var f = inp.files && inp.files[0];
+          if (!f) return;
+          erg.className = 'foto-erg';
+          erg.innerHTML = '<span class="spinner" aria-hidden="true"></span>Wird verglichen …';
+          f.arrayBuffer().then(function (buf) { return crypto.subtle.digest('SHA-256', buf); }).then(function (h) {
+            var hex = Array.prototype.map.call(new Uint8Array(h), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+            var i = r.foto_pruefsummen.indexOf(hex);
+            if (i >= 0) { erg.className = 'foto-erg g'; erg.textContent = '✓ Dieses Foto ist Foto ' + (i + 1) + ' des Nachweises, unverändert.'; }
+            else { erg.className = 'foto-erg r'; erg.textContent = '✕ Diese Datei gehört nicht unverändert zu diesem Nachweis (oder ist eine verkleinerte Kopie).'; }
+          }).catch(function () { erg.className = 'foto-erg r'; erg.textContent = 'Die Datei konnte nicht gelesen werden.'; });
+          inp.value = '';
+        });
+      }
+
+      function zeigen(html) { aus.innerHTML = html; }
+      function anzeigen(r, code) {
+        if (!r || typeof r !== 'object') return zeigen(karte('hinweis', '!', 'Keine Antwort vom Prüfdienst', '<p>Bitte später erneut versuchen.</p>'));
+        switch (r.status) {
+          case 'gefunden':
+            if (r.art === 'bericht') zeigen(berichtKarte(r));
+            else if (r.art === 'wetter') zeigen(wetterKarte(r));
+            else { zeigen(einsatzKarte(r)); fotoVerbinden(r); }
+            return;
+          case 'nicht_gefunden':
+            return zeigen(karte('neutral', '?', 'Kein Nachweis mit diesem Prüfcode gefunden',
+              '<p>Mögliche Gründe:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+              '<li>Tippfehler: bitte die Zeichen vergleichen (0–9 und a–f).</li>' +
+              '<li>Der Bericht wurde ohne Netz erstellt; dann ist sein Prüfcode nicht hinterlegt. Die Prüfcodes der einzelnen Einträge lassen sich trotzdem prüfen.</li>' +
+              '<li>Der Eintrag war beim Erstellen noch nicht übertragen, oder das Konto des Betriebs wurde gelöscht.</li></ul>' +
+              '<p>Das allein heißt nicht, dass der Nachweis verändert wurde.</p>'));
+          case 'mehrdeutig':
+            return zeigen(karte('hinweis', '!', 'Mehrere Einträge beginnen mit diesen Zeichen', '<p>Bitte mehr Zeichen des Prüfcodes eingeben.</p>'));
+          case 'ungueltig':
+            return zeigen(karte('hinweis', '!', 'Das sieht nicht nach einem Prüfcode aus', '<p>Ein Prüfcode hat 12 bis 64 Zeichen aus 0–9 und a–f.</p>'));
+          case 'gedrosselt':
+            var min = Math.max(1, Math.ceil((r.warten_s || 600) / 60));
+            return zeigen(karte('hinweis', '!', 'Gerade zu viele Abfragen', '<p>Zum Schutz vor Missbrauch ist die Zahl der Prüfungen begrenzt. Bitte in etwa ' + min + ' Minute' + (min === 1 ? '' : 'n') + ' erneut versuchen.</p>'));
+          default:
+            return zeigen(karte('hinweis', '!', 'Unerwartete Antwort', '<p>Bitte später erneut versuchen.</p>'));
+        }
+      }
+
+      function pruefen(roh) {
+        var code = sauber(roh);
+        if (code.length < 12 || code.length > 64) {
+          anzeigen({ status: 'ungueltig' });
+          feld.focus();
+          return;
+        }
+        if (letzte === code && aus.innerHTML) return;
+        letzte = code;
+        knopf.disabled = true;
+        knopf.textContent = 'Wird geprüft …';
+        zeigen('<div class="erg neutral"><p><span class="spinner" aria-hidden="true"></span>Prüfcode wird beim Server geprüft …</p></div>');
+        var ctl = window.AbortController ? new AbortController() : null;
+        var t = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+        fetch(API, {
+          method: 'POST',
+          headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_code: code }),
+          signal: ctl ? ctl.signal : undefined,
+          referrerPolicy: 'no-referrer'
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        }).then(function (r) {
+          anzeigen(Array.isArray(r) ? r[0] : r, code);
+        }).catch(function () {
+          letzte = null;
+          zeigen(karte('hinweis', '!', 'Der Prüfdienst ist gerade nicht erreichbar', '<p>Bitte die Internetverbindung prüfen und es gleich noch einmal versuchen.</p>'));
+        }).then(function () {
+          clearTimeout(t);
+          knopf.disabled = false;
+          knopf.textContent = 'Prüfen';
+          var h = aus.querySelector('h2');
+          if (h && h.scrollIntoView && aus.getBoundingClientRect().top > window.innerHeight * 0.6) aus.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      form.addEventListener('submit', function (e) { e.preventDefault(); pruefen(feld.value); });
+      feld.addEventListener('input', function () { letzte = null; });
+      aus.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-code]');
+        if (!a) return;
+        e.preventDefault();
+        feld.value = a.getAttribute('data-code');
+        pruefen(feld.value);
+      });
+      // QR-Code im PDF: https://winterdex.dexware.app/pruefen/#<Prüfcode> (der Code geht nicht an den Webserver)
+      function ausLink() {
+        var c = sauber(decodeURIComponent((location.hash || '').slice(1)));
+        if (c.length >= 12 && c.length <= 64) { feld.value = c; pruefen(c); }
+      }
+      window.addEventListener('hashchange', ausLink);
+      ausLink();
+    })();
+  </script>
+</body>
+</html>
