@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nachweis prüfen | WinterDex</title>
-  <meta name="description" content="WinterDex-Nachweis prüfen: Prüfcode aus dem PDF eingeben oder QR-Code scannen. Die Seite zeigt, ob der Eintrag unverändert beim Server liegt. Ohne Anmeldung." />
+  <meta name="description" content="WinterDex-Nachweis prüfen: Prüfcode aus dem PDF eingeben oder QR-Code scannen. Die Seite zeigt, ob der Eintrag seit der Online-Sicherung unverändert ist. Ohne Anmeldung." />
   <meta name="theme-color" content="#0A1520" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="WinterDex" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:title" content="WinterDex-Nachweis prüfen" />
-  <meta property="og:description" content="Prüfcode aus dem PDF eingeben oder QR-Code scannen: Die Seite zeigt, ob der Eintrag unverändert beim Server liegt." />
+  <meta property="og:description" content="Prüfcode aus dem PDF eingeben oder QR-Code scannen: Die Seite zeigt, ob der Eintrag seit der Online-Sicherung unverändert ist." />
   <meta property="og:url" content="https://winterdex.dexware.app/pruefen/" />
   <meta property="og:image" content="https://winterdex.dexware.app/og-image.png" />
   <meta name="referrer" content="no-referrer" />
@@ -162,7 +162,7 @@
       <h1>WinterDex-Nachweis <span class="hl">prüfen</span></h1>
       <p class="lead">
         Du hast einen Winterdienst-Nachweis aus WinterDex erhalten, etwa als Versicherung, Hausverwaltung oder Gericht?
-        Gib den Prüfcode aus dem PDF ein oder scanne den QR-Code. Die Seite zeigt, ob der Eintrag unverändert beim Server liegt.
+        Gib den Prüfcode aus dem PDF ein oder scanne den QR-Code. Die Seite zeigt, ob der Eintrag seit der Online-Sicherung unverändert ist.
       </p>
     </div>
 
@@ -184,22 +184,22 @@
     <section class="info">
       <h2>So funktioniert die Prüfung</h2>
       <p>
-        Jeder Einsatz bekommt beim Eingang auf dem Server einen Prüfcode: eine SHA-256-Prüfsumme über alle Nachweisfelder
+        Jeder Einsatz bekommt bei der Online-Sicherung in WinterDex einen Prüfcode: eine SHA-256-Prüfsumme über alle Nachweisfelder
         (Zeiten, Maßnahme, GPS-Stempel, Fotos, Wetterlage, Notiz). Eine spätere Änderung ist technisch gesperrt;
         Korrekturen gibt es nur als gekennzeichnetes Storno mit Begründung. Bei neueren Einträgen steht zusätzlich die
         Prüfsumme jedes Fotos im Prüfcode.
       </p>
       <p>
-        Beim Prüfen rechnet der Server den Prüfcode aus den gespeicherten Daten neu und vergleicht ihn mit dem Code beim
-        Eingang. Stimmen beide überein, wurde der Eintrag seit dem Eingang nicht verändert.
+        Beim Prüfen rechnet WinterDex den Prüfcode aus den gespeicherten Daten neu und vergleicht ihn mit dem Code von
+        damals. Stimmen beide überein, wurde der Eintrag seit der Online-Sicherung nicht verändert.
       </p>
       <ul>
         <li>Angezeigt werden nur Datum, Uhrzeit, Maßnahme, Zustand vor Ort und der Ort grob (Postleitzahl und Ort).</li>
         <li>Keine Namen, keine Adresse, keine Fotos, keine Notizen.</li>
-        <li>Der eingegebene Code wird nicht gespeichert. Gegen massenhaftes Ausprobieren zählt der Server die Abfragen je Netz kurz mit, nur als verschlüsselter Wert.</li>
+        <li>Der eingegebene Code wird nicht gespeichert. Gegen massenhaftes Ausprobieren zählt WinterDex die Abfragen je Netz kurz mit, nur als verschlüsselter Wert.</li>
       </ul>
       <p>
-        Die Prüfung bestätigt, dass die Daten seit dem Eingang beim Server unverändert sind. Ob die Angaben selbst zutreffen,
+        Die Prüfung bestätigt, dass die Daten seit der Online-Sicherung unverändert sind. Ob die Angaben selbst zutreffen,
         kann sie nicht bestätigen. Dafür stehen GPS-Stempel, Fotos und Wetterdaten im Bericht.
       </p>
       <p>
@@ -281,7 +281,7 @@
         var fahrt = r.art === 'fahrt';
         if (!r.unveraendert) {
           return karte('schlecht', '✕', 'Dieser Eintrag stimmt nicht mehr mit seinem Prüfcode überein',
-            '<p>Die gespeicherten Daten wurden nach dem Eingang beim Server verändert. Der Eintrag taugt in dieser Form nicht als Nachweis. ' +
+            '<p>Die gespeicherten Daten wurden nach der Online-Sicherung verändert. Der Eintrag taugt in dieser Form nicht als Nachweis. ' +
             'Bitte wende dich an den ausführenden Betrieb oder an <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>' +
             '<dl class="daten">' + zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>');
         }
@@ -295,7 +295,7 @@
                    zeile('Abdeckung', r.abdeckung != null ? esc(Math.round(r.abdeckung) + ' % der Strecke') : '')
                  : zeile('Ort (grob)', r.ort ? esc(r.ort) : '') + zeile('GPS', esc(GPS[r.gps] || ''))) +
           zeile('Fotos', esc(fotosText(r))) +
-          zeile('Beim Server eingegangen', esc(fmt(r.eingang, z))) +
+          zeile('Online gesichert', esc(fmt(r.eingang, z))) +
           zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') +
           '</dl>';
         var verm = '';
@@ -348,7 +348,7 @@
           '<div class="tabelle"><table class="eintr"><thead><tr><th class="c-nr">Nr.</th><th>Beginn</th><th>Maßnahme</th><th class="c-code">Prüfcode</th><th>Status</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>' +
           (r.gekuerzt ? '<p class="hilfe">Gezeigt werden die ersten 1000 Einträge; gezählt sind alle.</p>' : '') + '</details>' : '';
         var text = alle
-          ? '<p>Der Bericht wurde mit WinterDex erstellt und beim Server hinterlegt. Kein enthaltener Eintrag wurde seit dem Eingang verändert.' +
+          ? '<p>Der Bericht wurde mit WinterDex erstellt und online hinterlegt. Kein enthaltener Eintrag wurde seit der Online-Sicherung verändert.' +
             (r.offen_n ? ' Einträge „ohne Prüfcode im Bericht“ waren beim Erstellen noch nicht übertragen bzw. stammen aus der Zeit vor dem Prüfcode.' : '') + '</p>'
           : '<p>Mindestens ein Eintrag stimmt nicht mehr mit seinem Prüfcode überein oder ist nicht mehr vorhanden. Bitte wende dich an den ausführenden Betrieb.</p>';
         return karte(alle ? 'gut' : 'schlecht', alle ? '✓' : '✕', titel, text + zahlen + dl + liste);
@@ -421,7 +421,7 @@
         letzte = code;
         knopf.disabled = true;
         knopf.textContent = 'Wird geprüft …';
-        zeigen('<div class="erg neutral"><p><span class="spinner" aria-hidden="true"></span>Prüfcode wird beim Server geprüft …</p></div>');
+        zeigen('<div class="erg neutral"><p><span class="spinner" aria-hidden="true"></span>Prüfcode wird geprüft …</p></div>');
         var ctl = window.AbortController ? new AbortController() : null;
         var t = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
         fetch(API, {
