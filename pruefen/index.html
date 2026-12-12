@@ -288,7 +288,7 @@
         var wo = r.ort ? ' bei einem Objekt in ' + esc(r.ort) : '';
         // Tour (WinterDex 12.12.2026): Zahl der Straßen vom Server ('strassen'), keine Namen; Abdeckung = der Straßen
         var tour = fahrt && r.strassen && typeof r.strassen.gesamt === 'number';
-        var satz = (tour ? 'Tour-Fahrt am ' : fahrt ? 'Strecken-Fahrt am ' : 'Einsatz am ') + esc(tag(r.beginn, z)) + ' um ' + esc(zeit(r.beginn, z)) + ' Uhr' + (fahrt ? '' : wo) + ', erfasst mit WinterDex.';
+        var satz = (tour ? 'Fahrt einer Straßen-Tour am ' : fahrt ? 'Strecken-Fahrt am ' : 'Einsatz am ') + esc(tag(r.beginn, z)) + ' um ' + esc(zeit(r.beginn, z)) + ' Uhr' + (fahrt ? '' : wo) + ', erfasst mit WinterDex.';
         var dl = '<dl class="daten">' +
           zeile('Zeit', esc(zeitraum(r, z))) +
           zeile('Maßnahme', esc(MASSNAHME[r.massnahme] || r.massnahme || '')) +
