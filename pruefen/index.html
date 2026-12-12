@@ -286,13 +286,17 @@
             '<dl class="daten">' + zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>');
         }
         var wo = r.ort ? ' bei einem Objekt in ' + esc(r.ort) : '';
-        var satz = (fahrt ? 'Strecken-Fahrt am ' : 'Einsatz am ') + esc(tag(r.beginn, z)) + ' um ' + esc(zeit(r.beginn, z)) + ' Uhr' + (fahrt ? '' : wo) + ', erfasst mit WinterDex.';
+        // Tour (WinterDex 12.12.2026): Zahl der Straßen vom Server ('strassen'), keine Namen; Abdeckung = der Straßen
+        var tour = fahrt && r.strassen && typeof r.strassen.gesamt === 'number';
+        var satz = (tour ? 'Tour-Fahrt am ' : fahrt ? 'Strecken-Fahrt am ' : 'Einsatz am ') + esc(tag(r.beginn, z)) + ' um ' + esc(zeit(r.beginn, z)) + ' Uhr' + (fahrt ? '' : wo) + ', erfasst mit WinterDex.';
         var dl = '<dl class="daten">' +
           zeile('Zeit', esc(zeitraum(r, z))) +
           zeile('Maßnahme', esc(MASSNAHME[r.massnahme] || r.massnahme || '')) +
           zeile('Zustand vor Ort', r.zustand ? esc(ZUSTAND[r.zustand] || r.zustand) : '') +
           (fahrt ? zeile('Gefahren', r.laenge_m != null ? esc((r.laenge_m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' km') : '') +
-                   zeile('Abdeckung', r.abdeckung != null ? esc(Math.round(r.abdeckung) + ' % der Strecke') : '')
+                   (tour ? zeile('Straßen', esc(r.strassen.gefahren + ' von ' + r.strassen.gesamt + ' gefahren' +
+                             (r.strassen.zusatz > 0 ? ' · dazu ' + r.strassen.zusatz + ' zusätzliche, vom Fahrer markiert' : ''))) : '') +
+                   zeile('Abdeckung', r.abdeckung != null ? esc(Math.round(r.abdeckung) + (tour ? ' % der Straßen' : ' % der Strecke')) : '')
                  : zeile('Ort (grob)', r.ort ? esc(r.ort) : '') + zeile('GPS', esc(GPS[r.gps] || ''))) +
           zeile('Fotos', esc(fotosText(r))) +
           zeile('Online gesichert', esc(fmt(r.eingang, z))) +
