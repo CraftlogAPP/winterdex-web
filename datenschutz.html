@@ -64,7 +64,7 @@
     </header>
 
     <h1>Datenschutzerklärung</h1>
-    <p class="stand">Stand: 15.12.2026 · Gilt für die mobile App „WinterDex", die Nutzung im Browser (dashboard.dexware.app), diese Website und unsere einmalige Vorstellungs-Mail an Gemeinden.</p>
+    <p class="stand">Stand: 16.12.2026 · Gilt für die mobile App „WinterDex", die Nutzung im Browser (dashboard.dexware.app), diese Website und unsere einmalige Vorstellungs-Mail an Gemeinden.</p>
 
     <h2>1. Verantwortlicher</h2>
     <p>
@@ -81,6 +81,7 @@
       <li>Konto-Löschung jederzeit direkt in der App (Einstellungen → Konto löschen).</li>
       <li>Kunden-Link (Pro, freiwillig): Ihr Auftraggeber sieht die Nachweise eines Objekts ohne Konto — ohne GPS-Koordinaten, ohne Notizen, Mitarbeiternamen nur, wenn Sie sie einschalten.</li>
       <li>Prüfseite: Wer einen Prüfcode aus einem Ihrer Berichte kennt, kann ohne Konto prüfen, ob der Nachweis unverändert ist — angezeigt werden nur Eckdaten wie Datum, Maßnahme und Ort grob, ohne Namen und ohne Adresse (Buchstabe l).</li>
+      <li>Nachweis per Mail (Pro, freiwillig): Ihr Auftraggeber bekommt nach jedem Tag mit Einsatz den Nachweis per Mail — mit denselben Angaben wie der Kunden-Link, mit einem Klick abbestellbar, ohne Auswertung von Öffnen und Klicken (Buchstabe m).</li>
     </ul>
 
     <h2>3. Welche Daten wir verarbeiten</h2>
@@ -500,6 +501,44 @@
       <a href="avv.html">Auftragsverarbeitungsvertrag</a>). Für die Abrufbegrenzung Art. 6 Abs. 1 lit. f DSGVO (Schutz vor
       Missbrauch).</p>
 
+    <h3 id="auftraggeber-bericht">m) Nachweis per Mail an Ihren Auftraggeber</h3>
+    <p>Mit WinterDex Pro können Inhaber und Verwalter eines Betriebs je Objekt die Mailadresse ihres Auftraggebers
+      (z. B. Hausverwaltung, Eigentümer, Gemeinde) hinterlegen und einschalten, dass dieser nach jedem Tag mit Einsatz
+      automatisch einen Nachweis per Mail bekommt (gegen 18 Uhr, höchstens eine Mail je Tag; mehrere Objekte an dieselbe
+      Adresse kommen in einer Mail). Die Mail enthält je Objekt Name und Anschrift, Datum und Uhrzeit der Einsätze, Maßnahme,
+      Streumittel, Wetterlage zum Einsatzzeitpunkt, ob der GPS-Stempel am Objekt bestätigt wurde, ob ein Einsatz nachgetragen
+      wurde, die Zahl der Fotos, den Prüfcode, einen Hinweis auf nachträglich stornierte, bereits gemeldete Einsätze (Datum und
+      Maßnahme, ohne Begründung) sowie einen Link zur Nachweis-Seite des Kunden-Links (Buchstabe k). Gemeldet werden nur
+      Einsätze ab dem Tag des Einschaltens. Nicht enthalten sind GPS-Koordinaten, Fahrspuren, Notizen, Storno-Begründungen und
+      – sofern der Betrieb beim Kunden-Link nicht „Kürzel“ oder „Name“ einschaltet – die Namen der Mitarbeitenden. Ohne
+      gültigen Kunden-Link geht keine Mail hinaus.</p>
+    <ul>
+      <li><strong>Versand auf Weisung des Betriebs:</strong> Mit dem Einschalten weist der Betrieb uns an, diese Angaben an die
+        hinterlegte Adresse zu senden. Er stellt sicher, dass er seinem Auftraggeber die Nachweise per Mail schicken darf
+        (z. B. im Winterdienst-Vertrag vereinbart). Als Absender steht der Name des Betriebs mit dem Zusatz „über WinterDex“
+        und unsere Adresse support@dexware.app; Antworten auf die Mail gehen direkt an den Betrieb.</li>
+      <li><strong>Abmelden:</strong> Jede Mail enthält einen Abmelde-Link (auch als Ein-Klick-Abmeldung im Mail-Programm).
+        Nach der Abmeldung oder einer Spam-Meldung gehen keine Mails mehr an diese Adresse; der Betrieb kann sie nicht wieder
+        einschalten. Unzustellbare Adressen werden automatisch gestoppt.</li>
+      <li><strong>Gespeichert</strong> werden die hinterlegte Adresse, ihr Zustand (aktiv, abgemeldet, unzustellbar), ein
+        zufälliger Abmelde-Schlüssel, Zeitpunkt und Anzahl der Mails, ein Versandprotokoll ohne Inhalt und welche Einsätze
+        schon gemeldet wurden (Fristen siehe Abschnitt 5). Endet WinterDex Pro, gehen nach einer Nachfrist von 3 Tagen keine
+        Mails mehr hinaus.</li>
+      <li><strong>Öffnen und Klicken:</strong> Wir werten nicht aus, ob oder wann eine Mail geöffnet oder ein Link darin
+        angeklickt wurde. Der Versanddienst Brevo zählt Öffnungen und Klicks dieser Mails nur anonym als Gesamtzahl, ohne
+        Bezug zur Empfängeradresse. Links in der Mail können über eine Weiterleitungsadresse von Brevo laufen; dabei
+        verarbeitet Brevo technisch bedingt die IP-Adresse des Aufrufs.</li>
+      <li><strong>Technik:</strong> Versand über Brevo (Sendinblue SAS, Frankreich, Verarbeitung in der EU); die Server-Funktion
+        läuft bei Supabase (Edge Function, EU-Region Frankfurt). Die Abmelde-Seite liegt unter dashboard.dexware.app
+        (Auslieferung über GitHub Pages, siehe Buchstabe d2); der Abmelde-Schlüssel steht hinter „#“ und wird vom Browser
+        nicht an GitHub übertragen. Die Seite setzt keine Cookies und wird nicht von Suchmaschinen erfasst.</li>
+    </ul>
+    <p>Rechtsgrundlage: Für den Betrieb Art. 6 Abs. 1 lit. b DSGVO (Erfüllung des Winterdienst-Vertrags mit dem
+      Auftraggeber) bzw. lit. f DSGVO (berechtigtes Interesse am Nachweis gegenüber dem Auftraggeber); wir verarbeiten
+      diese Daten in seinem Auftrag (Art. 28 DSGVO, <a href="avv.html">Auftragsverarbeitungsvertrag</a>). Für das Stoppen
+      unzustellbarer und abgemeldeter Adressen Art. 6 Abs. 1 lit. f DSGVO (Zustellbarkeit, Schutz vor unerwünschten
+      Mails).</p>
+
     <h2>4. Auftragsverarbeiter &amp; Empfänger</h2>
     <ul>
       <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapur; Datenbank &amp; Anmeldung; Datenregion EU/Frankfurt; EU-Standardvertragsklauseln) — speichert Konto-, Objekt- und Einsatzdaten; ermittelt außerdem mit einer Server-Funktion (Edge Function, ausgeführt ebenfalls in der EU-Region Frankfurt) die Straßennamen zu Fahrten (Buchstabe j).</li>
@@ -540,10 +579,10 @@
       <li><strong>Apple</strong> (nur bei Nutzung von „Mit Apple anmelden“ auf dem iPhone) — Authentifizierung; wir erhalten eine Kennung, Ihre E-Mail-Adresse (auf Wunsch eine von Apple anonymisierte Weiterleitungsadresse) und – falls freigegeben – Ihren Namen.</li>
       <li><strong>Google Play bzw. Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; Kaufstatus mit pseudonymer Kennung; EU-Standardvertragsklauseln) — Abwicklung von In-App-Käufen (sofern Sie ein Abo abschließen); wir erhalten keine Zahlungsdaten.</li>
       <li><strong>Paddle</strong> (Paddle.com Market Limited, Vereinigtes Königreich; eigenständig verantwortlich; Angemessenheitsbeschluss der EU-Kommission) — nur bei einem Kauf im Browser (Buchstabe g): Verkäufer, Bestellvorgang und Zahlungsabwicklung; erhält die E-Mail-Adresse und die Kauf-Kennung Ihres Kontos, die im Bestellvorgang eingegebenen Daten und technisch bedingt Ihre IP-Adresse. RevenueCat erhält bei einem Kauf im Browser ebenfalls die E-Mail-Adresse Ihres Kontos.</li>
-      <li><strong>Brevo</strong> (Sendinblue SAS, Frankreich) — Versand von Anmelde-, Bestätigungs- und Passwort-Mails.</li>
+      <li><strong>Brevo</strong> (Sendinblue SAS, Frankreich; Verarbeitung in der EU) — Versand von Anmelde-, Bestätigungs- und Passwort-Mails sowie der Nachweis-Mails an Auftraggeber (Buchstabe m).</li>
       <li><strong>Resend</strong> (Plus Five Five, Inc., USA) — Versand der Wochen- und Monatsübersichten per E-Mail; EU-Standardvertragsklauseln.</li>
       <li><strong>Google</strong> (Gmail; Google Ireland Ltd., Irland, und Google LLC, USA; EU-US Data Privacy Framework) — Versand der Vorstellungs-Mail an Gemeinden und Postfach für Antworten an support@dexware.app (Abschnitt 9).</li>
-      <li><strong>Auftraggeber des Betriebs</strong> (nur wenn Inhaber oder Verwalter einen Kunden-Link erzeugen und weitergeben, Buchstabe k) — sehen die dort genannten Angaben zu dem jeweiligen Objekt.</li>
+      <li><strong>Auftraggeber des Betriebs</strong> (nur wenn Inhaber oder Verwalter einen Kunden-Link erzeugen und weitergeben, Buchstabe k, bzw. den Nachweis per Mail einschalten, Buchstabe m) — sehen bzw. erhalten die dort genannten Angaben zu dem jeweiligen Objekt.</li>
       <li><strong>Wer einen Prüfcode kennt</strong> (z. B. Empfänger eines Berichts, Buchstabe l) — sieht auf der Prüfseite die dort genannten Eckdaten, ohne Namen und ohne Adresse.</li>
     </ul>
     <p>Nutzung im Browser (Dexware-Dashboard, „Vor Ort“): siehe
@@ -571,6 +610,10 @@
       gültig wird; die Prüfwerte der Abrufbegrenzung löschen wir nach spätestens zwei Tagen.
       Bericht-Prüfcodes (Buchstabe l) bleiben wie die Einsätze bis zur Löschung Ihres Kontos gespeichert; die Prüfwerte
       der Abrufbegrenzung der Prüfseite löschen wir nach spätestens zwei Tagen.
+      Nachweis per Mail (Buchstabe m): Die hinterlegte Adresse je Objekt bleibt gespeichert, bis der Betrieb sie ändert
+      oder das Objekt gelöscht wird; der Eintrag je Empfänger (Adresse, Zustand, Abmelde-Schlüssel, Zahl und Zeitpunkt der
+      Mails) bis zur Löschung des Betriebs, damit eine Abmeldung dauerhaft gilt. Das Versandprotokoll ohne Inhalt löschen
+      wir nach 400 Tagen, die Liste der gemeldeten Einsätze nach 90 Tagen.
       Gesetzliche Aufbewahrungspflichten bleiben unberührt.</p>
 
     <h2>6. Ihre Rechte</h2>
