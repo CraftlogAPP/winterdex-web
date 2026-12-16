@@ -147,10 +147,10 @@
             <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
           </svg>
         </span>
-        <a class="brand" href="/">WinterDex</a>
+        <a class="brand" href="/" data-t-href="/en/">WinterDex</a>
         <nav>
-          <a href="/">Start</a>
-          <a href="/datenschutz.html">Datenschutz</a>
+          <a href="/" data-t="navStart" data-t-href="/en/">Start</a>
+          <a href="/datenschutz.html" data-t="navDatenschutz" data-t-href="/en/privacy.html">Datenschutz</a><a id="sprache" href="?l=en" hidden></a>
         </nav>
       </header>
     </div>
@@ -158,22 +158,22 @@
 
   <main class="wrap">
     <div class="kopf">
-      <span class="badge">Nachweis prüfen · ohne Anmeldung</span>
-      <h1>WinterDex-Nachweis <span class="hl">prüfen</span></h1>
-      <p class="lead">
+      <span class="badge" data-t="badge">Nachweis prüfen · ohne Anmeldung</span>
+      <h1 data-t="h1">WinterDex-Nachweis <span class="hl">prüfen</span></h1>
+      <p class="lead" data-t="lead">
         Du hast einen Winterdienst-Nachweis aus WinterDex erhalten, etwa als Versicherung, Hausverwaltung oder Gericht?
         Gib den Prüfcode aus dem PDF ein oder scanne den QR-Code. Die Seite zeigt, ob der Eintrag seit der Online-Sicherung unverändert ist.
       </p>
     </div>
 
     <form class="karte" id="form" autocomplete="off" novalidate>
-      <label class="t" for="code">Prüfcode</label>
+      <label class="t" for="code" data-t="label">Prüfcode</label>
       <div class="eingabe">
         <input id="code" name="code" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="200"
-               placeholder="z. B. 3f9a1c0b72de" aria-describedby="code-hilfe" />
-        <button class="knopf" id="knopf" type="submit">Prüfen</button>
+               placeholder="z. B. 3f9a1c0b72de" data-t-ph="placeholder" aria-describedby="code-hilfe" />
+        <button class="knopf" id="knopf" type="submit" data-t="knopf">Prüfen</button>
       </div>
-      <p class="hilfe" id="code-hilfe">
+      <p class="hilfe" id="code-hilfe" data-t="hilfe">
         Der Prüfcode des ganzen Berichts steht unten im PDF, der eines Eintrags in der Tabelle (12 Zeichen genügen).
         Er besteht aus den Ziffern 0–9 und den Buchstaben a–f; Leerzeichen und Zeilenumbrüche sind egal.
       </p>
@@ -181,7 +181,7 @@
 
     <div id="ergebnis" aria-live="polite"></div>
 
-    <section class="info">
+    <section class="info" data-t="info">
       <h2>So funktioniert die Prüfung</h2>
       <p>
         Jeder Einsatz bekommt bei der Online-Sicherung in WinterDex einen Prüfcode: eine SHA-256-Prüfsumme über alle Nachweisfelder
@@ -211,9 +211,9 @@
     <footer>
       <span>© 2026 WinterDex · Dexware</span>
       <nav>
-        <a href="/">Start</a>
-        <a href="/impressum.html">Impressum</a>
-        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="/" data-t="navStart" data-t-href="/en/">Start</a>
+        <a href="/impressum.html" data-t="navImpressum" data-t-href="/en/imprint.html">Impressum</a>
+        <a href="/datenschutz.html" data-t="navDatenschutz" data-t-href="/en/privacy.html">Datenschutz</a>
       </nav>
     </footer>
   </main>
@@ -226,39 +226,276 @@
       var API = 'https://nppmhxpnynziuavvqmvd.supabase.co/rest/v1/rpc/nachweis_pruefen';
       var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wcG1oeHBueW56aXVhdnZxbXZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5MzYyNDksImV4cCI6MjA5ODUxMjI0OX0.OzKb4TrZHM4CMLABT3ek9Vtm3UsSqbJK0hUXGj-opFw';
 
-      var MASSNAHME = { cleared: 'Geräumt', gritted: 'Gestreut', cleared_gritted: 'Geräumt + gestreut', checked_no_action: 'Kontrolliert, keine Maßnahme nötig' };
-      var ZUSTAND = { trocken: 'Trocken', nass: 'Nass', glaette: 'Reif/Glätte', schnee: 'Schnee', eisregen: 'Eisregen' };
-      var GPS = { vor_ort: 'GPS-Stempel am Objekt', gps: 'GPS-Stempel vorhanden', ohne: 'ohne GPS-Stempel' };
-      var STATUS = {
-        unveraendert: ['unverändert', 'g'], storniert: ['storniert (dokumentiert)', 'a'], veraendert: ['verändert', 'r'],
-        fehlt: ['nicht mehr vorhanden', 'r'], nicht_uebertragen: ['beim Erstellen noch nicht übertragen', 'n'],
-        spaeter_uebertragen: ['später übertragen', 'n'], ohne_pruefcode: ['ohne Prüfcode (vor Einführung)', 'n']
+      // ------------------------------------------------------------------ Sprache (de/en)
+      // Deutsch ist die Quelle und bleibt Zeichen für Zeichen wie vor der Mehrsprachigkeit
+      // (Beweis: node tools/pruefseite-deutsch-unveraendert.js). Die deutschen Seitentexte stehen im HTML;
+      // die Tabelle T enthält die Texte der Prüf-Antworten und die englischen Seitentexte.
+      // Reihenfolge: ?l=de|en erzwingt · sonst Feld „sprache“ der Antwort · sonst „land“ (DE/AT/CH/LI → de,
+      // sonst en) · vor der Antwort der Browser (irgendeine Sprache „de…“ → de, sonst en).
+      var T = {
+        de: {
+          massnahme: { cleared: 'Geräumt', gritted: 'Gestreut', cleared_gritted: 'Geräumt + gestreut', checked_no_action: 'Kontrolliert, keine Maßnahme nötig' },
+          zustand: { trocken: 'Trocken', nass: 'Nass', glaette: 'Reif/Glätte', schnee: 'Schnee', eisregen: 'Eisregen' },
+          gps: { vor_ort: 'GPS-Stempel am Objekt', gps: 'GPS-Stempel vorhanden', ohne: 'ohne GPS-Stempel' },
+          status: {
+            unveraendert: 'unverändert', storniert: 'storniert (dokumentiert)', veraendert: 'verändert',
+            fehlt: 'nicht mehr vorhanden', nicht_uebertragen: 'beim Erstellen noch nicht übertragen',
+            spaeter_uebertragen: 'später übertragen', ohne_pruefcode: 'ohne Prüfcode (vor Einführung)'
+          },
+          uhr: ' Uhr', bis: ' bis ', keine: 'keine',
+          knopf: 'Prüfen', knopfLaeuft: 'Wird geprüft …', laeuft: 'Prüfcode wird geprüft …',
+          lZeit: 'Zeit', lMassnahme: 'Maßnahme', lZustand: 'Zustand vor Ort', lGefahren: 'Gefahren', lStrassen: 'Straßen',
+          lAbdeckung: 'Abdeckung', lOrt: 'Ort (grob)', lGps: 'GPS', lFotos: 'Fotos', lGesichert: 'Online gesichert', lCode: 'Prüfcode',
+          lZeitraum: 'Zeitraum', lGehoert: 'Gehört zu', lErstellt: 'Erstellt', lBericht: 'Bericht', lVonBis: 'Einsätze von – bis', lBerichtErstellt: 'Bericht erstellt',
+          einsatzFalschTitel: 'Dieser Eintrag stimmt nicht mehr mit seinem Prüfcode überein',
+          einsatzFalschText: '<p>Die gespeicherten Daten wurden nach der Online-Sicherung verändert. Der Eintrag taugt in dieser Form nicht als Nachweis. ' +
+            'Bitte wende dich an den ausführenden Betrieb oder an <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ' bei einem Objekt in ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Fahrt einer Straßen-Tour am ' : art === 'fahrt' ? 'Strecken-Fahrt am ' : 'Einsatz am ') + tag + ' um ' + zeit + uhr + wo + ', erfasst mit WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' von ' + n + ' gefahren' + (z > 0 ? ' · dazu ' + z + ' zusätzliche, vom Fahrer markiert' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % der Straßen' : ' % der Strecke'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' Foto' : ' Fotos') + (mit ? ' · Prüfsumme jedes Fotos im Prüfcode' : ''); },
+          storno: function (am) { return 'Storniert' + (am ? ' am ' + am : '') + '. Der Eintrag bleibt dokumentiert, zählt aber nicht als Einsatz.'; },
+          nachgetragen: 'Nachträglich erfasst: ohne GPS-Beginn und erst mehr als 15 Minuten nach dem Ende übertragen.',
+          einsatzGutTitel: 'Dieser Nachweis ist unverändert',
+          wetterFalschTitel: 'Dieser Wetter-Beleg stimmt nicht mehr mit seinem Prüfcode überein',
+          wetterFalschText: '<p>Die gespeicherten Daten wurden nach dem Erstellen verändert.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Strecken-Fahrt' : 'Einsatz') + ' am ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Dieser Wetter-Beleg ist unverändert',
+          neuereFassung: 'Zu diesem Einsatz gibt es eine neuere Fassung des Wetter-Belegs (z. B. nach dem Eintreffen genauerer Messwerte).',
+          zugehoerig: 'Zugehörigen Eintrag prüfen',
+          berichtAlle: function (n) { return 'Alle ' + n + ' Einträge dieses Berichts sind unverändert'; },
+          berichtNichtAlle: 'Nicht alle Einträge dieses Berichts sind unverändert',
+          berichtGeprueft: 'Bericht geprüft: kein Eintrag verändert',
+          zUnveraendert: ' unverändert', zStorniert: ' storniert (dokumentiert)', zVeraendert: ' verändert', zFehlt: ' nicht mehr vorhanden', zOffen: ' ohne Prüfcode im Bericht',
+          streckenFahrt: 'Strecken-Fahrt',
+          einzeln: function (n) { return 'Einträge einzeln (' + n + ')'; },
+          kopf: ['Nr.', 'Beginn', 'Maßnahme', 'Prüfcode', 'Status'],
+          gekuerzt: 'Gezeigt werden die ersten 1000 Einträge; gezählt sind alle.',
+          berichtGutText: 'Der Bericht wurde mit WinterDex erstellt und online hinterlegt. Kein enthaltener Eintrag wurde seit der Online-Sicherung verändert.',
+          berichtOffenText: ' Einträge „ohne Prüfcode im Bericht“ waren beim Erstellen noch nicht übertragen bzw. stammen aus der Zeit vor dem Prüfcode.',
+          berichtFalschText: '<p>Mindestens ein Eintrag stimmt nicht mehr mit seinem Prüfcode überein oder ist nicht mehr vorhanden. Bitte wende dich an den ausführenden Betrieb.</p>',
+          fotoTitel: 'Originalfoto vergleichen (freiwillig)',
+          fotoText: 'Hast du ein Foto zu diesem Einsatz als Originaldatei, etwa über den Kunden-Link? Wähle es aus: Die Prüfsumme wird nur hier im Browser berechnet, das Foto wird nicht hochgeladen. ' +
+            'Verkleinerte oder weitergeleitete Kopien (z. B. aus Messenger-Apps) haben eine andere Prüfsumme.',
+          fotoWaehlen: 'Foto auswählen', fotoLaeuft: 'Wird verglichen …',
+          fotoTreffer: function (nr) { return '✓ Dieses Foto ist Foto ' + nr + ' des Nachweises, unverändert.'; },
+          fotoKein: '✕ Diese Datei gehört nicht unverändert zu diesem Nachweis (oder ist eine verkleinerte Kopie).',
+          fotoFehler: 'Die Datei konnte nicht gelesen werden.',
+          keineAntwort: 'Keine Antwort vom Prüfdienst', spaeter: '<p>Bitte später erneut versuchen.</p>',
+          nichtGefundenTitel: 'Kein Nachweis mit diesem Prüfcode gefunden',
+          nichtGefundenText: '<p>Mögliche Gründe:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Tippfehler: bitte die Zeichen vergleichen (0–9 und a–f).</li>' +
+            '<li>Der Bericht wurde ohne Netz erstellt; dann ist sein Prüfcode nicht hinterlegt. Die Prüfcodes der einzelnen Einträge lassen sich trotzdem prüfen.</li>' +
+            '<li>Der Eintrag war beim Erstellen noch nicht übertragen, oder das Konto des Betriebs wurde gelöscht.</li></ul>' +
+            '<p>Das allein heißt nicht, dass der Nachweis verändert wurde.</p>',
+          mehrdeutigTitel: 'Mehrere Einträge beginnen mit diesen Zeichen', mehrdeutigText: '<p>Bitte mehr Zeichen des Prüfcodes eingeben.</p>',
+          ungueltigTitel: 'Das sieht nicht nach einem Prüfcode aus', ungueltigText: '<p>Ein Prüfcode hat 12 bis 64 Zeichen aus 0–9 und a–f.</p>',
+          gedrosseltTitel: 'Gerade zu viele Abfragen',
+          gedrosseltText: function (min) { return '<p>Zum Schutz vor Missbrauch ist die Zahl der Prüfungen begrenzt. Bitte in etwa ' + min + ' Minute' + (min === 1 ? '' : 'n') + ' erneut versuchen.</p>'; },
+          unerwartet: 'Unerwartete Antwort',
+          offlineTitel: 'Der Prüfdienst ist gerade nicht erreichbar', offlineText: '<p>Bitte die Internetverbindung prüfen und es gleich noch einmal versuchen.</p>',
+          wechsel: 'Deutsch'
+        },
+        en: {
+          massnahme: { cleared: 'Cleared', gritted: 'Gritted', cleared_gritted: 'Cleared + gritted', checked_no_action: 'Checked — no action needed' },
+          zustand: { trocken: 'Dry', nass: 'Wet', glaette: 'Frost/ice', schnee: 'Snow', eisregen: 'Freezing rain' },
+          gps: { vor_ort: 'GPS stamp at the property', gps: 'GPS stamp present', ohne: 'no GPS stamp' },
+          status: {
+            unveraendert: 'unchanged', storniert: 'cancelled (documented)', veraendert: 'changed',
+            fehlt: 'no longer present', nicht_uebertragen: 'not yet uploaded when the report was created',
+            spaeter_uebertragen: 'uploaded later', ohne_pruefcode: 'no verification code (from before its introduction)'
+          },
+          uhr: '', bis: ' to ', keine: 'none',
+          knopf: 'Check', knopfLaeuft: 'Checking …', laeuft: 'Checking the verification code …',
+          lZeit: 'Time', lMassnahme: 'Action', lZustand: 'Condition on site', lGefahren: 'Driven', lStrassen: 'Streets',
+          lAbdeckung: 'Coverage', lOrt: 'Location (approx.)', lGps: 'GPS', lFotos: 'Photos', lGesichert: 'Backed up online', lCode: 'Verification code',
+          lZeitraum: 'Period', lGehoert: 'Belongs to', lErstellt: 'Created', lBericht: 'Report', lVonBis: 'Jobs from – to', lBerichtErstellt: 'Report created',
+          einsatzFalschTitel: 'This entry no longer matches its verification code',
+          einsatzFalschText: '<p>The stored data was changed after the online backup. In this form, the entry is not valid as a record. ' +
+            'Please contact the business that did the work or <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ', at a property in ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Drive on a street route on ' : art === 'fahrt' ? 'Route drive on ' : 'Job on ') + tag + ' at ' + zeit + uhr + wo + ', logged with WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' of ' + n + ' driven' + (z > 0 ? ' · plus ' + z + ' extra, marked by the driver' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % of the streets' : ' % of the route'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' photo' : ' photos') + (mit ? ' · checksum of each photo included in the verification code' : ''); },
+          storno: function (am) { return 'Cancelled' + (am ? ' on ' + am : '') + '. The entry remains documented but does not count as a job.'; },
+          nachgetragen: 'Logged afterwards: no GPS at the start and uploaded more than 15 minutes after the end.',
+          einsatzGutTitel: 'This record is unchanged',
+          wetterFalschTitel: 'This weather record no longer matches its verification code',
+          wetterFalschText: '<p>The stored data was changed after it was created.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Route drive' : 'Job') + ' on ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'This weather record is unchanged',
+          neuereFassung: 'There is a newer version of the weather record for this job (e.g. after more precise readings arrived).',
+          zugehoerig: 'Check the related entry',
+          berichtAlle: function (n) { return 'All ' + n + ' entries in this report are unchanged'; },
+          berichtNichtAlle: 'Not all entries in this report are unchanged',
+          berichtGeprueft: 'Report checked: no entry changed',
+          zUnveraendert: ' unchanged', zStorniert: ' cancelled (documented)', zVeraendert: ' changed', zFehlt: ' no longer present', zOffen: ' without verification code in the report',
+          streckenFahrt: 'Route drive',
+          einzeln: function (n) { return 'Entries one by one (' + n + ')'; },
+          kopf: ['No.', 'Start', 'Action', 'Verification code', 'Status'],
+          gekuerzt: 'Showing the first 1000 entries; all of them are counted.',
+          berichtGutText: 'The report was created with WinterDex and stored online. No entry it contains has been changed since the online backup.',
+          berichtOffenText: ' Entries “without verification code in the report” had not yet been uploaded when it was created, or date from before verification codes were introduced.',
+          berichtFalschText: '<p>At least one entry no longer matches its verification code or no longer exists. Please contact the business that did the work.</p>',
+          fotoTitel: 'Compare the original photo (optional)',
+          fotoText: 'Do you have a photo of this job as the original file, for example via the client link? Select it: the checksum is calculated only here in your browser; the photo is not uploaded. ' +
+            'Resized or forwarded copies (e.g. from messenger apps) have a different checksum.',
+          fotoWaehlen: 'Select photo', fotoLaeuft: 'Comparing …',
+          fotoTreffer: function (nr) { return '✓ This photo is photo ' + nr + ' of the record, unchanged.'; },
+          fotoKein: '✕ This file does not belong unchanged to this record (or it is a resized copy).',
+          fotoFehler: 'The file could not be read.',
+          keineAntwort: 'No response from the verification service', spaeter: '<p>Please try again later.</p>',
+          nichtGefundenTitel: 'No record found with this verification code',
+          nichtGefundenText: '<p>Possible reasons:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Typo: please compare the characters (0–9 and a–f).</li>' +
+            '<li>The report was created without a connection; then its verification code is not stored. The verification codes of the individual entries can still be checked.</li>' +
+            '<li>The entry had not yet been uploaded when the report was created, or the business’s account has been deleted.</li></ul>' +
+            '<p>This alone does not mean that the record was changed.</p>',
+          mehrdeutigTitel: 'Several entries begin with these characters', mehrdeutigText: '<p>Please enter more characters of the verification code.</p>',
+          ungueltigTitel: 'That does not look like a verification code', ungueltigText: '<p>A verification code has 12 to 64 characters from 0–9 and a–f.</p>',
+          gedrosseltTitel: 'Too many checks right now',
+          gedrosseltText: function (min) { return '<p>To prevent misuse, the number of checks is limited. Please try again in about ' + min + ' minute' + (min === 1 ? '' : 's') + '.</p>'; },
+          unerwartet: 'Unexpected response',
+          offlineTitel: 'The verification service cannot be reached right now', offlineText: '<p>Please check your internet connection and try again in a moment.</p>',
+          wechsel: 'English',
+          // Seitentexte (die deutschen stehen im HTML)
+          seite: {
+            titel: 'Verify a record | WinterDex',
+            navStart: 'Home', navDatenschutz: 'Privacy', navImpressum: 'Imprint',
+            badge: 'Verify a record · no sign-in',
+            h1: '<span class="hl">Verify</span> a WinterDex record',
+            lead: '\n        Have you received a winter service record from WinterDex, for example as an insurer, property manager or court?\n' +
+              '        Enter the verification code from the PDF or scan the QR code. The page shows whether the entry is unchanged since the online backup.\n      ',
+            label: 'Verification code', placeholder: 'e.g. 3f9a1c0b72de',
+            hilfe: '\n        The verification code of the whole report is at the bottom of the PDF; that of an entry is in the table (12 characters are enough).\n' +
+              '        It consists of the digits 0–9 and the letters a–f; spaces and line breaks don’t matter.\n      ',
+            info: '\n      <h2>How the check works</h2>\n' +
+              '      <p>\n        When a job is backed up online in WinterDex, it gets a verification code: a SHA-256 checksum over all record fields\n' +
+              '        (times, action, GPS stamp, photos, weather conditions, note). Any later change is technically blocked;\n' +
+              '        corrections are only possible as a marked cancellation with a reason. For newer entries, the verification code also\n' +
+              '        includes the checksum of each photo.\n      </p>\n' +
+              '      <p>\n        When you check, WinterDex recalculates the verification code from the stored data and compares it with the original\n' +
+              '        code. If both match, the entry has not been changed since the online backup.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Only date, time, action, condition on site and the approximate location (postcode and town) are shown.</li>\n' +
+              '        <li>No names, no address, no photos, no notes.</li>\n' +
+              '        <li>The code you enter is not stored. To prevent mass guessing, WinterDex briefly counts the checks per network, only as a hashed value.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        The check confirms that the data is unchanged since the online backup. Whether the information itself is accurate,\n' +
+              '        it cannot confirm. For that, the report contains GPS stamps, photos and weather data.\n      </p>\n' +
+              '      <p>\n        Questions about a record are answered by the business that did the work. Questions about the check:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        }
       };
+      var STATUS_ART = { unveraendert: 'g', storniert: 'a', veraendert: 'r', fehlt: 'r', nicht_uebertragen: 'n', spaeter_uebertragen: 'n', ohne_pruefcode: 'n' };
+
+      var ERZWUNGEN = (function () { var m = /[?&]l=(de|en)(?:&|$)/.exec(location.search || ''); return m ? m[1] : null; })();
+      var BROWSER = (function () {
+        var ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < ls.length; i++) if (String(ls[i] || '').toLowerCase().indexOf('de') === 0) return 'de';
+        return 'en';
+      })();
+      var sprache = 'de';                       // so steht die Seite im HTML
+      function L() { return T[sprache]; }
+      function spracheFuer(r) {
+        if (ERZWUNGEN) return ERZWUNGEN;
+        if (r && typeof r.sprache === 'string' && r.sprache) { var s = r.sprache.toLowerCase().slice(0, 2); return T[s] ? s : 'en'; }
+        if (r && typeof r.land === 'string' && r.land) return /^(DE|AT|CH|LI)$/i.test(r.land) ? 'de' : 'en';
+        return sprache;
+      }
 
       var form = document.getElementById('form');
       var feld = document.getElementById('code');
       var knopf = document.getElementById('knopf');
       var aus = document.getElementById('ergebnis');
+      var wechsel = document.getElementById('sprache');
       var letzte = null;
+      var letzteAntwort = null;
+
+      // Deutsche Seitentexte aus dem HTML merken (Quelle), englische aus T.en.seite
+      var DE_SEITE = { titel: document.title, felder: [], links: [], ph: feld.getAttribute('placeholder') };
+      Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { DE_SEITE.felder.push([el, el.innerHTML]); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-t-href]'), function (el) { DE_SEITE.links.push([el, el.getAttribute('href')]); });
+      function setzeSprache(neu) {
+        if (!T[neu] || neu === sprache) return;
+        sprache = neu;
+        var en = neu === 'en' ? T.en.seite : null;
+        document.documentElement.lang = neu;
+        document.title = en ? en.titel : DE_SEITE.titel;
+        feld.setAttribute('placeholder', en ? en.placeholder : DE_SEITE.ph);
+        DE_SEITE.felder.forEach(function (f) {
+          var k = f[0].getAttribute('data-t');
+          f[0].innerHTML = en ? (k === 'knopf' ? T.en.knopf : en[k]) : f[1];
+        });
+        DE_SEITE.links.forEach(function (l) { l[0].setAttribute('href', en ? l[0].getAttribute('data-t-href') : l[1]); });
+        wechselZeigen();
+      }
+      // Umschalter nur, wo er nötig ist: auf Englisch immer („Deutsch“), auf Deutsch nur für nicht-deutsche Browser
+      function wechselZeigen() {
+        if (!wechsel) return;
+        var zeigen = sprache === 'en' || BROWSER !== 'de';
+        wechsel.hidden = !zeigen;
+        if (!zeigen) { wechsel.textContent = ''; return; }
+        var ziel = sprache === 'en' ? 'de' : 'en';
+        wechsel.textContent = T[ziel].wechsel;
+        wechsel.setAttribute('lang', ziel);
+        wechsel.setAttribute('hreflang', ziel);
+        wechsel.setAttribute('href', '?l=' + ziel + (location.hash || ''));
+      }
+      if (wechsel) wechsel.addEventListener('click', function (e) {
+        e.preventDefault();
+        ERZWUNGEN = sprache === 'en' ? 'de' : 'en';
+        try { history.replaceState(null, '', '?l=' + ERZWUNGEN + (location.hash || '')); } catch (x) { /* egal */ }
+        setzeSprache(ERZWUNGEN);
+        if (letzteAntwort) anzeigen(letzteAntwort);
+      });
 
       function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
       }
       function sauber(s) { return String(s || '').toLowerCase().replace(/[^0-9a-f]/g, ''); }
       function zone(r) { return (r && r.zone) || 'Europe/Vienna'; }
-      function fmt(iso, z, nurDatum) {
+
+      // Datum/Uhrzeit in der Zone der Antwort. Deutsch exakt wie bisher (de-DE, „ Uhr“). Englisch: en-GB mit 24 h,
+      // für America/* en-US mit 12 h. Zonen außer Wien/Berlin/Zürich/Vaduz bekommen ihr Kürzel (z. B. „EET“).
+      var HEIMZONEN = { 'Europe/Vienna': 1, 'Europe/Berlin': 1, 'Europe/Zurich': 1, 'Europe/Vaduz': 1 };
+      function amerika(z) { return /^America\//.test(z || ''); }
+      function loc(z) { return sprache === 'de' ? 'de-DE' : amerika(z) ? 'en-US' : 'en-GB'; }
+      function optDatum(z) { return sprache === 'de' ? { day: '2-digit', month: '2-digit', year: 'numeric' } : { day: 'numeric', month: 'short', year: 'numeric' }; }
+      function optZeit(z) { return sprache === 'de' || !amerika(z) ? { hour: '2-digit', minute: '2-digit' } : { hour: 'numeric', minute: '2-digit', hour12: true }; }
+      function kuerzel(iso, z) {
+        if (HEIMZONEN[z]) return '';
+        try {
+          var p = new Intl.DateTimeFormat(loc(z), { timeZone: z, timeZoneName: 'short' }).formatToParts(new Date(iso));
+          for (var i = 0; i < p.length; i++) if (p[i].type === 'timeZoneName') return ' ' + p[i].value;
+        } catch (e) { /* unbekannte Zone */ }
+        return '';
+      }
+      function uhr(iso, z) { return L().uhr + kuerzel(iso, z); }
+      function fmt(iso, z, nurDatum, ohneUhr) {
         if (!iso) return '—';
         var d = new Date(iso);
         if (isNaN(d)) return '—';
-        var o = nurDatum ? { day: '2-digit', month: '2-digit', year: 'numeric' } : { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
-        try { o.timeZone = z; return d.toLocaleString('de-DE', o) + (nurDatum ? '' : ' Uhr'); }
-        catch (e) { delete o.timeZone; return d.toLocaleString('de-DE', o) + (nurDatum ? '' : ' Uhr'); }
+        var o = optDatum(z);
+        if (!nurDatum) { var oz = optZeit(z); for (var k in oz) o[k] = oz[k]; }
+        var nach = (nurDatum || ohneUhr) ? '' : uhr(iso, z);
+        try { o.timeZone = z; return d.toLocaleString(loc(z), o) + nach; }
+        catch (e) { delete o.timeZone; return d.toLocaleString(loc(z), o) + nach; }
       }
       function zeit(iso, z) {
-        try { return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: z }); }
-        catch (e) { return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+        var o = optZeit(z);
+        try { o.timeZone = z; return new Date(iso).toLocaleTimeString(loc(z), o); }
+        catch (e) { delete o.timeZone; return new Date(iso).toLocaleTimeString(loc(z), o); }
       }
       function tag(iso, z) { return fmt(iso, z, true); }
+      function zahl(x, z, o) { return x.toLocaleString(loc(z), o); }
       function zeile(k, v) { return v ? '<dt>' + esc(k) + '</dt><dd>' + v + '</dd>' : ''; }
       function karte(art, zeichen, titel, inhalt) {
         return '<div class="erg ' + art + '"><h2><span class="zeichen" aria-hidden="true">' + zeichen + '</span><span>' + esc(titel) + '</span></h2>' + inhalt + '</div>';
@@ -266,105 +503,105 @@
       function zeitraum(r, z) {
         if (!r.beginn) return '';
         var t = tag(r.beginn, z) + ', ' + zeit(r.beginn, z);
-        if (r.ende && r.ende !== r.beginn) t += (tag(r.ende, z) === tag(r.beginn, z) ? '–' + zeit(r.ende, z) : ' bis ' + fmt(r.ende, z).replace(' Uhr', '')) ;
-        return t + ' Uhr';
+        if (r.ende && r.ende !== r.beginn) t += (tag(r.ende, z) === tag(r.beginn, z) ? '–' + zeit(r.ende, z) : L().bis + fmt(r.ende, z, false, true)) ;
+        return t + uhr(r.beginn, z);
       }
       function fotosText(r) {
         var n = r.fotos || 0;
-        if (!n) return 'keine';
+        if (!n) return L().keine;
         var mit = Array.isArray(r.foto_pruefsummen) && r.foto_pruefsummen.some(function (h) { return typeof h === 'string'; });
-        return n + (n === 1 ? ' Foto' : ' Fotos') + (mit ? ' · Prüfsumme jedes Fotos im Prüfcode' : '');
+        return L().fotos(n, mit);
       }
 
       function einsatzKarte(r) {
         var z = zone(r);
+        var t = L();
         var fahrt = r.art === 'fahrt';
         if (!r.unveraendert) {
-          return karte('schlecht', '✕', 'Dieser Eintrag stimmt nicht mehr mit seinem Prüfcode überein',
-            '<p>Die gespeicherten Daten wurden nach der Online-Sicherung verändert. Der Eintrag taugt in dieser Form nicht als Nachweis. ' +
-            'Bitte wende dich an den ausführenden Betrieb oder an <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>' +
-            '<dl class="daten">' + zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>');
+          return karte('schlecht', '✕', t.einsatzFalschTitel,
+            t.einsatzFalschText +
+            '<dl class="daten">' + zeile(t.lCode, '<span class="code">' + esc(r.code) + '</span>') + '</dl>');
         }
-        var wo = r.ort ? ' bei einem Objekt in ' + esc(r.ort) : '';
+        var wo = r.ort ? t.wo(esc(r.ort)) : '';
         // Tour (WinterDex 12.12.2026): Zahl der Straßen vom Server ('strassen'), keine Namen; Abdeckung = der Straßen
         var tour = fahrt && r.strassen && typeof r.strassen.gesamt === 'number';
-        var satz = (tour ? 'Fahrt einer Straßen-Tour am ' : fahrt ? 'Strecken-Fahrt am ' : 'Einsatz am ') + esc(tag(r.beginn, z)) + ' um ' + esc(zeit(r.beginn, z)) + ' Uhr' + (fahrt ? '' : wo) + ', erfasst mit WinterDex.';
+        var satz = t.satz(tour ? 'tour' : fahrt ? 'fahrt' : 'einsatz', esc(tag(r.beginn, z)), esc(zeit(r.beginn, z)), esc(uhr(r.beginn, z)), fahrt ? '' : wo);
         var dl = '<dl class="daten">' +
-          zeile('Zeit', esc(zeitraum(r, z))) +
-          zeile('Maßnahme', esc(MASSNAHME[r.massnahme] || r.massnahme || '')) +
-          zeile('Zustand vor Ort', r.zustand ? esc(ZUSTAND[r.zustand] || r.zustand) : '') +
-          (fahrt ? zeile('Gefahren', r.laenge_m != null ? esc((r.laenge_m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' km') : '') +
-                   (tour ? zeile('Straßen', esc(r.strassen.gefahren + ' von ' + r.strassen.gesamt + ' gefahren' +
-                             (r.strassen.zusatz > 0 ? ' · dazu ' + r.strassen.zusatz + ' zusätzliche, vom Fahrer markiert' : ''))) : '') +
-                   zeile('Abdeckung', r.abdeckung != null ? esc(Math.round(r.abdeckung) + (tour ? ' % der Straßen' : ' % der Strecke')) : '')
-                 : zeile('Ort (grob)', r.ort ? esc(r.ort) : '') + zeile('GPS', esc(GPS[r.gps] || ''))) +
-          zeile('Fotos', esc(fotosText(r))) +
-          zeile('Online gesichert', esc(fmt(r.eingang, z))) +
-          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') +
+          zeile(t.lZeit, esc(zeitraum(r, z))) +
+          zeile(t.lMassnahme, esc(t.massnahme[r.massnahme] || r.massnahme || '')) +
+          zeile(t.lZustand, r.zustand ? esc(t.zustand[r.zustand] || r.zustand) : '') +
+          (fahrt ? zeile(t.lGefahren, r.laenge_m != null ? esc(zahl(r.laenge_m / 1000, z, { maximumFractionDigits: 1 }) + ' km') : '') +
+                   (tour ? zeile(t.lStrassen, esc(t.strassen(r.strassen.gefahren, r.strassen.gesamt, r.strassen.zusatz))) : '') +
+                   zeile(t.lAbdeckung, r.abdeckung != null ? esc(t.abdeckung(Math.round(r.abdeckung), tour)) : '')
+                 : zeile(t.lOrt, r.ort ? esc(r.ort) : '') + zeile(t.lGps, esc(t.gps[r.gps] || ''))) +
+          zeile(t.lFotos, esc(fotosText(r))) +
+          zeile(t.lGesichert, esc(fmt(r.eingang, z))) +
+          zeile(t.lCode, '<span class="code">' + esc(r.code) + '</span>') +
           '</dl>';
         var verm = '';
-        if (r.storniert) verm += '<div class="vermerk">Storniert' + (r.storniert_am ? ' am ' + esc(fmt(r.storniert_am, z)) : '') + '. Der Eintrag bleibt dokumentiert, zählt aber nicht als Einsatz.</div>';
-        if (r.nachgetragen) verm += '<div class="vermerk">Nachträglich erfasst: ohne GPS-Beginn und erst mehr als 15 Minuten nach dem Ende übertragen.</div>';
-        return karte('gut', '✓', 'Dieser Nachweis ist unverändert', '<p class="satz">' + satz + '</p>' + dl + verm + fotoBlock(r));
+        if (r.storniert) verm += '<div class="vermerk">' + t.storno(r.storniert_am ? esc(fmt(r.storniert_am, z)) : '') + '</div>';
+        if (r.nachgetragen) verm += '<div class="vermerk">' + t.nachgetragen + '</div>';
+        return karte('gut', '✓', t.einsatzGutTitel, '<p class="satz">' + satz + '</p>' + dl + verm + fotoBlock(r));
       }
 
       function wetterKarte(r) {
         var z = zone(r);
+        var t = L();
         if (!r.unveraendert) {
-          return karte('schlecht', '✕', 'Dieser Wetter-Beleg stimmt nicht mehr mit seinem Prüfcode überein',
-            '<p>Die gespeicherten Daten wurden nach dem Erstellen verändert.</p>');
+          return karte('schlecht', '✕', t.wetterFalschTitel, t.wetterFalschText);
         }
-        var zu = r.zu ? (r.zu.art === 'fahrt' ? 'Strecken-Fahrt' : 'Einsatz') + ' am ' + esc(fmt(r.zu.beginn, z)) + (r.zu.ort ? ' · ' + esc(r.zu.ort) : '') : '';
-        return karte('gut', '✓', 'Dieser Wetter-Beleg ist unverändert',
+        var zu = r.zu ? t.zu(r.zu.art === 'fahrt', esc(fmt(r.zu.beginn, z)), r.zu.ort ? esc(r.zu.ort) : '') : '';
+        return karte('gut', '✓', t.wetterGutTitel,
           '<p class="satz">' + esc(r.kurz || '') + '</p><dl class="daten">' +
-          zeile('Zeitraum', esc(fmt(r.von, z)) + ' bis ' + esc(fmt(r.bis, z))) +
-          zeile('Gehört zu', zu) +
-          zeile('Erstellt', esc(fmt(r.erstellt, z))) +
-          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>' +
-          (r.neuere_fassung ? '<div class="vermerk">Zu diesem Einsatz gibt es eine neuere Fassung des Wetter-Belegs (z. B. nach dem Eintreffen genauerer Messwerte).</div>' : '') +
-          (r.zu && r.zu.code ? '<p><a href="#' + esc(r.zu.code) + '" data-code="' + esc(r.zu.code) + '">Zugehörigen Eintrag prüfen</a></p>' : ''));
+          zeile(t.lZeitraum, esc(fmt(r.von, z)) + t.bis + esc(fmt(r.bis, z))) +
+          zeile(t.lGehoert, zu) +
+          zeile(t.lErstellt, esc(fmt(r.erstellt, z))) +
+          zeile(t.lCode, '<span class="code">' + esc(r.code) + '</span>') + '</dl>' +
+          (r.neuere_fassung ? '<div class="vermerk">' + t.neuereFassung + '</div>' : '') +
+          (r.zu && r.zu.code ? '<p><a href="#' + esc(r.zu.code) + '" data-code="' + esc(r.zu.code) + '">' + t.zugehoerig + '</a></p>' : ''));
       }
 
       function berichtKarte(r) {
         var z = zone(r);
+        var t = L();
         var alle = r.alle_unveraendert;
-        var titel = alle ? 'Alle ' + r.anzahl + ' Einträge dieses Berichts sind unverändert' : 'Nicht alle Einträge dieses Berichts sind unverändert';
-        if (alle && (r.storniert_n || r.offen_n)) titel = 'Bericht geprüft: kein Eintrag verändert';
+        var titel = alle ? t.berichtAlle(r.anzahl) : t.berichtNichtAlle;
+        if (alle && (r.storniert_n || r.offen_n)) titel = t.berichtGeprueft;
         var zahlen = '<div class="zahlen">' +
-          '<span class="zahl g">' + r.unveraendert_n + ' unverändert</span>' +
-          (r.storniert_n ? '<span class="zahl a">' + r.storniert_n + ' storniert (dokumentiert)</span>' : '') +
-          (r.veraendert_n ? '<span class="zahl r">' + r.veraendert_n + ' verändert</span>' : '') +
-          (r.fehlt_n ? '<span class="zahl r">' + r.fehlt_n + ' nicht mehr vorhanden</span>' : '') +
-          (r.offen_n ? '<span class="zahl">' + r.offen_n + ' ohne Prüfcode im Bericht</span>' : '') + '</div>';
+          '<span class="zahl g">' + r.unveraendert_n + t.zUnveraendert + '</span>' +
+          (r.storniert_n ? '<span class="zahl a">' + r.storniert_n + t.zStorniert + '</span>' : '') +
+          (r.veraendert_n ? '<span class="zahl r">' + r.veraendert_n + t.zVeraendert + '</span>' : '') +
+          (r.fehlt_n ? '<span class="zahl r">' + r.fehlt_n + t.zFehlt + '</span>' : '') +
+          (r.offen_n ? '<span class="zahl">' + r.offen_n + t.zOffen + '</span>' : '') + '</div>';
         var dl = '<dl class="daten">' +
-          zeile('Bericht', esc(r.bezeichnung || '')) +
-          zeile('Ort (grob)', r.ort ? esc(r.ort) : '') +
-          zeile('Einsätze von – bis', r.von ? esc(tag(r.von, z)) + ' – ' + esc(tag(r.bis, z)) : '') +
-          zeile('Bericht erstellt', esc(fmt(r.erstellt, z))) +
-          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>';
+          zeile(t.lBericht, esc(r.bezeichnung || '')) +
+          zeile(t.lOrt, r.ort ? esc(r.ort) : '') +
+          zeile(t.lVonBis, r.von ? esc(tag(r.von, z)) + ' – ' + esc(tag(r.bis, z)) : '') +
+          zeile(t.lBerichtErstellt, esc(fmt(r.erstellt, z))) +
+          zeile(t.lCode, '<span class="code">' + esc(r.code) + '</span>') + '</dl>';
         var zeilen = (r.eintraege || []).map(function (e) {
-          var s = STATUS[e.status] || [e.status, 'n'];
-          var was = e.massnahme ? esc(MASSNAHME[e.massnahme] || e.massnahme) + (e.zustand ? ' · ' + esc(ZUSTAND[e.zustand] || e.zustand) : '') : (e.art === 'fahrt' ? 'Strecken-Fahrt' : '');
+          var s = t.status[e.status] ? [t.status[e.status], STATUS_ART[e.status]] : [e.status, 'n'];
+          var was = e.massnahme ? esc(t.massnahme[e.massnahme] || e.massnahme) + (e.zustand ? ' · ' + esc(t.zustand[e.zustand] || e.zustand) : '') : (e.art === 'fahrt' ? t.streckenFahrt : '');
           return '<tr><td class="c-nr">' + e.nr + '</td><td>' + (e.beginn ? esc(fmt(e.beginn, z)) : '—') + '</td><td>' + was + '</td><td class="code c-code">' + esc(e.code || '') +
             '</td><td class="st ' + s[1] + '">' + esc(s[0]) + '</td></tr>';
         }).join('');
-        var liste = zeilen ? '<details class="liste"' + ((r.eintraege || []).length <= 12 || !alle ? ' open' : '') + '><summary>Einträge einzeln (' + r.anzahl + ')</summary>' +
-          '<div class="tabelle"><table class="eintr"><thead><tr><th class="c-nr">Nr.</th><th>Beginn</th><th>Maßnahme</th><th class="c-code">Prüfcode</th><th>Status</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>' +
-          (r.gekuerzt ? '<p class="hilfe">Gezeigt werden die ersten 1000 Einträge; gezählt sind alle.</p>' : '') + '</details>' : '';
+        var liste = zeilen ? '<details class="liste"' + ((r.eintraege || []).length <= 12 || !alle ? ' open' : '') + '><summary>' + t.einzeln(r.anzahl) + '</summary>' +
+          '<div class="tabelle"><table class="eintr"><thead><tr><th class="c-nr">' + t.kopf[0] + '</th><th>' + t.kopf[1] + '</th><th>' + t.kopf[2] + '</th><th class="c-code">' + t.kopf[3] + '</th><th>' + t.kopf[4] + '</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>' +
+          (r.gekuerzt ? '<p class="hilfe">' + t.gekuerzt + '</p>' : '') + '</details>' : '';
         var text = alle
-          ? '<p>Der Bericht wurde mit WinterDex erstellt und online hinterlegt. Kein enthaltener Eintrag wurde seit der Online-Sicherung verändert.' +
-            (r.offen_n ? ' Einträge „ohne Prüfcode im Bericht“ waren beim Erstellen noch nicht übertragen bzw. stammen aus der Zeit vor dem Prüfcode.' : '') + '</p>'
-          : '<p>Mindestens ein Eintrag stimmt nicht mehr mit seinem Prüfcode überein oder ist nicht mehr vorhanden. Bitte wende dich an den ausführenden Betrieb.</p>';
+          ? '<p>' + t.berichtGutText +
+            (r.offen_n ? t.berichtOffenText : '') + '</p>'
+          : t.berichtFalschText;
         return karte(alle ? 'gut' : 'schlecht', alle ? '✓' : '✕', titel, text + zahlen + dl + liste);
       }
 
       // Originalfoto vergleichen: Prüfsumme im Browser rechnen (das Foto verlässt das Gerät nicht)
       function fotoBlock(r) {
         if (!Array.isArray(r.foto_pruefsummen) || !r.foto_pruefsummen.some(function (h) { return typeof h === 'string'; }) || !(window.crypto && crypto.subtle)) return '';
-        return '<div class="foto"><h3>Originalfoto vergleichen (freiwillig)</h3>' +
-          '<p>Hast du ein Foto zu diesem Einsatz als Originaldatei, etwa über den Kunden-Link? Wähle es aus: Die Prüfsumme wird nur hier im Browser berechnet, das Foto wird nicht hochgeladen. ' +
-          'Verkleinerte oder weitergeleitete Kopien (z. B. aus Messenger-Apps) haben eine andere Prüfsumme.</p>' +
-          '<label class="datei">Foto auswählen<input type="file" accept="image/jpeg,image/*" id="foto-datei" /></label>' +
+        var t = L();
+        return '<div class="foto"><h3>' + t.fotoTitel + '</h3>' +
+          '<p>' + t.fotoText + '</p>' +
+          '<label class="datei">' + t.fotoWaehlen + '<input type="file" accept="image/jpeg,image/*" id="foto-datei" /></label>' +
           '<div class="foto-erg" id="foto-erg" aria-live="polite"></div></div>';
       }
       function fotoVerbinden(r) {
@@ -375,20 +612,23 @@
           var f = inp.files && inp.files[0];
           if (!f) return;
           erg.className = 'foto-erg';
-          erg.innerHTML = '<span class="spinner" aria-hidden="true"></span>Wird verglichen …';
+          erg.innerHTML = '<span class="spinner" aria-hidden="true"></span>' + L().fotoLaeuft;
           f.arrayBuffer().then(function (buf) { return crypto.subtle.digest('SHA-256', buf); }).then(function (h) {
             var hex = Array.prototype.map.call(new Uint8Array(h), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
             var i = r.foto_pruefsummen.indexOf(hex);
-            if (i >= 0) { erg.className = 'foto-erg g'; erg.textContent = '✓ Dieses Foto ist Foto ' + (i + 1) + ' des Nachweises, unverändert.'; }
-            else { erg.className = 'foto-erg r'; erg.textContent = '✕ Diese Datei gehört nicht unverändert zu diesem Nachweis (oder ist eine verkleinerte Kopie).'; }
-          }).catch(function () { erg.className = 'foto-erg r'; erg.textContent = 'Die Datei konnte nicht gelesen werden.'; });
+            if (i >= 0) { erg.className = 'foto-erg g'; erg.textContent = L().fotoTreffer(i + 1); }
+            else { erg.className = 'foto-erg r'; erg.textContent = L().fotoKein; }
+          }).catch(function () { erg.className = 'foto-erg r'; erg.textContent = L().fotoFehler; });
           inp.value = '';
         });
       }
 
       function zeigen(html) { aus.innerHTML = html; }
       function anzeigen(r, code) {
-        if (!r || typeof r !== 'object') return zeigen(karte('hinweis', '!', 'Keine Antwort vom Prüfdienst', '<p>Bitte später erneut versuchen.</p>'));
+        if (!r || typeof r !== 'object') return zeigen(karte('hinweis', '!', L().keineAntwort, L().spaeter));
+        letzteAntwort = r;
+        setzeSprache(spracheFuer(r));
+        var t = L();
         switch (r.status) {
           case 'gefunden':
             if (r.art === 'bericht') zeigen(berichtKarte(r));
@@ -396,21 +636,16 @@
             else { zeigen(einsatzKarte(r)); fotoVerbinden(r); }
             return;
           case 'nicht_gefunden':
-            return zeigen(karte('neutral', '?', 'Kein Nachweis mit diesem Prüfcode gefunden',
-              '<p>Mögliche Gründe:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
-              '<li>Tippfehler: bitte die Zeichen vergleichen (0–9 und a–f).</li>' +
-              '<li>Der Bericht wurde ohne Netz erstellt; dann ist sein Prüfcode nicht hinterlegt. Die Prüfcodes der einzelnen Einträge lassen sich trotzdem prüfen.</li>' +
-              '<li>Der Eintrag war beim Erstellen noch nicht übertragen, oder das Konto des Betriebs wurde gelöscht.</li></ul>' +
-              '<p>Das allein heißt nicht, dass der Nachweis verändert wurde.</p>'));
+            return zeigen(karte('neutral', '?', t.nichtGefundenTitel, t.nichtGefundenText));
           case 'mehrdeutig':
-            return zeigen(karte('hinweis', '!', 'Mehrere Einträge beginnen mit diesen Zeichen', '<p>Bitte mehr Zeichen des Prüfcodes eingeben.</p>'));
+            return zeigen(karte('hinweis', '!', t.mehrdeutigTitel, t.mehrdeutigText));
           case 'ungueltig':
-            return zeigen(karte('hinweis', '!', 'Das sieht nicht nach einem Prüfcode aus', '<p>Ein Prüfcode hat 12 bis 64 Zeichen aus 0–9 und a–f.</p>'));
+            return zeigen(karte('hinweis', '!', t.ungueltigTitel, t.ungueltigText));
           case 'gedrosselt':
             var min = Math.max(1, Math.ceil((r.warten_s || 600) / 60));
-            return zeigen(karte('hinweis', '!', 'Gerade zu viele Abfragen', '<p>Zum Schutz vor Missbrauch ist die Zahl der Prüfungen begrenzt. Bitte in etwa ' + min + ' Minute' + (min === 1 ? '' : 'n') + ' erneut versuchen.</p>'));
+            return zeigen(karte('hinweis', '!', t.gedrosseltTitel, t.gedrosseltText(min)));
           default:
-            return zeigen(karte('hinweis', '!', 'Unerwartete Antwort', '<p>Bitte später erneut versuchen.</p>'));
+            return zeigen(karte('hinweis', '!', t.unerwartet, t.spaeter));
         }
       }
 
@@ -424,8 +659,8 @@
         if (letzte === code && aus.innerHTML) return;
         letzte = code;
         knopf.disabled = true;
-        knopf.textContent = 'Wird geprüft …';
-        zeigen('<div class="erg neutral"><p><span class="spinner" aria-hidden="true"></span>Prüfcode wird geprüft …</p></div>');
+        knopf.textContent = L().knopfLaeuft;
+        zeigen('<div class="erg neutral"><p><span class="spinner" aria-hidden="true"></span>' + L().laeuft + '</p></div>');
         var ctl = window.AbortController ? new AbortController() : null;
         var t = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
         fetch(API, {
@@ -441,11 +676,11 @@
           anzeigen(Array.isArray(r) ? r[0] : r, code);
         }).catch(function () {
           letzte = null;
-          zeigen(karte('hinweis', '!', 'Der Prüfdienst ist gerade nicht erreichbar', '<p>Bitte die Internetverbindung prüfen und es gleich noch einmal versuchen.</p>'));
+          zeigen(karte('hinweis', '!', L().offlineTitel, L().offlineText));
         }).then(function () {
           clearTimeout(t);
           knopf.disabled = false;
-          knopf.textContent = 'Prüfen';
+          knopf.textContent = L().knopf;
           var h = aus.querySelector('h2');
           if (h && h.scrollIntoView && aus.getBoundingClientRect().top > window.innerHeight * 0.6) aus.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
@@ -460,6 +695,9 @@
         feld.value = a.getAttribute('data-code');
         pruefen(feld.value);
       });
+      // Sprache vor der Antwort: erzwungen oder Browser (Deutsch bleibt das HTML, wie es ist)
+      setzeSprache(ERZWUNGEN || BROWSER);
+      wechselZeigen();
       // QR-Code im PDF: https://winterdex.dexware.app/pruefen/#<Prüfcode> (der Code geht nicht an den Webserver)
       function ausLink() {
         var c = sauber(decodeURIComponent((location.hash || '').slice(1)));
