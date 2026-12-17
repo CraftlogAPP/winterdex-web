@@ -90,6 +90,11 @@
     footer a:hover{color:var(--ink)}
     footer .langs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:14px;border-top:1px solid var(--border)}
     footer .langs span{color:var(--ink)}
+    .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+    .doc{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 20px}
+    .doc:hover{text-decoration:none;border-color:rgba(14,165,233,.5)}
+    .doc b{display:block;font-size:16px;font-weight:650;color:var(--accent-text)}
+    .doc span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -115,6 +120,7 @@
       <div class="wrap">
         <h2>Zo werkt het</h2>
         <ol class="steps"><li><b>Voeg je objecten toe</b>adres, oppervlakken en diensttijden</li><li><b>Leg ter plaatse de inzet vast</b>geruimd, gestrooid of gecontroleerd – in een paar seconden, ook met handschoenen</li><li>Tijd, GPS-locatie en het weer van dat moment worden automatisch opgeslagen; voeg desgewenst foto’s toe</li><li>Maak het PDF-verslag voor je opdrachtgever, vastgoedbeheerder of verzekeraar</li></ol>
+        <div class="docs"><a class="doc" href="/assets/einfuehrung-nl.pdf" type="application/pdf" hreflang="nl" target="_blank" rel="noopener"><b>Uitgebreide handleiding (PDF)</b><span>Alles stap voor stap, met echte schermen</span></a><a class="doc" href="/assets/fahrer-nl.pdf" type="application/pdf" hreflang="nl" target="_blank" rel="noopener"><b>Handleiding bestuurders (PDF)</b><span>Ritten goed opnemen – kort, om af te drukken voor in het voertuig</span></a></div>
       </div>
     </section>
 

@@ -4,46 +4,53 @@
  *   node tools/sprachseiten.js                          Seiten aus tools/sprachseiten-daten.json neu schreiben
  *   node tools/sprachseiten.js --store-texte <ordner>   vorher Titel, Kurz- und Langbeschreibung aus <ordner>/<code>.md
  *                                                       (Ausgabe des Store-Text-Generators) in die Daten übernehmen
+ *   node tools/sprachseiten.js --app-texte <ordner>     vorher die Beschriftungen aus der App übernehmen (<ordner> =
+ *                                                       mobile/src/i18n der WinterDex-App, tools/app-texte.js)
  *   node tools/sprachseiten.js --og                     zusätzlich /<code>/og-image.png (Microsoft Edge, tools/gen-og.js)
  *
  * Inhalt je Seite = Store-Text der Sprache (gleiche Aussagen wie bei Google Play: keine Preise, keine Rechtsbehauptungen,
  * keine Wetter-Funktionen, die es außerhalb DE/AT/CH nicht gibt). Rechtstexte nach der rechtsUrl-Regel: jede Sprache außer
- * Deutsch → /en/… . Beschriftungen der Rechtstexte wie in der App (einstellungen.recht.*).
+ * Deutsch → /en/… . Beschriftungen der Rechtstexte und der PDF-Links (Einführung, Fahrer-Anleitung je Sprache unter
+ * /assets/einfuehrung-<code>.pdf und /assets/fahrer-<code>.pdf) wortgleich aus der App: tools/sprachseiten-app-texte.json.
  * Deutsch (index.html): nur die hreflang-Zeilen werden ersetzt, sonst nichts. en/index.html ist von Hand geschrieben; hier
- * nur dessen hreflang-Zeilen und die Sprachliste in der Fußzeile.
+ * nur dessen hreflang-Zeilen, die Sprachliste in der Fußzeile und die PDF-Links (<!-- pdf:start --> … <!-- pdf:end -->).
  * Prüfung danach: node tools/sprachseiten-pruefen.js
  */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, appTexteLesen } = require('./app-texte');
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
 const DATEN = path.join(__dirname, 'sprachseiten-daten.json');
+const APP_TEXTE = path.join(__dirname, 'sprachseiten-app-texte.json');
 const HEUTE = '2026-12-17';
 
 /** Reihenfolge = Reihenfolge der hreflang-Gruppe und der Sprachliste. latin1: Inter (nur Latin-Teil) reicht für alle Zeichen. */
 const SPRACHEN = {
   de: { name: 'Deutsch', pfad: '/' },
   en: { name: 'English', pfad: '/en/' },
-  fr: { name: 'Français', og: 'fr_FR', hl: 'fr', latin1: true, recht: ['Mentions légales', 'Confidentialité', 'Conditions', 'Sous-traitance', 'Supprimer le compte'] },
-  it: { name: 'Italiano', og: 'it_IT', hl: 'it', latin1: true, recht: ['Note legali', 'Privacy', 'Condizioni', 'DPA', 'Elimina account'] },
-  nl: { name: 'Nederlands', og: 'nl_NL', hl: 'nl', latin1: true, recht: ['Colofon', 'Privacy', 'Voorwaarden', 'Verwerkersovereenkomst', 'Account verwijderen'] },
-  pl: { name: 'Polski', og: 'pl_PL', hl: 'pl', recht: ['Nota prawna', 'Prywatność', 'Regulamin', 'Umowa powierzenia', 'Usuń konto'] },
-  cs: { name: 'Čeština', og: 'cs_CZ', hl: 'cs', recht: ['Provozovatel', 'Ochrana údajů', 'Obchodní podmínky', 'Smlouva o zpracování', 'Smazat účet'] },
-  hu: { name: 'Magyar', og: 'hu_HU', hl: 'hu', recht: ['Impresszum', 'Adatvédelem', 'ÁSZF', 'Adatfeldolgozás', 'Fiók törlése'] },
-  ro: { name: 'Română', og: 'ro_RO', hl: 'ro', recht: ['Informații legale', 'Confidențialitate', 'Termeni', 'DPA', 'Ștergeți contul'] },
-  bg: { name: 'Български', og: 'bg_BG', hl: 'bg', recht: ['Правна информация', 'Поверителност', 'Общи условия', 'Обработка на данни', 'Изтрийте профила'] },
-  fi: { name: 'Suomi', og: 'fi_FI', hl: 'fi', latin1: true, recht: ['Julkaisutiedot', 'Tietosuoja', 'Ehdot', 'Käsittelysopimus', 'Poista tili'] },
-  sv: { name: 'Svenska', og: 'sv_SE', hl: 'sv', latin1: true, recht: ['Företagsinfo', 'Integritetspolicy', 'Villkor', 'PUB-avtal', 'Radera konto'] },
-  nb: { name: 'Norsk bokmål', og: 'nb_NO', hl: 'no', latin1: true, recht: ['Juridisk info', 'Personvern', 'Vilkår', 'Databehandleravtale', 'Slett konto'] },
-  da: { name: 'Dansk', og: 'da_DK', hl: 'da', latin1: true, recht: ['Juridisk info', 'Privatliv', 'Vilkår', 'DBA', 'Slet konto'] },
+  fr: { name: 'Français', og: 'fr_FR', hl: 'fr', latin1: true },
+  it: { name: 'Italiano', og: 'it_IT', hl: 'it', latin1: true },
+  nl: { name: 'Nederlands', og: 'nl_NL', hl: 'nl', latin1: true },
+  pl: { name: 'Polski', og: 'pl_PL', hl: 'pl' },
+  cs: { name: 'Čeština', og: 'cs_CZ', hl: 'cs' },
+  hu: { name: 'Magyar', og: 'hu_HU', hl: 'hu' },
+  ro: { name: 'Română', og: 'ro_RO', hl: 'ro' },
+  bg: { name: 'Български', og: 'bg_BG', hl: 'bg' },
+  fi: { name: 'Suomi', og: 'fi_FI', hl: 'fi', latin1: true },
+  sv: { name: 'Svenska', og: 'sv_SE', hl: 'sv', latin1: true },
+  nb: { name: 'Norsk bokmål', og: 'nb_NO', hl: 'no', latin1: true },
+  da: { name: 'Dansk', og: 'da_DK', hl: 'da', latin1: true },
 };
 const CODES = Object.keys(SPRACHEN);
 const NEU = CODES.filter((c) => c !== 'de' && c !== 'en');
 const pfad = (c) => SPRACHEN[c].pfad ?? `/${c}/`;
-/** Rechtstexte für jede Sprache außer Deutsch (rechtsUrl-Regel): Reihenfolge wie in SPRACHEN[].recht */
+/** Sprachen mit eigener Einführung und Fahrer-Anleitung als PDF (wie in der App: alle außer Deutsch) */
+const PDF_CODES = CODES.filter((c) => c !== 'de');
+/** Rechtstexte für jede Sprache außer Deutsch (rechtsUrl-Regel): Reihenfolge wie RECHT_SCHLUESSEL in tools/app-texte.js */
 const RECHT_EN = ['/en/imprint.html', '/en/privacy.html', '/en/terms.html', '/en/dpa.html', '/en/delete-account.html'];
 /** x-default: Besucher, deren Sprache keine eigene Seite hat, verstehen eher Englisch als Deutsch */
 const X_DEFAULT = '/en/';
@@ -72,6 +79,23 @@ function storeTexteUebernehmen(ordner) {
   }
   fs.writeFileSync(DATEN, JSON.stringify(daten, null, 1) + '\n');
   console.log(`Store-Texte übernommen: ${NEU.length} Sprachen → ${path.relative(ROOT, DATEN)}`);
+}
+
+// ------------------------------------------------------------------------------------------------ Beschriftungen aus der App
+function appTexteUebernehmen(ordner) {
+  const texte = appTexteLesen(ordner, PDF_CODES);
+  const kopf = { _quelle: 'WinterDex-App, mobile/src/i18n/<code>/einstellungen.ts – wortgleich übernommen mit node tools/sprachseiten.js --app-texte <ordner>; nicht von Hand ändern' };
+  fs.writeFileSync(APP_TEXTE, JSON.stringify({ ...kopf, ...texte }, null, 1) + '\n');
+  console.log(`App-Texte übernommen: ${PDF_CODES.length} Sprachen → ${path.relative(ROOT, APP_TEXTE)}`);
+}
+
+/** Links auf Einführung und Fahrer-Anleitung der Sprache (Beschriftung + Unterzeile wie in den App-Einstellungen) */
+function pdfLinks(c, app) {
+  const link = (datei, [titel, text]) => `<a class="doc" href="/assets/${datei}-${c}.pdf" type="application/pdf" hreflang="${c}" target="_blank" rel="noopener"><b>${esc(app[titel])}</b><span>${esc(app[text])}</span></a>`;
+  for (const datei of ['einfuehrung', 'fahrer']) {
+    if (!fs.existsSync(path.join(ROOT, 'assets', `${datei}-${c}.pdf`))) throw new Error(`assets/${datei}-${c}.pdf fehlt`);
+  }
+  return link('einfuehrung', PDF_SCHLUESSEL.einfuehrung) + link('fahrer', PDF_SCHLUESSEL.fahrer);
 }
 
 // ------------------------------------------------------------------------------------------------ Langbeschreibung zerlegen
@@ -179,9 +203,14 @@ const STIL = `
     footer a{color:var(--muted)}
     footer a:hover{color:var(--ink)}
     footer .langs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:14px;border-top:1px solid var(--border)}
-    footer .langs span{color:var(--ink)}`;
+    footer .langs span{color:var(--ink)}
+    .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+    .doc{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 20px}
+    .doc:hover{text-decoration:none;border-color:rgba(14,165,233,.5)}
+    .doc b{display:block;font-size:16px;font-weight:650;color:var(--accent-text)}
+    .doc span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}`;
 
-function seite(c, d) {
+function seite(c, d, app) {
   const sp = SPRACHEN[c];
   const t = zerlegen(c, d.lang);
   const url = `${BASIS}/${c}/`;
@@ -200,7 +229,7 @@ function seite(c, d) {
     const m = x.match(/^(.{2,60}?)([\s\u00a0\u202f]?:)\s(.+)$/u);
     return m ? `<li><b>${esc(m[1])}</b>${esc(m[3])}</li>` : `<li>${esc(x)}</li>`;
   };
-  const recht = sp.recht.map((name, i) => `<a href="${RECHT_EN[i]}" hreflang="en">${esc(name)} (EN)</a>`).join('');
+  const recht = RECHT_SCHLUESSEL.map((k, i) => `<a href="${RECHT_EN[i]}" hreflang="en">${esc(app[k])} (EN)</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="${c}" class="dark">
 <head>
@@ -254,6 +283,7 @@ ${sp.latin1 ? `  <link rel="preload" href="/assets/inter-latin-var.woff2" as="fo
       <div class="wrap">
         <h2>${esc(satzanfang(c, t.wie.kopf))}</h2>
         <ol class="steps">${t.wie.punkte.map(schritt).join('')}</ol>
+        <div class="docs">${pdfLinks(c, app)}</div>
       </div>
     </section>
 
@@ -326,12 +356,18 @@ function hreflangErsetzen(datei) {
   schreiben(f, zeilen.join('\n'));
 }
 
-function sprachListeEn() {
+/** en/index.html (von Hand geschrieben): nur die Sprachliste und die PDF-Links zwischen ihren Markierungen */
+function enMarkierungen(app) {
   const f = path.join(ROOT, 'en', 'index.html');
-  const t = lesen(f).replace(/\r\n/g, '\n');
-  const re = /<!-- sprachen:start -->[\s\S]*?<!-- sprachen:end -->/;
-  if (!re.test(t)) throw new Error('en/index.html: Markierung <!-- sprachen:start --> fehlt');
-  schreiben(f, t.replace(re, `<!-- sprachen:start -->${sprachListe('en')}<!-- sprachen:end -->`));
+  let t = lesen(f).replace(/\r\n/g, '\n');
+  const ersetzen = (name, inhalt) => {
+    const re = new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`);
+    if ((t.match(new RegExp(re.source, 'g')) ?? []).length !== 1) throw new Error(`en/index.html: Markierung <!-- ${name}:start --> … <!-- ${name}:end --> nicht genau einmal`);
+    t = t.replace(re, () => `<!-- ${name}:start -->${inhalt}<!-- ${name}:end -->`);
+  };
+  ersetzen('sprachen', sprachListe('en'));
+  ersetzen('pdf', pdfLinks('en', app));
+  schreiben(f, t);
 }
 
 // ------------------------------------------------------------------------------------------------ sitemap.xml
@@ -364,7 +400,10 @@ function sitemap() {
 // ------------------------------------------------------------------------------------------------ Ablauf
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
 if (arg('--store-texte')) storeTexteUebernehmen(arg('--store-texte'));
+if (arg('--app-texte')) appTexteUebernehmen(arg('--app-texte'));
 const daten = JSON.parse(lesen(DATEN));
+const appTexte = JSON.parse(lesen(APP_TEXTE));
+for (const c of PDF_CODES) if (!appTexte[c]) throw new Error(`App-Texte für ${c} fehlen: node tools/sprachseiten.js --app-texte <mobile/src/i18n>`);
 if (process.argv.includes('--og')) {
   for (const c of NEU) {
     const tag = daten[c].titel.replace(/^WinterDex\s*–\s*/u, '');
@@ -373,10 +412,10 @@ if (process.argv.includes('--og')) {
 }
 for (const c of NEU) {
   if (!daten[c]) throw new Error(`Daten für ${c} fehlen`);
-  schreiben(path.join(ROOT, c, 'index.html'), seite(c, daten[c]));
+  schreiben(path.join(ROOT, c, 'index.html'), seite(c, daten[c], appTexte[c]));
 }
 hreflangErsetzen('index.html');
 hreflangErsetzen(path.join('en', 'index.html'));
-sprachListeEn();
+enMarkierungen(appTexte.en);
 sitemap();
-console.log(`geschrieben: ${NEU.map((c) => `${c}/index.html`).join(' ')}; hreflang in index.html und en/index.html; sitemap.xml`);
+console.log(`geschrieben: ${NEU.map((c) => `${c}/index.html`).join(' ')}; hreflang in index.html und en/index.html, dort Sprachliste + PDF-Links; sitemap.xml`);

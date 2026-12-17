@@ -88,6 +88,11 @@
     footer a:hover{color:var(--ink)}
     footer .langs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:14px;border-top:1px solid var(--border)}
     footer .langs span{color:var(--ink)}
+    .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+    .doc{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 20px}
+    .doc:hover{text-decoration:none;border-color:rgba(14,165,233,.5)}
+    .doc b{display:block;font-size:16px;font-weight:650;color:var(--accent-text)}
+    .doc span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -113,6 +118,7 @@
       <div class="wrap">
         <h2>Cum funcționează</h2>
         <ol class="steps"><li><b>Adăugați obiectivele</b>adresă, suprafețe și programul de deszăpezire</li><li><b>La fața locului înregistrați intervenția</b>deszăpezit, tratat cu antiderapant sau verificat – în câteva secunde, chiar și cu mănuși</li><li>Ora, poziția GPS și vremea din acel moment se salvează automat; dacă doriți, adăugați fotografii</li><li>Creați dovada PDF pentru client, administratorul de imobil sau asigurător</li></ol>
+        <div class="docs"><a class="doc" href="/assets/einfuehrung-ro.pdf" type="application/pdf" hreflang="ro" target="_blank" rel="noopener"><b>Ghid detaliat (PDF)</b><span>Totul pas cu pas, cu ecrane reale</span></a><a class="doc" href="/assets/fahrer-ro.pdf" type="application/pdf" hreflang="ro" target="_blank" rel="noopener"><b>Ghid pentru șoferi (PDF)</b><span>Înregistrarea corectă a curselor – pe scurt, de imprimat pentru vehicul</span></a></div>
       </div>
     </section>
 

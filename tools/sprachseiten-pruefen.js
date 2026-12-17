@@ -2,6 +2,8 @@
  *
  *   node tools/sprachseiten-pruefen.js               prüft den Stand im Arbeitsverzeichnis
  *   node tools/sprachseiten-pruefen.js --gegenprobe  baut absichtlich Fehler ein und erwartet, dass jeder erkannt wird
+ *   node tools/sprachseiten-pruefen.js --app-texte <mobile/src/i18n der App>
+ *                                                    zusätzlich: tools/sprachseiten-app-texte.json = Stand der App
  *
  * Geprüft wird (Exit-Code 1 bei jedem Fehler):
  *  - keine Wetter-Funktionen außerhalb eines gekennzeichneten Abschnitts <section … data-nur-dach> (nur auf en/ erlaubt,
@@ -14,6 +16,10 @@
  *  - Links: jedes interne Ziel gibt es im Zweig (Datei und #Anker), Google Play mit hl der Sprache, Mail nur
  *    support@dexware.app, fremde Adressen nur aus einer Liste; Rechtstexte nach der rechtsUrl-Regel (/en/…), nie die
  *    deutschen Seiten; Hinweis „privates Produkt, keine Rechtsberatung“ vorhanden
+ *  - PDFs: jede Seite (en + 12) verlinkt genau einmal /assets/einfuehrung-<code>.pdf und /assets/fahrer-<code>.pdf, die Datei
+ *    gibt es im Zweig, sie beginnt mit %PDF- und ist ≤ 3 MB; Linktext = Beschriftung + Unterzeile der App
+ *    (tools/sprachseiten-app-texte.json); kein PDF einer anderen Sprache und keins der deutschen (en: dazu nur das
+ *    Beispiel-Nachweis-PDF); Rechtstext-Links (12 Sprachen) beschriftet wie in der App + „(EN)“
  *  - index.html (Deutsch): bis auf die hreflang-Zeilen Zeichen für Zeichen wie im Stand 1477496
  *  - sitemap.xml: jede Startseite mit allen Alternativen; llms.txt nennt alle Sprachseiten
  */
@@ -21,6 +27,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, SCHLUESSEL, appTexteLesen } = require('./app-texte');
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
@@ -32,6 +39,9 @@ const pfad = (c) => (c === 'de' ? '/' : `/${c}/`);
 const X_DEFAULT = '/en/';
 const RECHT_EN = ['/en/imprint.html', '/en/privacy.html', '/en/terms.html', '/en/dpa.html', '/en/delete-account.html'];
 const RECHT_DE = /(?:^|\/)(impressum|datenschutz|agb|avv|konto-loeschung)\.html/;
+const PDF_MAX = 3 * 1024 * 1024;
+/** en verlinkt zusätzlich das (deutsche) Beispiel-Nachweis-PDF, so beschriftet */
+const PDF_EN_EXTRA = ['/assets/beispiel-nachweis.pdf'];
 
 // ------------------------------------------------------------------------------------------------ Wortlisten
 /** Wetter-Funktionen, die es nur für Betriebe in DE/AT/CH gibt (Frühwarnung, Wecker, Wetter-Guide, amtliche Warnungen …) */
@@ -58,8 +68,8 @@ const RECHT = {
   fr: /tribunal|juridiquement|conforme|obligatoire|exigé|garanti|preuve/iu,
   it: /tribunal|giuridicamente|a norma|obbligatori|garanti|prova legale/iu,
   nl: /rechtbank|rechter|juridisch sluitend|rechtsgeldig|verplicht|gegarandeerd|bewijs/iu,
-  pl: /(?<!\p{L})sąd|prawnie|obowiązkow|wymagan\p{L}* prawem|gwarant|dowód/iu,
-  cs: /(?<!\p{L})soud|právně|povinn|zaručen|garant|důkaz/iu,
+  pl: /(?<!\p{L})sąd|(?<!\p{L})prawnie|obowiązkow|wymagan\p{L}* prawem|gwarant|dowód/iu,
+  cs: /(?<!\p{L})soud|(?<!\p{L})právně|povinn|zaručen|garant|důkaz/iu,
   hu: /bíróság|jogilag|kötelező|garantál|bizonyíték/iu,
   ro: /instanț|obligatori|garantat|probă/iu,
   bg: /(?<!\p{L})съд(?!\p{L})|съдебн|задължителн|гаранти|доказателств/iu,
@@ -123,12 +133,32 @@ function ziel(url, vonDatei) {
 }
 
 // ------------------------------------------------------------------------------------------------ Prüfung
-/** dateien: Name → Inhalt (für die Gegenprobe veränderbar); hinweise: Code → Store-Hinweissatz */
-function pruefen(dateien, hinweise) {
+/** sichtbarer Text eines HTML-Stücks, Leerraum zusammengefasst */
+const klartext = (html) => entity(html.replace(/<[^>]+>/gu, ' ')).replace(/[\s\u00a0\u202f]+/gu, ' ').trim();
+
+/** dateien: Name → Inhalt, null = Datei fehlt (für die Gegenprobe veränderbar); hinweise: Code → Store-Hinweissatz;
+ *  app: Code → Beschriftungen aus der App (tools/sprachseiten-app-texte.json) */
+function pruefen(dateien, hinweise, app) {
   const fehler = [];
   const f = (wo, was) => fehler.push(`${wo}: ${was}`);
-  const gibt = (datei) => datei in dateien || fs.existsSync(path.join(ROOT, datei));
+  const gibt = (datei) => (datei in dateien ? dateien[datei] !== null : fs.existsSync(path.join(ROOT, datei)));
   const inhalt = (datei) => (datei in dateien ? dateien[datei] : lesen(path.join(ROOT, datei)));
+  /** PDF-Kopf und Größe (Gegenprobe: Inhalt als Zeichenkette) */
+  const pdfFehler = (datei) => {
+    if (datei in dateien) return String(dateien[datei]).startsWith('%PDF-') ? null : 'kein PDF (Kopf ≠ %PDF-)';
+    const voll = path.join(ROOT, datei);
+    const fd = fs.openSync(voll, 'r');
+    const kopf = Buffer.alloc(5);
+    fs.readSync(fd, kopf, 0, 5, 0);
+    fs.closeSync(fd);
+    if (kopf.toString('latin1') !== '%PDF-') return 'kein PDF (Kopf ≠ %PDF-)';
+    const groesse = fs.statSync(voll).size;
+    return groesse > PDF_MAX ? `${(groesse / 1048576).toFixed(2)} MB (> 3 MB)` : null;
+  };
+  for (const c of SEITEN) {
+    if (!app[c]) { f('tools/sprachseiten-app-texte.json', `Sprache ${c} fehlt`); continue; }
+    for (const k of SCHLUESSEL) if (typeof app[c][k] !== 'string' || !app[c][k].trim()) f('tools/sprachseiten-app-texte.json', `${c}: ${k} fehlt`);
+  }
   const SOLL_GRUPPE = [...CODES.map((c) => `${c}=${BASIS}${pfad(c)}`), `x-default=${BASIS}${X_DEFAULT}`].join(' ');
   const gruppe = (html) => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/gu)].map((m) => `${m[1]}=${m[2]}`).join(' ');
 
@@ -194,6 +224,32 @@ function pruefen(dateien, hinweise) {
     for (const l of ausserhalbDach) if (/^https:\/\//u.test(l) && FREMD_DACH.has(new URL(l).host)) f(datei, `${new URL(l).host} außerhalb des DACH-Abschnitts`);
     if (!playZahl) f(datei, 'kein Google-Play-Link');
     for (const r of RECHT_EN) if (!alle.includes(r)) f(datei, `Rechtstext fehlt: ${r}`);
+    // --- PDFs je Sprache (Beschriftung wie in der App) und Rechtstext-Beschriftungen
+    const anker = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gu)].map((m) => ({ href: entity(m[1].match(/\shref="([^"]*)"/u)?.[1] ?? ''), text: klartext(m[2]) }));
+    const a = app[c] ?? {};
+    const soll = {};
+    for (const [art, [titel, text]] of Object.entries(PDF_SCHLUESSEL)) soll[`/assets/${art}-${c}.pdf`] = `${a[titel]} ${a[text]}`;
+    for (const [href, text] of Object.entries(soll)) {
+      const da = anker.filter((x) => ziel(x.href, datei).datei === href.slice(1));
+      if (da.length !== 1) { f(datei, `PDF-Link ${href} ${da.length}× statt 1×`); continue; }
+      if (da[0].text !== text) f(datei, `PDF-Link ${href}: Text „${da[0].text}“ ≠ App „${text}“`);
+      if (!gibt(href.slice(1))) f(datei, `PDF-Datei fehlt: ${href}`);
+      else { const p = pdfFehler(href.slice(1)); if (p) f(datei, `${href}: ${p}`); }
+    }
+    const erlaubt = new Set([...Object.keys(soll), ...(c === 'en' ? PDF_EN_EXTRA : [])].map((h) => h.slice(1)));
+    for (const l of alle) {
+      if (!/\.pdf(?:[?#]|$)/iu.test(l) || /^mailto:/u.test(l)) continue;
+      const z = ziel(l, datei).datei;
+      if (!erlaubt.has(z)) f(datei, `PDF einer anderen Sprache oder fremdes PDF verlinkt: ${l}`);
+    }
+    if (c !== 'en') {
+      RECHT_SCHLUESSEL.forEach((k, i) => {
+        const r = anker.filter((x) => x.href === RECHT_EN[i]);
+        const text = `${a[k]} (EN)`;
+        if (r.length !== 1) f(datei, `Rechtstext-Link ${RECHT_EN[i]} ${r.length}× statt 1×`);
+        else if (r[0].text !== text) f(datei, `Rechtstext-Link ${RECHT_EN[i]}: „${r[0].text}“ ≠ App „${text}“`);
+      });
+    }
   }
 
   // --- Deutsch: nur hreflang-Zeilen anders
@@ -224,6 +280,7 @@ function pruefen(dateien, hinweise) {
 
 // ------------------------------------------------------------------------------------------------ Ablauf
 const daten = JSON.parse(lesen(path.join(__dirname, 'sprachseiten-daten.json')));
+const appTexte = JSON.parse(lesen(path.join(__dirname, 'sprachseiten-app-texte.json')));
 /** Hinweis-Absatz der Store-Texte (vorletzter Block der Langbeschreibung) */
 const hinweise = Object.fromEntries(Object.entries(daten).map(([c, d]) => [c, d.lang.split(/\n{2,}/)[8].replace(/[\s\u00a0\u202f]+/gu, ' ')]));
 
@@ -253,11 +310,21 @@ if (process.argv.includes('--gegenprobe')) {
     ['sitemap ohne Alternative', { 'sitemap.xml': lesen(path.join(ROOT, 'sitemap.xml')).replace(`<xhtml:link rel="alternate" hreflang="bg" href="${BASIS}/bg/"/>`, '') }],
     ['llms.txt ohne Sprache', { 'llms.txt': lesen(path.join(ROOT, 'llms.txt')).replace(`${BASIS}/ro/`, `${BASIS}/xx/`) }],
     ['fremde Mail', { 'ro/index.html': lesen(path.join(ROOT, 'ro/index.html')).replace('mailto:support@dexware.app?subject=WinterDex%20Support', 'mailto:x@example.com') }],
+    ['PDF-Link fehlt', { 'fr/index.html': fr.replace(/<a class="doc" href="\/assets\/fahrer-fr\.pdf"[\s\S]*?<\/a>/u, '') }],
+    ['PDF-Datei fehlt', { 'assets/fahrer-sv.pdf': null }],
+    ['Datei ist kein PDF', { 'assets/einfuehrung-da.pdf': '<!DOCTYPE html>' }],
+    ['PDF der falschen Sprache', { 'it/index.html': lesen(path.join(ROOT, 'it/index.html')).replace('/assets/einfuehrung-it.pdf', '/assets/einfuehrung-fr.pdf') }],
+    ['deutsches PDF auf fremder Seite', { 'nl/index.html': lesen(path.join(ROOT, 'nl/index.html')).replace('<p class="lead">', '<p class="lead"><a href="/assets/fahrer.pdf">PDF</a> ') }],
+    ['PDF-Linktext nicht wie in der App', { 'en/index.html': en.replace('Guide for drivers (PDF)', 'Driver manual (PDF)') }],
+    ['Rechtstext-Beschriftung nicht wie in der App', { 'fi/index.html': lesen(path.join(ROOT, 'fi/index.html')).replace('Tietosuoja (EN)', 'Yksityisyys (EN)') }],
   ];
+  // Ausgangsstand muss fehlerfrei sein, sonst „erkennt“ jede Probe nur die alten Fehler
+  const basis = pruefen({}, hinweise, appTexte);
+  if (basis.length) { for (const x of basis) console.log('FEHLER  ' + x); console.log('\nGegenprobe nicht möglich: Ausgangsstand hat Fehler'); process.exit(1); }
   let nichtErkannt = 0;
   for (const [name, aenderung] of proben) {
     const geaendert = Object.entries(aenderung).every(([datei, t]) => t !== lesen(path.join(ROOT, datei)));
-    const n = pruefen(aenderung, hinweise).length;
+    const n = pruefen(aenderung, hinweise, appTexte).length;
     const ok = geaendert && n > 0;
     if (!ok) nichtErkannt++;
     console.log(`${ok ? 'erkannt   ' : 'NICHT ERKANNT'}  ${name}${geaendert ? '' : ' (Änderung griff nicht)'}${ok ? ` (${n})` : ''}`);
@@ -266,7 +333,15 @@ if (process.argv.includes('--gegenprobe')) {
   process.exit(nichtErkannt ? 1 : 0);
 }
 
-const fehler = pruefen({}, hinweise);
+const fehler = pruefen({}, hinweise, appTexte);
+// Stand der App: die übernommenen Beschriftungen müssen noch wortgleich in der App stehen
+const appOrdner = process.argv.includes('--app-texte') ? process.argv[process.argv.indexOf('--app-texte') + 1] : null;
+if (appOrdner) {
+  const frisch = appTexteLesen(appOrdner, SEITEN);
+  for (const c of SEITEN) for (const k of SCHLUESSEL) {
+    if (frisch[c][k] !== appTexte[c]?.[k]) fehler.push(`tools/sprachseiten-app-texte.json: ${c} ${k} „${appTexte[c]?.[k]}“, App jetzt „${frisch[c][k]}“ → node tools/sprachseiten.js --app-texte <ordner>`);
+  }
+}
 for (const x of fehler) console.log('FEHLER  ' + x);
 console.log(fehler.length ? `\n${fehler.length} Fehler` : `alles grün: ${SEITEN.length} Sprachseiten, index.html nur hreflang, sitemap.xml, llms.txt`);
 process.exit(fehler.length ? 1 : 0);

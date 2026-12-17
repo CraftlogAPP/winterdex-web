@@ -98,6 +98,11 @@
     .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;background:rgba(14,165,233,.14);color:var(--accent-text)}
     .tag.free{background:rgba(34,197,94,.14);color:#86efac}
     .note{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:860px}
+    .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+    .doc{display:block;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px 22px}
+    .doc:hover{text-decoration:none;border-color:rgba(14,165,233,.5)}
+    .doc b{display:block;font-size:16.5px;font-weight:650;color:var(--accent-text)}
+    .doc span{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
     ol.steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}
     ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 22px}
     ol.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;margin-bottom:10px}
@@ -244,6 +249,7 @@
           <li><b>Log the job on site</b><span>Snow cleared, gritted or checked — choose the action, add a photo, done. “Checked, no action needed” counts too.</span></li>
           <li><b>Send the PDF</b><span>Proof for the month or season to the property manager, owner or client. <a href="/assets/beispiel-nachweis.pdf" target="_blank" rel="noopener">Sample record (PDF, German, made-up data)</a>.</span></li>
         </ol>
+        <div class="docs"><!-- pdf:start --><a class="doc" href="/assets/einfuehrung-en.pdf" type="application/pdf" hreflang="en" target="_blank" rel="noopener"><b>Detailed guide (PDF)</b><span>Everything step by step, with real screens</span></a><a class="doc" href="/assets/fahrer-en.pdf" type="application/pdf" hreflang="en" target="_blank" rel="noopener"><b>Guide for drivers (PDF)</b><span>Recording drives the right way – short, to print for the vehicle</span></a><!-- pdf:end --></div>
         <p class="note">Whoever clears in the morning, whoever checks and whoever is responsible all need the same record in the end: when, where, with what and in what weather it was cleared.</p>
       </div>
     </section>

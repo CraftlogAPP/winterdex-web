@@ -90,6 +90,11 @@
     footer a:hover{color:var(--ink)}
     footer .langs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:14px;border-top:1px solid var(--border)}
     footer .langs span{color:var(--ink)}
+    .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+    .doc{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 20px}
+    .doc:hover{text-decoration:none;border-color:rgba(14,165,233,.5)}
+    .doc b{display:block;font-size:16px;font-weight:650;color:var(--accent-text)}
+    .doc span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -115,6 +120,7 @@
       <div class="wrap">
         <h2>Slik fungerer det</h2>
         <ol class="steps"><li><b>Legg til eiendommene dine</b>adresse, arealer og driftstider</li><li><b>Registrer oppdraget på stedet</b>brøytet, strødd eller kontrollert – på sekunder, også med hansker</li><li>Tid, GPS-posisjon og været akkurat da lagres automatisk; legg til bilder hvis du vil</li><li>Lag PDF-dokumentasjonen til oppdragsgiver, eiendomsforvalter eller forsikringsselskap</li></ol>
+        <div class="docs"><a class="doc" href="/assets/einfuehrung-nb.pdf" type="application/pdf" hreflang="nb" target="_blank" rel="noopener"><b>Detaljert veiledning (PDF)</b><span>Alt trinn for trinn, med ekte skjermbilder</span></a><a class="doc" href="/assets/fahrer-nb.pdf" type="application/pdf" hreflang="nb" target="_blank" rel="noopener"><b>Sjåførveiledning (PDF)</b><span>Slik registrerer du kjøringer riktig – kort, til utskrift for kjøretøyet</span></a></div>
       </div>
     </section>
 

@@ -88,6 +88,11 @@
     footer a:hover{color:var(--ink)}
     footer .langs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:14px;border-top:1px solid var(--border)}
     footer .langs span{color:var(--ink)}
+    .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+    .doc{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 20px}
+    .doc:hover{text-decoration:none;border-color:rgba(14,165,233,.5)}
+    .doc b{display:block;font-size:16px;font-weight:650;color:var(--accent-text)}
+    .doc span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -113,6 +118,7 @@
       <div class="wrap">
         <h2>Jak to działa</h2>
         <ol class="steps"><li><b>Dodaj swoje obiekty</b>adres, powierzchnie i godziny odśnieżania</li><li><b>Na miejscu zapisz zlecenie</b>odśnieżono, posypano lub skontrolowano – w kilka sekund, także w rękawicach</li><li>Godzina, lokalizacja GPS i aktualna pogoda zapisują się automatycznie; jeśli chcesz, dodaj zdjęcia</li><li>Utwórz raport PDF dla klienta, zarządcy nieruchomości lub ubezpieczyciela</li></ol>
+        <div class="docs"><a class="doc" href="/assets/einfuehrung-pl.pdf" type="application/pdf" hreflang="pl" target="_blank" rel="noopener"><b>Szczegółowe wprowadzenie (PDF)</b><span>Wszystko krok po kroku, z prawdziwymi ekranami</span></a><a class="doc" href="/assets/fahrer-pl.pdf" type="application/pdf" hreflang="pl" target="_blank" rel="noopener"><b>Instrukcja dla kierowców (PDF)</b><span>Jak poprawnie rejestrować przejazdy – krótko, do wydruku do pojazdu</span></a></div>
       </div>
     </section>
 

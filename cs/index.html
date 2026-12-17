@@ -88,6 +88,11 @@
     footer a:hover{color:var(--ink)}
     footer .langs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:14px;border-top:1px solid var(--border)}
     footer .langs span{color:var(--ink)}
+    .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+    .doc{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 20px}
+    .doc:hover{text-decoration:none;border-color:rgba(14,165,233,.5)}
+    .doc b{display:block;font-size:16px;font-weight:650;color:var(--accent-text)}
+    .doc span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -113,6 +118,7 @@
       <div class="wrap">
         <h2>Jak to funguje</h2>
         <ol class="steps"><li><b>Přidejte své objekty</b>adresu, plochy a časy údržby</li><li><b>Na místě zaznamenejte zásah</b>odklizeno, posypáno nebo zkontrolováno – během několika sekund, i v rukavicích</li><li>Čas, poloha GPS a aktuální počasí se uloží automaticky; podle potřeby přidejte fotky</li><li>Vytvořte doklad PDF pro zákazníka, správce nemovitosti nebo pojišťovnu</li></ol>
+        <div class="docs"><a class="doc" href="/assets/einfuehrung-cs.pdf" type="application/pdf" hreflang="cs" target="_blank" rel="noopener"><b>Podrobný návod (PDF)</b><span>Vše krok za krokem, se skutečnými obrazovkami</span></a><a class="doc" href="/assets/fahrer-cs.pdf" type="application/pdf" hreflang="cs" target="_blank" rel="noopener"><b>Návod pro řidiče (PDF)</b><span>Jak správně zaznamenávat jízdy – stručně, k vytištění do vozidla</span></a></div>
       </div>
     </section>
 

@@ -1,0 +1,146 @@
+{
+ "_quelle": "WinterDex-App, mobile/src/i18n/<code>/einstellungen.ts – wortgleich übernommen mit node tools/sprachseiten.js --app-texte <ordner>; nicht von Hand ändern",
+ "en": {
+  "einstellungen.hilfe.pdf": "Detailed guide (PDF)",
+  "einstellungen.hilfe.pdfText": "Everything step by step, with real screens",
+  "einstellungen.hilfe.fahrer": "Guide for drivers (PDF)",
+  "einstellungen.hilfe.fahrerText": "Recording drives the right way – short, to print for the vehicle",
+  "einstellungen.recht.impressum": "Legal notice",
+  "einstellungen.recht.datenschutz": "Privacy",
+  "einstellungen.recht.agb": "Terms",
+  "einstellungen.recht.avv": "DPA",
+  "einstellungen.recht.kontoLoeschen": "Delete account"
+ },
+ "fr": {
+  "einstellungen.hilfe.pdf": "Guide détaillé (PDF)",
+  "einstellungen.hilfe.pdfText": "Tout pas à pas, avec de vrais écrans",
+  "einstellungen.hilfe.fahrer": "Guide conducteur (PDF)",
+  "einstellungen.hilfe.fahrerText": "Bien enregistrer les trajets – court, à imprimer pour le véhicule",
+  "einstellungen.recht.impressum": "Mentions légales",
+  "einstellungen.recht.datenschutz": "Confidentialité",
+  "einstellungen.recht.agb": "Conditions",
+  "einstellungen.recht.avv": "Sous-traitance",
+  "einstellungen.recht.kontoLoeschen": "Supprimer le compte"
+ },
+ "it": {
+  "einstellungen.hilfe.pdf": "Guida dettagliata (PDF)",
+  "einstellungen.hilfe.pdfText": "Tutto passo per passo, con schermate reali",
+  "einstellungen.hilfe.fahrer": "Guida conducenti (PDF)",
+  "einstellungen.hilfe.fahrerText": "Registrare correttamente i giri – breve, da stampare per il mezzo",
+  "einstellungen.recht.impressum": "Note legali",
+  "einstellungen.recht.datenschutz": "Privacy",
+  "einstellungen.recht.agb": "Condizioni",
+  "einstellungen.recht.avv": "DPA",
+  "einstellungen.recht.kontoLoeschen": "Elimina account"
+ },
+ "nl": {
+  "einstellungen.hilfe.pdf": "Uitgebreide handleiding (PDF)",
+  "einstellungen.hilfe.pdfText": "Alles stap voor stap, met echte schermen",
+  "einstellungen.hilfe.fahrer": "Handleiding bestuurders (PDF)",
+  "einstellungen.hilfe.fahrerText": "Ritten goed opnemen – kort, om af te drukken voor in het voertuig",
+  "einstellungen.recht.impressum": "Colofon",
+  "einstellungen.recht.datenschutz": "Privacy",
+  "einstellungen.recht.agb": "Voorwaarden",
+  "einstellungen.recht.avv": "Verwerkersovereenkomst",
+  "einstellungen.recht.kontoLoeschen": "Account verwijderen"
+ },
+ "pl": {
+  "einstellungen.hilfe.pdf": "Szczegółowe wprowadzenie (PDF)",
+  "einstellungen.hilfe.pdfText": "Wszystko krok po kroku, z prawdziwymi ekranami",
+  "einstellungen.hilfe.fahrer": "Instrukcja dla kierowców (PDF)",
+  "einstellungen.hilfe.fahrerText": "Jak poprawnie rejestrować przejazdy – krótko, do wydruku do pojazdu",
+  "einstellungen.recht.impressum": "Nota prawna",
+  "einstellungen.recht.datenschutz": "Prywatność",
+  "einstellungen.recht.agb": "Regulamin",
+  "einstellungen.recht.avv": "Umowa powierzenia",
+  "einstellungen.recht.kontoLoeschen": "Usuń konto"
+ },
+ "cs": {
+  "einstellungen.hilfe.pdf": "Podrobný návod (PDF)",
+  "einstellungen.hilfe.pdfText": "Vše krok za krokem, se skutečnými obrazovkami",
+  "einstellungen.hilfe.fahrer": "Návod pro řidiče (PDF)",
+  "einstellungen.hilfe.fahrerText": "Jak správně zaznamenávat jízdy – stručně, k vytištění do vozidla",
+  "einstellungen.recht.impressum": "Provozovatel",
+  "einstellungen.recht.datenschutz": "Ochrana údajů",
+  "einstellungen.recht.agb": "Obchodní podmínky",
+  "einstellungen.recht.avv": "Smlouva o zpracování",
+  "einstellungen.recht.kontoLoeschen": "Smazat účet"
+ },
+ "hu": {
+  "einstellungen.hilfe.pdf": "Részletes útmutató (PDF)",
+  "einstellungen.hilfe.pdfText": "Minden lépésről lépésre, valódi képernyőkkel",
+  "einstellungen.hilfe.fahrer": "Útmutató sofőröknek (PDF)",
+  "einstellungen.hilfe.fahrerText": "Menetek helyes rögzítése – röviden, kinyomtatva a járműbe",
+  "einstellungen.recht.impressum": "Impresszum",
+  "einstellungen.recht.datenschutz": "Adatvédelem",
+  "einstellungen.recht.agb": "ÁSZF",
+  "einstellungen.recht.avv": "Adatfeldolgozás",
+  "einstellungen.recht.kontoLoeschen": "Fiók törlése"
+ },
+ "ro": {
+  "einstellungen.hilfe.pdf": "Ghid detaliat (PDF)",
+  "einstellungen.hilfe.pdfText": "Totul pas cu pas, cu ecrane reale",
+  "einstellungen.hilfe.fahrer": "Ghid pentru șoferi (PDF)",
+  "einstellungen.hilfe.fahrerText": "Înregistrarea corectă a curselor – pe scurt, de imprimat pentru vehicul",
+  "einstellungen.recht.impressum": "Informații legale",
+  "einstellungen.recht.datenschutz": "Confidențialitate",
+  "einstellungen.recht.agb": "Termeni",
+  "einstellungen.recht.avv": "DPA",
+  "einstellungen.recht.kontoLoeschen": "Ștergeți contul"
+ },
+ "bg": {
+  "einstellungen.hilfe.pdf": "Подробно ръководство (PDF)",
+  "einstellungen.hilfe.pdfText": "Всичко стъпка по стъпка, с истински екрани",
+  "einstellungen.hilfe.fahrer": "За водачи (PDF)",
+  "einstellungen.hilfe.fahrerText": "Как се записват курсове правилно – кратко, за разпечатване за возилото",
+  "einstellungen.recht.impressum": "Правна информация",
+  "einstellungen.recht.datenschutz": "Поверителност",
+  "einstellungen.recht.agb": "Общи условия",
+  "einstellungen.recht.avv": "Обработка на данни",
+  "einstellungen.recht.kontoLoeschen": "Изтрийте профила"
+ },
+ "fi": {
+  "einstellungen.hilfe.pdf": "Yksityiskohtainen opas (PDF)",
+  "einstellungen.hilfe.pdfText": "Kaikki vaihe vaiheelta, oikeilla näkymillä",
+  "einstellungen.hilfe.fahrer": "Ohje kuljettajille (PDF)",
+  "einstellungen.hilfe.fahrerText": "Ajojen oikea tallennus – lyhyesti, tulostettavaksi ajoneuvoon",
+  "einstellungen.recht.impressum": "Julkaisutiedot",
+  "einstellungen.recht.datenschutz": "Tietosuoja",
+  "einstellungen.recht.agb": "Ehdot",
+  "einstellungen.recht.avv": "Käsittelysopimus",
+  "einstellungen.recht.kontoLoeschen": "Poista tili"
+ },
+ "sv": {
+  "einstellungen.hilfe.pdf": "Utförlig guide (PDF)",
+  "einstellungen.hilfe.pdfText": "Allt steg för steg, med riktiga skärmbilder",
+  "einstellungen.hilfe.fahrer": "Förarguide (PDF)",
+  "einstellungen.hilfe.fahrerText": "Spela in körningar rätt – kort, att skriva ut till fordonet",
+  "einstellungen.recht.impressum": "Företagsinfo",
+  "einstellungen.recht.datenschutz": "Integritetspolicy",
+  "einstellungen.recht.agb": "Villkor",
+  "einstellungen.recht.avv": "PUB-avtal",
+  "einstellungen.recht.kontoLoeschen": "Radera konto"
+ },
+ "nb": {
+  "einstellungen.hilfe.pdf": "Detaljert veiledning (PDF)",
+  "einstellungen.hilfe.pdfText": "Alt trinn for trinn, med ekte skjermbilder",
+  "einstellungen.hilfe.fahrer": "Sjåførveiledning (PDF)",
+  "einstellungen.hilfe.fahrerText": "Slik registrerer du kjøringer riktig – kort, til utskrift for kjøretøyet",
+  "einstellungen.recht.impressum": "Juridisk info",
+  "einstellungen.recht.datenschutz": "Personvern",
+  "einstellungen.recht.agb": "Vilkår",
+  "einstellungen.recht.avv": "Databehandleravtale",
+  "einstellungen.recht.kontoLoeschen": "Slett konto"
+ },
+ "da": {
+  "einstellungen.hilfe.pdf": "Udførlig vejledning (PDF)",
+  "einstellungen.hilfe.pdfText": "Alt trin for trin, med rigtige skærmbilleder",
+  "einstellungen.hilfe.fahrer": "Chaufførguide (PDF)",
+  "einstellungen.hilfe.fahrerText": "Sådan optager du kørsler rigtigt – kort, til at printe til køretøjet",
+  "einstellungen.recht.impressum": "Juridisk info",
+  "einstellungen.recht.datenschutz": "Privatliv",
+  "einstellungen.recht.agb": "Vilkår",
+  "einstellungen.recht.avv": "DBA",
+  "einstellungen.recht.kontoLoeschen": "Slet konto"
+ }
+}
