@@ -20,6 +20,8 @@
  *    gibt es im Zweig, sie beginnt mit %PDF- und ist ≤ 3 MB; Linktext = Beschriftung + Unterzeile der App
  *    (tools/sprachseiten-app-texte.json); kein PDF einer anderen Sprache und keins der deutschen (en: dazu nur das
  *    Beispiel-Nachweis-PDF); Rechtstext-Links (12 Sprachen) beschriftet wie in der App + „(EN)“
+ *  - „Verträge hier kündigen“ / „Vertrag widerrufen“ je Seite genau einmal auf dexware.app/<code>/… ?app=winterdex,
+ *    Wortlaut aus tools/vertrag-links.json; nie die deutsche Seite dexware.app/kuendigen.html bzw. widerrufen.html
  *  - index.html (Deutsch): bis auf die hreflang-Zeilen und den Fußzeilen-Link „English“ Zeichen für Zeichen wie die
  *    Startseite des zuletzt übernommenen main-Stands (DE_REF; nach jedem Übernehmen von main nachziehen); der Link
  *    „English“ steht genau einmal darin
@@ -40,6 +42,7 @@ const HL = { en: 'en', fr: 'fr', it: 'it', nl: 'nl', pl: 'pl', cs: 'cs', hu: 'hu
 const pfad = (c) => (c === 'de' ? '/' : `/${c}/`);
 const X_DEFAULT = '/en/';
 const RECHT_EN = ['/en/imprint.html', '/en/privacy.html', '/en/terms.html', '/en/dpa.html', '/en/delete-account.html'];
+const VERTRAG = JSON.parse(fs.readFileSync(path.join(__dirname, 'vertrag-links.json'), 'utf8'));
 const RECHT_DE = /(?:^|\/)(impressum|datenschutz|agb|avv|konto-loeschung)\.html/;
 const PDF_MAX = 3 * 1024 * 1024;
 /** en verlinkt zusätzlich das (deutsche) Beispiel-Nachweis-PDF, so beschriftet */
@@ -252,6 +255,14 @@ function pruefen(dateien, hinweise, app) {
         else if (r[0].text !== text) f(datei, `Rechtstext-Link ${RECHT_EN[i]}: „${r[0].text}“ ≠ App „${text}“`);
       });
     }
+    // --- Verträge kündigen / Vertrag widerrufen: Sprachfassung auf dexware.app, Wortlaut wie dort
+    for (const seite of ['kuendigen', 'widerrufen']) {
+      const soll = `https://dexware.app/${c}/${seite}.html?app=winterdex`;
+      const r = anker.filter((x) => x.href === soll);
+      if (r.length !== 1) f(datei, `Link ${soll} ${r.length}× statt 1×`);
+      else if (r[0].text !== VERTRAG[c]?.[seite]) f(datei, `Link ${soll}: „${r[0].text}“ ≠ „${VERTRAG[c]?.[seite]}“ (tools/vertrag-links.json)`);
+    }
+    for (const x of anker) if (/^https:\/\/dexware\.app\/(kuendigen|widerrufen)\.html/u.test(x.href)) f(datei, `deutsche Seite auf dexware.app verlinkt: ${x.href}`);
   }
 
   // --- Deutsch: nur hreflang-Zeilen und der Link „English“ anders
@@ -322,6 +333,9 @@ if (process.argv.includes('--gegenprobe')) {
     ['deutsches PDF auf fremder Seite', { 'nl/index.html': lesen(path.join(ROOT, 'nl/index.html')).replace('<p class="lead">', '<p class="lead"><a href="/assets/fahrer.pdf">PDF</a> ') }],
     ['PDF-Linktext nicht wie in der App', { 'en/index.html': en.replace('Guide for drivers (PDF)', 'Driver manual (PDF)') }],
     ['Rechtstext-Beschriftung nicht wie in der App', { 'fi/index.html': lesen(path.join(ROOT, 'fi/index.html')).replace('Tietosuoja (EN)', 'Yksityisyys (EN)') }],
+    ['Kündigen-Link fehlt', { 'fr/index.html': fr.replace(/<a href="https:\/\/dexware\.app\/fr\/kuendigen\.html\?app=winterdex"[^>]*>[^<]*<\/a>/u, '') }],
+    ['Widerrufen auf die deutsche Seite', { 'en/index.html': en.replace('https://dexware.app/en/widerrufen.html?app=winterdex', 'https://dexware.app/widerrufen.html?app=winterdex') }],
+    ['Kündigen-Linktext ro „Anulați“', { 'ro/index.html': lesen(path.join(ROOT, 'ro/index.html')).replace('Reziliați contractele aici', 'Anulați contractele aici') }],
   ];
   // Ausgangsstand muss fehlerfrei sein, sonst „erkennt“ jede Probe nur die alten Fehler
   const basis = pruefen({}, hinweise, appTexte);

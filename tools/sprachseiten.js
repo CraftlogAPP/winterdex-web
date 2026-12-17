@@ -12,6 +12,8 @@
  * keine Wetter-Funktionen, die es außerhalb DE/AT/CH nicht gibt). Rechtstexte nach der rechtsUrl-Regel: jede Sprache außer
  * Deutsch → /en/… . Beschriftungen der Rechtstexte und der PDF-Links (Einführung, Fahrer-Anleitung je Sprache unter
  * /assets/einfuehrung-<code>.pdf und /assets/fahrer-<code>.pdf) wortgleich aus der App: tools/sprachseiten-app-texte.json.
+ * „Verträge hier kündigen“ und „Vertrag widerrufen“ (§ 312k BGB, § 356a BGB) auf die Sprachfassung von dexware.app
+ * (/<code>/kuendigen.html bzw. widerrufen.html?app=winterdex), Wortlaut wie dort: tools/vertrag-links.json.
  * Deutsch (index.html): nur die hreflang-Zeilen werden ersetzt, sonst nichts. en/index.html ist von Hand geschrieben; hier
  * nur dessen hreflang-Zeilen, die Sprachliste in der Fußzeile und die PDF-Links (<!-- pdf:start --> … <!-- pdf:end -->).
  * Prüfung danach: node tools/sprachseiten-pruefen.js
@@ -52,6 +54,11 @@ const pfad = (c) => SPRACHEN[c].pfad ?? `/${c}/`;
 const PDF_CODES = CODES.filter((c) => c !== 'de');
 /** Rechtstexte für jede Sprache außer Deutsch (rechtsUrl-Regel): Reihenfolge wie RECHT_SCHLUESSEL in tools/app-texte.js */
 const RECHT_EN = ['/en/imprint.html', '/en/privacy.html', '/en/terms.html', '/en/dpa.html', '/en/delete-account.html'];
+/** Verträge kündigen / Vertrag widerrufen: Sprachfassung auf dexware.app (gleiche Ordner wie unsere Sprachcodes) */
+const VERTRAG = JSON.parse(fs.readFileSync(path.join(__dirname, 'vertrag-links.json'), 'utf8'));
+const vertragLinks = (c) =>
+  `<a href="https://dexware.app/${c}/kuendigen.html?app=winterdex" hreflang="${c}">${esc(VERTRAG[c].kuendigen)}</a>` +
+  `<a href="https://dexware.app/${c}/widerrufen.html?app=winterdex" hreflang="${c}">${esc(VERTRAG[c].widerrufen)}</a>`;
 /** x-default: Besucher, deren Sprache keine eigene Seite hat, verstehen eher Englisch als Deutsch */
 const X_DEFAULT = '/en/';
 
@@ -229,7 +236,7 @@ function seite(c, d, app) {
     const m = x.match(/^(.{2,60}?)([\s\u00a0\u202f]?:)\s(.+)$/u);
     return m ? `<li><b>${esc(m[1])}</b>${esc(m[3])}</li>` : `<li>${esc(x)}</li>`;
   };
-  const recht = RECHT_SCHLUESSEL.map((k, i) => `<a href="${RECHT_EN[i]}" hreflang="en">${esc(app[k])} (EN)</a>`).join('');
+  const recht = RECHT_SCHLUESSEL.map((k, i) => `<a href="${RECHT_EN[i]}" hreflang="en">${esc(app[k])} (EN)</a>`).join('') + vertragLinks(c);
   return `<!DOCTYPE html>
 <html lang="${c}" class="dark">
 <head>
