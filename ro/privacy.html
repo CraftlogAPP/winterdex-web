@@ -98,7 +98,7 @@
     <h2>2. Pe scurt</h2>
     <ul>
       <li>Fără publicitate, fără urmărire în scop publicitar, fără vânzare de date.</li>
-      <li>Locația este stocată <strong>numai la documentarea unei intervenții</strong> și <strong>în timpul unei curse pe traseu pornite de dumneavoastră</strong> — altfel niciodată. În traseul deschis și la deschiderea listei de obiective, aplicația o folosește numai pe dispozitivul dumneavoastră (sosirea la obiectiv, respectiv indicația „Sunteți la …”), fără a o stoca sau a o transmite.</li>
+      <li>Locația este stocată <strong>numai la documentarea unei intervenții</strong> și <strong>în timpul unei curse pe traseu pornite de dumneavoastră</strong> — altfel niciodată. În traseul de obiective deschis și la deschiderea listei de obiective, aplicația o folosește numai pe dispozitivul dumneavoastră (sosirea la obiectiv, respectiv indicația „Sunteți la …”), fără a o stoca sau a o transmite.</li>
       <li>Datele dumneavoastră se află în contul dumneavoastră (centru de date din UE) și vă aparțin.</li>
       <li>Ștergerea contului oricând, direct în aplicație (Setări → Ștergeți contul).</li>
       <li>Link client (Pro, facultativ): clientul dumneavoastră vede dovezile unui obiectiv fără cont — fără coordonate GPS, fără note, numele angajaților doar dacă le activați.</li>
@@ -116,8 +116,7 @@
       Temei juridic: art. 6 alin. (1) lit. (b) din RGPD și art. 6 alin. (1) lit. (f) din RGPD (interesul legitim pentru o
       configurare ușor de înțeles).</p>
     <h3>b) Datele firmei și ale obiectivelor</h3>
-    <p>Informațiile introduse de dumneavoastră despre firma dumneavoastră și obiectivele dumneavoastră (nume, adrese, suprafețe,
-      program de deszăpezire, clienți). Adresele obiectivelor sunt convertite în coordonate (punct pe hartă) pentru atribuirea
+    <p>Informațiile introduse de dumneavoastră despre firma dumneavoastră și obiectivele dumneavoastră (nume, adrese, suprafețe, intervale obligatorii, clienți). Adresele obiectivelor sunt convertite în coordonate (punct pe hartă) pentru atribuirea
       datelor meteo — în aplicație prin serviciul de localizare al dispozitivului dumneavoastră (Android: Google, iPhone: Apple), în
       panou și pe serverul nostru prin OpenStreetMap (a se vedea literele d2 și j). Temei juridic: art. 6 alin. (1)
       lit. (b) din RGPD.</p>
@@ -134,13 +133,13 @@
       scopul este ca o dovadă să poată fi verificată ulterior ca nemodificată (litera l).</p>
     <p><strong>Coordonarea în echipă.</strong> Membrii firmei dumneavoastră văd în aplicație când a fost documentat ultima dată
       un obiectiv și de către cine (numele din „Înregistrat de”), precum și cine a pornit o tură nouă (numele și
-      ora). Dacă un membru deschide formularul de intervenție al unui obiectiv sau ajunge acolo în cadrul traseului,
+      ora). Dacă un membru deschide formularul de intervenție al unui obiectiv sau ajunge acolo în cadrul traseului de obiective,
       ceilalți membri ai firmei văd indicația „… este acolo” – cât timp formularul este deschis, respectiv cât timp persoana rămâne în
       apropiere, cel mult 20 de minute după ultimul semn de activitate al aplicației. În acest scop stocăm doar obiectivul, contul,
       numele și ora – nicio coordonată, niciun istoric; nu analizăm această informație. Temei juridic: art. 6
       alin. (1) lit. (b) și (f) din RGPD (coordonarea în echipă, evitarea intervențiilor duble). Pentru datele angajaților,
       operatorul este firma; noi le prelucrăm în numele acesteia (a se vedea
-      <a href="/ro/dpa.html">Contractul de prelucrare a datelor</a>). Firmele individuale (un singur cont) nu trimit această
+      <a href="/ro/dpa.html">Contractul privind prelucrarea datelor de către persoana împuternicită de operator</a>). Firmele cu un singur cont nu trimit această
       indicație.</p>
     <p><strong>Alocarea intervențiilor și responsabilitatea (facultativ, de la versiunea 0.7.29 a aplicației).</strong> Dacă proprietarul sau
       un manager alocă o intervenție, stocăm cine a alocat-o și când, de când se aplică, obiectivele
@@ -155,7 +154,7 @@
     <p>Locația este folosită în cinci situații:</p>
     <ul>
       <li><strong>Documentarea unei intervenții:</strong> o singură dată, poziția actuală, ca marcaj GPS al dovezii.</li>
-      <li><strong>Traseu (ruta comună):</strong> Cât timp traseul este deschis și aplicația rulează în prim-plan,
+      <li><strong>Traseu de obiective (rută care grupează mai multe obiective):</strong> Cât timp traseul de obiective este deschis și aplicația rulează în prim-plan,
         aplicația folosește poziția actuală pentru a recunoaște distanța până la următorul obiectiv și sosirea acolo. Această poziție
         rămâne pe dispozitiv; nu este nici stocată, nici transmisă nouă. La sosire, ceilalți
         membri ai firmei dumneavoastră văd doar indicația „… este acolo”, fără coordonate (litera c).</li>
@@ -166,7 +165,7 @@
         obiectivelor dumneavoastră și afișează în partea de sus a listei cel mai apropiat obiectiv încă deschis, pe o rază de aproximativ 150 m. Acest lucru are loc numai
         dacă ați permis deja aplicației accesul la locația exactă; aplicația nu solicită această permisiune în acest scop. Poziția rămâne pe
         dispozitiv; nu este nici stocată, nici transmisă nouă. Fără permisiune, lista rămâne ca până acum.</li>
-      <li><strong>„Parcurgeți traseul” („Strecke fahren”) (dovada traseului):</strong> După atingerea butonului „Start”, aplicația înregistrează
+      <li><strong>„Parcurgere traseu” (dovada traseului):</strong> După atingerea butonului „Start”, aplicația înregistrează
         drumul parcurs (poziții cu ora și precizia), până când încheiați cursa sau renunțați la ea — chiar
         și atunci când ecranul este blocat sau este deschisă pentru scurt timp o altă aplicație (de ex. navigație, telefon). În timpul
         înregistrării, Android afișează o notificare permanentă, iar iOS indicatorul albastru de localizare.</li>
@@ -225,8 +224,7 @@
       evoluția vremii din dovadă, serverul nostru (Cloudflare Workers) interoghează date meteo pentru locațiile obiectivelor,
       traseelor, curselor și locurilor de intervenție ale dumneavoastră – rotunjite la aproximativ 1 km și fără nume, adrese sau identificatori ai
       firmei dumneavoastră – la GeoSphere Austria, la Deutscher Wetterdienst (pentru locuri din Germania) și la Open-Meteo. În acest scop,
-      dispozitivul dumneavoastră transmite coordonatele locului de intervenție către serverul nostru; abia acesta le rotunjește la centrul
-      unei rețele de aproximativ 1 km. Deutscher Wetterdienst primește, pentru fiecare celulă a rețelei, centrul acesteia o singură dată (pentru
+      dispozitivul dumneavoastră transmite coordonatele locului de intervenție către serverul nostru; abia acesta le rotunjește la centrul unei celule de rețea de aproximativ 1 km. Deutscher Wetterdienst primește, pentru fiecare celulă a rețelei, centrul acesteia o singură dată (pentru
       actualizare, ocazional din nou), pentru ca noi să cunoaștem municipalitatea aferentă și altitudinea acesteia; prognozele sale
       de ninsoare, prognoza sa meteo rutieră și prognozele pentru stații meteo individuale le descarcă serverul nostru
       fără a transmite locurile dumneavoastră (pentru fiecare stație doar identificatorul public al acesteia). Avertizările sale oficiale
@@ -300,7 +298,7 @@
       Proprietarii și managerii văd, în plus, pentru fiecare membru al echipei (adresa de e-mail și rolul) doar dacă notificările sunt active pe
       unul dintre dispozitivele sale, dacă livrarea a eșuat ultima dată sau dacă nu primește niciuna și dacă
       WinterDex îl trezește noaptea cu sunet („Trezire noaptea” da/nu) — fără ore, tipul dispozitivului sau token push.</p>
-    <p>În setările aplicației, la „Trezire la polei (avertizare timpurie)” („Glätte-Wecker (Frühwarnung)”) (în versiunile mai noi ale aplicației „Notificări”),
+    <p>În setările aplicației, la „Trezire la polei (avertizare timpurie)” (în versiunile mai noi ale aplicației „Notificări”),
       puteți dezactiva oricând notificările pe dispozitivul dumneavoastră: atunci tokenul push este șters, iar aplicația
       nu mai înregistrează automat dispozitivul până când nu le reactivați acolo. În versiunile mai noi ale aplicației puteți
       acolo, de asemenea, să dezactivați tipuri individuale de notificări, să dezactivați „Trezire noaptea” și să setați alarma de zăpadă; această alegere o face doar persoana care folosește dispozitivul, nu
@@ -319,7 +317,7 @@
       Ele se șterg după sfârșitul iernii (de la 1 mai). Înscrierea poate fi retrasă în aplicație până la avertizare
       („Renunțați”). Temei juridic: art. 6 alin. (1) lit. (b) din RGPD (serviciu furnizat la cererea
       utilizatorului).</p>
-    <p>Dacă folosiți WinterDex în aplicația colectivă „Dexware – Prüfung &amp; Doku”, se aplică aceleași reguli, cu următoarele diferențe: tokenul
+    <p>Dacă folosiți WinterDex în aplicația multi-instrument „Dexware – Prüfung &amp; Doku”, se aplică aceleași reguli, cu următoarele diferențe: tokenul
       push aparține aplicației Dexware (identificator propriu la Expo și Google Firebase Cloud Messaging, același pentru toate instrumentele
       aplicației Dexware). Pentru dispozitiv stocăm, în plus, faptul că acesta folosește WinterDex în aplicația Dexware, pentru ca serverul nostru
       să livreze notificările separat de aplicația WinterDex. Notificările încep acolo cu „WinterDex:”; ca
@@ -339,7 +337,7 @@
       procesul de comandă al partenerului nostru de distribuție Paddle (Paddle.com Market Limited, Regatul Unit;
       decizia Comisiei Europene privind caracterul adecvat) ca fereastră pe pagină; în acest scop, browserul dumneavoastră încarcă abia la clic pe
       un plan codul de program și formularul de comandă de pe serverele Paddle. La această achiziție, Paddle este vânzătorul și
-      prelucrează datele de achiziție și de plată în calitate de operator propriu; noi nu primim date de plată. Pentru ca
+      prelucrează datele de achiziție și de plată în calitate de operator independent; noi nu primim date de plată. Pentru ca
       achiziția să fie atribuită contului dumneavoastră și să nu trebuiască să tastați din nou adresa, RevenueCat și Paddle
       primesc în acest proces, pe lângă identificatorul de achiziție, și adresa de e-mail a contului dumneavoastră. Temei juridic: art. 6 alin. (1) lit. (b) din RGPD.
       Detalii: <a href="https://dexware.app/ro/datenschutz.html">dexware.app/datenschutz.html</a>, punctul 7a.</p>
@@ -352,27 +350,25 @@
 
     <p>Pachetul pe tot anul și prețul combinat: Pentru ca o achiziție de pachet să fie valabilă în WinterDex și în ObjektDex și pentru ca prețul combinat să fie oferit doar
       clienților cu abonament anual ai celeilalte aplicații, serverul nostru Suite (Supabase, UE) verifică, prin identificatorul de achiziție (SHA-256 al
-      adresei de e-mail), dacă pentru acest cont rulează un abonament în WinterDex, respectiv în ObjektDex. Se stochează doar informații despre abonament
+      adresei de e-mail), dacă pentru acest cont există un abonament activ în WinterDex, respectiv în ObjektDex. Se stochează doar informații despre abonament
       (produsul, durata, magazinul, respectiv Paddle, tipul perioadei, la prețul combinat numărul comenzii) – niciun conținut din
       aplicații; cele două conturi de aplicație rămân separate. Dacă se încheie abonamentul anual al celeilalte aplicații, serverul nostru încheie, prin
       interfața Google Play, respectiv – la achizițiile din panoul Dexware – a Paddle, reînnoirea automată a
-      abonamentului combinat (numărul comenzii, nicio altă dată). Dacă cumpărați pachetul sau prețul combinat în panoul Dexware
+      abonamentului combinat (numărul comenzii, fără alte date). Dacă cumpărați pachetul sau prețul combinat în panoul Dexware
       (dashboard.dexware.app), partenerul nostru de distribuție Paddle (Paddle.com Market Limited, Regatul Unit;
-      decizia Comisiei Europene privind caracterul adecvat) este vânzătorul și prelucrează datele de achiziție și de plată în calitate de operator
-      propriu; noi nu primim date de plată. Pentru ca achiziția să fie atribuită contului dumneavoastră, RevenueCat și
+      decizia Comisiei Europene privind caracterul adecvat) este vânzătorul și prelucrează datele de achiziție și de plată în calitate de operator independent; noi nu primim date de plată. Pentru ca achiziția să fie atribuită contului dumneavoastră, RevenueCat și
       Paddle primesc în acest proces identificatorul de achiziție și adresa de e-mail a contului dumneavoastră (detalii:
-      <a href="https://dexware.app/ro/datenschutz.html">dexware.app/datenschutz.html</a>, punctul 7a). Temei juridic: art. 6 alin. (1) lit. (b) din RGPD. Durata stocării: cât timp rulează abonamentul,
+      <a href="https://dexware.app/ro/datenschutz.html">dexware.app/datenschutz.html</a>, punctul 7a). Temei juridic: art. 6 alin. (1) lit. (b) din RGPD. Durata stocării: cât timp abonamentul este activ,
       apoi până la 13 luni (dovadă în caz de rambursări și de întrebări).</p>
     <h3>h) E-mailuri de la noi</h3>
     <p>E-mailurile de conectare, de confirmare și de parolă le trimitem prin serviciul de expediere Brevo (Sendinblue SAS, Franța).</p>
-    <p>Dacă sunteți conectat în cel puțin o aplicație Dexware, primiți în plus, în fiecare luni, un scurt rezumat al
+    <p>Dacă aveți un cont în cel puțin o aplicație Dexware, primiți în plus, în fiecare luni, un scurt rezumat al
       sarcinilor scadente și restante, iar la începutul lunii un rezumat al intervențiilor încheiate în luna precedentă. Pentru ca
-      să primiți un singur e-mail, reunim în acest scop informațiile tuturor aplicațiilor Dexware în care sunteți conectat cu aceeași
-      adresă de e-mail; în acest sens, comparăm adresa dumneavoastră de e-mail între bazele de date ale acestor aplicații.
+      să primiți un singur e-mail, reunim în acest scop informațiile tuturor aplicațiilor Dexware în care sunteți înregistrat cu aceeași adresă de e-mail; în acest sens, comparăm adresa dumneavoastră de e-mail între bazele de date ale acestor aplicații.
       E-mailurile pot conține nume de obiective, echipamente, vehicule sau persoane înregistrate în firma dumneavoastră.
       Rezumatul săptămânal poate conține, de asemenea, scurte indicații despre alte aplicații Dexware. Expedierea se face prin Resend (Plus Five Five,
       Inc., SUA), în baza clauzelor contractuale standard ale UE. Temei juridic: interesul nostru legitim de a vă reaminti
-      termenele și de a vă asigura dovezile, în plus, în căsuța poștală (art. 6 alin. (1) lit. (f) din RGPD). Vă puteți dezabona oricând de la
+      termenele și de a vă păstra dovezile și în căsuța poștală (art. 6 alin. (1) lit. (f) din RGPD). Vă puteți dezabona oricând de la
       rezumate prin linkul din fiecare e-mail și vă puteți opune oricând indicațiilor despre alte aplicații
       (fără formalități, la support@dexware.app); dezabonarea o stocăm ca valoare de verificare (hash) a
       adresei dumneavoastră de e-mail.</p>
@@ -461,7 +457,7 @@
       lit. (b) din RGPD (funcțiile folosite de dumneavoastră: avertizarea de polei, raportul de cursă și desenarea traseului de străzi) și art. 6 alin. (1) lit. (f) din RGPD
       (interesul nostru legitim de a furniza hărți și nume de străzi cu minimizarea datelor, din date cartografice libere, în locul unor
       servicii cartografice comerciale). În măsura în care înregistrați date ale unor terți (de ex. adresele clienților dumneavoastră), le transmitem
-      în numele dumneavoastră (a se vedea <a href="/ro/dpa.html">Contractul de prelucrare a datelor</a>).</p>
+      în numele dumneavoastră (a se vedea <a href="/ro/dpa.html">Contractul privind prelucrarea datelor de către persoana împuternicită de operator</a>).</p>
 
     <h3 id="kunden-link">k) Link client pentru clientul dumneavoastră</h3>
     <p>Cu WinterDex Pro, proprietarii și managerii unei firme pot genera, pentru fiecare obiectiv, un link secret și îl pot transmite
@@ -474,11 +470,11 @@
     <ul>
       <li><strong>Transmitere conform instrucțiunilor dumneavoastră:</strong> Prin generarea și transmiterea linkului, ne dați instrucțiunea să punem aceste
         informații la dispoziția oricui cunoaște linkul. Transmiteți-l numai persoanelor care trebuie să vadă dovezile.
-        Îl puteți revoca sau regenera oricând (cel anterior nu mai este valabil imediat) și puteți stabili o
+        Îl puteți revoca sau regenera oricând (cel anterior încetează imediat să mai fie valabil) și puteți stabili o
         dată de expirare. Dacă WinterDex Pro se încheie, linkul afișează, după o perioadă de grație de 3 zile, doar „Dovezi suspendate
         momentan” („Nachweise ruhen derzeit”).</li>
       <li><strong>Numele angajaților:</strong> Dacă firma activează inițialele sau numele, își informează angajații
-        în acest sens (a se vedea <a href="/ro/dpa.html">Contractul de prelucrare a datelor</a>, § 4a).</li>
+        în acest sens (a se vedea <a href="/ro/dpa.html">Contractul privind prelucrarea datelor de către persoana împuternicită de operator</a>, § 4a).</li>
       <li><strong>La accesare</strong> stocăm, pentru fiecare link, doar numărul accesărilor și momentul ultimei accesări
         (vizibile pentru proprietarii și managerii firmei). Pentru protecția împotriva încercării sistematice a linkurilor, prelucrăm
         adresa IP a accesării (la IPv6 doar intervalul de rețea /64) exclusiv ca valoare de verificare cu salt, pentru o
@@ -491,7 +487,7 @@
     </ul>
     <p>Temei juridic: pentru firmă, art. 6 alin. (1) lit. (b) din RGPD (executarea contractului de deszăpezire încheiat cu
       clientul), respectiv lit. (f) din RGPD (interesul legitim de a face dovada față de client); noi prelucrăm
-      aceste date în numele acesteia (art. 28 din RGPD, <a href="/ro/dpa.html">Contractul de prelucrare a datelor</a>). Pentru
+      aceste date în numele acesteia (art. 28 din RGPD, <a href="/ro/dpa.html">Contractul privind prelucrarea datelor de către persoana împuternicită de operator</a>). Pentru
       limitarea accesărilor, art. 6 alin. (1) lit. (f) din RGPD (protecție împotriva abuzului).</p>
 
     <h3 id="pruefseite">l) Pagina publică de verificare a dovezilor</h3>
@@ -520,7 +516,7 @@
     </ul>
     <p>Temei juridic: pentru firmă, art. 6 alin. (1) lit. (f) din RGPD (interesul legitim ca destinatarii unei
       dovezi să poată verifica ei înșiși caracterul nemodificat al acesteia); noi prelucrăm aceste date în numele acesteia (art. 28 din RGPD,
-      <a href="/ro/dpa.html">Contractul de prelucrare a datelor</a>). Pentru limitarea accesărilor, art. 6 alin. (1) lit. (f) din RGPD (protecție împotriva
+      <a href="/ro/dpa.html">Contractul privind prelucrarea datelor de către persoana împuternicită de operator</a>). Pentru limitarea accesărilor, art. 6 alin. (1) lit. (f) din RGPD (protecție împotriva
       abuzului).</p>
 
     <h3 id="auftraggeber-bericht">m) Dovada prin e-mail către clientul dumneavoastră</h3>
@@ -557,7 +553,7 @@
     </ul>
     <p>Temei juridic: pentru firmă, art. 6 alin. (1) lit. (b) din RGPD (executarea contractului de deszăpezire încheiat cu
       clientul), respectiv lit. (f) din RGPD (interesul legitim de a face dovada față de client); noi prelucrăm
-      aceste date în numele acesteia (art. 28 din RGPD, <a href="/ro/dpa.html">Contractul de prelucrare a datelor</a>). Pentru oprirea
+      aceste date în numele acesteia (art. 28 din RGPD, <a href="/ro/dpa.html">Contractul privind prelucrarea datelor de către persoana împuternicită de operator</a>). Pentru oprirea
       adreselor nelivrabile și a celor dezabonate, art. 6 alin. (1) lit. (f) din RGPD (asigurarea livrării, protecție împotriva e-mailurilor
       nedorite).</p>
 
@@ -567,7 +563,7 @@
       <li><strong>Cloudflare</strong> (Cloudflare, Inc., SUA; server/Workers; clauzele contractuale standard ale UE) — prelucrarea tehnică a interogărilor meteo
         și a sarcinilor programate (avertizarea timpurie de polei, preluarea datelor meteo, locația din adresă, numele străzilor pentru
         curse).</li>
-      <li><strong>GeoSphere Austria</strong> (Bundesanstalt für Geologie, Geophysik, Klimatologie und Meteorologie, Viena;
+      <li><strong>GeoSphere Austria</strong> (Institutul Federal de Geologie, Geofizică, Climatologie și Meteorologie, Viena;
         operator independent) — date meteo și avertizări meteo oficiale; primește de la serverul nostru exclusiv coordonate rotunjite la
         aproximativ 1 km, fără nume, adrese sau identificatori; valorile măsurate ale stațiilor meteo le preia serverul nostru
         doar cu identificatorul public al acestora (litera e).</li>
@@ -626,7 +622,7 @@
       jurnalul notificărilor și al fenomenelor meteo, după cel mult 13 luni.
       Indicația „… este acolo” (litera c) se șterge cel târziu la 30 de minute după ultimul semn de activitate al aplicației,
       istoricul turelor (început, nume), după 400 de zile, la fel ca alocările de intervenții și confirmările acestora;
-      responsabilitatea pentru un obiectiv, până când firma o modifică sau obiectivul este șters.
+      responsabilitatea pentru un obiectiv se păstrează până când firma o modifică sau obiectivul este șters.
       Linkuri client (litera k): un link revocat sau expirat rămâne ca înregistrare blocată (cu numărul accesărilor și
       momentul ultimei accesări) până la ștergerea obiectivului, respectiv a contului dumneavoastră, pentru ca același link să nu mai devină niciodată
       valabil; valorile de verificare ale limitării accesărilor le ștergem cel târziu după două zile.

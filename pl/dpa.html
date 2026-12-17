@@ -111,7 +111,7 @@
       <li>Dane zleceń (daty i godziny, czynności, materiały do posypywania, notatki, warunki pogodowe i przebieg pogody w miejscu zlecenia lub wzdłuż trasy przejazdu)</li>
       <li>Koordynacja w zespole: kto ostatnio dokumentował obiekt i kto rozpoczął nową rundę (imię i nazwisko, godzina; historia rund z momentem rozpoczęcia oraz imieniem i nazwiskiem, 400 dni) oraz komunikat „… jest na miejscu” (obiekt, imię i nazwisko, godzina, bez współrzędnych; usuwany najpóźniej 30 minut po ostatnim sygnale aktywności aplikacji)</li>
       <li>Przydzielanie zleceń i przypisanie (dobrowolne): kto i kiedy przydzielił zlecenie, rozpoczęcie, obiekty, odbiorcy (konta), opcjonalna notatka, status doręczenia; potwierdzenia „Przyjęto” (konto, nazwa wyświetlana, godzina) – jedno i drugie 400 dni; przypisani członkowie dla każdego obiektu (do zmiany lub usunięcia obiektu)</li>
-      <li>Dane o lokalizacji (pieczątka GPS przy dokumentowaniu; przy funkcji „Przejedź trasę” („Strecke fahren”) przejechana droga wraz z godziną, dopóki dana osoba nie zakończy przejazdu, oraz ustalone na tej podstawie nazwy ulic i gminy; na potrzeby prognozy pogody, wczesnego ostrzeżenia przed śliskością i przewodnika pogodowego pojedyncze punkty tras i przejazdów służą ponadto jako miejsca zapytań o pogodę)</li>
+      <li>Dane o lokalizacji (pieczątka GPS przy dokumentowaniu; przy funkcji „Jazda trasą uliczną” przejechana droga wraz z godziną, dopóki dana osoba nie zakończy przejazdu, oraz ustalone na tej podstawie nazwy ulic i gminy; na potrzeby prognozy pogody, wczesnego ostrzeżenia przed śliskością i przewodnika pogodowego pojedyncze punkty tras i przejazdów służą ponadto jako miejsca zapytań o pogodę)</li>
       <li>Zdjęcia (mogą przedstawiać osoby lub tablice rejestracyjne)</li>
       <li>Dane dotyczące obiektów i zleceniodawców (nazwa lub imię i nazwisko, adres, punkt na mapie)</li>
       <li>Identyfikatory push, platforma, aplikacja (aplikacja WinterDex lub aplikacja zbiorcza Dexware), wersja aplikacji, wybrane rodzaje powiadomień i ich ustawienia (np. ilość, przedział czasowy i pora budzika na śnieg) oraz status doręczenia dla każdego urządzenia (tylko dopóki powiadomienia push są włączone na urządzeniu)</li>
@@ -156,16 +156,15 @@
       włączona, pracowników z rolą Pracownik aplikacja pyta o to przy pierwszym użyciu; jeśli jest wyłączona, wskazówki przychodzą
       w nocy bez dźwięku.</p>
     <p>Członkowie firmy widzą w aplikacji, kto ostatnio dokumentował obiekt i kto rozpoczął nową rundę
-      (imię i nazwisko oraz godzina). Gdy członek otworzy formularz zlecenia obiektu lub dotrze do niego w trakcie trasy,
-      pozostali członkowie widzą komunikat „… jest na miejscu” (najdłużej przez 20 minut od ostatniego sygnału aktywności aplikacji;
-      firmy jednoosobowe z tylko jednym kontem go nie wysyłają). Komunikat „… jest na miejscu” służy wyłącznie koordynacji w zespole, aby
+      (imię i nazwisko oraz godzina). Gdy członek otworzy formularz zlecenia obiektu lub dotrze do niego w trakcie trasy po obiektach, pozostali członkowie widzą komunikat „… jest na miejscu” (najdłużej przez 20 minut od ostatniego sygnału aktywności aplikacji;
+      firmy z jednym kontem go nie wysyłają). Komunikat „… jest na miejscu” służy wyłącznie koordynacji w zespole, aby
       unikać podwójnych zleceń. WinterDex nie zapisuje w tym celu współrzędnych ani historii i nie udostępnia
       analiz tego, kto, kiedy i gdzie był. Użytkownik informuje o tym pracowników.</p>
     <p>Gdy użytkownik (właściciel lub kierownik) przydziela zlecenie, wybrani członkowie otrzymują powiadomienie
       (tylko liczba obiektów i godzina) i mogą je potwierdzić przyciskiem „Przyjęto”; użytkownik widzi, kto i kiedy potwierdził.
       Przypisanie do poszczególnych obiektów ustala użytkownik. Jedno i drugie służy organizacji zimowego utrzymania, a nie
       kontroli wyników pracy lub zachowania; użytkownik informuje o tym pracowników.</p>
-    <p>Jeżeli użytkownik przekazuje link dla klienta zleceniodawcy, widzi on raporty obiektu bez nazwisk
+    <p>Jeżeli użytkownik przekazuje link dla klienta zleceniodawcy, ten zleceniodawca widzi raporty obiektu bez nazwisk
       pracowników, dopóki użytkownik wyraźnie nie włączy opcji „Inicjały” lub „Nazwisko”. Jeśli je włączy,
       odpowiada za to, by istniała do tego podstawa prawna (np. obowiązek wobec zleceniodawcy),
       i wcześniej informuje o tym pracowników. Dotyczy to również e-maili z raportami do zleceniodawców (Raport
@@ -196,7 +195,7 @@
         technicznie zablokowane.</li>
       <li>Kopie zapasowe: własne kopie zapasowe usługodawcy (bez kopii zapasowych wykonywanych przez usługodawcę hostingowego); są one
         nadpisywane najpóźniej po 30 dniach, kopie poza stanowiskiem pracy wyłącznie w postaci zaszyfrowanej.</li>
-      <li>Minimalizacja danych: ustalanie lokalizacji wyłącznie przy dokumentowaniu i podczas przejazdu trasy rozpoczętego samodzielnie przez daną osobę; w otwartej trasie aplikacja analizuje pozycję wyłącznie na urządzeniu (dotarcie do obiektu), nie zapisując jej ani nie przesyłając; poza tym brak ustalania lokalizacji. Komunikat „… jest na miejscu” nie zawiera współrzędnych i jest usuwany najpóźniej 30 minut po ostatnim sygnale aktywności aplikacji. Powiadomienia push bez nazw ani adresów obiektów i tras; do serwisów pogodowych wyłącznie zaokrąglone współrzędne (do Open-Meteo dodatkowo zaokrąglona wysokość, do DWD na potrzeby ostrzeżeń urzędowych publiczne identyfikatory gmin), poza tym bez identyfikatorów. Link dla klienta: tylko jeden obiekt na link, bez współrzędnych, śladów przejazdu, notatek i uzasadnień anulowania, nazwiska pracowników tylko wtedy, gdy użytkownik je włączy; zdjęcia przez linki ważne 15 minut; możliwość odwołania, z opcjonalną datą wygaśnięcia; przestaje działać, gdy subskrypcja się kończy (po 3 dniach okresu przejściowego); adresy IP wywołań wyłącznie jako solona wartość kontrolna przez najwyżej dwa dni. Raport e-mailem: tylko zlecenia od momentu włączenia, z tymi samymi ograniczeniami co link dla klienta (bez współrzędnych, śladów przejazdu, notatek i uzasadnień anulowania; nazwiska pracowników tylko wtedy, gdy użytkownik włączy je dla linku dla klienta); najwyżej jeden e-mail na odbiorcę dziennie; wypisanie się jednym kliknięciem, następnie zablokowane dla użytkownika; wysyłka na niedoręczalne adresy jest wstrzymywana; brak analizy otwarć i kliknięć (w usłudze wysyłkowej tylko anonimowe liczby łączne).</li>
+      <li>Minimalizacja danych: ustalanie lokalizacji wyłącznie przy dokumentowaniu i podczas przejazdu trasy rozpoczętego samodzielnie przez daną osobę; na otwartej trasie po obiektach aplikacja analizuje pozycję wyłącznie na urządzeniu (dotarcie do obiektu), nie zapisując jej ani nie przesyłając; poza tym brak ustalania lokalizacji. Komunikat „… jest na miejscu” nie zawiera współrzędnych i jest usuwany najpóźniej 30 minut po ostatnim sygnale aktywności aplikacji. Powiadomienia push bez nazw ani adresów obiektów i tras; do serwisów pogodowych wyłącznie zaokrąglone współrzędne (do Open-Meteo dodatkowo zaokrąglona wysokość, do DWD na potrzeby ostrzeżeń urzędowych publiczne identyfikatory gmin), poza tym bez identyfikatorów. Link dla klienta: tylko jeden obiekt na link, bez współrzędnych, śladów przejazdu, notatek i powodów anulowania, nazwiska pracowników tylko wtedy, gdy użytkownik je włączy; zdjęcia przez linki ważne 15 minut; możliwość odwołania, z opcjonalną datą wygaśnięcia; przestaje działać, gdy subskrypcja się kończy (po 3 dniach okresu dodatkowego); adresy IP wywołań wyłącznie jako solona wartość kontrolna przez najwyżej dwa dni. Raport e-mailem: tylko zlecenia od momentu włączenia, z tymi samymi ograniczeniami co link dla klienta (bez współrzędnych, śladów przejazdu, notatek i powodów anulowania; nazwiska pracowników tylko wtedy, gdy użytkownik włączy je dla linku dla klienta); najwyżej jeden e-mail na odbiorcę dziennie; wypisanie się jednym kliknięciem, następnie zablokowane dla użytkownika; wysyłka na niedoręczalne adresy jest wstrzymywana; brak analizy otwarć i kliknięć (w usłudze wysyłkowej tylko anonimowe liczby łączne).</li>
     </ul>
 
     <h2>§ 7 Dalsze podmioty przetwarzające</h2>
@@ -221,7 +220,7 @@
       obiektu, trafia jako adres do usługi wyszukiwania; imiona i nazwiska osób należy więc wpisywać w nazwie obiektu, a nie
       w polu adresu:</p>
     <ul>
-      <li>GeoSphere Austria, federalny instytut geologii, geofizyki, klimatologii i meteorologii, Wien (dane pogodowe i
+      <li>GeoSphere Austria, federalny instytut geologii, geofizyki, klimatologii i meteorologii, Wiedeń (dane pogodowe i
         urzędowe ostrzeżenia pogodowe) — z serwera usługodawcy mniej więcej co 15 minut tylko współrzędne zaokrąglone do ok. 1 km
         (środek pola siatki o wymiarach 0,01° × 0,015°) miejsc, w których znajdują się obiekty, do 4 punktów każdej aktywnej trasy,
         punkty z przejazdów i miejsca zleceń, bez nazw, adresów ani identyfikatorów; wartości pomiarowe stacji meteorologicznych tylko
@@ -239,7 +238,7 @@
         poszczególnych stacji meteorologicznych tylko z ich publicznym identyfikatorem (to, które stacje, wynika z przybliżonego położenia tych miejsc).
         Prognozę pogody drogowej (SWSMOS) serwer pobiera jako jeden plik dla wszystkich stacji; urzędowe
         ostrzeżenia odpytuje dla każdej gminy osobno, tylko z publicznymi identyfikatorami gmin, w których znajdują się te miejsca.</li>
-      <li>MeteoSchweiz, Federalny Urząd Meteorologii i Klimatologii, Zürich (aktualne wartości pomiarowe stacji meteorologicznych dla miejsc
+      <li>MeteoSchweiz, Federalny Urząd Meteorologii i Klimatologii, Zurych (aktualne wartości pomiarowe stacji meteorologicznych dla miejsc
         w Szwajcarii) — serwer usługodawcy pobiera tylko jeden plik z wartościami pomiarowymi wszystkich stacji;
         MeteoSchweiz nie otrzymuje żadnych danych objętych powierzeniem.</li>
       <li>OpenStreetMap Foundation, Zjednoczone Królestwo (decyzja Komisji UE stwierdzająca odpowiedni stopień ochrony), usługa wyszukiwania

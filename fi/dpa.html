@@ -111,7 +111,7 @@
       <li>Käyntitiedot (ajankohdat, toimenpiteet, liukkaudentorjunta-aineet, muistiinpanot, säätilanne ja säähistoria käyntipaikalla tai ajon varrella)</li>
       <li>Tiimin koordinointi: kuka on viimeksi dokumentoinut kohteen ja kuka on aloittanut uuden kierroksen (nimi, kellonaika; kierrosten historia alkuineen ja nimineen, 400 päivää) sekä ilmoitus ”… on paikalla” (kohde, nimi, kellonaika, ilman koordinaatteja; poistetaan viimeistään 30 minuutin kuluttua sovelluksen viimeisimmästä elonmerkistä)</li>
       <li>Käyntimääräys ja vastuu (vapaaehtoinen): kuka on määrännyt käynnin ja milloin, alku, kohteet, vastaanottajat (tilit), valinnainen muistiinpano, toimitustila; ”Nähty”-kuittaukset (tili, näyttönimi, kellonaika) – kumpikin 400 päivää; vastuussa olevat jäsenet kohteittain (kohteen muuttamiseen tai poistamiseen asti)</li>
-      <li>Sijaintitiedot (GPS-leima dokumentoitaessa; toiminnossa ”Aja katureitti” („Strecke fahren“) ajettu matka kellonaikoineen, kunnes henkilö lopettaa ajon, sekä siitä määritetyt katujen nimet ja kunnat; sääennustetta, liukkauden ennakkovaroitusta ja sääopasta varten katureittien ja ajojen yksittäiset pisteet toimivat lisäksi paikkoina säätietojen hakua varten)</li>
+      <li>Sijaintitiedot (GPS-leima dokumentoitaessa; toiminnossa ”Aja katureitti” ajettu reitti kellonaikoineen, kunnes henkilö lopettaa ajon, sekä siitä määritetyt katujen nimet ja kunnat; sääennustetta, liukkauden ennakkovaroitusta ja sääopasta varten katureittien ja ajojen yksittäiset pisteet toimivat lisäksi paikkoina säätietojen hakua varten)</li>
       <li>Valokuvat (voivat näyttää henkilöitä tai rekisterikilpiä)</li>
       <li>Kohteita ja toimeksiantajia koskevat tiedot (nimi, osoite, karttapiste)</li>
       <li>Push-tunnisteet, alusta, sovellus (WinterDex-sovellus tai kokoomasovellus Dexware), sovelluksen versio, valitut ilmoitustyypit ja niiden asetukset (esim. lumiherätyksen määrä, aikaikkuna ja ajankohta) sekä toimitustila laitekohtaisesti (vain niin kauan kuin push-ilmoitukset ovat laitteella käytössä)</li>
@@ -136,8 +136,8 @@
       Jos palveluntarjoaja katsoo ohjeen olevan lainvastainen, se ilmoittaa siitä käyttäjälle viipymättä.</p>
 
     <h2>§ 4a Käyttö työntekijöiden osalta</h2>
-    <p>Jos käyttäjä käyttää ajoreitin tallennusta työntekijöiden osalta, hän vastaa työntekijöiden
-      informoimisesta ja – tarvittaessa – yritysneuvoston tai työntekijöiden suostumuksen hankkimisesta
+    <p>Jos käyttäjä käyttää katureittiajojen tallennusta työntekijöiden osalta, hän vastaa työntekijöiden
+      informoimisesta ja – tarvittaessa – henkilöstön edustajien (Betriebsrat) tai työntekijöiden suostumuksen hankkimisesta
       (AT: § 96 ArbVG, § 10 AVRAG; DE: § 87 Abs. 1 Nr. 6 BetrVG). Sama koskee tilannetta, jossa käyttäjä käyttää
       raporttien aikatietoja (esim. lumisateen päättyminen säähistorian mukaan ja käynnin alku) yksittäisten työntekijöiden
       arvioimiseen. WinterDex ei tarjoa henkilöön liittyviä analyyseja tai reagointiaikojen paremmuusjärjestyksiä eikä
@@ -158,7 +158,7 @@
     <p>Yrityksen jäsenet näkevät sovelluksessa, kuka on viimeksi dokumentoinut kohteen ja kuka on aloittanut uuden kierroksen
       (nimi ja kellonaika). Kun jäsen avaa kohteen käyntilomakkeen tai saapuu kohdereitillä kohteeseen,
       muut jäsenet näkevät ilmoituksen ”… on paikalla” (enintään 20 minuuttia sovelluksen viimeisimmästä elonmerkistä;
-      yksittäiset yritykset, joilla on vain yksi tili, eivät lähetä sitä). Ilmoitus ”… on paikalla” palvelee vain tiimin koordinointia
+      yhden tilin yritykset eivät lähetä sitä). Ilmoitus ”… on paikalla” palvelee vain tiimin koordinointia
       päällekkäisten käyntien välttämiseksi. WinterDex ei tallenna tätä varten koordinaatteja eikä historiaa eikä tarjoa
       analyysia siitä, kuka oli missä ja milloin. Käyttäjä informoi tästä työntekijöitä.</p>
     <p>Kun käyttäjä (omistaja tai esihenkilö) määrää käynnin, valitut jäsenet saavat ilmoituksen
@@ -196,10 +196,10 @@
         estetty teknisesti.</li>
       <li>Tietojen varmuuskopiointi: palveluntarjoajan omat varmuuskopiot (ylläpitopalvelun tarjoaja ei tee varmuuskopiointia); ne
         korvataan viimeistään 30 päivän kuluttua, ja työpisteen ulkopuolella olevat kopiot säilytetään vain salattuina.</li>
-      <li>Tietojen minimointi: paikannus vain dokumentoitaessa ja henkilön itse aloittaman ajon aikana; avoimella kohdereitillä sovellus analysoi sijainnin vain laitteella (saapuminen kohteeseen) tallentamatta tai välittämättä sitä; muulloin ei paikannusta. Ilmoitus ”… on paikalla” ei sisällä koordinaatteja, ja se poistetaan viimeistään 30 minuutin kuluttua sovelluksen viimeisimmästä elonmerkistä. Push-ilmoitukset ilman kohteiden ja katureittien nimiä tai osoitteita; sääpalveluille vain pyöristetyt koordinaatit (Open-Meteolle lisäksi pyöristetty korkeus, DWD:lle virallisia varoituksia varten kuntien julkiset tunnisteet), muuten ilman tunnisteita. Asiakaslinkki: vain yksi kohde linkkiä kohden, ilman koordinaatteja, ajojälkiä, muistiinpanoja ja mitätöintien perusteluja, työntekijöiden nimet vain, jos käyttäjä ottaa ne käyttöön; valokuvat 15 minuuttia voimassa olevien linkkien kautta; peruutettavissa, valinnainen viimeinen voimassaolopäivä; lakkaa toimimasta, kun tilaus päättyy (3 päivän lisäajan jälkeen); hakujen IP-osoitteet vain suolattuna tarkistearvona enintään kahden päivän ajan. Raportti sähköpostilla: vain käyttöönotosta alkaen tehdyt käynnit, samoin rajoituksin kuin asiakaslinkissä (ilman koordinaatteja, ajojälkiä, muistiinpanoja ja mitätöintien perusteluja; työntekijöiden nimet vain, jos käyttäjä ottaa ne käyttöön asiakaslinkissä); enintään yksi sähköposti vastaanottajaa kohden päivässä; vastaanoton lopettaminen yhdellä napsautuksella, minkä jälkeen se on käyttäjältä estetty; toimituskelvottomat osoitteet pysäytetään; ei avausten ja napsautusten analysointia (lähetyspalvelussa vain anonyymit kokonaismäärät).</li>
+      <li>Tietojen minimointi: paikannus vain dokumentoitaessa ja henkilön itse aloittaman katureittiajon aikana; avoimella kohdereitillä sovellus analysoi sijainnin vain laitteella (saapuminen kohteeseen) tallentamatta tai välittämättä sitä; muulloin ei paikannusta. Ilmoitus ”… on paikalla” ei sisällä koordinaatteja, ja se poistetaan viimeistään 30 minuutin kuluttua sovelluksen viimeisimmästä elonmerkistä. Push-ilmoitukset ilman kohteiden ja katureittien nimiä tai osoitteita; sääpalveluille vain pyöristetyt koordinaatit (Open-Meteolle lisäksi pyöristetty korkeus, DWD:lle virallisia varoituksia varten kuntien julkiset tunnisteet), muuten ilman tunnisteita. Asiakaslinkki: vain yksi kohde linkkiä kohden, ilman koordinaatteja, ajojälkiä, muistiinpanoja ja mitätöintien perusteluja, työntekijöiden nimet vain, jos käyttäjä ottaa ne käyttöön; valokuvat 15 minuuttia voimassa olevien linkkien kautta; mitätöitävissä, valinnainen viimeinen voimassaolopäivä; lakkaa toimimasta, kun tilaus päättyy (3 päivän lisäajan jälkeen); hakujen IP-osoitteet vain suolattuna tarkistearvona enintään kahden päivän ajan. Raportti sähköpostilla: vain käyttöönotosta alkaen tehdyt käynnit, samoin rajoituksin kuin asiakaslinkissä (ilman koordinaatteja, ajojälkiä, muistiinpanoja ja mitätöintien perusteluja; työntekijöiden nimet vain, jos käyttäjä ottaa ne käyttöön asiakaslinkissä); enintään yksi sähköposti vastaanottajaa kohden päivässä; vastaanoton lopettaminen yhdellä napsautuksella, minkä jälkeen se on käyttäjältä estetty; toimituskelvottomat osoitteet pysäytetään; ei avausten ja napsautusten analysointia (lähetyspalvelussa vain anonyymit kokonaismäärät).</li>
     </ul>
 
-    <h2>§ 7 Muut henkilötietojen käsittelijät</h2>
+    <h2>§ 7 Muut henkilötietojen käsittelijät (alihankkijat)</h2>
     <p>Käyttäjä hyväksyy seuraavien muiden henkilötietojen käsittelijöiden käytön:</p>
     <ul>
       <li>Supabase Pte. Ltd., Singapore (tietokanta, kirjautuminen, tiedostojen tallennus) — ylläpito EU-alueella (Frankfurt am Main), EU:n vakiosopimuslausekkeet; ajojen katujen nimiä varten lisäksi palvelintoiminto (Edge Function) Supabasen verkossa, suoritetaan EU-alueella (Frankfurt am Main)</li>

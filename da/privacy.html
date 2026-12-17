@@ -98,7 +98,7 @@
     <h2>2. Kort overblik</h2>
     <ul>
       <li>Ingen reklamer, ingen reklamesporing, intet salg af data.</li>
-      <li>Positionen gemmes <strong>kun ved dokumentation af en opgave</strong> og <strong>under en rutekørsel, som du selv har startet</strong> — ellers aldrig. På den åbne rute og når ejendomslisten åbnes, bruger appen den kun på din enhed (ankomst ved ejendommen eller meddelelsen »Du er ved …«) uden at gemme eller overføre den.</li>
+      <li>Positionen gemmes <strong>kun ved dokumentation af en opgave</strong> og <strong>under en rutekørsel, som du selv har startet</strong> — ellers aldrig. På den åbne ejendomsrute og når ejendomslisten åbnes, bruger appen den kun på din enhed (ankomst ved ejendommen eller meddelelsen »Du er ved …«) uden at gemme eller overføre den.</li>
       <li>Dine data ligger på din konto (datacenter i EU) og tilhører dig.</li>
       <li>Sletning af kontoen når som helst direkte i appen (Indstillinger → Slet konto).</li>
       <li>Kundelink (Pro, frivilligt): Din kunde ser dokumentationen for en ejendom uden konto — uden GPS-koordinater, uden noter, medarbejdernavne kun, hvis du slår dem til.</li>
@@ -134,7 +134,7 @@
       formålet er, at dokumentationen senere kan kontrolleres som uændret (litra l).</p>
     <p><strong>Koordinering i teamet.</strong> Medlemmer af din virksomhed ser i appen, hvornår en ejendom sidst
       blev dokumenteret og af hvem (navn fra »Registreret af«), samt hvem der har startet en ny runde (navn og
-      klokkeslæt). Åbner et medlem opgaveformularen for en ejendom eller ankommer det dertil på ruten, ser
+      klokkeslæt). Åbner et medlem opgaveformularen for en ejendom eller ankommer det dertil på ejendomsruten, ser
       virksomhedens øvrige medlemmer meddelelsen »… er der« – så længe formularen er åben, eller personen bliver i
       nærheden, dog højst 20 minutter efter appens seneste livstegn. Til det formål gemmer vi kun ejendom, konto,
       navn og klokkeslæt – ingen koordinater, intet forløb; vi analyserer ikke oplysningen. Retsgrundlag: art. 6,
@@ -154,18 +154,18 @@
     <p>Positionen bruges i fem tilfælde:</p>
     <ul>
       <li><strong>Dokumentation af en opgave:</strong> én gang den aktuelle position som dokumentationens GPS-stempel.</li>
-      <li><strong>Rute (samlet rute):</strong> Så længe ruten er åben, og appen kører i forgrunden, bruger
+      <li><strong>Ejendomsrute (samlet rute):</strong> Så længe ejendomsruten er åben, og appen kører i forgrunden, bruger
         appen den aktuelle position til at registrere afstanden til den næste ejendom og ankomsten dertil. Denne position
         forbliver på enheden; den hverken gemmes eller overføres til os. Ved ankomsten ser de øvrige
         medlemmer af din virksomhed kun meddelelsen »… er der« uden koordinater (litra c).</li>
       <li><strong>Ejendomsliste (»Du er ved …«, fra appversion 0.7.19):</strong> Når ejendomslisten åbnes, og når du
-        henter appen frem i forgrunden igen (højst hvert 20. sekund), bestemmer appen én gang den aktuelle
+        henter appen frem i forgrunden igen (højst én gang hvert 20. sekund), bestemmer appen én gang den aktuelle
         position — din enheds senest kendte position (højst 2 minutter gammel) eller en enkelt ny positionsbestemmelse,
         der afbrydes efter 8 sekunder. Den sammenligner denne position på enheden med kortpunkterne for dine
         ejendomme og viser øverst i listen den nærmeste endnu åbne ejendom inden for en radius af ca. 150 m. Det sker kun,
         hvis du allerede har givet appen tilladelse til den præcise position; appen spørger ikke om det til dette formål. Positionen forbliver på
         enheden; den hverken gemmes eller overføres til os. Uden tilladelse forbliver listen som hidtil.</li>
-      <li><strong>»Kør rute« (rutedokumentation):</strong> Efter tryk på »Start« optager appen den
+      <li><strong>»Kør vejrute« (rutedokumentation):</strong> Efter tryk på »Start« optager appen den
         kørte strækning (positioner med klokkeslæt og nøjagtighed), indtil du afslutter eller kasserer kørslen — også
         når skærmen er låst, eller en anden app (f.eks. navigation, telefon) kortvarigt åbnes. Under
         optagelsen viser Android en vedvarende notifikation, iOS den blå positionsindikator.</li>
@@ -180,8 +180,7 @@
       cloud-tilstand på din konto) og tjener som dokumentation for pligten til at rydde sne og strø. Retsgrundlag: art. 6, stk. 1,
       litra b og f, i GDPR. Bruger en virksomheds medarbejdere appen, informerer virksomheden dem om optagelsen;
       der optages kun, så længe personen selv har startet en kørsel. Tilladelsen kan når som helst tilbagekaldes i
-      systemindstillingerne; appen kan fortsat bruges (dokumentationen er så uden GPS-stempel eller uden
-      strækning).</p>
+      systemindstillingerne; appen kan fortsat bruges (dokumentationen er så uden GPS-stempel eller uden kørt strækning).</p>
     <h3>d2) Brug i browseren (dashboard og »Feltarbejde«)</h3>
     <p>WinterDex kan med den samme konto også bruges i browseren på
       <a href="https://dashboard.dexware.app" target="_blank" rel="noopener">dashboard.dexware.app</a>: i dashboardet
@@ -220,7 +219,7 @@
     </ul>
     <p>Retsgrundlag: art. 6, stk. 1, litra b og f, i GDPR (som i appen).</p>
     <h3>e) Vejrdata</h3>
-    <p>Til vejrforhold, glatføre-forvarsel (litra f), Vejrguide, forhåndsvisningen »I nat« og
+    <p>Til vejrforhold, glatføre-forvarsel (litra f), vejrguide, forhåndsvisningen »I nat« og
       vejrforløbet i dokumentationen forespørger vores server (Cloudflare Workers) vejrdata for positionerne af dine ejendomme,
       ruter, kørsler og arbejdssteder – afrundet til ca. 1 km og uden navne, adresser eller identifikatorer for din
       virksomhed – hos GeoSphere Austria, hos Deutscher Wetterdienst (for steder i Tyskland) og hos Open-Meteo. Din
@@ -244,14 +243,14 @@
       for tilknytningen af steder i Tyskland til deres kommune kommunegrænserne © GeoBasis-DE / BKG 2021 (data
       ændret); de analyseres af WinterDex, de nævnte instanser er ikke involveret heri. De vejroplysninger, der hører til en
       dokumentation, gemmer vi lige så længe som dokumentationen. Retsgrundlag: art. 6, stk. 1, litra b, i GDPR.</p>
-    <h3>f) Glatføre-forvarsel og Vejrguide (push-notifikationer)</h3>
+    <h3>f) Glatføre-forvarsel og vejrguide (push-notifikationer)</h3>
     <p>Med Pro (eget abonnement, prøveperiode eller via dit team) opsætter appen i cloud-tilstand selv push-notifikationerne,
       så snart notifikationer er tilladt for WinterDex — mangler tilladelsen, spørger appen én gang (på
-      Android op til version 12 er notifikationer tilladt fra starten; appversioner før 0.7.14 opsætter dem kun, når de
+      Android til og med version 12 er notifikationer tilladt fra starten; appversioner før 0.7.14 opsætter dem kun, når de
       slås til i indstillingerne). Til det formål gemmer vi en enhedsidentifikator til
       push-notifikationer (push-token) for din virksomhed; appen fornyer den ved start og ved tilbagevenden til appen.
       For hver enhed gemmer vi desuden platformen (Android eller iOS), appversionen, de valgte
-      notifikationstyper og deres indstillinger (f.eks. mængde, tidsvindue og tidspunkt for Snevækkeren), om vækkelyden til »Væk om natten« er sat op på enheden, hvornår appen sidst har synkroniseret enheden med vores server, tidspunktet for den seneste
+      notifikationstyper og deres indstillinger (f.eks. mængde, tidsvindue og tidspunkt for snevækkeren), om vækkelyden til »Væk om natten« er sat op på enheden, hvornår appen sidst har synkroniseret enheden med vores server, tidspunktet for den seneste
       vellykkede levering og i givet fald den seneste leveringsfejl. Der findes følgende notifikationer:</p>
     <ul>
       <li><strong>Glatføre-forvarsel:</strong> ved risiko for glatføre på dine arbejdssteder tidligt om morgenen på det klokkeslæt, der er
@@ -270,7 +269,7 @@
         ejendomme står kun i appen.</li>
       <li><strong>Vejrguide:</strong> yderligere meddelelser om vejrbegivenheder på dine arbejdssteder, også i løbet af dagen og i
         hastende tilfælde (f.eks. underafkølet regn) også om natten — f.eks. ved begyndelsen og slutningen af snefald, om underafkølet
-        regn og om officielle vejrvarsler fra GeoSphere Austria. Vi indfører Vejrguiden trinvist; hvilke
+        regn og om officielle vejrvarsler fra GeoSphere Austria. Vi indfører vejrguiden trinvist; hvilke
         notifikationstyper der er tilgængelige, viser appen.</li>
       <li><strong>Testnotifikationer,</strong> som du selv udløser i appen.</li>
     </ul>
@@ -302,7 +301,7 @@
     <p>I appens indstillinger under »Glatførevækker (forvarsel)« (i nyere appversioner »Notifikationer«)
       kan du når som helst slå notifikationerne fra på din enhed: Så slettes push-tokenet, og appen
       tilmelder ikke enheden igen af sig selv, før du slår dem til igen dér. I nyere appversioner kan
-      du dér også slå enkelte notifikationstyper fra, slå »Væk om natten« fra og indstille Snevækkeren; dette valg træffes kun af den, der bruger enheden, ikke af
+      du dér også slå enkelte notifikationstyper fra, slå »Væk om natten« fra og indstille snevækkeren; dette valg træffes kun af den, der bruger enheden, ikke af
       virksomhedens ejer.
       Retsgrundlag: art. 6, stk. 1, litra b, i GDPR (notifikationerne er en del af Pro-ydelsen); desuden art. 6,
       stk. 1, litra f, i GDPR for brugen af enkelte kørselspunkter som varslingssteder (legitim interesse i et
@@ -591,7 +590,7 @@
         i alle tilfælde uden klokkeslæt — ingen punkter langs kørselssporet (litra j).</li>
       <li><strong>Private.coffee</strong> (forening, Østrig; selvstændigt dataansvarlig) — kun ved driftsforstyrrelse hos
         ovp.dresel.systems: vejnet for rektangler fra fliser i et fast kortgitter (litra j).</li>
-      <li><strong>Expo</strong> (650 Industries, Inc., USA; kun så længe push-notifikationer — glatføre-forvarsel, Snevækker, Vejrguide — er slået til på enheden, se litra f) — levering af push-notifikationer; modtager push-token, notifikationens titel og tekst (kort version og fuld tekst, uden navne eller adresser på ejendomme eller ruter) og tekniske oplysninger til visningen. Videregivelse til levering til Google Firebase Cloud Messaging (Android) eller Apple Push Notification Service (iPhone/iPad). Overførsel til USA på grundlag af EU's standardkontraktbestemmelser eller databeskyttelsesrammen for EU og USA (EU-US Data Privacy Framework).</li>
+      <li><strong>Expo</strong> (650 Industries, Inc., USA; kun så længe push-notifikationer — glatføre-forvarsel, snevækker, vejrguide — er slået til på enheden, se litra f) — levering af push-notifikationer; modtager push-token, notifikationens titel og tekst (kort version og fuld tekst, uden navne eller adresser på ejendomme eller ruter) og tekniske oplysninger til visningen. Videregivelse til levering til Google Firebase Cloud Messaging (Android) eller Apple Push Notification Service (iPhone/iPad). Overførsel til USA på grundlag af EU's standardkontraktbestemmelser eller databeskyttelsesrammen for EU og USA (EU-US Data Privacy Framework).</li>
       <li><strong>Korttjeneste</strong> (Android: Google Maps fra Google Ireland Ltd.; iPhone: Apple Kort) — viser kortet over
         ejendomme og ruter. I den forbindelse henter din enhed kortudsnit direkte hos udbyderen (teknisk nødvendigt: IP-adresse og det
         viste kortområde). Omregningen af en ejendomsadresse til et kortpunkt i appen foretages af

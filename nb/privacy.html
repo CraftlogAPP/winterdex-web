@@ -108,7 +108,7 @@
 
     <h2>3. Hvilke data vi behandler</h2>
     <h3>a) Konto</h3>
-    <p>E-postadresse og passord (kryptert) for innlogging. Rettslig grunnlag: GDPR art. 6 nr. 1 bokstav b
+    <p>E-postadresse og passord (kryptert) for innlogging. Rettslig grunnlag: personvernforordningen (GDPR) art. 6 nr. 1 bokstav b
       (oppfyllelse av avtale).</p>
     <p>Så lenge bedriften din ennå ikke er opprettet, lagrer vi i kontoen din det sist nådde oppsettstrinnet
       (f.eks. «Skjema»), slik at du kan fortsette der. Det analyseres bare som et antall,
@@ -117,7 +117,7 @@
       forståelig oppsett).</p>
     <h3>b) Bedrifts- og eiendomsdata</h3>
     <p>Opplysninger du legger inn om bedriften din og eiendommene dine (navn, adresser, arealer,
-      brøytetider, oppdragsgivere). Eiendomsadresser regnes om til koordinater (kartpunkt) for tilordning av værdata
+      plikttider, oppdragsgivere). Eiendomsadresser regnes om til koordinater (kartpunkt) for tilordning av værdata
       — i appen via posisjonstjenesten på enheten din (Android: Google, iPhone: Apple), i
       dashbordet og på serveren vår via OpenStreetMap (se bokstav d2 og j). Rettslig grunnlag: GDPR art. 6 nr. 1
       bokstav b.</p>
@@ -140,7 +140,7 @@
       navn og klokkeslett – ingen koordinater, ingen historikk; vi analyserer ikke opplysningen. Rettslig grunnlag: GDPR art. 6
       nr. 1 bokstav b og f (koordinering i teamet, unngåelse av doble oppdrag). For dataene om de ansatte er
       bedriften behandlingsansvarlig; vi behandler dem på bedriftens vegne (se
-      <a href="/nb/dpa.html">databehandleravtale</a>). Enkeltbedrifter (bare én konto) sender ikke denne meldingen.</p>
+      <a href="/nb/dpa.html">databehandleravtale</a>). Bedrifter med bare én konto sender ikke denne meldingen.</p>
     <p><strong>Oppdragstildeling og ansvar (frivillig, fra appversjon 0.7.29).</strong> Tildeler eieren eller
       en leder et oppdrag, lagrer vi hvem som tildelte det og når, fra når det gjelder, de valgte
       eiendommene eller «alle», hvem det gikk til (kontoer), det valgfrie notatet (høyst 300 tegn), om og når det ble
@@ -160,7 +160,7 @@
         forblir på enheten; den verken lagres eller overføres til oss. Ved ankomst ser de andre
         medlemmene i bedriften din bare meldingen «… er der» uten koordinater (bokstav c).</li>
       <li><strong>Eiendomsliste («Du er ved …», fra appversjon 0.7.19):</strong> Når eiendomslisten åpnes, og når du
-        henter appen tilbake til forgrunnen (høyst hvert 20. sekund), bestemmer appen én gang den aktuelle
+        henter appen tilbake til forgrunnen (høyst én gang hvert 20. sekund), bestemmer appen én gang den aktuelle
         posisjonen — den sist kjente posisjonen til enheten din (høyst 2 minutter gammel) eller én enkelt ny posisjonsbestemmelse,
         som avbrytes etter 8 sekunder. Den sammenligner denne posisjonen på enheten med kartpunktene til
         eiendommene dine og viser øverst i listen den nærmeste eiendommen som fortsatt er åpen, innenfor en radius på ca. 150 m. Dette skjer bare
@@ -173,7 +173,7 @@
       <li><strong>Været på posisjonen din:</strong> Så lenge det ennå ikke er kjent noe sted for bedriften din for forhåndsvisningen «I natt»,
         bestemmer appen eller nettleseren – bare hvis du trykker på «Vis været for min posisjon» eller
         allerede har tillatt posisjon – én gang den omtrentlige posisjonen, runder den av til ca. 1 km og bruker den til å
-        hente glatte og temperatur fra serveren vår; denne posisjonen lagrer vi ikke, og vi knytter den verken til kontoen din eller
+        hente opplysninger om glatt føre og temperatur fra serveren vår; denne posisjonen lagrer vi ikke, og vi knytter den verken til kontoen din eller
         til bedriften din; bare enheten din husker resultatet sammen med den avrundede posisjonen i opptil 12 timer.</li>
     </ul>
     <p>Utenfor en startet kjøring skjer det <strong>ingen posisjonsbestemmelse i bakgrunnen</strong>; tillatelsen
@@ -235,7 +235,7 @@
       aktuelle måleverdiene fra værstasjonene til MeteoSchweiz; den laster dem ned som én fil for alle stasjoner,
       og MeteoSchweiz mottar i den forbindelse ingen opplysninger om stedene dine. For løpende kontroll av treffsikkerheten laster serveren
       vår dessuten ned måleverdier fra offentlige værstasjoner fra GeoSphere Austria og fra Deutscher Wetterdienst – bare
-      med den offentlige identifikatoren til den aktuelle stasjonen, uten opplysninger om stedene dine; hvilke stasjoner som spørres, følger av den omtrentlige plasseringen av stedene dine. Nylig fastsatte høyder for posisjoner beregner
+      med den offentlige identifikatoren til den aktuelle stasjonen, uten opplysninger om stedene dine; hvilke stasjoner som spørres, følger av den omtrentlige plasseringen av stedene dine. Nye høyder for posisjoner beregner
       serveren vår ut fra Copernicus-høydemodellen (GLO-30), som er lagret på serveren vår; for dette spør den ikke lenger
       noen annen tjeneste om høydeopplysninger, og allerede lagrede høyder bruker den fortsatt. For at temperaturen skal beregnes for riktig høyde, mottar Open-Meteo
       ved værforespørslene sine i tillegg posisjonens høyde over havet, avrundet til 25 m. Værtjenestene
@@ -256,11 +256,11 @@
       varseltypene og innstillingene for dem (f.eks. mengde, tidsvindu og tidspunkt for snøvekkeren), om vekkelyden for «Vekk om natten» er satt opp på enheten, når appen sist synkroniserte enheten med serveren vår, tidspunktet for siste
       vellykkede levering og eventuelt siste leveringsfeil. Det finnes følgende varsler:</p>
     <ul>
-      <li><strong>Tidlig glattevarsel:</strong> ved fare for glatte veier på oppdragsstedene dine tidlig om morgenen på klokkeslettet som er
+      <li><strong>Tidlig glattevarsel:</strong> ved fare for glatt føre på oppdragsstedene dine tidlig om morgenen på klokkeslettet som er
         stilt inn for bedriften, og kvelden før som forvarsel. Om WinterDex vekker deg med lyd om natten (kl. 22 til 6)
         («Vekk om natten»), stiller du inn per enhet: Fra start er det slått på; teammedlemmer med rollen
         medarbeider blir spurt av appen første gang. Er det slått på, ringer det tidlige glattevarselet – om natten også et
-        varsel om glatt is ved isregn eller ved glatte som er målt på en værstasjon i nærheten – på Android-enheter som en vekkerklokke (via alarmvolumet, også ved lydløs og «Ikke
+        varsel om glatt is ved isregn eller ved glatt føre som er målt på en værstasjon i nærheten – på Android-enheter som en vekkerklokke (via alarmvolumet, også ved lydløs og «Ikke
         forstyrr»). Er det slått av, kommer varslene uten lyd om natten og er der om morgenen.</li>
       <li><strong>Snøvekker:</strong> på ønske en vekkelyd når det begynner å snø på oppdragsstedene dine, eller når snøfall ventes i løpet av
         neste time; fra hvilken mengde, til hvilke klokkeslett og om en time før eller ved start,
@@ -338,8 +338,8 @@
       slik at WinterDex forblir låst opp for dem.</p>
     <p>Kjøp i nettleseren: I dashbordet (dashboard.dexware.app) kan du også kjøpe WinterDex Pro direkte. Da åpnes
       bestillingsprosessen til vår salgspartner Paddle (Paddle.com Market Limited, Storbritannia;
-      EU-kommisjonens beslutning om tilstrekkelig beskyttelsesnivå) som et vindu på siden; for dette laster nettleseren din, først når du klikker på
-      en plan, programkode og bestillingsskjema fra Paddles servere. Paddle er selger ved dette kjøpet og
+      EU-kommisjonens beslutning om tilstrekkelig beskyttelsesnivå) som et vindu på siden; først når du klikker på
+      en plan, laster nettleseren din for dette formålet programkode og bestillingsskjema fra Paddles servere. Paddle er selger ved dette kjøpet og
       behandler kjøps- og betalingsdataene som selvstendig behandlingsansvarlig; vi mottar ingen betalingsdata. For at
       kjøpet skal tilordnes kontoen din og du ikke trenger å skrive inn adressen på nytt, mottar RevenueCat og Paddle
       i den forbindelse i tillegg til kjøpsidentifikatoren også e-postadressen til kontoen din. Rettslig grunnlag: GDPR art. 6 nr. 1 bokstav b.
@@ -641,7 +641,7 @@
       Lovpålagte oppbevaringsplikter berøres ikke.</p>
 
     <h2>6. Dine rettigheter</h2>
-    <p>Du har rett til innsyn, retting, sletting, begrensning av behandlingen,
+    <p>Du har rett til innsyn, korrigering, sletting, begrensning av behandlingen,
       dataportabilitet og til å protestere (GDPR art. 15–21) samt rett til å klage til den
       østerrikske datatilsynsmyndigheten (Datenschutzbehörde, § 24 DSG; <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a>)
       eller til en annen tilsynsmyndighet i EU, i Tyskland f.eks. til tilsynsmyndigheten i delstaten din

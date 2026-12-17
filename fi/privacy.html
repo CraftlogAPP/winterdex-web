@@ -98,12 +98,12 @@
     <h2>2. Lyhyt yleiskatsaus</h2>
     <ul>
       <li>Ei mainoksia, ei mainosseurantaa, ei tietojen myyntiä.</li>
-      <li>Sijainti tallennetaan <strong>vain käyntiä dokumentoitaessa</strong> ja <strong>itse aloittamasi reitinajon aikana</strong> — muulloin ei koskaan. Avatulla kohdereitillä ja kohdeluetteloa avattaessa sovellus käyttää sitä vain laitteellasi (kohteeseen saapuminen tai ilmoitus ”Olet kohteessa …”) tallentamatta tai välittämättä sitä.</li>
+      <li>Sijainti tallennetaan <strong>vain käyntiä dokumentoitaessa</strong> ja <strong>itse aloittamasi katureittiajon aikana</strong> — muulloin ei koskaan. Avatulla kohdereitillä ja kohdeluetteloa avattaessa sovellus käyttää sitä vain laitteellasi (kohteeseen saapuminen tai ilmoitus ”Olet kohteessa …”) tallentamatta tai välittämättä sitä.</li>
       <li>Tietosi ovat tililläsi (EU:ssa sijaitseva konesali) ja kuuluvat sinulle.</li>
       <li>Tilin voi poistaa milloin tahansa suoraan sovelluksessa (Asetukset → Poista tili).</li>
       <li>Asiakaslinkki (Pro, vapaaehtoinen): tilaajasi näkee kohteen raportit ilman tiliä — ilman GPS-koordinaatteja, ilman muistiinpanoja, työntekijöiden nimet vain, jos otat ne käyttöön.</li>
       <li>Tarkistussivu: kuka tahansa, joka tietää jonkin raporttisi tarkistuskoodin, voi ilman tiliä tarkistaa, onko todiste ennallaan — näytetään vain perustiedot, kuten päivämäärä, toimenpide ja paikka karkeasti, ilman nimiä ja ilman osoitetta (kohta l).</li>
-      <li>Raportti sähköpostilla (Pro, vapaaehtoinen): tilaajasi saa jokaisen käyntipäivän jälkeen raportin sähköpostilla — samoin tiedoin kuin asiakaslinkissä, tilauksen voi perua yhdellä napsautuksella, avaamisia ja napsautuksia ei analysoida (kohta m).</li>
+      <li>Raportti sähköpostilla (Pro, vapaaehtoinen): tilaajasi saa jokaisen käyntipäivän jälkeen raportin sähköpostilla — samoin tiedoin kuin asiakaslinkissä, vastaanoton voi lopettaa yhdellä napsautuksella, avaamisia ja napsautuksia ei analysoida (kohta m).</li>
     </ul>
 
     <h2>3. Mitä tietoja käsittelemme</h2>
@@ -138,9 +138,8 @@
       näkevät ilmoituksen ”… on paikalla” – niin kauan kuin lomake on auki tai henkilö pysyy
       lähistöllä, enintään 20 minuuttia sovelluksen viimeisimmästä elonmerkistä. Tätä varten tallennamme vain kohteen, tilin,
       nimen ja kellonajan – emme koordinaatteja emmekä historiaa; emme analysoi tietoa. Oikeusperuste: tietosuoja-asetuksen 6 artiklan
-      1 kohdan b ja f alakohta (koordinointi tiimissä, päällekkäisten käyntien välttäminen). Työntekijöiden tiedoista vastaa
-      yritys; me käsittelemme niitä sen lukuun (ks.
-      <a href="/fi/dpa.html">henkilötietojen käsittelysopimus</a>). Yksittäiset yritykset (vain yksi tili) eivät lähetä tätä
+      1 kohdan b ja f alakohta (koordinointi tiimissä, päällekkäisten käyntien välttäminen). Työntekijöiden tietojen rekisterinpitäjä on yritys; me käsittelemme niitä sen lukuun (ks.
+      <a href="/fi/dpa.html">henkilötietojen käsittelysopimus</a>). Yhden tilin yritykset eivät lähetä tätä
       ilmoitusta.</p>
     <p><strong>Käyntimääräys ja vastuu (vapaaehtoinen, sovellusversiosta 0.7.29 alkaen).</strong> Kun omistaja tai
       esihenkilö määrää käynnin, tallennamme, kuka sen määräsi ja milloin, mistä alkaen se on voimassa, valitut
@@ -160,13 +159,13 @@
         pysyy laitteella; sitä ei tallenneta eikä välitetä meille. Saapuessasi yrityksesi muut jäsenet näkevät
         vain ilmoituksen ”… on paikalla” ilman koordinaatteja (kohta c).</li>
       <li><strong>Kohdeluettelo (”Olet kohteessa …”, sovellusversiosta 0.7.19 alkaen):</strong> Kun avaat kohdeluettelon ja kun
-        tuot sovelluksen takaisin etualalle (enintään 20 sekunnin välein), sovellus määrittää kerran nykyisen
+        tuot sovelluksen takaisin etualalle (korkeintaan kerran 20 sekunnissa), sovellus määrittää kerran nykyisen
         sijainnin — laitteesi viimeksi tunnetun sijainnin (enintään 2 minuuttia vanha) tai yksittäisen uuden paikannuksen,
         joka keskeytetään 8 sekunnin jälkeen. Se vertaa tätä sijaintia laitteella kohteidesi karttapisteisiin ja
         näyttää luettelon yläosassa lähimmän vielä avoimen kohteen noin 150 m:n säteellä. Näin tapahtuu vain,
         jos olet jo sallinut sovellukselle tarkan sijainnin; sovellus ei kysy lupaa tätä varten. Sijainti pysyy
         laitteella; sitä ei tallenneta eikä välitetä meille. Ilman lupaa luettelo pysyy ennallaan.</li>
-      <li><strong>”Aja reitti” („Strecke fahren“; reittiraportti):</strong> Kun olet napauttanut ”Aloita”, sovellus tallentaa
+      <li><strong>”Aja katureitti” (reittiraportti):</strong> Kun olet napauttanut ”Aloita”, sovellus tallentaa
         ajetun reitin (sijainnit kellonaikoineen ja tarkkuustietoineen), kunnes lopetat tai hylkäät ajon — myös
         silloin, kun näyttö on lukittuna tai kun hetkeksi avataan toinen sovellus (esim. navigointi, puhelin). Tallennuksen
         aikana Android näyttää pysyvän ilmoituksen, iOS sinisen sijainnin ilmaisimen.</li>
@@ -181,17 +180,16 @@
       pilvitilassa tilillesi), ja se toimii todisteena auraus- ja liukkaudentorjuntavelvollisuuden hoitamisesta. Oikeusperuste: tietosuoja-asetuksen 6 artiklan 1
       kohdan b ja f alakohta. Jos yrityksen työntekijät käyttävät sovellusta, yritys ilmoittaa heille tallennuksesta;
       tallennus tapahtuu vain niin kauan kuin henkilö on itse aloittanut ajon. Luvan voi peruuttaa milloin tahansa
-      järjestelmäasetuksissa; sovellus pysyy käytettävissä (todiste on silloin ilman GPS-leimaa tai ilman
-      reittiä).</p>
+      järjestelmäasetuksissa; sovellus pysyy käytettävissä (todiste on silloin ilman GPS-leimaa tai ilman ajettua reittiä).</p>
     <h3>d2) Käyttö selaimessa (verkkohallinta ja ”Kenttätyö”)</h3>
     <p>WinterDexiä voi käyttää samalla tilillä myös selaimessa osoitteessa
       <a href="https://dashboard.dexware.app" target="_blank" rel="noopener">dashboard.dexware.app</a>: verkkohallinnassa
-      (tarkastelu näytöllä) ja ”Kenttätyö” („Außendienst“) -näkymässä (käyntien ja reittien kirjaaminen suoraan paikan päällä, esim. iPhonella).
+      (tarkastelu näytöllä) ja ”Kenttätyö” („Außendienst“) -näkymässä (käyntien ja katureittien kirjaaminen suoraan paikan päällä, esim. iPhonella).
       Käsiteltävät tiedot ovat samat kuin sovelluksessa (kohdat a–g; kohdan f mukaiset push-ilmoitukset tulevat vain
       sovellukseen). Selainkäytön erityispiirteet:</p>
     <ul>
       <li><strong>Sijainti:</strong> Selain kysyy sinulta lupaa. Sijaintia käytetään vain, kun kirjaat
-        käyntiä, tallennat itse aloittamaasi reittiä tai haet sään sijainnissasi — ja vain niin kauan kuin sivu on auki ja
+        käyntiä, tallennat itse aloittamaasi katureittiä tai haet sään sijainnissasi — ja vain niin kauan kuin sivu on auki ja
         näkyvissä. Selaimessa ei tehdä paikannusta taustalla eikä laitteen ollessa lukittuna; katkokset
         merkitään todisteeseen taukona.</li>
       <li><strong>Välimuisti laitteellasi:</strong> Jotta mitään ei katoa huonon yhteyden aikana, selain tallentaa
@@ -222,8 +220,7 @@
     <p>Oikeusperuste: tietosuoja-asetuksen 6 artiklan 1 kohdan b ja f alakohta (kuten sovelluksessa).</p>
     <h3>e) Säätiedot</h3>
     <p>Säätilaa, liukkauden ennakkovaroitusta (kohta f), sääopasta, ”Tänä yönä” -ennakkonäkymää ja todisteen
-      säähistoriaa varten palvelimemme (Cloudflare Workers) hakee säätietoja kohteidesi, reittiesi, ajojesi ja
-      käyntipaikkojesi sijainteihin – noin 1 km:n tarkkuuteen pyöristettyinä ja ilman yrityksesi nimiä, osoitteita tai
+      säähistoriaa varten palvelimemme (Cloudflare Workers) hakee säätietoja kohteidesi, katureittiesi, ajojesi ja käyntipaikkojesi sijainteihin – noin 1 km:n tarkkuuteen pyöristettyinä ja ilman yrityksesi nimiä, osoitteita tai
       tunnisteita – GeoSphere Austrialta, Deutscher Wetterdienst -sääpalvelulta (Saksassa sijaitsevien paikkojen osalta) ja Open-Meteolta. Laitteesi
       välittää tätä varten käyntipaikan koordinaatit palvelimellemme; vasta palvelin pyöristää ne noin 1 km:n
       ruudukon ruudun keskipisteeseen. Deutscher Wetterdienst saa tällöin kustakin ruudusta vain kerran sen keskipisteen (ajoittain
@@ -248,7 +245,7 @@
     <h3>f) Liukkauden ennakkovaroitus ja sääopas (push-ilmoitukset)</h3>
     <p>Pro-tasolla (oma tilaus, kokeilujakso tai tiimisi kautta) sovellus ottaa pilvitilassa push-ilmoitukset käyttöön
       itsestään heti, kun WinterDexin ilmoitukset on sallittu — jos lupaa ei ole, sovellus kysyy sitä kerran (Androidin
-      versioon 12 asti ilmoitukset ovat sallittuja alusta alkaen; versiota 0.7.14 vanhemmat sovellusversiot ottavat ne käyttöön vasta, kun ne
+      versioon 12 asti ilmoitukset ovat sallittuja oletuksena; versiota 0.7.14 vanhemmat sovellusversiot ottavat ne käyttöön vasta, kun ne
       kytketään päälle asetuksissa). Tätä varten tallennamme yritykseesi liitettynä laitteen tunnisteen
       push-ilmoituksia varten (push-token); sovellus uusii sen käynnistyessään ja palattaessa sovellukseen.
       Kustakin laitteesta tallennamme lisäksi alustan (Android tai iOS), sovelluksen version, valitut
@@ -257,13 +254,13 @@
     <ul>
       <li><strong>Liukkauden ennakkovaroitus:</strong> liukkausvaaran uhatessa käyntipaikoillasi varhain aamulla yrityksessä
         asetettuna kellonaikana ja edellisenä iltana ennakkovaroituksena. Sen, herättääkö WinterDex sinut yöllä (klo 22–6) äänimerkillä
-        (”Herätä yöllä”), asetat laitekohtaisesti: alun perin se on päällä; tiimin jäseniltä, joiden rooli on
+        (”Herätä yöllä”), asetat laitekohtaisesti: oletuksena se on päällä; tiimin jäseniltä, joiden rooli on
         Työntekijä, sovellus kysyy asiaa ensimmäisellä kerralla. Kun se on päällä, liukkauden ennakkovaroitus – yöllä myös
         jäätävän sateen tai lähistöllä olevalla sääasemalla mitatun liukkauden vuoksi annettu iljannevaroitus – soi Android-laitteilla kuin herätyskello (herätyksen äänenvoimakkuudella, myös äänettömällä ja ”Älä
         häiritse” -tilassa). Kun se on pois päältä, ilmoitukset tulevat yöllä äänettä ja ovat odottamassa aamulla.</li>
       <li><strong>Lumiherätys:</strong> halutessasi herätysääni, kun käyntipaikoillasi alkaa sataa lunta tai lumisadetta
         odotetaan seuraavan tunnin aikana; mistä määrästä alkaen, mihin kellonaikoihin ja tuleeko herätys tuntia aiemmin vai sateen alkaessa,
-        asetat laitekohtaisesti. Alun perin se on päällä vain omistajan laitteella. ”Älä
+        asetat laitekohtaisesti. Oletuksena se on päällä vain omistajan laitteella. ”Älä
         häiritse” -tilan se ohittaa vain, jos sallit sen laitteesi asetuksissa.</li>
       <li><strong>Käyntimääräys:</strong> kun yrityksesi omistaja tai esihenkilö määrää käynnin
         (kohta c), valitut tiimin jäsenet saavat ilmoituksen oman
@@ -275,15 +272,13 @@
         ilmoitustyypit näkyvät sovelluksessa.</li>
       <li><strong>Testi-ilmoitukset,</strong> jotka käynnistät itse sovelluksessa.</li>
     </ul>
-    <p>Ilmoitukset sisältävät vain sääilmiön tyypin, kellonajat ja määrät, kyseisten kohteiden
-      ja reittien lukumäärän (”Lumisade ohi” -ilmoituksessa myös sen, monessako näistä kohteista ei ole vielä tänään kirjattu käyntiä) ja
-      tarvittaessa kunnan tai virallisen varoituksen sanamuodon — ei kohteiden tai reittien nimiä tai osoitteita
-      eikä tietoja siitä, kuka on työskennellyt missä ja milloin. Palvelimemme lähettää ne Expon push-palvelun kautta, joka välittää ne
+    <p>Ilmoitukset sisältävät vain sääilmiön tyypin, kellonajat ja määrät, kyseisten kohteiden ja katureittien lukumäärän (”Lumisade ohi” -ilmoituksessa myös sen, monessako näistä kohteista ei ole vielä tänään kirjattu käyntiä) ja
+      tarvittaessa kunnan tai virallisen varoituksen sanamuodon — ei kohteiden tai katureittien nimiä tai osoitteita eikä tietoja siitä, kuka on työskennellyt missä ja milloin. Palvelimemme lähettää ne Expon push-palvelun kautta, joka välittää ne
       toimitettaviksi Google Firebase Cloud Messagingille (Android) tai Apple Push Notification Servicelle (iPhone/iPad);
       tällöin välitetään vain push-token, ilmoituksen otsikko ja teksti (tiivistelmä näyttämistä varten ja
       koko teksti, jotta sovellus voi näyttää sen napautettaessa ilman lisähakua) sekä näyttämiseen liittyvät
       tekniset tiedot (esim. ilmoituksen tyyppi ja juokseva numero, ilmoituskanava, voimassaoloaika). Ilmoitusten paikkoina toimivat
-      kohteesi, enintään 4 pistettä kustakin aktiivisesta reitistä ja — jos yritykselläsi ei ole aktiivista reittiä —
+      kohteesi, enintään 4 pistettä kustakin aktiivisesta katureitistä ja — jos yritykselläsi ei ole aktiivista katureittiä —
       enintään 4 pistettä viimeisten 30 päivän ajoista (enintään 8 ajoa); ajoreittiä käytetään siis tähän todisteen
       lisäksi. Näille paikoille palvelin hakee säätietoja GeoSphere Austrialta, Deutscher Wetterdienst
       -sääpalvelulta ja Open-Meteolta ja käyttää Sveitsissä sijaitseville paikoille lisäksi MeteoSchweizin mittausarvoja (vain
@@ -316,7 +311,7 @@
       tallennamme, mikä yritys ja mikä henkilö on tilannut sen mille talvelle, milloin se tapahtui ja milloin
       varoitus lähetettiin. Emme tallenna tällöin sisältöjä emmekä paikkoja. Varoitus lähetetään vain tämän henkilön
       laitteisiin. Näillä tiedoilla varmistamme, että kokeiluvaroitus tulee kullekin yritykselle ja henkilölle vain kerran talvessa.
-      Ne poistetaan talven päätyttyä (1. toukokuuta alkaen). Tilauksen voi perua sovelluksessa varoitukseen asti
+      Ne poistetaan talven päätyttyä (1. toukokuuta alkaen). Kokeiluvaroituksen tilauksen voi perua sovelluksessa varoitukseen asti
       (”Ei sittenkään”). Oikeusperuste: tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta (käyttäjän pyynnöstä
       tarjottu palvelu).</p>
     <p>Jos käytät WinterDexiä kokoavassa sovelluksessa ”Dexware – Prüfung &amp; Doku”, sovelletaan samaa seuraavin eroin:
@@ -362,7 +357,7 @@
       rekisterinpitäjänä; emme saa maksutietoja. Jotta osto liitetään tiliisi, RevenueCat ja
       Paddle saavat tällöin ostotunnisteen ja tilisi sähköpostiosoitteen (lisätietoja:
       <a href="https://dexware.app/fi/datenschutz.html">dexware.app/datenschutz.html</a>, kohta 7a). Oikeusperuste: tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta. Säilytysaika: niin kauan kuin tilaus on voimassa,
-      sen jälkeen enintään 13 kuukautta (todisteeksi palautuksissa ja tiedusteluissa).</p>
+      sen jälkeen enintään 13 kuukautta (todisteeksi maksujen palautuksissa ja tiedusteluissa).</p>
     <h3>h) Sähköpostit meiltä</h3>
     <p>Kirjautumis-, vahvistus- ja salasanaviestit lähetämme lähetyspalvelu Brevon (Sendinblue SAS, Ranska) kautta.</p>
     <p>Jos olet kirjautunut vähintään yhteen Dexware-sovellukseen, saat lisäksi maanantaisin lyhyen koosteen
@@ -502,7 +497,7 @@
       <li><strong>Näytetään</strong> vain: onko merkintä ennallaan, päivämäärä ja kellonaika (alku, loppu, verkkovarmuuskopiointi),
         toimenpide, ”Olosuhteet paikalla”, onko kohteessa GPS-leima (ilman koordinaatteja), valokuvien lukumäärä ja niiden
         tarkistussummat (ilman kuvia), mitätöintimerkintä päivämäärineen (ilman perustelua) sekä kohteen sijainti karkeasti
-        postinumerona ja paikkakuntana. Reittiajoista ajettu matka ja kattavuus, ilman ajoreittiä ja ilman reitin nimeä;
+        postinumerona ja paikkakuntana. Katureittiajoista ajettu matka ja kattavuus, ilman ajoreittiä ja ilman katureitin nimeä;
         säätositteista säätilaa kuvaava lyhyt lause. Ei näytetä työntekijöiden, yrityksen tai kohteen nimiä,
         katua ja talonumeroa, muistiinpanoja, valokuvia eikä koordinaatteja.</li>
       <li><strong>Raportin tarkistuskoodi:</strong> Kun jäsen luo sovelluksessa kohderaportin tai ajopäiväkirjan, tallennamme
@@ -539,11 +534,9 @@
         tallennettuun osoitteeseen. Se varmistaa, että sillä on oikeus lähettää todisteet tilaajalleen sähköpostilla
         (esim. talvihoitosopimuksessa sovittu). Lähettäjänä näkyy yrityksen nimi lisäyksellä ”WinterDexin kautta” („über WinterDex“)
         ja osoitteemme support@dexware.app; viestiin vastaaminen menee suoraan yritykselle.</li>
-      <li><strong>Tilauksen peruminen:</strong> Jokainen viesti sisältää peruutuslinkin (myös yhden napsautuksen peruutuksena sähköpostiohjelmassa).
-        Peruutuksen tai roskapostiksi merkitsemisen jälkeen tähän osoitteeseen ei enää lähetetä viestejä; yritys ei voi ottaa niitä
+      <li><strong>Vastaanoton lopettaminen:</strong> Jokainen viesti sisältää lopetuslinkin (myös yhden napsautuksen lopetuksena sähköpostiohjelmassa). Vastaanoton lopettamisen tai roskapostiksi merkitsemisen jälkeen tähän osoitteeseen ei enää lähetetä viestejä; yritys ei voi ottaa niitä
         uudelleen käyttöön. Osoitteet, joihin viestejä ei voida toimittaa, pysäytetään automaattisesti.</li>
-      <li><strong>Tallennetaan</strong> annettu osoite, sen tila (käytössä, peruttu, toimituskelvoton), satunnainen
-        peruutusavain, viestien ajankohta ja lukumäärä, lähetysloki ilman sisältöä sekä se, mitkä käynnit
+      <li><strong>Tallennetaan</strong> annettu osoite, sen tila (käytössä, vastaanotto lopetettu, toimituskelvoton), satunnainen vastaanoton lopettamisavain, viestien ajankohta ja lukumäärä, lähetysloki ilman sisältöä sekä se, mitkä käynnit
         on jo ilmoitettu (määräajat ks. kohta 5). Jos WinterDex Pro päättyy, viestejä ei lähetetä enää 3 päivän lisäajan
         jälkeen.</li>
       <li><strong>Avaaminen ja napsauttaminen:</strong> Emme analysoi, onko viesti avattu tai sen linkkiä
@@ -551,14 +544,13 @@
         yhteyttä vastaanottajan osoitteeseen. Viestin linkit voivat kulkea Brevon uudelleenohjausosoitteen kautta; tällöin
         Brevo käsittelee teknisistä syistä avauksen IP-osoitetta.</li>
       <li><strong>Tekniikka:</strong> Lähetys Brevon kautta (Sendinblue SAS, Ranska, käsittely EU:ssa); palvelintoiminto
-        toimii Supabasessa (Edge Function, EU-alue Frankfurt). Peruutussivu sijaitsee osoitteessa dashboard.dexware.app
-        (toimitus GitHub Pagesin kautta, ks. kohta d2); peruutusavain on merkin ”#” jälkeen, eikä selain
+        toimii Supabasessa (Edge Function, EU-alue Frankfurt). Vastaanoton lopettamissivu sijaitsee osoitteessa dashboard.dexware.app
+        (toimitus GitHub Pagesin kautta, ks. kohta d2); vastaanoton lopettamisavain on merkin ”#” jälkeen, eikä selain
         välitä sitä GitHubille. Sivu ei aseta evästeitä, eivätkä hakukoneet indeksoi sitä.</li>
     </ul>
     <p>Oikeusperuste: Yrityksen osalta tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta (tilaajan kanssa tehdyn talvihoitosopimuksen
       täyttäminen) tai f alakohta (oikeutettu etu esittää todisteet tilaajalle); käsittelemme
-      näitä tietoja sen lukuun (tietosuoja-asetuksen 28 artikla, <a href="/fi/dpa.html">henkilötietojen käsittelysopimus</a>). Toimituskelvottomien
-      ja peruttujen osoitteiden pysäyttämisen osalta tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta (toimitettavuus, suojaus ei-toivotuilta
+      näitä tietoja sen lukuun (tietosuoja-asetuksen 28 artikla, <a href="/fi/dpa.html">henkilötietojen käsittelysopimus</a>). Toimituskelvottomien ja vastaanoton lopettaneiden osoitteiden pysäyttämisen osalta tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta (toimitettavuus, suojaus ei-toivotuilta
       viesteiltä).</p>
 
     <h2>4. Henkilötietojen käsittelijät &amp; vastaanottajat</h2>
@@ -572,8 +564,7 @@
         noin 1 km:n tarkkuuteen pyöristettyjä koordinaatteja ilman nimiä, osoitteita tai tunnisteita; sääasemien mittausarvot palvelimemme hakee
         vain asemien julkisella tunnisteella (kohta e).</li>
       <li><strong>Open-Meteo</strong> — säätiedot; saa palvelimeltamme yksinomaan noin 1 km:n tarkkuuteen pyöristettyjä
-        koordinaatteja ja 25 m:n tarkkuuteen pyöristetyn korkeuden (käyntipaikat; liukkauden ennakkovaroitusta varten kohteet sekä yksittäisiä pisteitä
-        reiteistä tai ajoista). Korkeustietoja palvelimemme ei enää hae Open-Meteolta (kohta e).</li>
+        koordinaatteja ja 25 m:n tarkkuuteen pyöristetyn korkeuden (käyntipaikat; liukkauden ennakkovaroitusta varten kohteet sekä yksittäisiä pisteitä katureiteistä tai ajoista). Korkeustietoja palvelimemme ei enää hae Open-Meteolta (kohta e).</li>
       <li><strong>Deutscher Wetterdienst</strong> (liittovaltion ylempi viranomainen, Offenbach am Main, Saksa; itsenäinen
         rekisterinpitäjä) — säätiedot, viralliset varoitukset ja kuntaan kohdistaminen Saksassa sijaitsevien paikkojen osalta; saa
         palvelimeltamme yksinomaan kustakin ruudusta kerran sen keskipisteen (noin 1 km:n tarkkuuteen pyöristettynä) ja virallisia
@@ -592,13 +583,12 @@
         kumpikin ilman kellonaikaa — ei ajojäljen varrella olevia pisteitä (kohta j).</li>
       <li><strong>Private.coffee</strong> (yhdistys, Itävalta; itsenäinen rekisterinpitäjä) — vain palvelimen
         ovp.dresel.systems häiriötilanteessa: katuverkko kiinteän karttaruudukon ruutujen suorakulmioille (kohta j).</li>
-      <li><strong>Expo</strong> (650 Industries, Inc., Yhdysvallat; vain niin kauan kuin push-ilmoitukset — liukkauden ennakkovaroitus, lumiherätys, sääopas — ovat käytössä laitteella, ks. kohta f) — push-ilmoitusten toimitus; saa push-tokenin, ilmoituksen otsikon ja tekstin (tiivistelmä ja koko teksti, ilman kohteiden tai reittien nimiä tai osoitteita) ja näyttämiseen liittyvät tekniset tiedot. Välitys toimitettavaksi Google Firebase Cloud Messagingille (Android) tai Apple Push Notification Servicelle (iPhone/iPad). Siirto Yhdysvaltoihin EU:n vakiosopimuslausekkeiden tai EU:n ja Yhdysvaltojen välisen tietosuojakehyksen perusteella.</li>
-      <li><strong>Karttapalvelu</strong> (Android: Google Maps, tarjoaja Google Ireland Ltd.; iPhone: Apple Kartat) — näyttää kohteiden ja
-        reittien kartan. Tällöin laitteesi lataa kartta-alueet suoraan palveluntarjoajalta (teknisesti välttämätöntä: IP-osoite ja
+      <li><strong>Expo</strong> (650 Industries, Inc., Yhdysvallat; vain niin kauan kuin push-ilmoitukset — liukkauden ennakkovaroitus, lumiherätys, sääopas — ovat käytössä laitteella, ks. kohta f) — push-ilmoitusten toimitus; saa push-tokenin, ilmoituksen otsikon ja tekstin (tiivistelmä ja koko teksti, ilman kohteiden tai katureittien nimiä tai osoitteita) ja näyttämiseen liittyvät tekniset tiedot. Välitys toimitettavaksi Google Firebase Cloud Messagingille (Android) tai Apple Push Notification Servicelle (iPhone/iPad). Siirto Yhdysvaltoihin EU:n vakiosopimuslausekkeiden tai EU:n ja Yhdysvaltojen välisen tietosuojakehyksen perusteella.</li>
+      <li><strong>Karttapalvelu</strong> (Android: Google Maps, tarjoaja Google Ireland Ltd.; iPhone: Apple Kartat) — näyttää kohteiden ja katureittien kartan. Tällöin laitteesi lataa kartta-alueet suoraan palveluntarjoajalta (teknisesti välttämätöntä: IP-osoite ja
         näytettävä kartta-alue). Kohteen osoitteen muuntamisen karttapisteeksi sovelluksessa hoitaa laitteesi
         sijaintipalvelu (Android: Google, iPhone: Apple); tällöin osoite välitetään tälle palveluntarjoajalle.</li>
       <li><strong>Google</strong> (vain Google-kirjautumista käytettäessä) — todennus; saamme sähköpostiosoitteen ja nimen.</li>
-      <li><strong>Apple</strong> (vain käytettäessä iPhonessa toimintoa ”Kirjaudu Applella” („Mit Apple anmelden“)) — todennus; saamme tunnisteen, sähköpostiosoitteesi (halutessasi Applen anonymisoiman edelleenlähetysosoitteen) ja – jos sallit sen – nimesi.</li>
+      <li><strong>Apple</strong> (vain käytettäessä iPhonessa toimintoa ”Kirjaudu Applella”) — todennus; saamme tunnisteen, sähköpostiosoitteesi (halutessasi Applen anonymisoiman edelleenlähetysosoitteen) ja – jos sallit sen – nimesi.</li>
       <li><strong>Google Play tai Apple App Store / RevenueCat</strong> (RevenueCat, Inc., Yhdysvallat; oston tila pseudonyymillä tunnisteella; EU:n vakiosopimuslausekkeet) — sovelluksen sisäisten ostojen käsittely (jos teet tilauksen); emme saa maksutietoja.</li>
       <li><strong>Paddle</strong> (Paddle.com Market Limited, Yhdistynyt kuningaskunta; itsenäinen rekisterinpitäjä; EU-komission riittävyyspäätös) — vain selaimessa tehdyssä ostossa (kohta g): myyjä, tilausprosessi ja maksujen käsittely; saa tilisi sähköpostiosoitteen ja ostotunnisteen, tilausprosessissa syötetyt tiedot ja teknisistä syistä IP-osoitteesi. RevenueCat saa selaimessa tehdyssä ostossa niin ikään tilisi sähköpostiosoitteen.</li>
       <li><strong>Brevo</strong> (Sendinblue SAS, Ranska; käsittely EU:ssa) — kirjautumis-, vahvistus- ja salasanaviestien sekä tilaajille lähetettävien raporttiviestien lähetys (kohta m).</li>
@@ -618,8 +608,7 @@
       lunastaa useaan kertaan poistamalla tili ja luomalla se uudelleen (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta).
       Sijaintihaun välimuisti (kohta j) poistetaan kyseisen kohteen mukana, ajon katujen nimet
       ajon tai tilisi mukana. Välimuistiin tallennettu katuverkko ja kuntarajat
-      OpenStreetMapista (ilman yhteyttä ajoihin, yrityksiin tai tileihin) poistetaan 180 tai 400 päivän kuluttua, ja haemme
-      ne tarvittaessa uudelleen.
+      OpenStreetMapista (ilman yhteyttä ajoihin, yrityksiin tai tileihin) poistetaan: katuverkko 180 päivän ja kuntarajat 400 päivän kuluttua; haemme ne tarvittaessa uudelleen.
       Push-ilmoitukset (kohta f): Laitetta koskevat tiedot poistamme heti, kun poistat ilmoitukset käytöstä laitteella
       tai push-palvelu ilmoittaa, ettei laite ole enää rekisteröity, viimeistään tilisi mukana; Expon
       laitekohtaiset toimituskuittaukset viimeistään 30 päivän kuluttua (sen jälkeen säilyvät vain lukumäärät ilman laitekohtaisuutta),
@@ -633,8 +622,8 @@
       Raporttien tarkistuskoodit (kohta l) säilyvät käyntien tavoin tilisi poistamiseen asti; tarkistussivun
       hakujen rajoittamisen tarkistearvot poistamme viimeistään kahden päivän kuluttua.
       Raportti sähköpostilla (kohta m): Kohteelle tallennettu osoite säilyy, kunnes yritys muuttaa sen
-      tai kohde poistetaan; vastaanottajakohtainen merkintä (osoite, tila, peruutusavain, viestien lukumäärä ja ajankohta)
-      yrityksen poistamiseen asti, jotta peruutus on voimassa pysyvästi. Lähetysloki ilman sisältöä poistetaan
+      tai kohde poistetaan; vastaanottajakohtainen merkintä (osoite, tila, vastaanoton lopettamisavain, viestien lukumäärä ja ajankohta)
+      yrityksen poistamiseen asti, jotta vastaanoton lopettaminen on voimassa pysyvästi. Lähetysloki ilman sisältöä poistetaan
       400 päivän kuluttua, ilmoitettujen käyntien luettelo 90 päivän kuluttua.
       Tämä ei vaikuta lakisääteisiin säilytysvelvollisuuksiin.</p>
 
@@ -674,7 +663,7 @@
       ja estää toistot (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta). Kunnan pyynnöstä tapahtuvaan kokeiluun ja
       tarjoukseen sovelletaan tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohtaa.</p>
     <p>Vastustaminen: Voit milloin tahansa vastustaa osoitteesi käyttöä (tietosuoja-asetuksen 21 artiklan 2 kohta). Riittää, että
-      vastaat osoitteeseen support@dexware.app sanalla ”Abmelden” (peru tilaus). Osoite on silloin estolistallamme, ja ainoastaan siksi, että voimme
+      vastaat osoitteeseen support@dexware.app sanalla ”Abmelden” (lopeta vastaanotto). Osoite on silloin estolistallamme, ja ainoastaan siksi, että voimme
       noudattaa vastustusta pysyvästi.</p>
     <p>Lähetys ja postilaatikko: Google (Gmail; Google Ireland Ltd., Irlanti, ja Google LLC, Yhdysvallat; EU:n ja Yhdysvaltojen välinen tietosuojakehys).</p>
     <p>Säilytysaika: Merkinnät, joihin ei ole vastattu, poistamme viimeistään kolmen vuoden kuluttua lähettämisestä. Estolistan merkinnät
