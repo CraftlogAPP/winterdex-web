@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adatvédelmi tájékoztató — WinterDex</title>
+  <meta name="description" content="A WinterDex adatvédelmi tájékoztatója: milyen adatokat kezelünk, milyen célból, hol tároljuk őket, és milyen jogok illetik meg az érintetteket." />
+  <meta name="robots" content="all" />
+  <meta name="theme-color" content="#0A1520" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/hu/privacy.html" />
+  <link rel="alternate" hreflang="de" href="https://winterdex.dexware.app/datenschutz.html" />
+  <link rel="alternate" hreflang="en" href="https://winterdex.dexware.app/en/privacy.html" />
+  <link rel="alternate" hreflang="fr" href="https://winterdex.dexware.app/fr/privacy.html" />
+  <link rel="alternate" hreflang="it" href="https://winterdex.dexware.app/it/privacy.html" />
+  <link rel="alternate" hreflang="nl" href="https://winterdex.dexware.app/nl/privacy.html" />
+  <link rel="alternate" hreflang="pl" href="https://winterdex.dexware.app/pl/privacy.html" />
+  <link rel="alternate" hreflang="cs" href="https://winterdex.dexware.app/cs/privacy.html" />
+  <link rel="alternate" hreflang="hu" href="https://winterdex.dexware.app/hu/privacy.html" />
+  <link rel="alternate" hreflang="ro" href="https://winterdex.dexware.app/ro/privacy.html" />
+  <link rel="alternate" hreflang="bg" href="https://winterdex.dexware.app/bg/privacy.html" />
+  <link rel="alternate" hreflang="fi" href="https://winterdex.dexware.app/fi/privacy.html" />
+  <link rel="alternate" hreflang="sv" href="https://winterdex.dexware.app/sv/privacy.html" />
+  <link rel="alternate" hreflang="nb" href="https://winterdex.dexware.app/nb/privacy.html" />
+  <link rel="alternate" hreflang="da" href="https://winterdex.dexware.app/da/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://winterdex.dexware.app/datenschutz.html" />
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA; --blue: #0284C7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 64px; }
+    header { padding: 28px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; background: var(--blue); border-radius: 9px; display: grid; place-items: center; }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    a { color: #7DCBF7; }
+    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 18px 0 6px; }
+    h2 { font-size: 19px; font-weight: 700; margin: 30px 0 8px; }
+    h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
+    p, li { font-size: 15px; margin-bottom: 8px; }
+    ul { padding-left: 22px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .stand { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--muted); }
+    .back { display: inline-block; margin-top: 32px; }
+    a.brand { color: var(--text); text-decoration: none; }
+    header .lang-switch { margin-left: auto; font-size: 14px; }
+    .translation { border-left: 3px solid var(--blue); background: rgba(37,99,235,.08); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    nav.langs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+    nav.langs [aria-current] { color: var(--text); font-weight: 600; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="hu_HU" />
+  <meta property="og:title" content="Adatvédelmi tájékoztató — WinterDex" />
+  <meta property="og:description" content="A WinterDex adatvédelmi tájékoztatója: milyen adatokat kezelünk, milyen célból, hol tároljuk őket, és milyen jogok illetik meg az érintetteket." />
+  <meta property="og:url" content="https://winterdex.dexware.app/hu/privacy.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/hu/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://winterdex.dexware.app/hu/privacy.html#webpage","url":"https://winterdex.dexware.app/hu/privacy.html","name":"Adatvédelmi tájékoztató","description":"A WinterDex adatvédelmi tájékoztatója: milyen adatokat kezelünk, milyen célból, hol tároljuk őket, és milyen jogok illetik meg az érintetteket.","inLanguage":"hu","isPartOf":{"@type":"WebSite","url":"https://winterdex.dexware.app/hu/","name":"WinterDex"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/hu/"},{"@type":"ListItem","position":2,"name":"Adatvédelmi tájékoztató","item":"https://winterdex.dexware.app/hu/privacy.html"}]}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+          <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+        </svg>
+      </span>
+      <a class="brand" href="/hu/">WinterDex</a>
+      <a class="lang-switch" href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a>
+    </header>
+
+    <p class="translation" role="note">Ez egy fordítás. Jogilag <a href="/datenschutz.html" hreflang="de" lang="de">a német nyelvű változat</a> az irányadó.</p>
+
+
+    <h1>Adatvédelmi tájékoztató</h1>
+    <p class="stand">Állapot: 16.12.2026 · Vonatkozik a „WinterDex” mobilappra, a böngészőben történő használatra (dashboard.dexware.app), erre a weboldalra és az önkormányzatoknak küldött egyszeri bemutatkozó e-mailünkre.</p>
+
+    <h2>1. Adatkezelő</h2>
+    <p>
+      Alexander Pfalz<br/>
+      Hofsatz 29, 7082 Donnerskirchen, Ausztria<br/>
+      E-mail: datenschutz@dexware.app
+    </p>
+
+    <h2>2. Rövid áttekintés</h2>
+    <ul>
+      <li>Nincs reklám, nincs reklámcélú nyomkövetés, nincs adatértékesítés.</li>
+      <li>A helyadatok tárolása <strong>csak egy munka rögzítésekor</strong> és <strong>egy Ön által elindított útvonalmenet közben</strong> történik — máskor soha. A megnyitott körben és az ingatlanlista megnyitásakor az app csak az Ön készülékén használja őket (érkezés az ingatlanhoz, illetve az „Itt vagy: …” jelzés), anélkül hogy tárolná vagy továbbítaná őket.</li>
+      <li>Adatai az Ön fiókjában vannak (uniós adatközpont), és az Önéi.</li>
+      <li>Fiók törlése bármikor, közvetlenül az appban (Beállítások → Fiók törlése).</li>
+      <li>Ügyféllink (Pro, önkéntes): megrendelője fiók nélkül látja egy ingatlan igazolásait — GPS-koordináták és jegyzetek nélkül, a munkatársak nevét pedig csak akkor, ha Ön ezt bekapcsolja.</li>
+      <li>Ellenőrző oldal: aki ismeri az Ön valamelyik jelentéséből származó ellenőrző kódot, fiók nélkül ellenőrizheti, hogy az igazolás változatlan-e — csak alapadatok jelennek meg, például a dátum, a művelet és a hely hozzávetőlegesen, nevek és cím nélkül (l) pont).</li>
+      <li>Igazolás e-mailben (Pro, önkéntes): megrendelője minden olyan nap után, amikor munka volt, e-mailben megkapja az igazolást — ugyanazokkal az adatokkal, mint az ügyféllinken, egy kattintással lemondható, a megnyitások és kattintások kiértékelése nélkül (m) pont).</li>
+    </ul>
+
+    <h2>3. Milyen adatokat kezelünk</h2>
+    <h3>a) Fiók</h3>
+    <p>E-mail-cím és jelszó (titkosítva) a bejelentkezéshez. Jogalap: GDPR 6. cikk (1) bekezdés b) pont
+      (szerződés teljesítése).</p>
+    <p>Amíg cégét még nem hozta létre, fiókjában tároljuk a legutóbb elért beállítási lépést
+      (pl. „Űrlap” („Formular”)), hogy ott folytathassa. Ezt csak darabszámként értékeljük ki, hogy a beállítást
+      érthetőbbé tegyük. A bejegyzés törlődik, amint cége létrejött.
+      Jogalap: GDPR 6. cikk (1) bekezdés b) pont és GDPR 6. cikk (1) bekezdés f) pont (jogos érdek az érthető
+      beállításhoz).</p>
+    <h3>b) Cég- és ingatlanadatok</h3>
+    <p>Az Ön által megadott adatok cégéről és ingatlanjairól (név, címek, felületek,
+      szolgáltatási idők, megrendelők). Az ingatlanok címét az időjárási adatok hozzárendeléséhez koordinátákká
+      (térképi ponttá) alakítjuk — az appban készüléke helymeghatározó szolgáltatásával (Android: Google, iPhone: Apple), az
+      irányítópulton és szerverünkön az OpenStreetMap segítségével (lásd a d2) és a j) pontot). Jogalap: GDPR 6. cikk (1) bekezdés
+      b) pont.</p>
+    <h3>c) Munkák dokumentálása</h3>
+    <p>Egy munka rögzítésekor tároljuk az időpontot, a műveletet, a szóróanyagot, a nem kötelező
+      jegyzeteket és fotókat, a készülék aktuális pozícióját (GPS-bélyegző), valamint az ingatlannál fennálló időjárási helyzetet.
+      Ezek az adatok a hóeltakarítási és szórási kötelezettség teljesítésének igazolására szolgálnak (bizonyítási cél).
+      Jogalap: GDPR 6. cikk (1) bekezdés b) és f) pont (jogos érdek a nyomon követhető
+      dokumentációhoz).</p>
+    <p><strong>Ellenőrző kód, fotó-ellenőrzőösszegek és helyszíni állapot.</strong> Beérkezéskor a szerver egy munka, illetve egy menet
+      igazolási mezőiből ellenőrző kódot (SHA-256) képez. Újabb bejegyzéseknél ebbe ezenfelül beleszámít minden fotó
+      ellenőrzőösszege (SHA-256), amelyet az app a feltöltés előtt a készüléken számít ki (egy számérték képtartalom nélkül), valamint
+      az önkéntes „Helyszíni állapot” adat (száraz, nedves, dér/síkosság, hó vagy ónos eső). Jogalap: mint fent;
+      a cél az, hogy egy igazolásról később ellenőrizni lehessen, hogy változatlan (l) pont).</p>
+    <p><strong>Csapaton belüli egyeztetés.</strong> Cége tagjai az appban látják, mikor és ki dokumentált utoljára
+      egy ingatlant (név a „Rögzítette” mezőből), valamint hogy ki indított új fordulót (név és
+      időpont). Ha egy tag megnyitja egy ingatlan munkaűrlapját, vagy a kör során odaér, a cég többi
+      tagja a „… ott van” jelzést látja – amíg az űrlap nyitva van, illetve amíg a személy a
+      közelben marad, legfeljebb az app utolsó életjelét követő 20 percig. Ehhez csak az ingatlant, a fiókot,
+      a nevet és az időpontot tároljuk – koordinátákat és előzményeket nem; az adatot nem értékeljük ki. Jogalap: GDPR 6. cikk
+      (1) bekezdés b) és f) pont (csapaton belüli egyeztetés, a kettős munkavégzés elkerülése). A munkavállalók adataiért
+      a cég felelős; mi a megbízásából kezeljük őket (lásd az
+      <a href="/hu/dpa.html">adatfeldolgozási szerződést</a>). Az egyszemélyes cégek (csak egy fiók) nem küldik ezt a
+      jelzést.</p>
+    <p><strong>Munkautasítás és felelősség (önkéntes, a 0.7.29-es app-verziótól).</strong> Ha a tulajdonos vagy
+      egy kezelő elrendel egy munkát, tároljuk, ki és mikor rendelte el, mikortól érvényes, a kiválasztott
+      ingatlanokat, illetve az „összes” jelölést, kiknek szólt (fiókok), a nem kötelező jegyzetet (legfeljebb 300 karakter), azt, hogy befejeződött-e és mikor,
+      valamint hogy hány készülékre kézbesítették az értesítést. Ha egy tag a „Láttam” gombra koppint, tároljuk a fiókot,
+      a megjelenített nevet és a visszaigazolás időpontját; a tulajdonos és a kezelők látják, ki és mikor igazolta vissza. Ha a cég meghatározza, ki felelős egy
+      ingatlanért, tároljuk az ingatlant és a felelős tagok fiókját; a tagok ezt a hozzárendelést
+      látják az appban. Az, hogy az ingatlanok csak utasításra számítanak-e nyitottnak, a cég személyes vonatkozás nélküli beállítása.
+      Jogalap: GDPR 6. cikk (1) bekezdés b) és f) pont (a téli üzemeltetés csapaton belüli megszervezése); a munkavállalók
+      adataira a fentiekhez hasonlóan az vonatkozik, hogy azokat a cég megbízásából kezeljük.</p>
+    <h3>d) Helyadatok</h3>
+    <p>A helyadatok felhasználása öt esetben történik:</p>
+    <ul>
+      <li><strong>Munka rögzítése:</strong> egyszer az aktuális pozíció, az igazolás GPS-bélyegzőjeként.</li>
+      <li><strong>Kör (közös útvonal):</strong> Amíg a kör meg van nyitva, és az app az előtérben fut, az
+        app az aktuális pozíciót használja, hogy felismerje a következő ingatlantól való távolságot és az oda érkezést. Ez a pozíció
+        a készüléken marad; sem tárolásra, sem hozzánk továbbításra nem kerül. Érkezéskor cége többi
+        tagja csak a „… ott van” jelzést látja, koordináták nélkül (c) pont).</li>
+      <li><strong>Ingatlanlista („Itt vagy: …”, a 0.7.19-es app-verziótól):</strong> Az ingatlanlista megnyitásakor és amikor
+        az appot ismét előtérbe hozza (legfeljebb 20 másodpercenként), az app egyszer meghatározza az aktuális
+        pozíciót — készüléke utoljára ismert pozícióját (legfeljebb 2 perces) vagy egyetlen új helymeghatározást,
+        amely 8 másodperc után megszakad. Ezt a pozíciót a készüléken összeveti ingatlanjai térképi pontjaival,
+        és a lista tetején megjeleníti a legközelebbi, még nyitott ingatlant körülbelül 150 m-es körzetben. Ez csak akkor történik meg,
+        ha a pontos helyadatok használatát már engedélyezte az appnak; az app ehhez nem kér engedélyt. A pozíció a
+        készüléken marad; sem tárolásra, sem hozzánk továbbításra nem kerül. Engedély nélkül a lista a korábbiak szerint marad.</li>
+      <li><strong>„Útvonal bejárása” („Strecke fahren”; útvonal-igazolás):</strong> Az „Indulás” gombra koppintás után az app rögzíti
+        a megtett utat (pozíciók időponttal és pontossággal), amíg Ön be nem fejezi vagy el nem veti a menetet — akkor is,
+        ha a képernyő zárolva van, vagy rövid időre egy másik app (pl. navigáció, telefon) nyílik meg. A
+        rögzítés alatt az Android tartós értesítést, az iOS a kék helymeghatározás-jelzőt mutatja.</li>
+      <li><strong>Időjárás az Ön helyén:</strong> Amíg cégéhez még nem ismert hely a „Ma éjjel” előnézethez,
+        az app, illetve a böngésző – csak ha Ön az „Időjárás a helyemen” gombra koppint, vagy
+        a helyadatokat már engedélyezte – egyszer meghatározza a hozzávetőleges pozíciót, kb. 1 km-re kerekíti, és ezzel lekérdezi
+        szerverünktől a síkosságot és a hőmérsékletet; ezt a pozíciót nem tároljuk, és sem fiókjához, sem
+        cégéhez nem rendeljük hozzá, csak készüléke jegyzi meg az eredményt a kerekített pozícióval együtt legfeljebb 12 órán át.</li>
+    </ul>
+    <p>Elindított meneten kívül <strong>nincs háttérben történő helymeghatározás</strong>; a „Helyadatok mindig” („Standort immer”)
+      engedélyt nem használjuk. A megtett utat a menettel együtt tároljuk (a készüléken és
+      felhő módban az Ön fiókjában), és a hóeltakarítási és szórási kötelezettség igazolására szolgál. Jogalap: GDPR 6. cikk (1) bekezdés
+      b) és f) pont. Ha egy cég munkatársai használják az appot, a cég tájékoztatja őket a rögzítésről;
+      rögzítés csak addig történik, amíg az adott személy maga indított menetet. Az engedély a rendszerbeállításokban
+      bármikor visszavonható; az app továbbra is használható (az igazolás ekkor GPS-bélyegző, illetve
+      útvonal nélkül készül).</p>
+    <h3>d2) Használat a böngészőben (irányítópult és „Terepi munka”)</h3>
+    <p>A WinterDex ugyanazzal a fiókkal böngészőben is használható a
+      <a href="https://dashboard.dexware.app" target="_blank" rel="noopener">dashboard.dexware.app</a> címen: az irányítópulton
+      (kiértékelés a képernyőn) és a „Terepi munka” részben (munkák és útvonalak rögzítése közvetlenül a helyszínen, pl. iPhone-on).
+      Ugyanazokat az adatokat kezeljük, mint az appban (az a)–g) pont; az f) pont szerinti push értesítések csak
+      az appban érkeznek meg). A böngészőre vonatkozó sajátosságok:</p>
+    <ul>
+      <li><strong>Helyadatok:</strong> A böngésző engedélyt kér Öntől. A helyadatok felhasználása csak addig történik, amíg Ön egy
+        munkát rögzít, egy Ön által elindított útvonalat vesz fel, vagy lekérdezi az időjárást az Ön helyén — és csak addig, amíg az oldal nyitva van és
+        látható. A böngészőben nincs háttérben vagy zárolt készüléknél történő helymeghatározás; a megszakításokat
+        az igazolás szünetként tünteti fel.</li>
+      <li><strong>Átmeneti tárolás az Ön készülékén:</strong> Hogy gyenge térerőnél semmi ne vesszen el, a
+        böngésző az elkezdett és még nem továbbított munkákat és meneteket (a fotókkal és pozíciókkal együtt), az
+        ingatlanlistát, a „Rögzítette” mezőben szereplő nevet, valamint bejelentkezését helyben, az Ön készülékén tárolja (böngészőtárhely).
+        Ezeket az adatokat csak a fiókjába való továbbításhoz használjuk, és a továbbítás után, illetve elvetéskor eltávolítjuk
+        a készülékről. Ez az Ön által kért szolgáltatáshoz technikailag szükséges (§ 165 Abs. 3 TKG 2021); reklám- vagy
+        elemzési célú sütik vagy tárolás nincsenek.</li>
+      <li><strong>Fotók:</strong> A fotókat Ön maga választja ki a kamerával vagy a médiatárból; ezek a feltöltés előtt
+        az Ön készülékén lekicsinyítésre kerülnek.</li>
+      <li><strong>Címkeresés és importálás:</strong> Ha Ön az irányítópulton helyadat nélküli ingatlant hoz létre vagy szerkeszt, vagy
+        ingatlanokat importál egy Excel-, illetve CSV-listából, a böngésző az ingatlan címéből az OpenStreetMap
+        Nominatim keresőszolgáltatásával határozza meg a helyet (a korai síkosságriasztáshoz és a GPS-távolsághoz; csak irányítószámot és
+        települést tartalmazó címek esetén). A címmezőben szereplő cím kerül továbbításra — technikai okokból az Ön IP-címével együtt —, az
+        ingatlan neve, kapcsolattartási adatok vagy munkaadatok nem. Ha a címmezőben ezenfelül egy név is szerepel (pl. „Müller család”),
+        az is továbbításra kerülhet; ezért a neveket az ingatlan nevébe írja, ne a címbe. Importáláskor
+        a helykeresés kikapcsolható. Az importfájl és a keresési eredmények feldolgozása csak
+        böngészője munkamemóriájában történik, és ezek nem kerülnek mentésre a készüléken; csak a létrehozott
+        ingatlanokat tároljuk az Ön fiókjában.</li>
+      <li><strong>Térképek:</strong> Az irányítópult és a „Terepi munka” térképeihez (pl. menetek, ingatlanok, PDF-jelentés)
+        böngészője térképcsempéket tölt le az OpenStreetMaptől — lásd a j) pontot.</li>
+      <li><strong>Vásárlás a böngészőben:</strong> Ha a WinterDex Pro-t az irányítópulton vásárolja meg, a Paddle rendelési folyamata
+        ablakként nyílik meg az oldalon — lásd a g) pontot.</li>
+      <li><strong>Kiszolgálás:</strong> Az irányítópultot a GitHub Pages (GitHub Inc., USA) szolgálja ki; ennek során
+        technikai okokból szervernapló-adatok (IP-cím, időpont) keletkeznek. Fiók-, ingatlan- és munkaadatai nem
+        ott vannak, hanem – az apphoz hasonlóan – a Supabase-nél (EU/Frankfurt).</li>
+    </ul>
+    <p>Jogalap: GDPR 6. cikk (1) bekezdés b) és f) pont (mint az appban).</p>
+    <h3>e) Időjárási adatok</h3>
+    <p>Az időjárási helyzethez, a korai síkosságriasztáshoz (f) pont), az időjárás-figyeléshez, a „Ma éjjel” előnézethez és az
+      igazolásban szereplő időjárás-alakuláshoz szerverünk (Cloudflare Workers) időjárási adatokat kérdez le ingatlanjai,
+      útvonalai, menetei és munkavégzési helyei helyszíneire vonatkozóan – kb. 1 km-re kerekítve, cége nevei, címei vagy azonosítói
+      nélkül – a GeoSphere Austriától, a Deutscher Wetterdiensttől (németországi helyszínek esetén) és az Open-Meteótól. Ehhez
+      készüléke a munkavégzési hely koordinátáit továbbítja szerverünknek; csak az kerekíti őket egy kb. 1 km-es rács
+      mezőjének közepére. A Deutscher Wetterdienst ennek során rácsmezőnként csak egyszer kapja meg annak közepét (frissítés
+      céljából alkalmanként újra), hogy ismerjük a hozzá tartozó települést és annak tengerszint feletti magasságát;
+      havazás-előrejelzéseit, útidőjárás-előrejelzését és az egyes meteorológiai állomásokra vonatkozó előrejelzéseit szerverünk
+      az Ön helyszíneinek továbbítása nélkül tölti le (állomásonként csak annak nyilvános azonosítójával). Hivatalos figyelmeztetéseit
+      szerverünk településenként kérdezi le; ennek során a Deutscher Wetterdienst csak azoknak a településeknek a nyilvános azonosítóit kapja meg,
+      amelyekben az Ön helyszínei találhatók. Svájci helyszínek esetén szerverünk ezenfelül a MeteoSchweiz
+      meteorológiai állomásainak aktuális mérési adatait is felhasználja; ezeket egyetlen, az összes állomást tartalmazó fájlként tölti le,
+      a MeteoSchweiz ennek során nem kap adatot az Ön helyszíneiről. A találati pontosság folyamatos ellenőrzéséhez szerverünk
+      ezenkívül a GeoSphere Austria és a Deutscher Wetterdienst nyilvános meteorológiai állomásainak mérési adatait is letölti – csak
+      az adott állomás nyilvános azonosítójával, az Ön helyszíneire vonatkozó adatok nélkül; az, hogy mely állomásokat kérdezi le, az Ön helyszíneinek hozzávetőleges elhelyezkedéséből adódik. A helyszínek újonnan meghatározott magasságát
+      szerverünk a Copernicus magassági modellből (GLO-30) számítja ki, amely a szerverünkön van tárolva; ehhez magassági adatokat
+      már egyetlen más szolgáltatástól sem kérdez le, a már tárolt magasságokat továbbra is használja. Hogy a hőmérséklet a megfelelő tengerszint feletti magasságra legyen kiszámítva, az Open-Meteo
+      az időjárás-lekérdezéseknél ezenfelül megkapja a helyszín tengerszint feletti magasságát is, 25 m-re kerekítve. Az időjárási szolgáltatások
+      technikai okokból szerverünk IP-címét kapják meg, nem az Önét. Az időjárási adatok forrásai: GeoSphere
+      Austria, Deutscher Wetterdienst, MeteoSchweiz és Open-Meteo (nyílt adatok a
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a> licenc alatt),
+      a németországi helyszínek településükhöz való hozzárendeléséhez pedig a településhatárok © GeoBasis-DE / BKG 2021 (módosított
+      adatok); kiértékelésüket a WinterDex végzi, a megnevezett szervezetek ebben nem vesznek részt. Az egy igazoláshoz
+      tartozó időjárási adatokat ugyanolyan hosszan tároljuk, mint magát az igazolást. Jogalap: GDPR 6. cikk (1) bekezdés b) pont.</p>
+    <h3>f) Korai síkosságriasztás és időjárás-figyelés (push értesítések)</h3>
+    <p>Pro-val (saját előfizetés, próbaidő vagy a csapata révén) az app felhő módban magától beállítja a push értesítéseket,
+      amint a WinterDex számára engedélyezve vannak az értesítések — ha az engedély hiányzik, az app egyszer rákérdez (Android
+      12-es verzióig az értesítések eleve engedélyezettek; a 0.7.14 előtti app-verziók csak a beállításokban történő
+      bekapcsolás után állítják be őket). Ehhez cégéhez kapcsolódóan tárolunk egy push értesítésekhez használt
+      készülékazonosítót (push token); az app ezt indításkor és az appba való visszatéréskor megújítja.
+      Minden készülékhez ezenkívül tároljuk a platformot (Android vagy iOS), az app verzióját, a kiválasztott
+      értesítéstípusokat és azok beállításait (pl. a hóébresztő mennyiségét, időablakát és időpontját), azt, hogy az „Éjjeli ébresztés” ébresztőhangja be van-e állítva a készüléken, azt, hogy az app mikor egyeztette utoljára a készüléket a szerverünkkel, az utolsó
+      sikeres kézbesítés időpontját és adott esetben az utolsó kézbesítési hibát. A következő értesítések léteznek:</p>
+    <ul>
+      <li><strong>Korai síkosságriasztás:</strong> síkosság veszélye esetén az Ön munkavégzési helyein kora reggel, a cégnél
+        beállított időpontban, valamint előző este előzetes figyelmeztetésként. Azt, hogy a WinterDex éjjel (22 és 6 óra között) hanggal felébreszti-e Önt
+        („Éjjeli ébresztés”), készülékenként állítja be: alapértelmezés szerint be van kapcsolva; a Munkatárs szerepkörű csapattagoktól
+        az app az első alkalommal megkérdezi. Ha be van kapcsolva, a korai síkosságriasztás – éjjel ónos eső vagy egy közeli meteorológiai állomáson
+        mért síkosság esetén síkossági figyelmeztetés is – Android-készülékeken ébresztőóraként szól (az ébresztő hangerejével, néma módban és „Ne
+        zavarjanak” módban is). Ha ki van kapcsolva, az értesítések éjjel hang nélkül érkeznek, és reggel ott vannak.</li>
+      <li><strong>Hóébresztő:</strong> kérésre ébresztőhang, ha az Ön munkavégzési helyein havazás kezdődik, vagy a
+        következő órában várható; azt, hogy milyen mennyiségtől, milyen időpontokban, és hogy egy órával előtte vagy a kezdetkor szóljon,
+        készülékenként állítja be. Alapértelmezés szerint csak a tulajdonos készülékén van bekapcsolva. A „Ne
+        zavarjanak” módot csak akkor hagyja figyelmen kívül, ha Ön ezt a készüléke beállításaiban engedélyezi.</li>
+      <li><strong>Munkautasítás:</strong> ha cége tulajdonosa vagy egy kezelője elrendel egy munkát
+        (c) pont), a kiválasztott csapattagok egy külön
+        értesítési csatornán kapnak értesítést. Ez csak az ingatlanok számát és azt az időpontot tartalmazza, amelytől a munka érvényes — a jegyzet és
+        az ingatlanok csak az appban szerepelnek.</li>
+      <li><strong>Időjárás-figyelés:</strong> további tájékoztatások az Ön munkavégzési helyein bekövetkező időjárási eseményekről, napközben is, és
+        sürgős esetekben (pl. ónos eső) éjjel is — például a havazás kezdetéről és végéről, ónos
+        esőről és a GeoSphere Austria hivatalos időjárási figyelmeztetéseiről. Az időjárás-figyelést fokozatosan vezetjük be; hogy mely
+        értesítéstípusok érhetők el, azt az app mutatja.</li>
+      <li><strong>Tesztértesítések,</strong> amelyeket Ön maga indít el az appban.</li>
+    </ul>
+    <p>Az értesítések csak az időjárási esemény típusát, az időpontokat és mennyiségeket, az érintett ingatlanok
+      és útvonalak számát (a „Vége a havazásnak” értesítésnél azt is, hogy ezen ingatlanok közül hánynál nincs még ma munka rögzítve) és
+      adott esetben a települést, illetve egy hivatalos figyelmeztetés szövegét tartalmazzák — ingatlanok
+      vagy útvonalak nevét vagy címét, illetve arra vonatkozó adatot, hogy ki, mikor, hol dolgozott, nem. Szerverünk ezeket az Expo push szolgáltatásán keresztül küldi el, amely
+      kézbesítésre továbbadja őket a Google Firebase Cloud Messagingnek (Android), illetve az Apple Push Notification Service-nek (iPhone/iPad);
+      ennek során csak a push token, az értesítés címe és szövege (egy rövid változat a megjelenítéshez és
+      a teljes szöveg, hogy az app koppintáskor további lekérdezés nélkül meg tudja jeleníteni), valamint a megjelenítéshez szükséges technikai
+      adatok (pl. az értesítés típusa és sorszáma, értesítési csatorna, érvényességi idő) kerülnek továbbításra. Az értesítések helyszíneiként
+      az Ön ingatlanjai, aktív útvonalanként legfeljebb 4 pont és — ha cégének nincs aktív útvonala —
+      az elmúlt 30 nap meneteiből legfeljebb 4 pont (legfeljebb 8 menetből) szolgálnak; a megtett utat tehát ehhez az igazoláson
+      felül is felhasználjuk. Ezekre a helyszínekre a szerver a GeoSphere Austriától, a Deutscher
+      Wetterdiensttől és az Open-Meteótól kérdez le időjárási adatokat, svájci helyszínek esetén pedig ezenfelül a MeteoSchweiz mérési adatait is felhasználja (csak
+      kb. 1 km-re kerekített koordináták, az Open-Meteónak ezen felül a 25 m-re kerekített magasság, a Deutscher Wetterdienstnek
+      rácsmezőnként csak egyszer annak közepe, a hivatalos figyelmeztetésekhez pedig a települések azonosítói, a MeteoSchweiznek
+      semmilyen helyadat, lásd az e) pontot); ha egy
+      ingatlannak nincs térképi pontja, a szerver a címből keresi meg (j) pont).</p>
+    <p>Az értesítésekről és a hozzájuk tartozó időjárási eseményekről cégenként naplót vezetünk (időpont, típus,
+      cím, rövid változat és szöveg, készülékek száma, állapot) — azokról az értesítésekről is, amelyek a bevezetés során csak ellenőrzés céljából jönnek létre,
+      és nem kerülnek kiküldésre. Az Expo kézbesítési nyugtáit készülékenként rögzítjük. Azt, hogy egy értesítést
+      megnyitottak-e és mikor, nem tároljuk. Cége tagjai a cég elmúlt 30 napban elküldött értesítéseit
+      az app és az irányítópult értesítéslistájában (csengő) látják; hogy ezek közül melyeket nézte már meg,
+      azt csak az Ön készüléke, illetve böngészője jegyzi meg (helyi tárhely), ez nem kerül továbbításra hozzánk.
+      A tulajdonos és a kezelők ezenkívül csapattagonként (e-mail-cím és szerepkör) csak azt látják, hogy az értesítések
+      valamelyik készülékén aktívak-e, hogy a kézbesítés legutóbb sikertelen volt-e, vagy hogy nem kap-e értesítéseket, és hogy
+      a WinterDex éjjel hanggal felébreszti-e („Éjjeli ébresztés” igen/nem) — időpontok, készüléktípus vagy push token nélkül.</p>
+    <p>Az app beállításaiban a „Síkosságébresztő (korai riasztás)” („Glätte-Wecker (Frühwarnung)”) alatt (újabb app-verziókban „Értesítések”)
+      bármikor kikapcsolhatja az értesítéseket a készülékén: ekkor a push token törlődik, és az app
+      nem regisztrálja újra magától a készüléket, amíg Ön ott újra be nem kapcsolja őket. Az újabb app-verziókban
+      ott egyes értesítéstípusokat is kikapcsolhat, kikapcsolhatja az „Éjjeli ébresztés” funkciót, és beállíthatja a hóébresztőt; ezt a választást csak a készülék használója teszi meg, nem
+      a cég tulajdonosa.
+      Jogalap: GDPR 6. cikk (1) bekezdés b) pont (az értesítések a Pro-szolgáltatás részét képezik); ezenfelül GDPR 6. cikk
+      (1) bekezdés f) pont az egyes menetpontok riasztási helyszínként való felhasználására (jogos érdek a saját munkaterületen
+      történő, időben érkező riasztáshoz — az igazolással összeegyeztethető cél, GDPR 6. cikk (4) bekezdés; ennek
+      során csak kerekített koordináták, illetve településazonosítók kerülnek az időjárási szolgáltatásokhoz, időpont vagy személyes vonatkozás nélkül), valamint a naplóra,
+      a kézbesítési nyugtákra és a készülékáttekintésre (cége és a mi jogos érdekünk, hogy nyomon követhető legyen,
+      mely értesítéseket küldték ki, és hogy megérkeznek-e). Tárolási idő: lásd az 5. pontot.</p>
+    <p><strong>A síkosságriasztás ingyenes kipróbálása:</strong> A Pro nélküli cégek az appban az „Értesítések” alatt
+      telente egyszer (október 1. és április 30. között) ingyenesen kipróbálhatják a síkosságriasztást. Ha a tulajdonos jelentkezik erre,
+      tároljuk, melyik cég és melyik személy melyik télre jelentkezett, mikor történt ez, és mikor
+      küldtük ki a riasztást. Ennek során sem tartalmakat, sem helyszíneket nem tárolunk. A riasztás csak ennek a személynek a készülékeire
+      megy. Ezekkel az adatokkal biztosítjuk, hogy a próbariasztás cégenként és személyenként telente csak egyszer
+      érkezzen. Az adatokat a tél végét követően töröljük (május 1-jétől). A jelentkezés a riasztásig az appban
+      visszavonható („Mégsem”). Jogalap: GDPR 6. cikk (1) bekezdés b) pont (a felhasználó kérésére
+      nyújtott szolgáltatás).</p>
+    <p>Ha a WinterDexet a „Dexware – Prüfung &amp; Doku” gyűjtőappban használja, ugyanez érvényes a következő eltérésekkel: a
+      push token a Dexware apphoz tartozik (saját azonosító az Expónál és a Google Firebase Cloud Messagingnél, a
+      Dexware app összes eszközénél ugyanaz). A készülékhez ezenfelül azt is tároljuk, hogy a WinterDexet a Dexware appban használja, hogy szerverünk
+      az értesítéseket a WinterDex apptól elkülönítve kézbesítse. Az értesítések ott „WinterDex:” előtaggal kezdődnek;
+      technikai adatként ezenfelül az eszköz neve is továbbításra kerül, hogy a Dexware app azokat a WinterDexhez rendelje, és
+      koppintáskor a WinterDexet nyissa meg. Az értesítéseket a Dexware appban is kikapcsolhatja a Beállítások → Értesítések („Einstellungen →
+      Benachrichtigungen”) alatt (WinterDex kapcsoló): ekkor — és akkor is, ha a Dexware appban kijelentkezik a WinterDexből — az app
+      kijelenti a készüléket, és a push token nálunk törlődik. Lásd még a
+      <a href="https://dexware.app/hu/datenschutz.html">Dexware app adatvédelmi tájékoztatóját</a>.</p>
+    <h3>g) Vásárlások, Dexware Suite és ajánlóprogram</h3>
+    <p>Az előfizetések lebonyolítása a Google Playen, illetve az Apple App Store-on keresztül történik; az áruházak a fizetési adatokat
+      saját felelősségükre kezelik, mi nem kapunk fizetési adatokat. A vásárlási állapot kezelésére a RevenueCat szolgáltatást használjuk. Hogy
+      egy előfizetés az appokon átívelően érvényes legyen (a WinterDexnél egy 26.11.2026-ig bezárólag megkötött Dexware Suite-előfizetés is), vásárlási
+      azonosítóként maga a cím helyett az Ön e-mail-címének egy vissza nem fordítható ellenőrzőértékét (SHA-256) használjuk. Az
+      ilyen Suite-előfizetéseknél ez az ellenőrzőérték ezenfelül egy állománylistában is szerepel Suite-szerverünkön (Supabase, EU),
+      hogy a WinterDex számukra feloldva maradjon.</p>
+    <p>Vásárlás a böngészőben: Az irányítópulton (dashboard.dexware.app) a WinterDex Pro-t közvetlenül is megvásárolhatja. Ekkor
+      értékesítési partnerünk, a Paddle (Paddle.com Market Limited, Egyesült Királyság;
+      az Európai Bizottság megfelelőségi határozata) rendelési folyamata ablakként nyílik meg az oldalon; ehhez böngészője csak
+      egy csomagra kattintáskor tölti le a programkódot és a rendelési űrlapot a Paddle szervereiről. Ennél a vásárlásnál a Paddle az eladó, és
+      a vásárlási és fizetési adatokat önálló adatkezelőként kezeli; mi nem kapunk fizetési adatokat. Hogy a
+      vásárlás az Ön fiókjához legyen rendelve, és Önnek ne kelljen újra begépelnie a címet, a RevenueCat és a Paddle
+      ennek során a vásárlási azonosító mellett fiókja e-mail-címét is megkapja. Jogalap: GDPR 6. cikk (1) bekezdés b) pont.
+      Részletek: <a href="https://dexware.app/hu/datenschutz.html">dexware.app/datenschutz.html</a>, 7a. pont.</p>
+    <p>Ajánlóprogram („Ajánlás és 3 hónap ingyen”): Minden cégnek van egy ajánlókódja. Ha egy új
+      cég megad egy kódot, tároljuk, melyik cég melyiket szerezte, a két tulajdonos fiókazonosítóit
+      és az ajánlott tulajdonos vásárlási azonosítóját (az e-mail-cím SHA-256-értéke). Ezzel szerverünk lekérdezi a RevenueCatnél, hogy
+      az ajánlott cégnek van-e fizetős előfizetése, majd az ajánló cégnek 3 hónap Pro-t ír jóvá. Nevek vagy
+      e-mail-címek nem szerepelnek a naplóban; az ajánló cég csak darabszámokat lát. Jogalap: GDPR 6. cikk (1) bekezdés
+      b) pont.</p>
+
+    <p>Egész éves csomag és kombinált ár: Hogy egy csomagvásárlás a WinterDexben és az ObjektDexben is érvényes legyen, és a kombinált árat csak
+      a másik app éves előfizetőinek ajánljuk fel, Suite-szerverünk (Supabase, EU) a vásárlási azonosító (az e-mail-cím
+      SHA-256-értéke) alapján ellenőrzi, hogy fut-e ehhez a fiókhoz előfizetés a WinterDexben, illetve az ObjektDexben. Csak előfizetési adatokat tárolunk
+      (termék, futamidő, áruház, illetve Paddle, az időszak típusa, kombinált árnál a rendelési szám) – az appokból származó tartalmakat nem;
+      a két app fiókjai elkülönítve maradnak. Ha a másik app éves előfizetése megszűnik, szerverünk a
+      Google Play, illetve – a Dexware irányítópulton történt vásárlásoknál – a Paddle interfészén keresztül megszünteti a
+      kombinált előfizetés automatikus megújítását (rendelési szám, további adatok nélkül). Ha a csomagot vagy a kombinált árat a Dexware irányítópulton
+      (dashboard.dexware.app) vásárolja meg, értékesítési partnerünk, a Paddle (Paddle.com Market Limited, Egyesült Királyság;
+      az Európai Bizottság megfelelőségi határozata) az eladó, és a vásárlási és fizetési adatokat önálló
+      adatkezelőként kezeli; mi nem kapunk fizetési adatokat. Hogy a vásárlás az Ön fiókjához legyen rendelve, a RevenueCat és
+      a Paddle ennek során megkapja a vásárlási azonosítót és fiókja e-mail-címét (részletek:
+      <a href="https://dexware.app/hu/datenschutz.html">dexware.app/datenschutz.html</a>, 7a. pont). Jogalap: GDPR 6. cikk (1) bekezdés b) pont. Tárolási idő: amíg az előfizetés fut,
+      azt követően legfeljebb 13 hónapig (igazolás visszatérítések és kérdések esetére).</p>
+    <h3>h) Tőlünk érkező e-mailek</h3>
+    <p>A bejelentkezési, megerősítő és jelszóval kapcsolatos e-maileket a Brevo (Sendinblue SAS, Franciaország) levélküldő szolgáltatáson keresztül küldjük.</p>
+    <p>Ha legalább egy Dexware-appba be van jelentkezve, ezenfelül hétfőnként rövid összesítőt kap az
+      esedékes és a lejárt feladatokról, a hónap elején pedig összesítőt az előző hónapban lezárt munkákról. Hogy
+      csak egy e-mailt kapjon, ehhez összevonjuk az összes olyan Dexware-app adatait, amelybe ugyanazzal az
+      e-mail-címmel van bejelentkezve; ehhez összevetjük e-mail-címét ezen appok adatbázisai között. Az
+      e-mailek tartalmazhatják a cégében rögzített ingatlanok, berendezések, járművek vagy személyek nevét. A
+      heti összesítő ezenkívül rövid utalásokat is tartalmazhat más Dexware-appokra. A küldés a Resend (Plus Five Five,
+      Inc., USA) szolgáltatáson keresztül, az uniós általános adatvédelmi kikötések alapján történik. Jogalap: jogos érdekünk, hogy emlékeztessük Önt a
+      határidőkre, és igazolásait a postafiókjában is biztosítsuk (GDPR 6. cikk (1) bekezdés f) pont). Az
+      összesítőkről bármikor leiratkozhat az egyes e-mailekben található linken, és a más appokra vonatkozó utalások ellen bármikor
+      tiltakozhat (kötetlen formában a support@dexware.app címen); a leiratkozást e-mail-címe
+      ellenőrzőértékeként (hash) tároljuk.</p>
+    <h3>i) Visszajelzések („Hiba bejelentése”, „Javaslat küldése”)</h3>
+    <p>Ha az appban vagy az irányítópulton visszajelzést küld nekünk, tároljuk a szövegét, az időpontot, az app verzióját,
+      a készülék típusát és az operációs rendszert, valamint fiókja és cége azonosítóját, hogy válaszolni és adott esetben köszönetet
+      mondani tudjunk (pl. további Pro-napokkal cége számára). A „Hiba bejelentése” esetén az app (a 0.7.19-es verziótól)
+      ezenfelül csatolja a készüléken rögzített legutóbbi technikai hibaüzeneteket (legfeljebb 14 naposakat,
+      pl. hogy miért nem sikerült átvenni egy fotót: időpont, terület, hibaszöveg, képméret) — fotók,
+      nevek, helyadatok vagy fájlelérési utak nélkül; a melléklet láthatóan szerepel az Ön elküldött bejelentésében. A tárolás az app adatbázisában, a Supabase-nél történik
+      (adatközpont: EU/Frankfurt). Kérjük, ne írja bele az üzenetbe más személyek adatait. Jogalap:
+      GDPR 6. cikk (1) bekezdés b) és f) pont (támogatás és az app fejlesztése). A visszajelzéseket addig őrizzük meg, amíg
+      feldolgozásukhoz és a továbbfejlesztéshez szükségünk van rájuk; ha törli fiókját, a visszajelzést leválasztjuk
+      fiókjáról. Kérésre teljesen töröljük (e-mail a datenschutz@dexware.app címre).</p>
+    <h3>j) OpenStreetMap: térképek, helymeghatározás a címből és utcanevek</h3>
+    <p>Térképekhez, térképi pontokhoz és utcanevekhez az OpenStreetMap-közösség szabad szolgáltatásait használjuk. Ezeknek a
+      szolgáltatásoknak csak címeket, koordinátákat, illetve térképrészleteket továbbítunk az alábbiak szerint — ingatlanneveket,
+      kapcsolattartási adatokat, e-mail-címeket, fiók- vagy cégazonosítókat, fotókat vagy munkatartalmakat nem. Ami egy
+      ingatlan címmezőjében áll, az címként kerül a keresőszolgáltatáshoz; ezért személyek nevét az ingatlan nevébe írja,
+      ne a címbe.</p>
+    <ul>
+      <li><strong>Térkép a menetjelentésben és a böngészőben:</strong> Ha elkészíti egy menet PDF-jelentését, az app
+        az OpenStreetMap Foundation térképszerveréről (tile.openstreetmap.org) tölti le a szükséges térképcsempéket; az irányítópulton és
+        a „Terepi munka” részben böngészője tölti le a megjelenített térképek csempéit. Ennek során technikai okokból az Ön
+        IP-címe és a térképterület (csempeszámok) kerül továbbításra, magának a menet nyomvonalának nem — a vonalat az Ön
+        készüléke rajzolja meg. A csempéket az OpenStreetMap Foundation gyorsítótár-szerverek világméretű hálózatán
+        (Content Delivery Network) keresztül szolgálja ki. A letöltött csempéket az app legfeljebb 14 napig a készüléke gyorsítótárában tartja,
+        hogy ugyanarról a környékről készülő újabb jelentés ne kérje le őket újra.</li>
+      <li><strong>Utcakör rajzolása az irányítópulton:</strong> Ha a tulajdonos vagy a kezelők az irányítópulton utcakört hoznak létre
+        a térképen, vagy ott szerkesztik, böngészője a megjelenített terület úthálózatát közvetlenül az
+        ovp.dresel.systems Overpass-szerverről (Christian Dresel, Fürth, Németország), annak zavara esetén az
+        overpass.private.coffee szerverről (Private.coffee egyesület, Ausztria) tölti le — hogy a megrajzolt vonal kövesse az utcákat, és
+        az utca neve javaslatként megjelenjen. A lekérdezés ugyanabból a rögzített térképrácsból származó téglalapokra vonatkozik, mint az alábbi
+        térképillesztésnél (egyenként kb. 550 × 550 m); ennek során technikai okokból az Ön IP-címe és ezek a téglalapok
+        kerülnek továbbításra — cége nevei, menetei, ingatlanjai vagy azonosítói nem. A letöltött úthálózat csak
+        böngészője munkamemóriájában marad, amíg el nem hagyja az oldalt. Ha az oldalon az „Utcákhoz illesztés” („An Straßen einrasten”)
+        ki van kapcsolva, böngészője semmit sem kérdez le többé.</li>
+      <li><strong>Helymeghatározás a címből (korai síkosságriasztás):</strong> Ha egy ingatlannak még nincs térképi pontja,
+        szerverünk az OpenStreetMap Foundation Nominatim keresőszolgáltatásával keresi meg a helyét — csak azoknál a cégeknél, amelyek
+        push értesítésként kapnak síkosságriasztást, és csak irányítószámot és települést tartalmazó címek esetén. Csak
+        a cím kerül továbbításra „utca házszám, irányítószám település” formában: az ingatlan neve soha nem kerül továbbításra, az utca előtti,
+        vesszővel elválasztott kiegészítéseket (pl. „Müller család, …”) levágjuk. Ha egy név ugyanabban a részben áll,
+        mint az utca vagy a település (pl. „Hauptstraße 5 Mülleréknél” vagy „8010 Graz (Müller család)”), az is továbbításra kerül — ezért a nevek
+        az ingatlan nevébe valók, nem a címbe. A lekérdezést szerverünk végzi, az Ön IP-címe
+        ennek során nem kerül továbbításra.
+        Ha a találat házszám-pontosságú és egyértelmű, térképi pontként bejegyezzük az ingatlanhoz (meglévő
+        térképi pontot soha nem írunk felül); egyébként csak a síkosságriasztást szolgálja, és egy
+        gyorsítótárban van az Ön adatbázisában (ott a cím helyett csak egy ellenőrzőérték). Ha egy
+        ingatlan térképi pontját Ön maga állítja be, annál az ingatlannál nem történik keresés.</li>
+      <li><strong>Utcanevek a menetjelentésben:</strong> Hogy a jelentés megmutassa, mikor melyik utcán haladt egy menet,
+        szerverünk egy menet feltöltése után (felhő mód) meghatározza az utcákat és a településeket az OpenStreetMap alapján:
+        <br/>(1) Térképillesztés (általános eset): Egy Supabase-nél futó szerverfunkció (a Frankfurt am Main EU-régióban
+        végrehajtva) letölti az úthálózatot egy rögzített térképrács azon
+        csempéiből képzett téglalapokra (egyenként kb. 550 × 550 m), amelyeken a menet áthalad — magát a nyomvonalat nem; a
+        téglalapokból csak durván ismerhető fel a környék, a már tárolt csempéket nem tölti le újra. A lekérdezés
+        az ovp.dresel.systems Overpass-szerverhez (Christian Dresel, Fürth, Németország), annak zavara esetén
+        az overpass.private.coffee szerverhez (Private.coffee egyesület, Ausztria) történik. A település meghatározásához a funkció a
+        nominatim.dresel.systems címen elérhető Nominatim keresőszolgáltatástól (szintén Christian Dresel) kérdez le egyes pontokat, amelyek települése még
+        nem ismert (menetenként általában keveset).
+        <br/>(2) Lekérdezés a nyomvonal mentén (tartalék eljárás): Ha egy menetnél 6 perccel a feltöltés után még nincsenek
+        utcanevek (pl. mert a térképillesztés zavart szenvedett vagy túl lassú), Cloudflare-nél futó szerverünk a megtett nyomvonal mentén
+        lévő pontokat küld az OpenStreetMap Foundation Nominatim keresőszolgáltatásának (nominatim.openstreetmap.org)
+        — menetenként legfeljebb kb. 60-at, nagyjából 200 méterenként, kanyaroknál és egy utcaváltás pontosabb
+        meghatározásához. Egy menet lekérdezései röviddel egymás után mennek el; együtt a pontok a menet hozzávetőleges
+        lefolyását adják vissza. Ha a térképillesztés átmenetileg ki van kapcsolva (például egy zavar után), ez
+        minden menetnél közvetlenül a feltöltés után megtörténik. Amint a térképillesztés ismét működik, az eredményt az (1) szerint
+        újraszámítjuk. A nyomvonal mentén lévő pontokat nem küldjük el Christian Dresel szolgáltatásainak.
+        <br/>Mindkét esetben csak koordináták, illetve téglalapok kerülnek ki — időpont, cége nevei vagy azonosítói
+        nélkül. A lekérdezéseket szervereink (Supabase, illetve Cloudflare) végzik, nem az Ön készüléke; az Ön IP-címe
+        nem kerül továbbításra. Az üzemeltetők előírásának megfelelően a lekérdezések egy programazonosítót tartalmaznak
+        kapcsolattartási címünkkel és a weboldalunkra mutató hivatkozással. A meghatározott utcaneveket a menethez kapcsolva tároljuk az Ön
+        fiókjában; ezek nem részei a menet ellenőrző kódjának.</li>
+    </ul>
+    <p>Az OpenStreetMap Foundation (Egyesült Királyság), Christian Dresel (az ovp.dresel.systems és a
+      nominatim.dresel.systems üzemeltetője, Fürth, Németország) és a Private.coffee egyesület (Ausztria) a lekérdezéseket
+      önálló adatkezelőként, saját felhasználási és adatvédelmi feltételeik szerint kezelik (OpenStreetMap:
+      <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">osmfoundation.org/wiki/Privacy_Policy</a>;
+      dresel.systems: <a href="https://nominatim.dresel.systems/impressum.html#datenschutz" target="_blank" rel="noopener">nominatim.dresel.systems/impressum.html#datenschutz</a>
+      — ott többek között egy webszervernapló a lekért címmel és a koordinátákkal, szerverünk IP-címével (utcakör irányítópulton történő rajzolásakor: az Ön IP-címével)
+      és a programazonosítóval, amelyet 14 nap után törölnek; az IPv4-en érkező lekérdezéseket egy elé kapcsolt, nem
+      általa üzemeltetett németországi szerver titkosítva továbbítja); ők nem adatfeldolgozóink. Az
+      Egyesült Királyságra vonatkozóan az Európai Bizottság megfelelőségi határozata van érvényben (GDPR 45. cikk, 2025 decemberében
+      2031 végéig meghosszabbítva). Az OpenStreetMapből letöltött
+      úthálózatot és a településhatárokat menetekhez, cégekhez vagy fiókokhoz való kapcsolás nélkül átmenetileg tároljuk,
+      és ugyanazon a környéken minden menethez újra felhasználjuk. Jogalap: GDPR 6. cikk (1) bekezdés
+      b) pont (az Ön által használt funkciók: síkosságriasztás, menetjelentés és utcakör rajzolása) és GDPR 6. cikk (1) bekezdés f) pont
+      (jogos érdekünk, hogy a térképeket és az utcaneveket adattakarékosan, szabad térképadatokból, nem pedig kereskedelmi
+      térképszolgáltatások révén biztosítsuk). Amennyiben Ön harmadik személyek adatait rögzíti (pl. megrendelői címeit), azokat
+      az Ön megbízásából továbbítjuk (lásd az <a href="/hu/dpa.html">adatfeldolgozási szerződést</a>).</p>
+
+    <h3 id="kunden-link">k) Ügyféllink az Ön megrendelője számára</h3>
+    <p>A WinterDex Pro-val egy cég tulajdonosa és kezelői ingatlanonként titkos linket hozhatnak létre, és továbbíthatják
+      megrendelőjüknek (pl. ingatlankezelő, ingatlantulajdonos, önkormányzat). Aki megnyitja a linket, a böngészőben fiók nélkül látja
+      ennek az egy ingatlannak a rögzített munkáit: dátum és időpont, művelet, szóróanyag, a munkavégzés időpontjában fennálló
+      időjárási helyzet, megerősítést nyert-e a GPS-bélyegző az ingatlannál, fotók, ellenőrző kód és szerverre érkezés, valamint az
+      ingatlan és a cég neve és címe (Pro-arculattal a logó). Nem jelennek meg a GPS-koordináták és a nyomvonalak,
+      a jegyzetek, a sztornó indoklások, a kapcsolattartási adatok és — hacsak a cég kifejezetten be nem kapcsolja a „Monogram” vagy a „Név” beállítást
+      — a munkatársak nevei.</p>
+    <ul>
+      <li><strong>Továbbadás az Ön utasítására:</strong> A link létrehozásával és továbbadásával utasít minket arra, hogy ezeket
+        az adatokat bárki számára elérhetővé tegyük, aki ismeri a linket. Csak olyan személyeknek adja tovább, akiknek látniuk kell
+        az igazolásokat. Bármikor visszavonhatja vagy újra létrehozhatja (a korábbi ekkor azonnal érvényét veszti), és
+        lejárati dátumot állíthat be. Ha a WinterDex Pro megszűnik, a link 3 napos türelmi idő után már csak ezt mutatja: „Az igazolások jelenleg
+        szünetelnek” („Nachweise ruhen derzeit”).</li>
+      <li><strong>Munkatársak nevei:</strong> Ha a cég bekapcsolja a monogramot vagy a nevet, erről tájékoztatja munkavállalóit
+        (lásd az <a href="/hu/dpa.html">adatfeldolgozási szerződést</a>, § 4a).</li>
+      <li><strong>Megnyitáskor</strong> linkenként csak a megnyitások számát és az utolsó megnyitás időpontját tároljuk
+        (a cég tulajdonosa és kezelői számára látható). A linkek végigpróbálgatása elleni védelem érdekében a lekérés
+        IP-címét (IPv6 esetén csak a /64 hálózati tartományt) kizárólag sózott ellenőrzőértékként kezeljük a lekérések
+        korlátozásához, és legkésőbb két nap után töröljük. A megnyitó személy nevét, e-mail-címét vagy egyéb adatait
+        nem gyűjtjük. A fotókat olyan linkeken keresztül szolgáljuk ki, amelyek 15 perc után érvényüket vesztik. Az
+        oldal nem használ sütiket, sem elemző- vagy reklámszolgáltatásokat, és a keresőmotorok nem indexelik.</li>
+      <li><strong>Technika:</strong> Az oldal a dashboard.dexware.app címen található (kiszolgálás a GitHub Pages-en keresztül, lásd
+        a d2) pontot). A link titkos része a „#” jel után áll, és ezt a böngésző nem továbbítja a GitHubnak; az
+        igazolásokat egy Supabase-nél futó szerverfunkció (Edge Function, EU-régió: Frankfurt) szolgáltatja.</li>
+    </ul>
+    <p>Jogalap: a cég számára a GDPR 6. cikk (1) bekezdés b) pontja (a megrendelővel kötött téli üzemeltetési szerződés
+      teljesítése), illetve f) pontja (jogos érdek a megrendelő felé történő igazoláshoz); ezeket az adatokat a cég
+      megbízásából kezeljük (GDPR 28. cikk, <a href="/hu/dpa.html">adatfeldolgozási szerződés</a>). A
+      lekérések korlátozása esetében a GDPR 6. cikk (1) bekezdés f) pontja (visszaélés elleni védelem).</p>
+
+    <h3 id="pruefseite">l) Nyilvános ellenőrző oldal az igazolásokhoz</h3>
+    <p>A <a href="/pruefen/">winterdex.dexware.app/pruefen</a> oldalon bárki, aki ismer egy WinterDex-igazolásból származó ellenőrző kódot
+      (pl. megrendelő, biztosító vagy bíróság, amelynek a cég átadta a jelentést), fiók nélkül ellenőrizheti, hogy a
+      bejegyzés változatlanul van-e a szerveren. A PDF-jelentések ehhez QR-kódot és az oldalra mutató utalást tartalmaznak.</p>
+    <ul>
+      <li><strong>Megjelenik</strong> csak: hogy a bejegyzés változatlan-e, a dátum és az időpont (kezdés, befejezés, online mentés),
+        a művelet, a „Helyszíni állapot”, hogy van-e GPS-bélyegző az ingatlannál (koordináták nélkül), a fotók száma és
+        ellenőrzőösszegeik (képek nélkül), egy sztornójelölés dátummal (indoklás nélkül), valamint az ingatlan helye hozzávetőlegesen,
+        irányítószámként és településként. Útvonalmeneteknél a megtett hossz és a lefedettség, a megtett út és az útvonal neve nélkül;
+        időjárási bizonylatoknál az időjárási helyzetet összefoglaló rövid mondat. Nem jelennek meg a munkatársak, a cég vagy az ingatlan nevei,
+        az utca és a házszám, a jegyzetek, a fotók és a koordináták.</li>
+      <li><strong>Jelentés-ellenőrző kód:</strong> Ha egy tag az appban ingatlanjelentést vagy menetnaplót készít, a teljes jelentés
+        ellenőrző kódját tároljuk a benne foglalt bejegyzések ellenőrző kódjaival (illetve azonosítóival), az ingatlannal,
+        az időszak megnevezésével (pl. „2026. december”), az időponttal és a létrehozó fiókkal együtt. Így az ellenőrző oldal
+        a teljes jelentésre vonatkozóan is megmutatja, hogy minden bejegyzés változatlan-e. Hálózat nélkül a jelentés e bejegyzés nélkül készül el.</li>
+      <li><strong>Lekérdezéskor</strong> a megadott kódot nem tároljuk. A kódok végigpróbálgatása elleni védelem érdekében
+        a lekérés IP-címét (IPv6 esetén csak a /64 hálózati tartományt) kizárólag sózott ellenőrzőértékként kezeljük
+        a lekérések korlátozásához, és legkésőbb két nap után töröljük. Az oldal nem használ sütiket, sem
+        elemző- vagy reklámszolgáltatásokat.</li>
+      <li><strong>Technika:</strong> Az oldal ehhez a weboldalhoz tartozik (GitHub Pages, lásd a 8. pontot). A
+        QR-kódból származó ellenőrző kód a „#” jel után áll, és ezt a böngésző nem továbbítja a GitHubnak; az ellenőrzést egy
+        Supabase-nél futó adatbázis-funkció végzi (EU-régió: Frankfurt); a Supabase ennek során technikai okokból kezeli az Ön IP-címét a szervernaplóiban. Ha az oldalon kiválaszt egy fotót összehasonlításra, böngészője az Ön készülékén számítja ki az
+        ellenőrzőösszeget; a fotó nem kerül továbbításra.</li>
+    </ul>
+    <p>Jogalap: a cég számára a GDPR 6. cikk (1) bekezdés f) pontja (jogos érdek ahhoz, hogy egy
+      igazolás címzettjei maguk ellenőrizhessék annak változatlanságát); ezeket az adatokat a cég megbízásából kezeljük (GDPR 28. cikk,
+      <a href="/hu/dpa.html">adatfeldolgozási szerződés</a>). A lekérések korlátozása esetében a GDPR 6. cikk (1) bekezdés f) pontja (visszaélés elleni
+      védelem).</p>
+
+    <h3 id="auftraggeber-bericht">m) Igazolás e-mailben az Ön megrendelője részére</h3>
+    <p>A WinterDex Pro-val egy cég tulajdonosa és kezelői ingatlanonként megadhatják megrendelőjük e-mail-címét
+      (pl. ingatlankezelő, ingatlantulajdonos, önkormányzat), és bekapcsolhatják, hogy az minden olyan nap után, amikor munka volt,
+      automatikusan igazolást kapjon e-mailben (18 óra körül, naponta legfeljebb egy e-mail; az ugyanarra a címre szóló
+      több ingatlan egy e-mailben érkezik). Az e-mail ingatlanonként tartalmazza a nevet és a címet, a munkák dátumát és időpontját, a műveletet,
+      a szóróanyagot, a munkavégzés időpontjában fennálló időjárási helyzetet, azt, hogy megerősítést nyert-e a GPS-bélyegző az ingatlannál, azt, hogy egy munkát
+      utólag rögzítettek-e, a fotók számát, az ellenőrző kódot, egy utalást az utólag sztornózott, már jelentett munkákra (dátum és
+      művelet, indoklás nélkül), valamint egy linket az ügyféllink igazolási oldalára (k) pont). Csak
+      a bekapcsolás napjától kezdődő munkák kerülnek jelentésre. Nem tartalmazza a GPS-koordinátákat, a nyomvonalakat, a jegyzeteket, a sztornó indoklásokat és
+      – hacsak a cég az ügyféllinknél be nem kapcsolja a „Monogram” vagy a „Név” beállítást – a munkatársak neveit. Érvényes
+      ügyféllink nélkül nem megy ki e-mail.</p>
+    <ul>
+      <li><strong>Küldés a cég utasítására:</strong> A bekapcsolással a cég utasít minket arra, hogy ezeket az adatokat a
+        megadott címre küldjük. A cég biztosítja, hogy jogosult megrendelőjének e-mailben elküldeni az igazolásokat
+        (pl. a téli üzemeltetési szerződésben megállapodva). Feladóként a cég neve szerepel „a WinterDexen keresztül” („über WinterDex”) kiegészítéssel,
+        valamint a support@dexware.app címünk; az e-mailre adott válaszok közvetlenül a céghez érkeznek.</li>
+      <li><strong>Leiratkozás:</strong> Minden e-mail tartalmaz egy leiratkozási linket (egykattintásos leiratkozásként a levelezőprogramban is).
+        Leiratkozás vagy spambejelentés után erre a címre több e-mail nem megy; a cég nem kapcsolhatja
+        vissza. A kézbesíthetetlen címekre a küldés automatikusan leáll.</li>
+      <li><strong>Tároljuk</strong> a megadott címet, annak állapotát (aktív, leiratkozott, kézbesíthetetlen), egy
+        véletlenszerű leiratkozási kulcsot, az e-mailek időpontját és számát, egy tartalom nélküli küldési naplót, valamint azt, hogy mely munkákat
+        jelentettük már (határidők: lásd az 5. pontot). Ha a WinterDex Pro megszűnik, 3 napos türelmi idő után több
+        e-mail nem megy ki.</li>
+      <li><strong>Megnyitás és kattintás:</strong> Nem értékeljük ki, hogy egy e-mailt megnyitottak-e vagy mikor, illetve hogy rákattintottak-e
+        egy benne lévő linkre. A Brevo levélküldő szolgáltatás ezeknek az e-maileknek a megnyitásait és a kattintásokat csak anonim módon, összesített számként számolja, a
+        címzett címéhez való kapcsolás nélkül. Az e-mailben lévő linkek a Brevo egy átirányító címén keresztül is futhatnak; ennek során
+        a Brevo technikai okokból kezeli a lekérés IP-címét.</li>
+      <li><strong>Technika:</strong> Küldés a Brevón keresztül (Sendinblue SAS, Franciaország, adatkezelés az EU-ban); a szerverfunkció
+        a Supabase-nél fut (Edge Function, EU-régió: Frankfurt). A leiratkozási oldal a dashboard.dexware.app címen található
+        (kiszolgálás a GitHub Pages-en keresztül, lásd a d2) pontot); a leiratkozási kulcs a „#” jel után áll, és ezt a böngésző
+        nem továbbítja a GitHubnak. Az oldal nem használ sütiket, és a keresőmotorok nem indexelik.</li>
+    </ul>
+    <p>Jogalap: a cég számára a GDPR 6. cikk (1) bekezdés b) pontja (a megrendelővel kötött téli üzemeltetési szerződés
+      teljesítése), illetve f) pontja (jogos érdek a megrendelő felé történő igazoláshoz); ezeket az adatokat a cég
+      megbízásából kezeljük (GDPR 28. cikk, <a href="/hu/dpa.html">adatfeldolgozási szerződés</a>). A kézbesíthetetlen
+      és leiratkozott címekre történő küldés leállítása esetében a GDPR 6. cikk (1) bekezdés f) pontja (kézbesíthetőség, védelem a nem kívánt
+      e-mailekkel szemben).</p>
+
+    <h2>4. Adatfeldolgozók és címzettek</h2>
+    <ul>
+      <li><strong>Supabase</strong> (Supabase Pte. Ltd., Szingapúr; adatbázis és bejelentkezés; adatrégió: EU/Frankfurt; uniós általános adatvédelmi kikötések) — tárolja a fiók-, ingatlan- és munkaadatokat; ezenkívül egy szerverfunkcióval (Edge Function, szintén a Frankfurt EU-régióban végrehajtva) meghatározza a menetekhez tartozó utcaneveket (j) pont).</li>
+      <li><strong>Cloudflare</strong> (Cloudflare, Inc., USA; szerver/Workers; uniós általános adatvédelmi kikötések) — az időjárás-lekérdezések
+        és az ütemezett feladatok (korai síkosságriasztás, időjárási adatok lekérése, helymeghatározás a címből, a menetek
+        utcanevei) technikai feldolgozása.</li>
+      <li><strong>GeoSphere Austria</strong> (Bundesanstalt für Geologie, Geophysik, Klimatologie und Meteorologie, Wien;
+        önálló adatkezelő) — időjárási adatok és hivatalos időjárási figyelmeztetések; szerverünktől kizárólag
+        kb. 1 km-re kerekített koordinátákat kap, nevek, címek vagy azonosítók nélkül; a meteorológiai állomások mérési adatait szerverünk
+        csak azok nyilvános azonosítójával kéri le (e) pont).</li>
+      <li><strong>Open-Meteo</strong> — időjárási adatok; szerverünktől kizárólag kb. 1 km-re kerekített
+        koordinátákat és a 25 m-re kerekített magasságot kapja (munkavégzési helyek; a korai síkosságriasztáshoz ingatlanok, valamint útvonalak,
+        illetve menetek egyes pontjai). Magassági adatokat szerverünk már nem kérdez le az Open-Meteótól (e) pont).</li>
+      <li><strong>Deutscher Wetterdienst</strong> (szövetségi főhatóság, Offenbach am Main, Németország; önálló
+        adatkezelő) — időjárási adatok, hivatalos figyelmeztetések és településhez rendelés németországi helyszínek esetén; szerverünktől
+        kizárólag rácsmezőnként egyszer annak közepét (kb. 1 km-re kerekítve) és a hivatalos
+        figyelmeztetésekhez az érintett települések nyilvános azonosítóit kapja, mindezt cége nevei, címei vagy azonosítói
+        nélkül;
+        az előrejelzéseket és a mérési adatokat szerverünk helymegadás nélkül tölti le, meteorológiai állomásonként csak azok nyilvános
+        azonosítójával (e) pont).</li>
+      <li><strong>OpenStreetMap Foundation</strong> (Egyesült Királyság; önálló adatkezelő; az Európai Bizottság
+        megfelelőségi határozata) — térképcsempék az app-jelentésben és a böngészőben megjelenő térképekhez (technikai okokból megkapja az IP-címet és a
+        térképterületet) és a Nominatim keresőszolgáltatás (ingatlancímeket kap ingatlannevek nélkül, illetve — csak a tartalék eljárásban —
+        a menet nyomvonala mentén lévő pontok koordinátáit, időpont nélkül; az irányítópulton történő címkeresésnél ezenfelül technikai okokból
+        az Ön IP-címét is). Lásd a d2) és a j) pontot.</li>
+      <li><strong>Christian Dresel</strong> (Fürth, Németország; ovp.dresel.systems és nominatim.dresel.systems szolgáltatások;
+        önálló adatkezelő) — úthálózat és települések a menetek utcaneveihez; szerverünktől
+        csak egy rögzített térképrács csempéiből képzett téglalapokat és egyes pontok koordinátáit kapja a település meghatározásához,
+        mindezt időpont nélkül — a menet nyomvonala mentén lévő pontokat nem (j) pont).</li>
+      <li><strong>Private.coffee</strong> (egyesület, Ausztria; önálló adatkezelő) — csak az
+        ovp.dresel.systems zavara esetén: úthálózat egy rögzített térképrács csempéiből képzett téglalapokra (j) pont).</li>
+      <li><strong>Expo</strong> (650 Industries, Inc., USA; csak amíg a push értesítések — korai síkosságriasztás, hóébresztő, időjárás-figyelés — be vannak kapcsolva a készüléken, lásd az f) pontot) — push értesítések kézbesítése; megkapja a push tokent, az értesítés címét és szövegét (rövid változat és teljes szöveg, ingatlanok vagy útvonalak neve vagy címe nélkül), valamint a megjelenítéshez szükséges technikai adatokat. Továbbítás kézbesítésre a Google Firebase Cloud Messagingnek (Android), illetve az Apple Push Notification Service-nek (iPhone/iPad). Az USA-ba történő továbbítás az uniós általános adatvédelmi kikötések, illetve az EU–USA adatvédelmi keret alapján történik.</li>
+      <li><strong>Térképszolgáltatás</strong> (Android: a Google Ireland Ltd. Google Maps szolgáltatása; iPhone: Apple Térképek) — megjeleníti az
+        ingatlanok és útvonalak térképét. Ennek során készüléke a térképrészleteket közvetlenül a szolgáltatótól tölti le (technikailag szükséges: IP-cím és a
+        megjelenített térképterület). Egy ingatlancím térképi ponttá alakítását az appban
+        készüléke helymeghatározó szolgáltatása végzi (Android: Google, iPhone: Apple); ennek során a cím ehhez a szolgáltatóhoz kerül.</li>
+      <li><strong>Google</strong> (csak Google-bejelentkezés használata esetén) — hitelesítés; megkapjuk az e-mail-címet és a nevet.</li>
+      <li><strong>Apple</strong> (csak a „Belépés Apple-fiókkal” („Mit Apple anmelden”) iPhone-on történő használata esetén) — hitelesítés; megkapunk egy azonosítót, az Ön e-mail-címét (kérésre egy az Apple által anonimizált továbbító címet) és – ha engedélyezi – az Ön nevét.</li>
+      <li><strong>Google Play, illetve Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; vásárlási állapot pszeudonim azonosítóval; uniós általános adatvédelmi kikötések) — az appon belüli vásárlások lebonyolítása (amennyiben Ön előfizetést köt); fizetési adatokat nem kapunk.</li>
+      <li><strong>Paddle</strong> (Paddle.com Market Limited, Egyesült Királyság; önálló adatkezelő; az Európai Bizottság megfelelőségi határozata) — csak böngészőben történő vásárlás esetén (g) pont): eladó, rendelési folyamat és a fizetés lebonyolítása; megkapja fiókja e-mail-címét és vásárlási azonosítóját, a rendelési folyamat során megadott adatokat és technikai okokból az Ön IP-címét. Böngészőben történő vásárláskor a RevenueCat szintén megkapja fiókja e-mail-címét.</li>
+      <li><strong>Brevo</strong> (Sendinblue SAS, Franciaország; adatkezelés az EU-ban) — bejelentkezési, megerősítő és jelszóval kapcsolatos e-mailek, valamint a megrendelőknek szóló igazoló e-mailek küldése (m) pont).</li>
+      <li><strong>Resend</strong> (Plus Five Five, Inc., USA) — a heti és havi összesítők e-mailben történő küldése; uniós általános adatvédelmi kikötések.</li>
+      <li><strong>Google</strong> (Gmail; Google Ireland Ltd., Írország, és Google LLC, USA; EU–USA adatvédelmi keret) — az önkormányzatoknak szóló bemutatkozó e-mail küldése és postafiók a support@dexware.app címre érkező válaszokhoz (9. pont).</li>
+      <li><strong>A cég megrendelői</strong> (csak ha a tulajdonos vagy a kezelők ügyféllinket hoznak létre és adnak tovább, k) pont, illetve bekapcsolják az e-mailes igazolást, m) pont) — látják, illetve megkapják az ott megnevezett adatokat az adott ingatlanról.</li>
+      <li><strong>Aki ismer egy ellenőrző kódot</strong> (pl. egy jelentés címzettje, l) pont) — az ellenőrző oldalon látja az ott megnevezett alapadatokat, nevek és cím nélkül.</li>
+    </ul>
+    <p>Használat a böngészőben (Dexware irányítópult, „Helyszínen”): lásd
+      <a href="https://dexware.app/hu/datenschutz.html">dexware.app/datenschutz.html</a>, 6a. pont.</p>
+
+    <h2>5. Tárolási idő</h2>
+    <p>Adatai addig maradnak tárolva, amíg fiókja fennáll. A munkák dokumentációja szándékosan
+      megváltoztathatatlan (bizonyítási cél); a fiók törlésével teljesen eltávolításra kerül.
+      Kivétel az ajánlóprogram: a naplóbejegyzés (cég- és fiókazonosítók, vásárlási azonosító
+      SHA-256-ellenőrzőértékként, nevek vagy e-mail-címek nélkül) legfeljebb két évig megmarad, hogy egy kódot ne lehessen
+      törléssel és újbóli létrehozással többször beváltani (GDPR 6. cikk (1) bekezdés f) pont).
+      A helykeresésből származó gyorsítótár (j) pont) az adott ingatlannal együtt törlődik, egy menet utcanevei
+      a menettel, illetve az Ön fiókjával együtt. Az OpenStreetMapből származó, átmenetileg tárolt úthálózatot és településhatárokat
+      (menetekhez, cégekhez vagy fiókokhoz való kapcsolás nélkül) 180, illetve 400 nap után töröljük, és
+      szükség esetén újra lekérjük.
+      Push értesítések (f) pont): egy készülék adatait töröljük, amint Ön kikapcsolja az értesítéseket a készüléken,
+      vagy a push szolgáltatás a készüléket már nem regisztráltként jelzi, legkésőbb az Ön fiókjával együtt; az
+      Expo készülékhez kötött kézbesítési nyugtáit legkésőbb 30 nap után (ezt követően csak készülékhez nem kötött darabszámok maradnak meg),
+      az értesítések és időjárási események naplóját legkésőbb 13 hónap után.
+      A „… ott van” jelzést (c) pont) legkésőbb az app utolsó életjelét követő 30 perc elteltével töröljük,
+      a fordulók előzményeit (kezdés, név) 400 nap után, ugyanígy a munkautasításokat és azok visszaigazolásait; az
+      ingatlanért való felelősséget akkor, amikor a cég megváltoztatja, vagy az ingatlant törlik.
+      Ügyféllinkek (k) pont): a visszavont vagy lejárt link letiltott bejegyzésként (a megnyitások számával és az utolsó
+      megnyitás időpontjával) az ingatlan, illetve fiókja törléséig megmarad, hogy ugyanaz a link soha többé
+      ne legyen érvényes; a lekéréskorlátozás ellenőrzőértékeit legkésőbb két nap után töröljük.
+      A jelentés-ellenőrző kódok (l) pont) a munkákhoz hasonlóan fiókja törléséig tárolva maradnak; az ellenőrző oldal
+      lekéréskorlátozásának ellenőrzőértékeit legkésőbb két nap után töröljük.
+      Igazolás e-mailben (m) pont): az ingatlanonként megadott cím addig marad tárolva, amíg a cég meg nem változtatja,
+      vagy az ingatlant nem törlik; a címzettenkénti bejegyzés (cím, állapot, leiratkozási kulcs, az
+      e-mailek száma és időpontja) a cég törléséig, hogy egy leiratkozás tartósan érvényes legyen. A tartalom nélküli küldési naplót
+      400 nap után, a jelentett munkák listáját 90 nap után töröljük.
+      A jogszabályi megőrzési kötelezettségeket ez nem érinti.</p>
+
+    <h2>6. Az Ön jogai</h2>
+    <p>Önt megilleti a hozzáféréshez, a helyesbítéshez, a törléshez, az adatkezelés korlátozásához,
+      az adathordozhatósághoz és a tiltakozáshoz való jog (GDPR 15–21. cikk), valamint a panasztételhez való jog az
+      osztrák adatvédelmi hatóságnál (Datenschutzbehörde; § 24 DSG; <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a>)
+      vagy egy másik uniós felügyeleti hatóságnál, Németországban pl. az Ön szövetségi tartományának felügyeleti hatóságánál
+      (GDPR 77. cikk).</p>
+
+    <h2>7. Fiók törlése</h2>
+    <p>Közvetlenül az appban a <strong>Beállítások → Fiók törlése</strong> alatt vagy e-mailben —
+      részletek: <a href="/hu/delete-account.html">Fiók és adatok törlése</a>.</p>
+
+    <h2>8. Ez a weboldal</h2>
+    <p>Ezt a weboldalt a GitHub Pages (GitHub, Inc., USA) szolgálja ki. Lekéréskor a GitHub technikai okokból
+      szervernapló-adatokat kezel (IP-cím, időpont, lekért oldal); ezeket nem értékeljük ki. Jogalap:
+      GDPR 6. cikk (1) bekezdés f) pont (biztonságos üzemeltetés). Az USA-ba történő továbbítás az EU–USA adatvédelmi
+      keret, illetve az uniós általános adatvédelmi kikötések alapján történik. A weboldal nem használ sütiket, és nem épít be harmadik felektől származó nyomkövetőket, betűtípusokat
+      vagy szkripteket.</p>
+    <p id="streuprotokoll-online"><strong>Online szórási napló („Streuprotokoll online”).</strong> Amit a <a href="/streuprotokoll-online.html">Streuprotokoll online</a>
+      eszközbe beír (ingatlan, munkák, nevek, megjegyzések), azt csak böngészője tárolja az Ön készülékén (Web Storage, „localStorage”), hogy
+      a következő látogatáskor is meglegyen. Ez sem hozzánk, sem harmadik felekhez nem kerül továbbításra; mi nem láthatjuk. A bejegyzéseket
+      az „Összes munka törlése” („Alle Einsätze löschen”) gombbal vagy a böngészőadatokon keresztül törölheti. A készülékén történő tárolás az Ön által
+      kért eszközhöz feltétlenül szükséges (§ 25 Abs. 2 Nr. 2 TDDDG, illetve § 165 Abs. 3 TKG 2021); sütik elhelyezésére nem kerül sor.</p>
+
+    <h2 id="gemeinde-mail">9. Egyszeri bemutatkozó e-mail önkormányzatoknak</h2>
+    <p>A WinterDexet egyszeri alkalommal, e-mailben mutatjuk be ausztriai, németországi és svájci önkormányzatoknak. Ehhez
+      az önkormányzat nevét, az országot és a nyilvánosan megadott általános hivatali címet (pl. gemeinde@… vagy
+      post@…) használjuk, a kiválasztáshoz pedig a nyilvánosan ismert lakosságszámot és az önkormányzat weboldalát. A forrás az
+      önkormányzat weboldala és a Wikidata nyílt adattár. Az egyes alkalmazottak címeit nem keressük ki.</p>
+    <p>A küldés után csak az önkormányzat nevét, az országot, az e-mail-címet, a küldés időpontját és a mellékelt,
+      kötelezettség nélküli ajánlat számát tároljuk. Így egyetlen önkormányzat sem kap második bemutatkozó e-mailt, és hozzá tudjuk rendelni a válaszokat.
+      Ha az önkormányzat válaszol, üzenetét és az abban megadott címet azért kezeljük, hogy aktiváljuk a kért 7 napos tesztet,
+      vagy megválaszoljuk kérdését. Az app használatára ezután a 3–7. pont vonatkozik.</p>
+    <p>Jogalap: jogos érdekünk, hogy egy települési téli üzemeltetéshez készült eszközt megismertessünk az illetékes szervekkel,
+      és kizárjuk az ismétlődést (GDPR 6. cikk (1) bekezdés f) pont). Az önkormányzat kérésére nyújtott teszt és ajánlat
+      esetében a GDPR 6. cikk (1) bekezdés b) pontja alkalmazandó.</p>
+    <p>Tiltakozás: Ön bármikor tiltakozhat címének felhasználása ellen (GDPR 21. cikk (2) bekezdés). Ehhez elegendő
+      egy „Leiratkozás” („Abmelden”) szövegű válasz a support@dexware.app címre. A cím ezután felkerül tiltólistánkra, mégpedig kizárólag azért, hogy
+      a tiltakozást tartósan figyelembe vehessük.</p>
+    <p>Küldés és postafiók: Google (Gmail; Google Ireland Ltd., Írország, és Google LLC, USA; EU–USA adatvédelmi keret).</p>
+    <p>Tárolási idő: a válasz nélküli bejegyzéseket legkésőbb három évvel a küldés után töröljük. A tiltakozást követő tiltólista-bejegyzések
+      addig maradnak meg, amíg ilyen e-maileket küldünk. A teszttel vagy ajánlattal kapcsolatos levelezést töröljük, amint
+      lezárult; ha szerződés jön létre, a jogszabályi megőrzési határidők érvényesek (7 év, § 132 BAO).</p>
+
+
+    <a class="back" href="/hu/">← Vissza a kezdőlapra</a>
+    <nav class="langs" aria-label="Nyelv"><a href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a><a href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/fr/privacy.html" hreflang="fr" lang="fr">Français</a><a href="/it/privacy.html" hreflang="it" lang="it">Italiano</a><a href="/nl/privacy.html" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/privacy.html" hreflang="pl" lang="pl">Polski</a><a href="/cs/privacy.html" hreflang="cs" lang="cs">Čeština</a><span lang="hu" aria-current="page">Magyar</span><a href="/ro/privacy.html" hreflang="ro" lang="ro">Română</a><a href="/bg/privacy.html" hreflang="bg" lang="bg">Български</a><a href="/fi/privacy.html" hreflang="fi" lang="fi">Suomi</a><a href="/sv/privacy.html" hreflang="sv" lang="sv">Svenska</a><a href="/nb/privacy.html" hreflang="nb" lang="nb">Norsk bokmål</a><a href="/da/privacy.html" hreflang="da" lang="da">Dansk</a></nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contract privind prelucrarea datelor de către persoana împuternicită de operator (AVV) — WinterDex</title>
+  <meta name="description" content="Contract privind prelucrarea datelor de către persoana împuternicită de operator (AVV) conform art. 28 din RGPD, pentru firmele care prelucrează date cu caracter personal cu WinterDex." />
+  <meta name="robots" content="all" />
+  <meta name="theme-color" content="#0B1220" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/ro/dpa.html" />
+  <link rel="alternate" hreflang="de" href="https://winterdex.dexware.app/avv.html" />
+  <link rel="alternate" hreflang="en" href="https://winterdex.dexware.app/en/dpa.html" />
+  <link rel="alternate" hreflang="fr" href="https://winterdex.dexware.app/fr/dpa.html" />
+  <link rel="alternate" hreflang="it" href="https://winterdex.dexware.app/it/dpa.html" />
+  <link rel="alternate" hreflang="nl" href="https://winterdex.dexware.app/nl/dpa.html" />
+  <link rel="alternate" hreflang="pl" href="https://winterdex.dexware.app/pl/dpa.html" />
+  <link rel="alternate" hreflang="cs" href="https://winterdex.dexware.app/cs/dpa.html" />
+  <link rel="alternate" hreflang="hu" href="https://winterdex.dexware.app/hu/dpa.html" />
+  <link rel="alternate" hreflang="ro" href="https://winterdex.dexware.app/ro/dpa.html" />
+  <link rel="alternate" hreflang="bg" href="https://winterdex.dexware.app/bg/dpa.html" />
+  <link rel="alternate" hreflang="fi" href="https://winterdex.dexware.app/fi/dpa.html" />
+  <link rel="alternate" hreflang="sv" href="https://winterdex.dexware.app/sv/dpa.html" />
+  <link rel="alternate" hreflang="nb" href="https://winterdex.dexware.app/nb/dpa.html" />
+  <link rel="alternate" hreflang="da" href="https://winterdex.dexware.app/da/dpa.html" />
+  <link rel="alternate" hreflang="x-default" href="https://winterdex.dexware.app/avv.html" />
+  <style>
+    :root {
+      --bg: #0B1220; --surface: #131C2E; --border: #27334A;
+      --text: #E7ECF3; --muted: #9AA7BD; --blue: #2563EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 64px; }
+    header { padding: 28px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; border-radius: 9px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    a { color: #8FB4FF; }
+    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 18px 0 6px; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+    @media (max-width: 480px) { h1 { font-size: 22px; } }
+    h2 { font-size: 18px; font-weight: 700; margin: 28px 0 8px; }
+    p { font-size: 15px; margin-bottom: 8px; }
+    ul { margin: 8px 0 8px 22px; }
+    li { font-size: 15px; margin-bottom: 5px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .stand { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--muted); }
+    .back { display: inline-block; margin-top: 32px; }
+    a.brand { color: var(--text); text-decoration: none; }
+    header .lang-switch { margin-left: auto; font-size: 14px; }
+    .translation { border-left: 3px solid var(--blue); background: rgba(37,99,235,.08); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    nav.langs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+    nav.langs [aria-current] { color: var(--text); font-weight: 600; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:title" content="Contract privind prelucrarea datelor de către persoana împuternicită de operator (AVV) — WinterDex" />
+  <meta property="og:description" content="Contract privind prelucrarea datelor de către persoana împuternicită de operator (AVV) conform art. 28 din RGPD, pentru firmele care prelucrează date cu caracter personal cu WinterDex." />
+  <meta property="og:url" content="https://winterdex.dexware.app/ro/dpa.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/ro/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://winterdex.dexware.app/ro/dpa.html#webpage","url":"https://winterdex.dexware.app/ro/dpa.html","name":"Contract privind prelucrarea datelor de către persoana împuternicită de operator (AVV)","description":"Contract privind prelucrarea datelor de către persoana împuternicită de operator (AVV) conform art. 28 din RGPD, pentru firmele care prelucrează date cu caracter personal cu WinterDex.","inLanguage":"ro","isPartOf":{"@type":"WebSite","url":"https://winterdex.dexware.app/ro/","name":"WinterDex"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/ro/"},{"@type":"ListItem","position":2,"name":"Contract privind prelucrarea datelor de către persoana împuternicită de operator (AVV)","item":"https://winterdex.dexware.app/ro/dpa.html"}]}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="/winterdex-icon.png" alt="" width="36" height="36" />
+      <a class="brand" href="/ro/">WinterDex</a>
+      <a class="lang-switch" href="/avv.html" hreflang="de" lang="de">Deutsch</a>
+    </header>
+
+    <p class="translation" role="note">Aceasta este o traducere. Din punct de vedere juridic, prevalează <a href="/avv.html" hreflang="de" lang="de">versiunea în limba germană</a>.</p>
+
+    <h1>Contract privind prelucrarea datelor de către persoana împuternicită de operator (AVV)</h1>
+    <p class="stand">conform art. 28 din RGPD · Actualizat: 16.12.2026</p>
+
+    <div class="note">Acest contract se aplică între utilizator, în calitate de <strong>operator</strong>, și furnizor, în calitate de
+      <strong>persoană împuternicită de operator</strong>, în măsura în care utilizatorul prelucrează cu WinterDex date cu caracter personal ale unor terți. Acesta
+      face parte integrantă din <a href="/ro/terms.html">Termeni</a> și se consideră convenit odată cu acceptarea acestora. Un exemplar contrasemnat
+      îl trimitem la cererea adresată la <a href="mailto:support@dexware.app">support@dexware.app</a>.</div>
+
+    <h2>§ 1 Părțile contractante</h2>
+    <p>Persoana împuternicită de operator: Alexander Pfalz, întreprindere individuală, Hofsatz 29, 7082 Donnerskirchen, Austria,
+      e-mail: <a href="mailto:support@dexware.app">support@dexware.app</a> („furnizorul”).<br/>
+      Operator: firma, respectiv organizația care utilizează WinterDex („utilizatorul”).</p>
+
+    <h2>§ 2 Obiectul, durata, natura și scopul</h2>
+    <p>Obiectul îl constituie furnizarea WinterDex pentru documentarea intervențiilor de serviciu de iarnă (deszăpezire și împrăștierea materialului antiderapant). Furnizorul prelucrează datele exclusiv
+      pentru prestarea acestui serviciu (stocare, sincronizare, afișare, crearea de rapoarte, trimiterea de indicații privind poleiul și vremea prin notificare push către dispozitivele firmei (avertizarea timpurie de polei,
+      alarma de zăpadă, ghidul meteo) și afișarea indicațiilor trimise într-o listă de notificări, asocierea datelor meteo, de analiză și de avertizare cu intervențiile și cursele (evoluția vremii),
+      punerea la dispoziție a dovezilor unui obiectiv persoanelor cărora utilizatorul le transmite un link pentru client generat de el
+      (link client), verificarea faptului că dovezile au rămas nemodificate, de către persoane care cunosc un cod de verificare dintr-un raport transmis de utilizator (pagina de verificare), trimiterea automată de
+      e-mailuri cu dovezi către destinatarii înregistrați de utilizator, de regulă clienții săi (dovadă prin e-mail; destinatarul se poate
+      dezabona), precum și trimiterea prin e-mail a rezumatelor privind scadențele și a rezumatelor lunare către utilizatorii firmei; cu posibilitate de dezabonare). Durata
+      corespunde perioadei de utilizare; anularea se face conform Termenilor.</p>
+
+    <h2>§ 3 Tipul datelor și categoriile de persoane vizate</h2>
+    <p>Tipuri de date:</p>
+    <ul>
+      <li>Numele persoanelor care execută lucrările și ale membrilor echipei (inclusiv adresa de e-mail)</li>
+      <li>Date privind intervențiile (momente, măsuri, materiale antiderapante, note, situația meteo și evoluția vremii la locul intervenției, respectiv de-a lungul cursei)</li>
+      <li>Coordonarea în echipă: cine a documentat ultima dată un obiectiv și cine a pornit o tură nouă (nume, oră; istoricul turelor cu început și nume, 400 de zile), precum și indicația „… este acolo” (obiectiv, nume, oră, fără coordonate; ștearsă cel târziu la 30 de minute după ultimul semn de activitate al aplicației)</li>
+      <li>Alocarea intervențiilor și responsabilitatea (opțional): cine a alocat o intervenție și când, începutul, obiectivele, destinatarii (conturi), nota opțională, starea livrării; confirmările „Văzut” (cont, nume afișat, oră) – ambele 400 de zile; membrii responsabili pentru fiecare obiectiv (până la modificarea, respectiv ștergerea obiectivului)</li>
+      <li>Date de localizare (ștampila GPS la documentare; la „Parcurgeți traseul” („Strecke fahren”), drumul parcurs, cu oră, până când persoana încheie cursa, precum și denumirile străzilor și municipalitățile determinate pe baza acestuia; pentru prognoza meteo, avertizarea timpurie de polei și ghidul meteo, anumite puncte ale traseelor și curselor servesc, în plus, drept locuri pentru interogarea meteo)</li>
+      <li>Fotografii (pot înfățișa persoane sau numere de înmatriculare)</li>
+      <li>Date despre obiective și clienți (nume, adresă, punct pe hartă)</li>
+      <li>Identificatori push, platforma, aplicația (aplicația WinterDex sau aplicația colectivă Dexware), versiunea aplicației, tipurile de notificări alese și setările acestora (de ex. cantitatea, intervalul orar și momentul alarmei de zăpadă) și starea livrării pentru fiecare dispozitiv (numai cât timp notificările push sunt activate pe dispozitiv)</li>
+      <li>Jurnalul indicațiilor privind poleiul și vremea, pentru fiecare firmă (ora, tipul, titlul, rezumatul și textul, numărul de dispozitive, starea), care este afișat membrilor firmei ca listă de notificări (fără a indica dacă o notificare a fost deschisă sau vizualizată)</li>
+      <li>Linkuri pentru client pentru fiecare obiectiv (cheie secretă, setări privind afișarea numelor angajaților și expirarea, numărul și momentul ultimei accesări), precum și — pentru limitarea accesărilor — valori de verificare cu salt ale adreselor IP ale accesărilor (la IPv6, numai ale segmentului de rețea /64), cel mult două zile</li>
+      <li>Codurile de verificare ale rapoartelor (codul de verificare al întregului raport, codurile de verificare, respectiv identificatorii înregistrărilor incluse, obiectivul, denumirea perioadei, momentul, contul care l-a creat), sumele de control (SHA-256) ale fotografiilor, fără conținutul imaginii, și informația opțională „Stare pe teren”, precum și — pentru limitarea accesărilor paginii de verificare — valori de verificare cu salt ale adreselor IP ale accesărilor (la IPv6, numai ale segmentului de rețea /64), cel mult două zile</li>
+      <li>Dovadă prin e-mail: adresele de e-mail ale destinatarilor înregistrați de utilizator pentru fiecare obiectiv, starea acestora (activ, dezabonat, imposibil de livrat, raportare ca spam), cheia de dezabonare, numărul și momentul e-mailurilor, jurnalul de expediere fără conținut (400 de zile) și lista intervențiilor raportate (90 de zile)</li>
+    </ul>
+    <p>Persoane vizate:</p>
+    <ul>
+      <li>Angajații și persoanele mandatate ale operatorului (personalul serviciului de iarnă, membrii echipei)</li>
+      <li>Persoanele de contact ale clienților</li>
+      <li>Persoanele care accesează un link pentru client transmis de utilizator (numai valoarea de verificare a adresei IP și momentul)</li>
+      <li>Persoanele care verifică un cod de verificare pe pagina de verificare (numai valoarea de verificare a adresei IP și momentul; codul introdus nu este stocat)</li>
+      <li>Destinatarii e-mailurilor cu dovezi (clienții utilizatorului, respectiv angajații acestora)</li>
+      <li>Persoanele care apar întâmplător în fotografii</li>
+    </ul>
+
+    <h2>§ 4 Instrucțiuni</h2>
+    <p>Furnizorul prelucrează datele numai pe baza instrucțiunilor documentate ale utilizatorului. Instrucțiunile rezultă din
+      acest contract și din utilizarea funcțiilor aplicației de către utilizator; alte instrucțiuni se dau în formă text.
+      Dacă furnizorul consideră că o instrucțiune este ilegală, îl informează imediat pe utilizator.</p>
+
+    <h2>§ 4a Utilizarea în cazul angajaților</h2>
+    <p>Dacă utilizatorul folosește înregistrarea traseelor în cazul angajaților, acesta este responsabil să îi informeze pe angajați
+      și – în măsura în care este necesar – să obțină acordul consiliului de întreprindere, respectiv al angajaților
+      (AT: § 96 ArbVG, § 10 AVRAG; DE: § 87 Abs. 1 Nr. 6 BetrVG). Același lucru este valabil dacă utilizatorul folosește datele de timp ale
+      dovezilor (de ex. sfârșitul ninsorii conform evoluției vremii și începutul intervenției) pentru evaluarea unor angajați individuali.
+      WinterDex nu pune la dispoziție analize la nivel de persoană sau clasamente ale timpilor de reacție și
+      nu stochează dacă sau când o notificare a fost deschisă sau vizualizată în lista de notificări (această stare
+      o reține doar dispozitivul, respectiv browserul respectiv); proprietarii și managerii văd pentru fiecare membru al echipei doar dacă
+      indicațiile meteo sunt active pe unul dintre dispozitivele sale, dacă livrarea a eșuat sau dacă nu primește niciuna,
+      precum și dacă WinterDex îl trezește noaptea cu sunet („Trezire noaptea” da/nu).</p>
+    <p>Indicațiile privind poleiul și vremea pot sosi și în afara programului de lucru. Dacă și cum trebuie să reacționeze angajații
+      la acestea (de ex. în cadrul unui serviciu de permanență), reglementează utilizatorul însuși în cadrul raportului de muncă;
+      angajații pot dezactiva oricând ei înșiși notificările pe dispozitivul lor. Alarma de zăpadă (sunet de trezire la
+      ninsoare care începe sau care este iminentă) este activată de la început doar pe dispozitivul proprietarului;
+      toți ceilalți membri ai echipei o activează doar ei înșiși, pe dispozitivul lor. Dacă WinterDex trezește un dispozitiv noaptea (între orele 22 și
+      6) cu sunet („Trezire noaptea”; pe dispozitivele Android, avertizarea timpurie de polei și avertizarea nocturnă
+      de polei (ploaie înghețată sau polei măsurat) sună atunci ca un deșteptător, chiar și pe silențios și în modul „Nu deranja”), decide, de asemenea, doar persoana care
+      folosește dispozitivul: de la început, funcția este
+      activată, iar pe angajații cu rolul Angajat aplicația îi întreabă prima dată; dacă este dezactivată,
+      indicațiile sosesc noaptea fără sunet.</p>
+    <p>Membrii firmei văd în aplicație cine a documentat ultima dată un obiectiv și cine a pornit o tură nouă
+      (numele și ora). Dacă un membru deschide formularul de intervenție al unui obiectiv sau ajunge acolo în cadrul traseului,
+      ceilalți membri văd indicația „… este acolo” (cel mult 20 de minute după ultimul semn de activitate al aplicației;
+      firmele individuale cu un singur cont nu o trimit). Indicația „… este acolo” servește doar coordonării în echipă, pentru
+      evitarea intervențiilor duble. WinterDex nu stochează în acest scop nicio coordonată și niciun istoric și nu pune la dispoziție nicio
+      analiză privind cine a fost, când și unde. Utilizatorul îi informează pe angajați despre acest lucru.</p>
+    <p>Dacă utilizatorul (proprietarul sau managerul) alocă o intervenție, membrii selectați primesc o notificare
+      (numai numărul obiectivelor și ora) și o pot confirma cu „Văzut”; utilizatorul vede cine a confirmat și când.
+      Responsabilitatea pentru fiecare obiectiv o stabilește utilizatorul. Ambele servesc organizării serviciului de iarnă, nu
+      controlului performanței sau al comportamentului; utilizatorul îi informează pe angajați despre acest lucru.</p>
+    <p>Dacă utilizatorul transmite unui client un link pentru client, acesta vede dovezile obiectivului fără numele
+      angajaților, cât timp utilizatorul nu activează în mod expres „Inițiale” sau „Nume”. Dacă le activează,
+      utilizatorul este responsabil ca pentru aceasta să existe un temei juridic (de ex. o obligație față de client)
+      și îi informează în prealabil pe angajați despre acest lucru. Același lucru este valabil și pentru e-mailurile cu dovezi către clienți (dovadă prin
+      e-mail): acestea conțin nume, respectiv inițiale, numai dacă utilizatorul le-a activat pentru linkul pentru client.</p>
+    <p>Pagina de verificare (winterdex.dexware.app/pruefen) arată, pentru un cod de verificare introdus, doar dacă dovada este nemodificată, precum și datele esențiale pentru comparația cu raportul: data și ora, măsura, „Stare pe teren”, dacă există o ștampilă GPS la obiectiv, numărul și sumele de control ale fotografiilor, o mențiune de anulare și locul obiectivului, aproximativ, sub forma codului poștal și a localității. Numele angajaților, ale firmei sau ale obiectivului, strada, notele, fotografiile și coordonatele nu le arată. Poate verifica doar cine cunoaște codul de verificare dintr-un raport pe care utilizatorul l-a transmis.</p>
+
+    <h2>§ 5 Obligațiile furnizorului</h2>
+    <ul>
+      <li>Confidențialitate: Acces la date au numai persoanele care s-au angajat să respecte confidențialitatea.</li>
+      <li>Sprijinirea utilizatorului în cazul cererilor persoanelor vizate (acces, rectificare, ștergere, restricționare,
+        portabilitatea datelor), precum și în privința obligațiilor prevăzute la art. 32-36 din RGPD, în măsura în care este rezonabil.</li>
+      <li>Notificarea utilizatorului cu privire la încălcările securității datelor cu caracter personal fără întârzieri nejustificate, pe cât posibil
+        în termen de 48 de ore de la luarea la cunoștință.</li>
+      <li>Dovezi: Furnizorul pune la dispoziție informațiile necesare pentru a demonstra respectarea obligațiilor și
+        permite verificări după o notificare prealabilă rezonabilă (de regulă prin informații furnizate în scris).</li>
+    </ul>
+
+    <h2>§ 6 Măsuri tehnice și organizatorice (art. 32 din RGPD)</h2>
+    <ul>
+      <li>Stocare în centre de date din regiunea UE (Frankfurt am Main); criptarea transmisiei (TLS) și a
+        datelor stocate la furnizorul de găzduire.</li>
+      <li>Separarea strictă a firmelor la nivelul bazei de date (reguli de securitate la nivel de rând pentru fiecare organizație); roluri
+        (Proprietar/Angajat) cu drepturi diferențiate; autentificare cu parolă, respectiv cu cont Google/Apple.</li>
+      <li>Fotografii într-un spațiu de stocare privat; acces numai prin linkuri semnate, limitate în timp, pentru membrii
+        organizației.</li>
+      <li>Inalterabilitatea dovezilor: înregistrările sunt documentate în mod continuu; corecturile se fac numai sub formă de anulări
+        marcate. Dovezile primesc un cod de verificare calculat de server (SHA-256); modificările ulterioare sunt
+        blocate tehnic.</li>
+      <li>Salvarea datelor: copii de siguranță proprii ale furnizorului (fără salvare de către furnizorul de servicii de găzduire); acestea
+        sunt suprascrise după cel mult 30 de zile, iar copiile din afara locului de muncă sunt păstrate numai criptat.</li>
+      <li>Minimizarea datelor: localizare numai la documentare și în timpul unei curse pe traseu pornite de persoana însăși; în traseul de obiective deschis, aplicația evaluează poziția numai pe dispozitiv (sosirea la obiectiv), fără a o stoca sau transmite; nicio localizare în afara acestor situații. Indicația „… este acolo” nu conține coordonate și este ștearsă cel târziu la 30 de minute după ultimul semn de activitate al aplicației. Notificări push fără nume sau adrese ale obiectivelor și traseelor; către serviciile meteo numai coordonate rotunjite (către Open-Meteo, în plus, o altitudine rotunjită, iar către DWD, pentru avertizările oficiale, identificatorii publici ai municipalităților), în rest fără identificatori. Link client: un singur obiectiv pe link, fără coordonate, trasee parcurse, note și motivări ale anulărilor, numele angajaților numai dacă utilizatorul le activează; fotografii prin linkuri valabile 15 minute; revocabil, cu dată de expirare opțională; fără efect după încetarea abonamentului (după perioada de grație de 3 zile); adresele IP ale accesărilor numai ca valoare de verificare cu salt, timp de cel mult două zile. Dovadă prin e-mail: numai intervențiile de la activare, cu aceleași restricții ca linkul pentru client (fără coordonate, trasee parcurse, note și motivări ale anulărilor; numele angajaților numai dacă utilizatorul le activează pentru linkul pentru client); cel mult un e-mail pe destinatar și pe zi; dezabonare cu un singur clic, după aceea blocare pentru utilizator; trimiterea către adresele la care livrarea nu este posibilă este oprită; nicio analiză a deschiderilor și a clicurilor (la serviciul de expediere, numai cifre totale anonime).</li>
+    </ul>
+
+    <h2>§ 7 Alte persoane împuternicite de operator</h2>
+    <p>Utilizatorul autorizează recurgerea la următoarele alte persoane împuternicite de operator:</p>
+    <ul>
+      <li>Supabase Pte. Ltd., Singapore (bază de date, autentificare, stocare de fișiere) — găzduire în regiunea UE (Frankfurt am Main), clauzele contractuale standard ale UE; pentru denumirile străzilor aferente curselor, în plus, o funcție de server (Edge Function) în rețeaua Supabase, executată în regiunea UE (Frankfurt am Main)</li>
+      <li>Cloudflare, Inc. (server/Worker pentru interfețe și sarcini programate: interogări meteo cu coordonate, avertizarea timpurie de polei, ghidul meteo, poziția din adresa obiectivului, denumirile străzilor aferente curselor) — prelucrare în cadrul solicitării, respectiv al rulării respective, clauzele contractuale standard ale UE</li>
+      <li>Expo / 650 Industries, Inc., SUA (livrarea notificărilor push prin Google Firebase Cloud Messaging, respectiv prin Apple Push Notification Service) — numai identificatorul push, titlul și textul notificării (rezumatul și textul complet, fără nume sau adrese ale obiectivelor sau traseelor) și informații tehnice pentru afișare (de ex. tipul și numărul curent al notificării), clauzele contractuale standard ale UE</li>
+      <li>Brevo (Sendinblue SAS, Franța; trimiterea e-mailurilor de conectare, de confirmare și de parolă, precum și a e-mailurilor cu dovezi către destinatarii înregistrați de utilizator) — prelucrare în UE</li>
+      <li>Resend (Plus Five Five, Inc., SUA; trimiterea prin e-mail a rezumatelor privind scadențele și a rezumatelor lunare către utilizatorii firmei) — clauzele contractuale standard ale UE</li>
+      <li>RevenueCat, Inc., SUA (activarea abonamentului și a echipei) — numai identificatorul pseudonim al achiziției, fără conținut, clauzele contractuale standard ale UE</li>
+    </ul>
+    <p>Despre modificările intenționate, furnizorul informează în prealabil într-un mod adecvat (de ex. pe această pagină și prin
+      e-mail către proprietar); utilizatorul poate formula obiecții din motive importante ce țin de protecția datelor.</p>
+
+    <p><strong>Servicii publice (nu sunt alte persoane împuternicite de operator).</strong> Pentru funcțiile pe care le folosește utilizatorul,
+      furnizorul interoghează servicii publice care prelucrează solicitările pe propria răspundere, conform condițiilor lor de utilizare și
+      prevederilor lor privind protecția datelor, și care nu acționează în numele furnizorului. Se transmit numai
+      adrese, coordonate, altitudini rotunjite, identificatori ai stațiilor meteo publice, respectiv secțiuni de hartă, după cum
+      se descrie mai jos; numele obiectivelor,
+      datele de contact, identificatorii de cont sau de firmă, fotografiile și conținutul intervențiilor nu se transmit. Ceea ce se află în câmpul de adresă
+      al unui obiectiv ajunge ca adresă la serviciul de căutare; de aceea, numele persoanelor trebuie trecute în numele obiectivului, nu
+      în câmpul de adresă:</p>
+    <ul>
+      <li>GeoSphere Austria, Bundesanstalt für Geologie, Geophysik, Klimatologie und Meteorologie, Wien (date meteo și
+        avertizări meteo oficiale) — de la serverul furnizorului, aproximativ la fiecare 15 minute, numai coordonate rotunjite la aproximativ 1 km
+        (centrul unei celule a rețelei de 0,01° × 0,015°) ale locurilor în care se află obiective, până la 4 puncte pentru fiecare traseu activ,
+        puncte din curse și locuri de intervenție, fără nume, adrese sau identificatori; valorile măsurate ale stațiilor meteo numai
+        cu identificatorul lor public (care stații, rezultă din poziția aproximativă a locurilor).</li>
+      <li>Open-Meteo (date meteo) — de la serverul furnizorului, numai coordonate rotunjite la aproximativ 1 km (centrul
+        celulei rețelei) și altitudinea locului rotunjită la 25 m (locurile de intervenție; pentru avertizarea timpurie de polei, obiectivele, până la
+        4 puncte pentru fiecare traseu activ și – fără traseu activ – până la 4 puncte din cursele din ultimele 30 de zile).
+        Altitudinile nou determinate le calculează furnizorul însuși, din modelul altimetric Copernicus, pe serverul său, fără interogare
+        la terți; altitudinile deja stocate le folosește în continuare.</li>
+      <li>Deutscher Wetterdienst (DWD), autoritate federală superioară, Offenbach am Main (date meteo, avertizări oficiale și atribuirea
+        la municipalitate pentru locurile din Germania) — de la serverul furnizorului, pentru fiecare celulă a rețelei, o singură dată, numai centrul acesteia (rotunjit la aproximativ 1 km, ca
+        la GeoSphere Austria; pentru actualizare după 180 de zile, fără rezultat din nou după 30 de zile), pentru ca municipalitatea și
+        altitudinea celulei rețelei să fie cunoscute, fără nume, adrese sau identificatori. Prognozele de ninsoare
+        (NowCastMIX) le descarcă serverul fără nicio indicație de loc, prognozele pentru stații (MOSMIX) și valorile măsurate pentru fiecare
+        stație meteo numai cu identificatorul public al acesteia (care stații, rezultă din poziția aproximativă a locurilor).
+        Prognoza meteo rutieră (SWSMOS) o descarcă serverul ca un singur fișier pentru toate stațiile; avertizările oficiale
+        le interoghează pentru fiecare municipalitate, numai cu identificatorii publici ai municipalităților în care se află locuri.</li>
+      <li>MeteoSchweiz, Bundesamt für Meteorologie und Klimatologie, Zürich (valorile măsurate actuale ale stațiilor meteo pentru locurile
+        din Elveția) — serverul furnizorului descarcă numai un fișier cu valorile măsurate ale tuturor stațiilor;
+        MeteoSchweiz nu primește date din cadrul mandatului.</li>
+      <li>OpenStreetMap Foundation, Regatul Unit (decizia Comisiei Europene privind caracterul adecvat), serviciul de căutare
+        Nominatim — de la serverul furnizorului: adresa obiectivului sub forma „Stradă Număr, Cod poștal Localitate” (adăugirile separate prin
+        virgulă înaintea străzii sunt eliminate, numele aflate în aceeași parte cu strada sau localitatea nu; pentru
+        obiectivele fără punct pe hartă, dacă firma primește avertizări de polei prin notificare push), precum și — numai dacă
+        denumirile străzilor unei curse nu sunt încă determinate la 6 minute după încărcare sau dacă potrivirea cu harta este
+        dezactivată temporar (procedură de rezervă) — puncte de-a lungul traseului parcurs, numai coordonate fără oră
+        (până la aproximativ 60 pe cursă — aproximativ la fiecare 200 m și la viraje, împreună traseul aproximativ al cursei);
+        în panou, din browserul utilizatorului, adresa obiectivului din câmpul de adresă la căutarea adresei și la
+        import.</li>
+      <li>OpenStreetMap Foundation, dale de hartă (tile.openstreetmap.org, livrare printr-o rețea cache
+        globală) — dispozitivul, respectiv browserul utilizatorului încarcă, la crearea unui raport de cursă și
+        la afișarea hărților în panou, dalele zonei de hartă (în acest proces, din motive tehnice, adresa IP).</li>
+      <li>Christian Dresel, Fürth, Germania (serverul Overpass ovp.dresel.systems și serviciul de căutare nominatim.dresel.systems)
+        — de la serverul furnizorului, pentru denumirile străzilor din raportul de cursă: dreptunghiuri formate din dalele unei
+        rețele fixe de hartă (fiecare de aproximativ 550 × 550 m) prin care trece o cursă, nu traseul parcurs însuși; coordonatele unor
+        puncte individuale pentru determinarea municipalității — de fiecare dată numai coordonate fără oră, niciun punct de-a lungul traseului parcurs.</li>
+      <li>Private.coffee, asociație, Austria (serverul Overpass overpass.private.coffee) — numai în cazul unei defecțiuni a
+        ovp.dresel.systems: dreptunghiuri din dalele rețelei de hartă, ca mai sus, nu traseul parcurs însuși.</li>
+    </ul>
+    <p>Prin utilizarea funcției respective, utilizatorul dă instrucțiuni pentru aceste transmiteri (§ 4). Dacă utilizatorul stabilește singur
+      punctul pe hartă al unui obiectiv, căutarea adresei pentru acest obiectiv nu mai are loc. Dacă se adaugă alte servicii meteo,
+      și acestea primesc numai coordonate rotunjite, fără referire la persoane; furnizorul completează această listă în prealabil.</p>
+
+    <h2>§ 8 Ștergere și returnare</h2>
+    <p>După încetarea utilizării, respectiv la ștergerea contului de către proprietar, datele firmei,
+      inclusiv fotografiile, sunt șterse, în măsura în care nu există o obligație legală de păstrare a furnizorului. Înainte
+      de ștergere, utilizatorul își poate salva dovezile ca PDF, respectiv ca export; utilizatorul este responsabil pentru respectarea
+      propriilor obligații de păstrare. Copiile de siguranță ale furnizorului sunt suprascrise după cel mult 30 de zile.</p>
+
+    <h2>§ 9 Dispoziții finale</h2>
+    <p>În rest, se aplică <a href="/ro/terms.html">Termenii</a>. În caz de contradicții cu alte acorduri, prevalează
+      prevederile acestui contract privind protecția datelor. Se aplică dreptul Republicii Austria.</p>
+
+    <a class="back" href="/ro/">← Înapoi la pagina principală</a>
+    <nav class="langs" aria-label="Limbă"><a href="/avv.html" hreflang="de" lang="de">Deutsch</a><a href="/en/dpa.html" hreflang="en" lang="en">English</a><a href="/fr/dpa.html" hreflang="fr" lang="fr">Français</a><a href="/it/dpa.html" hreflang="it" lang="it">Italiano</a><a href="/nl/dpa.html" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/dpa.html" hreflang="pl" lang="pl">Polski</a><a href="/cs/dpa.html" hreflang="cs" lang="cs">Čeština</a><a href="/hu/dpa.html" hreflang="hu" lang="hu">Magyar</a><span lang="ro" aria-current="page">Română</span><a href="/bg/dpa.html" hreflang="bg" lang="bg">Български</a><a href="/fi/dpa.html" hreflang="fi" lang="fi">Suomi</a><a href="/sv/dpa.html" hreflang="sv" lang="sv">Svenska</a><a href="/nb/dpa.html" hreflang="nb" lang="nb">Norsk bokmål</a><a href="/da/dpa.html" hreflang="da" lang="da">Dansk</a></nav>
+  </div>
+</body>
+</html>
