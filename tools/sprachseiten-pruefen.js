@@ -33,7 +33,7 @@ const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, SCHLUESSEL, appTexteLesen } = require(
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
-const DE_REF = '38c8e79'; // main, übernommen am 17.12.2026 (Startseite gekürzt, Städteseiten noindex)
+const DE_REF = '2d6045e'; // main, übernommen am 17.12.2026 (Startseite gekürzt, Städteseiten noindex, amtliche Warnungen DWD)
 const CODES = ['de', 'en', 'fr', 'it', 'nl', 'pl', 'cs', 'hu', 'ro', 'bg', 'fi', 'sv', 'nb', 'da'];
 const SEITEN = CODES.filter((c) => c !== 'de');
 const HL = { en: 'en', fr: 'fr', it: 'it', nl: 'nl', pl: 'pl', cs: 'cs', hu: 'hu', ro: 'ro', bg: 'bg', fi: 'fi', sv: 'sv', nb: 'no', da: 'da' };
