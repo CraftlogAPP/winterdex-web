@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Winter service app for snow clearing and gritting records | WinterDex</title>
-  <meta name="description" content="Winter service app for caretakers, property managers and municipal depots: log snow clearing and gritting with GPS, weather and photos, and get the record as a PDF. 2 properties free." />
+  <title>Snow removal and gritting log with GPS and PDF proof | WinterDex</title>
+  <meta name="description" content="Snow removal and gritting log for caretakers, property managers and contractors: time, GPS, weather and photos for every job, and PDF proof." />
   <meta name="theme-color" content="#08111a" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
@@ -13,13 +13,24 @@
   <link rel="canonical" href="https://winterdex.dexware.app/en/" />
   <link rel="alternate" hreflang="de" href="https://winterdex.dexware.app/" />
   <link rel="alternate" hreflang="en" href="https://winterdex.dexware.app/en/" />
-  <link rel="alternate" hreflang="x-default" href="https://winterdex.dexware.app/" />
+  <link rel="alternate" hreflang="fr" href="https://winterdex.dexware.app/fr/" />
+  <link rel="alternate" hreflang="it" href="https://winterdex.dexware.app/it/" />
+  <link rel="alternate" hreflang="nl" href="https://winterdex.dexware.app/nl/" />
+  <link rel="alternate" hreflang="pl" href="https://winterdex.dexware.app/pl/" />
+  <link rel="alternate" hreflang="cs" href="https://winterdex.dexware.app/cs/" />
+  <link rel="alternate" hreflang="hu" href="https://winterdex.dexware.app/hu/" />
+  <link rel="alternate" hreflang="ro" href="https://winterdex.dexware.app/ro/" />
+  <link rel="alternate" hreflang="bg" href="https://winterdex.dexware.app/bg/" />
+  <link rel="alternate" hreflang="fi" href="https://winterdex.dexware.app/fi/" />
+  <link rel="alternate" hreflang="sv" href="https://winterdex.dexware.app/sv/" />
+  <link rel="alternate" hreflang="nb" href="https://winterdex.dexware.app/nb/" />
+  <link rel="alternate" hreflang="da" href="https://winterdex.dexware.app/da/" />
+  <link rel="alternate" hreflang="x-default" href="https://winterdex.dexware.app/en/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WinterDex" />
   <meta property="og:locale" content="en_GB" />
-  <meta property="og:locale:alternate" content="de_DE" />
-  <meta property="og:title" content="Winter service app for snow clearing and gritting records | WinterDex" />
-  <meta property="og:description" content="Log snow clearing and gritting with GPS, weather and photos, and get the record as a PDF. 2 properties free." />
+  <meta property="og:title" content="Snow removal and gritting log with GPS and PDF proof | WinterDex" />
+  <meta property="og:description" content="Time, GPS, weather and photos for every job, PDF proof for your client. 2 properties free." />
   <meta property="og:url" content="https://winterdex.dexware.app/en/" />
   <meta property="og:image" content="https://winterdex.dexware.app/en/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -27,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://winterdex.dexware.app/en/og-image.png" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://winterdex.dexware.app/en/#webpage","url":"https://winterdex.dexware.app/en/","name":"WinterDex – winter service app for snow clearing and gritting records","inLanguage":"en","about":{"@id":"https://winterdex.dexware.app/#app"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://winterdex.dexware.app/en/#webpage","url":"https://winterdex.dexware.app/en/","name":"WinterDex – snow removal and gritting log with GPS and PDF proof","inLanguage":"en","about":{"@id":"https://winterdex.dexware.app/#app"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}}</script>
   <link rel="preload" href="/assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     @font-face{font-family:'Inter';src:url('/assets/inter-latin-var.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -114,19 +125,21 @@
     .end{text-align:center}
     .end h2{margin:0 auto}
     .end .cta{justify-content:center}
+    .nur{display:inline-block;font-size:13px;font-weight:700;color:#fcd34d;background:rgba(252,211,77,.12);padding:6px 12px;border-radius:999px;margin-bottom:14px}
     footer{border-top:1px solid var(--border);padding:32px 0 44px;font-size:14px;color:var(--muted)}
     footer .wrap{display:flex;flex-wrap:wrap;gap:18px 36px;justify-content:space-between}
     footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
     footer a{color:var(--muted)}
     footer a:hover{color:var(--ink)}
+    footer .langs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:14px;border-top:1px solid var(--border)}
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/en/" aria-label="WinterDex home"><img src="/assets/apps/winterdex.webp" alt="" width="32" height="32" /><span class="wm">Winter<span>Dex</span></span></a>
-      <nav aria-label="Page navigation"><a href="#features">Features</a><a href="#weather">Weather</a><a href="#dashboard">Dashboard</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/" hreflang="de" lang="de">Deutsch</a></nav>
-      <a class="btn sm" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Den-leiste" target="_blank" rel="noopener">Get the app</a>
+      <nav aria-label="Page navigation"><a href="#features">Features</a><a href="#team">Team</a><a href="#dashboard">Dashboard</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></nav>
+      <a class="btn sm" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=en&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Den-leiste" target="_blank" rel="noopener">Get the app</a>
     </div>
   </header>
 
@@ -134,19 +147,19 @@
     <div class="hero">
       <div class="wrap">
         <div>
-          <span class="kicker">Snow clearing and gritting log</span>
+          <span class="kicker">Snow removal and gritting log</span>
           <h1>Document winter service <em>while you're still clearing.</em></h1>
-          <p class="sub">Log every snow clearing and gritting job in about 30 seconds — with <strong>GPS, weather conditions, photos and a PDF record</strong>. For caretakers, facility services, landscapers, property managers, municipal depots and municipalities.</p>
+          <p class="sub">Log every snow clearing and gritting job in seconds, even with gloves — <strong>time, GPS location, the weather at the time and photos</strong> are saved with it, and you get the PDF proof for your client. For caretakers, property managers, landscapers, snow removal contractors and municipal crews.</p>
           <div class="cta">
-            <a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Den-kopf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Free on Google Play</a>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=en&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Den-kopf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Free on Google Play</a>
             <a class="btn ghost" href="#how">How it works</a>
           </div>
           <a class="ios" href="#iphone"><b>iPhone &amp; iPad:</b> app still in progress — already runs in the browser</a>
-          <ul class="ticks"><li>Can't be changed afterwards</li><li>Drive sidewalks with GPS</li><li>Free for 2 properties</li></ul>
+          <ul class="ticks"><li>Can't be changed afterwards</li><li>Streets by GPS</li><li>App in 14 languages</li><li>Free for 2 properties</li></ul>
         </div>
         <div>
           <div class="shots">
-            <div class="phone a"><img src="/assets/shots/hero-1.webp" width="600" height="1102" alt="WinterDex: logging a job with GPS stamp, action, grit and evidence photo" decoding="async" /></div>
+            <div class="phone a"><img src="/assets/shots/hero-1.webp" width="600" height="1102" alt="WinterDex: logging a job with GPS stamp, action, grit and photo" decoding="async" /></div>
             <div class="phone b"><img src="/assets/shots/hero-2.webp" width="600" height="1102" alt="WinterDex: a driven route on the map with coverage in percent, a skipped section in red" decoding="async" /></div>
           </div>
           <p class="cap">Screenshots of the Android app (German interface) with sample data.</p>
@@ -158,30 +171,29 @@
       <div class="wrap">
         <p class="eyebrow">Features</p>
         <h2>What WinterDex records for every job</h2>
-        <p class="lead">Cleared, gritted or just checked: WinterDex records every job — including whole clearing routes with a snow plow or gritter.</p>
+        <p class="lead">Cleared, gritted or just checked: WinterDex records every job — including whole street routes with a snow plow or gritter.</p>
         <div class="grid">
-          <div class="card"><h3>Place, time and weather, automatically</h3><p>GPS stamp, time and weather conditions are added by themselves; evidence photos with one tap.</p></div>
-          <div class="card"><h3>Sidewalks and streets by GPS</h3><p>Drive a route: the map shows in green what was driven and in red what is missing. Keeps working without mobile signal.</p></div>
-          <div class="card"><h3>Can't be changed afterwards</h3><p>Entries can be neither edited nor deleted. Cancellation only with a reason.</p></div>
-          <div class="card"><h3>PDF record and early ice warning</h3><p>PDF per property, route, month or season. With Pro, the early warning alerts you the evening before and early in the morning when ice threatens at your properties.</p></div>
-          <div class="card"><h3>One status for the whole team <span class="tag">Pro</span></h3><p>Every property shows who did it and when, and who is there right now. “New round” during continuous snowfall applies to the whole team and can be undone for 10 minutes.</p></div>
-          <div class="card"><h3>Tour mode: stop by stop</h3><p>Drive to your properties one after another; navigation to the next stop opens by itself. What a colleague has already done today drops out.</p></div>
+          <div class="card"><h3>Time, place and weather, automatically</h3><p>Time stamp, GPS location and the weather at the time of the job are saved by themselves; photos with one tap. Works offline: jobs are stored and sent later.</p></div>
+          <div class="card"><h3>Streets and sidewalks by GPS</h3><p>Drive your streets: the app checks off every street, shows the coverage in percent and marks missed sections in red on the map — recorded even without mobile signal. A forgotten recording ends by itself after 40 minutes without movement.</p></div>
+          <div class="card"><h3>Can't be changed afterwards</h3><p>Every entry gets a verification code. Entries can be neither edited nor deleted; corrections only as marked cancellations with a reason.</p></div>
+          <div class="card"><h3>PDF proof</h3><p>For this month, last month or the whole season, per property or per drive — for your client, property manager or insurer.</p></div>
+          <div class="card"><h3>Client link <span class="tag">Pro</span></h3><p>Your clients see the jobs at their property with photos — no account needed, can be saved as a PDF.</p></div>
+          <div class="card"><h3>Your language and formats</h3><p>App in 14 languages, PDF proof in the language of your business; dates, times, numbers, units (metric or imperial) and paper size (A4 or Letter) as in your country.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="weather" class="soft">
+    <section id="team" class="soft">
       <div class="wrap">
-        <p class="eyebrow">Weather</p>
-        <h2>Weather for your properties</h2>
-        <p class="lead">WinterDex shows you what the night will bring at your properties. With Pro, the snow alarm wakes you before the snow or as soon as it starts, and your team sees what has already been done.</p>
+        <p class="eyebrow">In the team</p>
+        <h2>One status for the whole crew</h2>
+        <p class="lead">One subscription per business, not per person: team members join with a team code and don't need their own subscription.</p>
         <div class="grid">
-          <div class="card"><h3>“Tonight” card <span class="tag free">Free</span></h3><p>Right on the home screen: snow, rain and temperature for the next hours and how likely ice is. It turns orange as soon as a nearby weather station measures precipitation below freezing. For everyone, also without Pro.</p></div>
-          <div class="card"><h3>Snow alarm <span class="tag">Pro</span></h3><p>Wakes you about 1 hour before the snow or when it starts, from 1, 3 or 5 cm. For sites in Austria, Germany and Switzerland. Team members only get it if they switch it on themselves.</p></div>
-          <div class="card"><h3>Early ice warning <span class="tag">Pro</span></h3><p>If ice threatens at your properties, WinterDex alerts you the evening before at 7 pm and early at 2:45 am (time adjustable). With measured ice you get “Black ice alert” right away. It does not replace the check on site.</p></div>
-          <div class="card"><h3>Notifications under the bell <span class="tag">Pro</span></h3><p>In Austria also notices when snow is coming or freezing rain threatens, and official warnings from GeoSphere Austria. The bell shows all notifications of the last 30 days.</p></div>
+          <div class="card"><h3>One shared status <span class="tag">Pro</span></h3><p>Every property shows who did it and when — and who is there right now. The map shows green for done today and orange for still open.</p></div>
+          <div class="card"><h3>Tour mode <span class="tag">Pro</span></h3><p>A time-saving order and navigation to the next stop. What a colleague has already done today drops out.</p></div>
+          <div class="card"><h3>New round <span class="tag">Pro</span></h3><p>During continuous snowfall, start a new round for the whole team — it can be undone for 10 minutes.</p></div>
+          <div class="card"><h3>Assign jobs <span class="tag">Pro</span></h3><p>Assign jobs with a “Seen” confirmation and assign properties to individual team members.</p></div>
         </div>
-        <p class="note">Data sources: GeoSphere Austria (<a href="https://data.hub.geosphere.at" target="_blank" rel="noopener">data.hub.geosphere.at</a>) · Data basis: Deutscher Wetterdienst (German Weather Service), own calculations (<a href="https://opendata.dwd.de" target="_blank" rel="noopener">opendata.dwd.de</a>) · Source: MeteoSwiss (<a href="https://opendatadocs.meteoswiss.ch" target="_blank" rel="noopener">opendatadocs.meteoswiss.ch</a>) · <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a> (each under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Analysed by WinterDex; the bodies named are not involved (<a href="/en/imprint.html#weather-sources">sources in the imprint</a>). Weather notices come without guarantee and replace neither the check on site nor your own alarm clock.</p>
       </div>
     </section>
 
@@ -194,7 +206,7 @@
           <div class="card"><h3>Drives on the map</h3><p>Times along the track and the street names: when on which street.</p></div>
           <div class="card"><h3>PDF records</h3><p>Per job or drive, for owners, insurers or the municipality.</p></div>
           <div class="card"><h3>Excel in and out</h3><p>Import your property list; jobs as a list with totals per property (Pro).</p></div>
-          <div class="card"><h3>Team and early warning</h3><p>Add team members with a team code, set the time of the early ice warning.</p></div>
+          <div class="card"><h3>Team</h3><p>Add team members with a team code and see what everyone logged.</p></div>
         </div>
         <div class="cta"><a class="btn ghost" href="https://dashboard.dexware.app/app/winterdex" target="_blank" rel="noopener">Open the dashboard</a></div>
       </div>
@@ -204,8 +216,8 @@
       <div class="wrap">
         <p class="eyebrow">Why it matters</p>
         <h2>If someone slips, your records count</h2>
-        <p class="lead">A claim after a fall often comes weeks later. Then no memory of one particular morning helps — only an entry with time, place, action and weather conditions.</p>
-        <p class="note">General information, not legal advice. WinterDex is a documentation tool and a private product of Dexware, not connected to any authority. Whoever carries the duty remains responsible for clearing, gritting and checking.</p>
+        <p class="lead">Claims after a fall often come weeks later. Then no memory of one particular morning helps — only an entry with time, place, action and the weather at the time.</p>
+        <p class="note">General information, not legal advice. WinterDex is a documentation tool and a private product of Dexware, not connected to any authority. Which areas and times apply is set by law, local rules and contracts. Whoever carries the duty remains responsible for clearing, gritting and checking.</p>
       </div>
     </section>
 
@@ -228,17 +240,26 @@
         <p class="eyebrow">How it works</p>
         <h2>From the first property to the season PDF</h2>
         <ol class="steps">
-          <li><b>Properties with service hours</b><span>Enter the address and service hours. For sidewalks and streets, the first drive becomes the template.</span></li>
-          <li><b>Tap a job</b><span>Choose the action, add a photo, done. “Checked, no action needed” counts as proof too.</span></li>
-          <li><b>Send the PDF</b><span>Record for the month or season to the property manager, owner or client. <a href="/assets/beispiel-nachweis.pdf" target="_blank" rel="noopener">Sample record (PDF, German, made-up data)</a>.</span></li>
+          <li><b>Add your properties</b><span>Address, areas and service hours. For sidewalks and streets, the first drive becomes the template.</span></li>
+          <li><b>Log the job on site</b><span>Snow cleared, gritted or checked — choose the action, add a photo, done. “Checked, no action needed” counts too.</span></li>
+          <li><b>Send the PDF</b><span>Proof for the month or season to the property manager, owner or client. <a href="/assets/beispiel-nachweis.pdf" target="_blank" rel="noopener">Sample record (PDF, German, made-up data)</a>.</span></li>
         </ol>
-        <p class="note">For caretakers, facility services, landscapers, property managers, municipal depots and municipalities — whoever clears in the morning, whoever checks, and whoever is liable all need the same record in the end: when, where, with what and in what weather it was cleared.</p>
+        <p class="note">Whoever clears in the morning, whoever checks and whoever is responsible all need the same record in the end: when, where, with what and in what weather it was cleared.</p>
       </div>
     </section>
 
-    <section id="pricing">
+    <section id="dach" class="dach" data-nur-dach="">
       <div class="wrap">
-        <p class="eyebrow">Pricing</p>
+        <span class="nur">Germany · Austria · Switzerland only</span>
+        <h2>Only for businesses in Germany, Austria and Switzerland: weather notices</h2>
+        <p class="lead">For businesses based in Germany, Austria or Switzerland, WinterDex also shows what the night will bring: the “Tonight” card on the home screen and, with Pro, the early ice warning the evening before and early in the morning, the snow alarm and, in Austria, official warnings. These functions use the national weather services of these three countries. <strong>They are not available for businesses in other countries, and Pro does not include them there.</strong></p>
+        <p class="note">Data sources: GeoSphere Austria (<a href="https://data.hub.geosphere.at" target="_blank" rel="noopener">data.hub.geosphere.at</a>) · Data basis: Deutscher Wetterdienst (German Weather Service), own calculations (<a href="https://opendata.dwd.de" target="_blank" rel="noopener">opendata.dwd.de</a>) · Source: MeteoSwiss (<a href="https://opendatadocs.meteoswiss.ch" target="_blank" rel="noopener">opendatadocs.meteoswiss.ch</a>) · <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a> (each under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Analysed by WinterDex; the bodies named are not involved (<a href="/en/imprint.html#weather-sources">sources in the imprint</a>). Weather notices are a planning aid: they replace neither the check on site nor your own alarm clock.</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="soft">
+      <div class="wrap">
+        <p class="eyebrow">Plans</p>
         <h2>2 properties free, Pro for the whole winter season</h2>
         <p class="lead">Prices are shown in your app store in your currency. In the browser, our reseller Paddle shows the price at checkout.</p>
         <div class="plans">
@@ -247,9 +268,8 @@
             <p class="price">forever</p>
             <ul>
               <li>2 properties, unlimited jobs</li>
-              <li>1 route with GPS proof</li>
-              <li>GPS, weather, photos, protection against changes</li>
-              <li>“Tonight” card on the home screen</li>
+              <li>1 street route with GPS proof</li>
+              <li>GPS, weather at the time, photos, protection against changes</li>
               <li>PDF with watermark</li>
               <li>Cloud sync on all devices</li>
             </ul>
@@ -258,58 +278,54 @@
             <h3>WinterDex Pro</h3>
             <p class="price">monthly or yearly — the yearly plan covers the whole winter season</p>
             <ul>
-              <li>Unlimited properties and routes</li>
+              <li>Unlimited properties and street routes</li>
               <li>Team with up to 20 team members, one subscription for all</li>
-              <li>Early ice warning by push the evening before and early in the morning when ice threatens</li>
-              <li>Snow alarm and notifications under the bell</li>
               <li>PDF without watermark, with your logo and your colour</li>
+              <li>Client link: your clients see their jobs with photos</li>
               <li>Jobs and routes as an Excel list for billing (in the dashboard)</li>
               <li>Priority support</li>
             </ul>
           </div>
         </div>
-        <h3 style="margin-top:36px;font-size:20px">Larger teams</h3>
+        <h3 style="margin-top:36px;font-size:20px">Larger crews</h3>
         <p class="lead">One subscription per business, not per person: team members join with a team code and don't need their own subscription.</p>
         <div class="tbl">
           <table class="tiers">
             <thead><tr><th>Plan</th><th>For</th><th>Billing</th></tr></thead>
             <tbody>
               <tr><td><b>Pro</b> up to 20 team members</td><td>Caretaker services, small landscaping firms</td><td>monthly or yearly</td></tr>
-              <tr><td><b>Team</b> up to 50 team members</td><td>Winter service companies, larger property managers</td><td>monthly or yearly</td></tr>
-              <tr><td><b>Team XL</b> up to 100 team members</td><td>Municipal depots, public utilities</td><td>monthly or yearly</td></tr>
-              <tr><td><b>Municipal</b> over 100 team members</td><td>City and municipal administrations</td><td>quote, by invoice</td></tr>
+              <tr><td><b>Team</b> up to 50 team members</td><td>Snow removal contractors, larger property managers</td><td>monthly or yearly</td></tr>
+              <tr><td><b>Team XL</b> up to 100 team members</td><td>Municipal crews, public utilities</td><td>monthly or yearly</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">Buy in the app via Google Play or in the browser · renews automatically for the chosen term · cancel any time to the end of the term · seller in the browser: Paddle.com Market Ltd. · Municipal licence with quote, invoice and data processing agreement: <a href="mailto:support@dexware.app">support@dexware.app</a>. Stored in the EU · no tracking, no ads · personal support: <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>
+        <p class="note">More than 100 team members? Write to <a href="mailto:support@dexware.app">support@dexware.app</a>. Buy in the app via Google Play or in the browser · renews automatically for the chosen term · cancel any time to the end of the term · seller in the browser: Paddle.com Market Ltd. · Stored in the EU · no tracking, no ads · personal support: <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>
       </div>
     </section>
 
-    <section id="faq" class="soft">
+    <section id="faq">
       <div class="wrap">
         <p class="eyebrow">FAQ</p>
         <h2>Questions about WinterDex</h2>
         <p class="lead">Anything else? <a href="mailto:support@dexware.app">support@dexware.app</a></p>
         <div class="faq">
-          <details><summary>What does a WinterDex record look like?</summary><p>A PDF per property and period (current month, previous month, season or full history). At the top are the property, client and service hours; below that every job with time, action, grit, weather conditions, GPS stamp with distance to the property and the name of who logged it; the evidence photos follow in the appendix. Every entry carries a verification code, and cancellations stay visible with their reason. On the free plan, the PDF says “Created with WinterDex Free”; with Pro it carries your logo and your colour. <a href="/assets/beispiel-nachweis.pdf" target="_blank" rel="noopener">Sample record (PDF, German, made-up data)</a>.</p></details>
-          <details><summary>Paper log or app: which is better?</summary><p>Both can serve as proof if they are kept promptly and completely. The difference is credibility: a paper log can be filled in afterwards, and that is exactly what the other side can argue after a fall. An app like WinterDex records time, GPS location and weather conditions itself when saving and does not let you change the entry afterwards. Paper, on the other hand, needs no phone, battery or subscription.</p></details>
+          <details><summary>What does a WinterDex record look like?</summary><p>A PDF per property and period (current month, previous month, season or full history), in the language of your business. At the top are the property, client and service hours; below that every job with time, action, grit, the weather at the time, GPS stamp with distance to the property and the name of who logged it; the photos follow in the appendix. Every entry carries a verification code, and cancellations stay visible with their reason. On the free plan, the PDF says “Created with WinterDex Free”; with Pro it carries your logo and your colour. <a href="/assets/beispiel-nachweis.pdf" target="_blank" rel="noopener">Sample record (PDF, German, made-up data)</a>.</p></details>
+          <details><summary>Paper log or app: which is better?</summary><p>Both work if they are kept promptly and completely. The difference is credibility: a paper log can be filled in afterwards, and that is exactly what the other side can argue after a fall. An app like WinterDex records time, GPS location and the weather at the time itself when saving and does not let you change the entry afterwards. Paper, on the other hand, needs no phone, battery or subscription.</p></details>
           <details><summary>How does the route proof for sidewalks and streets work?</summary><p>The first drive becomes the template — or you connect your properties into a route. After that, every drive is recorded by GPS; this keeps running without mobile signal and survives a flat battery. The server calculates what percentage was driven and gives each drive a verification code; skipped sections appear in red. The inspection report is available as a PDF: every drive as a GPS line on a real street map, with times and street names. 1 route is included for free, unlimited with Pro.</p></details>
-          <details><summary>How does the early ice warning work?</summary><p>With Pro, WinterDex checks the weather forecast for your properties and routes the evening before at 7 pm and early at 2:45 am (time adjustable for your business): fresh snow, freezing rain, precipitation at temperatures around freezing point or severe frost. If ice threatens, a push notification with the number of affected properties arrives on your phone (names and addresses are not included for data protection reasons); you see which properties they are in the app. The warning helps you plan your round; it does not replace the check on site.</p></details>
-          <details><summary>What does “ice measured” mean?</summary><p>Forecasts sometimes miss light drizzle or fog moisture during frost, and that is often exactly what causes dangerous black ice. WinterDex therefore also checks the readings of weather stations near your properties — in Austria up to 15 km, in Germany and Switzerland up to 25 km away and at a similar altitude. If a station measures precipitation below freezing, the “Tonight” card turns orange (“Measured: …”), for everyone, also without Pro. With Pro, the “Black ice alert” notification arrives on your phone right away. Snowfall does not count here; there are separate notices for that. The measurement shows that it may be icy in the area — it does not replace the check on site.</p></details>
-          <details><summary>Where does the weather data come from?</summary><p>The forecasts come from national weather services: for the “Tonight” card, the early ice warning and the snow alarm, WinterDex uses the forecasts of GeoSphere Austria in Austria and those of the German Weather Service (Deutscher Wetterdienst, ICON-D2 model) in Germany and Switzerland, in Switzerland also readings from MeteoSwiss. For “ice measured”, readings from weather stations of GeoSphere Austria, the German Weather Service and MeteoSwiss are added. For the weather conditions recorded with each job, the source is stated in the PDF record. The data is analysed by WinterDex; the bodies named are not involved. All sources, including those used as fallbacks, and the licence (CC BY 4.0) are listed in the <a href="/en/imprint.html#weather-sources">imprint</a>. The card, early warning and snow alarm are a planning aid: they replace neither your own alarm clock nor the check on site.</p></details>
-          <details><summary>How do my team members join the team?</summary><p>With the team code. The owner creates it in the app; team members enter it after signing in and from then on log jobs in the same business. A code is valid for everyone for 30 days and can be renewed at any time. Team members don't need their own subscription: Pro covers up to 20 team members, Team 50, Team XL 100; beyond that there is the municipal licence.</p></details>
-          <details><summary>Can I import my property list from Excel?</summary><p>Yes. In the Dexware dashboard, “Import properties” reads an Excel or CSV list, even a simply pasted table. Columns such as name, address and service hours are recognised; empty service hours get the country's default, and properties that already exist are skipped. The other way round, you get the property list as an Excel file for free, and with Pro the jobs and routes of a period as an Excel list for billing. The Excel list is a working list; the PDF serves as the record.</p></details>
+          <details><summary>In which languages is WinterDex available?</summary><p>The app speaks 14 languages: English, French, Italian, Dutch, Polish, Czech, Hungarian, Romanian, Bulgarian, Finnish, Swedish, Norwegian, Danish and German. The PDF proof comes in the language of your business, with dates, times, numbers, units (metric or imperial) and paper size (A4 or Letter) as in your country. Business settings such as the report language apply to the whole team.</p></details>
+          <details><summary>How do my team members join the team?</summary><p>With the team code. The owner creates it in the app; team members enter it after signing in and from then on log jobs in the same business. A code is valid for everyone for 30 days and can be renewed at any time. Team members don't need their own subscription: Pro covers up to 20 team members, Team 50, Team XL 100; for more, write to us.</p></details>
+          <details><summary>Can I import my property list from Excel?</summary><p>Yes. In the Dexware dashboard, “Import properties” reads an Excel or CSV list, even a simply pasted table. Columns such as name, address and service hours are recognised, and properties that already exist are skipped. The other way round, you get the property list as an Excel file for free, and with Pro the jobs and routes of a period as an Excel list for billing. The Excel list is a working list; the PDF serves as the record.</p></details>
           <details><summary>Can I evaluate properties and jobs on a PC?</summary><p>Yes, in the Dexware dashboard in the browser: key figures, properties, jobs and PDF records — handy for the office, the property manager or the head of the municipal depot.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="end">
+    <section class="end soft">
       <div class="wrap">
         <h2>Try WinterDex for free.</h2>
         <p class="lead" style="margin-left:auto;margin-right:auto">Free: 2 properties, unlimited jobs — forever. Pro only if you need more.</p>
         <div class="cta">
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Den-abschluss" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Free on Google Play</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=en&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Den-abschluss" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Free on Google Play</a>
           <a class="btn ghost" href="#iphone">iPhone: in the browser</a>
         </div>
       </div>
@@ -322,7 +338,8 @@
         <a class="brand" href="/en/" aria-label="WinterDex home"><img src="/assets/apps/winterdex.webp" alt="" width="32" height="32" loading="lazy" /><span class="wm">Winter<span>Dex</span></span></a>
         <p style="margin-top:10px">© 2026 WinterDex · a product of <a href="https://dexware.app/">Dexware</a></p>
       </div>
-      <nav aria-label="Legal"><a href="/en/imprint.html">Imprint</a><a href="/en/terms.html">Terms</a><a href="/en/dpa.html">DPA</a><a href="/en/privacy.html">Privacy</a><a href="/en/delete-account.html">Delete account</a><a href="https://dexware.app/kuendigen.html?app=winterdex">Cancel contracts here</a><a href="https://dexware.app/widerrufen.html?app=winterdex">Withdraw from contract</a><a href="mailto:support@dexware.app?subject=WinterDex%20Support">Support</a><a href="/" hreflang="de" lang="de">Deutsch</a></nav>
+      <nav aria-label="Legal"><a href="/en/imprint.html">Imprint</a><a href="/en/terms.html">Terms</a><a href="/en/dpa.html">DPA</a><a href="/en/privacy.html">Privacy</a><a href="/en/delete-account.html">Delete account</a><a href="https://dexware.app/kuendigen.html?app=winterdex">Cancel contracts here</a><a href="https://dexware.app/widerrufen.html?app=winterdex">Withdraw from contract</a><a href="mailto:support@dexware.app?subject=WinterDex%20Support">Support</a></nav>
+      <nav class="langs" aria-label="Languages"><!-- sprachen:start --><a href="/" hreflang="de" lang="de">Deutsch</a><span lang="en" aria-current="page">English</span><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/cs/" hreflang="cs" lang="cs">Čeština</a><a href="/hu/" hreflang="hu" lang="hu">Magyar</a><a href="/ro/" hreflang="ro" lang="ro">Română</a><a href="/bg/" hreflang="bg" lang="bg">Български</a><a href="/fi/" hreflang="fi" lang="fi">Suomi</a><a href="/sv/" hreflang="sv" lang="sv">Svenska</a><a href="/nb/" hreflang="nb" lang="nb">Norsk bokmål</a><a href="/da/" hreflang="da" lang="da">Dansk</a><!-- sprachen:end --></nav>
     </div>
   </footer>
 </body>

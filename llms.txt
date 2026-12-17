@@ -124,9 +124,24 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 
 English pages (translations for convenience; for the legal pages the German version is legally binding):
 
-- [WinterDex in English](https://winterdex.dexware.app/en/): features, plans and FAQ; prices are shown in the app store in local currency
+- [WinterDex in English](https://winterdex.dexware.app/en/): features, plans and FAQ; prices are shown in the app store in local currency. Weather notices (early ice warning, snow alarm, “Tonight” card, official warnings) exist only for businesses in Germany, Austria and Switzerland; elsewhere WinterDex records the weather at the time of each job for documentation only.
 - [Imprint](https://winterdex.dexware.app/en/imprint.html)
 - [Privacy Policy](https://winterdex.dexware.app/en/privacy.html)
 - [Terms and Conditions](https://winterdex.dexware.app/en/terms.html)
 - [Data Processing Agreement](https://winterdex.dexware.app/en/dpa.html)
 - [Delete account](https://winterdex.dexware.app/en/delete-account.html)
+
+WinterDex in further languages (short overview from the Google Play texts, without weather notices; legal pages in English):
+
+- [Français](https://winterdex.dexware.app/fr/)
+- [Italiano](https://winterdex.dexware.app/it/)
+- [Nederlands](https://winterdex.dexware.app/nl/)
+- [Polski](https://winterdex.dexware.app/pl/)
+- [Čeština](https://winterdex.dexware.app/cs/)
+- [Magyar](https://winterdex.dexware.app/hu/)
+- [Română](https://winterdex.dexware.app/ro/)
+- [Български](https://winterdex.dexware.app/bg/)
+- [Suomi](https://winterdex.dexware.app/fi/)
+- [Svenska](https://winterdex.dexware.app/sv/)
+- [Norsk bokmål](https://winterdex.dexware.app/nb/)
+- [Dansk](https://winterdex.dexware.app/da/)
