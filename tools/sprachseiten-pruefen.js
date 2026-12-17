@@ -20,7 +20,9 @@
  *    gibt es im Zweig, sie beginnt mit %PDF- und ist ≤ 3 MB; Linktext = Beschriftung + Unterzeile der App
  *    (tools/sprachseiten-app-texte.json); kein PDF einer anderen Sprache und keins der deutschen (en: dazu nur das
  *    Beispiel-Nachweis-PDF); Rechtstext-Links (12 Sprachen) beschriftet wie in der App + „(EN)“
- *  - index.html (Deutsch): bis auf die hreflang-Zeilen Zeichen für Zeichen wie im Stand 1477496
+ *  - index.html (Deutsch): bis auf die hreflang-Zeilen und den Fußzeilen-Link „English“ Zeichen für Zeichen wie die
+ *    Startseite des zuletzt übernommenen main-Stands (DE_REF; nach jedem Übernehmen von main nachziehen); der Link
+ *    „English“ steht genau einmal darin
  *  - sitemap.xml: jede Startseite mit allen Alternativen; llms.txt nennt alle Sprachseiten
  */
 'use strict';
@@ -31,7 +33,7 @@ const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, SCHLUESSEL, appTexteLesen } = require(
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
-const DE_REF = '1477496';
+const DE_REF = '38c8e79'; // main, übernommen am 17.12.2026 (Startseite gekürzt, Städteseiten noindex)
 const CODES = ['de', 'en', 'fr', 'it', 'nl', 'pl', 'cs', 'hu', 'ro', 'bg', 'fi', 'sv', 'nb', 'da'];
 const SEITEN = CODES.filter((c) => c !== 'de');
 const HL = { en: 'en', fr: 'fr', it: 'it', nl: 'nl', pl: 'pl', cs: 'cs', hu: 'hu', ro: 'ro', bg: 'bg', fi: 'fi', sv: 'sv', nb: 'no', da: 'da' };
@@ -252,11 +254,13 @@ function pruefen(dateien, hinweise, app) {
     }
   }
 
-  // --- Deutsch: nur hreflang-Zeilen anders
-  const ohneHreflang = (t) => t.replace(/\r\n/g, '\n').split('\n').filter((z) => !/^\s*<link rel="alternate" hreflang=/u.test(z)).join('\n');
+  // --- Deutsch: nur hreflang-Zeilen und der Link „English“ anders
+  const ENGLISH = '<a href="en/" hreflang="en" lang="en">English</a>';
+  const ohneHreflang = (t) => t.replace(/\r\n/g, '\n').split('\n').filter((z) => !/^\s*<link rel="alternate" hreflang=/u.test(z)).join('\n').split(ENGLISH).join('');
   const deAlt = execFileSync('git', ['show', `${DE_REF}:index.html`], { cwd: ROOT, encoding: 'utf8' });
   const deNeu = inhalt('index.html');
-  if (ohneHreflang(deAlt) !== ohneHreflang(deNeu)) f('index.html', `außer den hreflang-Zeilen geändert (Vergleich mit ${DE_REF})`);
+  if (ohneHreflang(deAlt) !== ohneHreflang(deNeu)) f('index.html', `außer den hreflang-Zeilen und dem Link „English“ geändert (Vergleich mit ${DE_REF})`);
+  if (deNeu.split(ENGLISH).length !== 2) f('index.html', 'Fußzeilen-Link „English“ nicht genau einmal');
   if (gruppe(deNeu) !== SOLL_GRUPPE) f('index.html', `hreflang-Gruppe „${gruppe(deNeu)}“`);
 
   // --- sitemap.xml
@@ -307,6 +311,7 @@ if (process.argv.includes('--gegenprobe')) {
     ['Hinweis fehlt', { 'da/index.html': lesen(path.join(ROOT, 'da/index.html')).replace(hinweise.da.replace(/&/g, '&amp;'), '') }],
     ['Titel zu lang', { 'fi/index.html': lesen(path.join(ROOT, 'fi/index.html')).replace('<title>', '<title>' + 'x'.repeat(80)) }],
     ['Deutsch sichtbar geändert', { 'index.html': de.replace('</h1>', ' </h1>') }],
+    ['English-Link weg', { 'index.html': de.replace('<a href="en/" hreflang="en" lang="en">English</a>', '') }],
     ['sitemap ohne Alternative', { 'sitemap.xml': lesen(path.join(ROOT, 'sitemap.xml')).replace(`<xhtml:link rel="alternate" hreflang="bg" href="${BASIS}/bg/"/>`, '') }],
     ['llms.txt ohne Sprache', { 'llms.txt': lesen(path.join(ROOT, 'llms.txt')).replace(`${BASIS}/ro/`, `${BASIS}/xx/`) }],
     ['fremde Mail', { 'ro/index.html': lesen(path.join(ROOT, 'ro/index.html')).replace('mailto:support@dexware.app?subject=WinterDex%20Support', 'mailto:x@example.com') }],
