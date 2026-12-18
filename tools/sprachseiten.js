@@ -24,6 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, appTexteLesen } = require('./app-texte');
+const impressumKontakt = require('./impressum-kontakt');
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
@@ -47,6 +48,11 @@ const SPRACHEN = {
   sv: { name: 'Svenska', og: 'sv_SE', hl: 'sv', latin1: true },
   nb: { name: 'Norsk bokmål', og: 'nb_NO', hl: 'no', latin1: true },
   da: { name: 'Dansk', og: 'da_DK', hl: 'da', latin1: true },
+};
+/** Überschrift über Anschrift, E-Mail und Telefon (Zeilen selbst: wörtlich aus dem Impressum, tools/impressum-kontakt.js) */
+const KONTAKT_TITEL = {
+  fr: 'Contact et assistance', it: 'Contatti e assistenza', nl: 'Contact en ondersteuning', pl: 'Kontakt i pomoc', cs: 'Kontakt a podpora', hu: 'Kapcsolat és segítség',
+  ro: 'Contact și asistență', bg: 'Контакт и помощ', fi: 'Yhteystiedot ja tuki', sv: 'Kontakt och support', nb: 'Kontakt og hjelp', da: 'Kontakt og hjælp',
 };
 const CODES = Object.keys(SPRACHEN);
 const NEU = CODES.filter((c) => c !== 'de' && c !== 'en');
@@ -239,6 +245,7 @@ function seite(c, d, app) {
     publisher: { '@type': 'Organization', '@id': 'https://dexware.app/#organization', name: 'Dexware', url: 'https://dexware.app/' },
   };
   const kontakt = esc(t.kontakt).replace('support@dexware.app', '<a href="mailto:support@dexware.app?subject=WinterDex">support@dexware.app</a>');
+  const anbieter = impressumKontakt(c, '<br />');
   const liste = (p) => `<ul class="liste">${p.map((x) => `<li>${fett(x)}</li>`).join('')}</ul>`;
   const schritt = (x) => {
     const m = x.match(/^(.{2,60}?)([\s\u00a0\u202f]?:)\s(.+)$/u);
@@ -332,7 +339,10 @@ ${sp.latin1 ? `  <link rel="preload" href="/assets/inter-latin-var.woff2" as="fo
     </section>
 
     <section id="kontakt">
-      <div class="wrap">
+      <div class="wrap" id="contact">
+        <h2>${esc(KONTAKT_TITEL[c])}</h2>
+        <p class="lead">${anbieter.anschrift}</p>
+        <p class="lead">${anbieter.kontakt}</p>
         <p class="lead">${kontakt}</p>
         <p class="note">${esc(t.hinweis)}</p>
       </div>

@@ -14,7 +14,7 @@
  *  - html lang, canonical, og:url/og:locale/og:image, hreflang-Gruppe vollständig und auf allen Seiten gleich
  *    (de, en, 12 Sprachen, x-default)
  *  - Links: jedes interne Ziel gibt es im Zweig (Datei und #Anker), Google Play mit hl der Sprache, Mail nur
- *    support@dexware.app, fremde Adressen nur aus einer Liste; Rechtstexte in der Sprache der Seite (/<code>/…, Liste
+ *    support@dexware.app und info@dexware.app (Kontakt wie im Impressum, samt Telefon), fremde Adressen nur aus einer Liste; Rechtstexte in der Sprache der Seite (/<code>/…, Liste
  *    RECHT_EIGEN; die Dateien müssen im Zweig liegen), sonst /en/…; nie die deutschen Seiten und auf Seiten mit eigenen
  *    Rechtstexten nie die englischen; Hinweis „privates Produkt, keine Rechtsberatung“ vorhanden
  *  - PDFs: jede Seite (en + 12) verlinkt genau einmal /assets/einfuehrung-<code>.pdf und /assets/fahrer-<code>.pdf, die Datei
@@ -36,7 +36,7 @@ const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, SCHLUESSEL, appTexteLesen } = require(
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
-const DE_REF = '2d6045e'; // main, übernommen am 17.12.2026 (Startseite gekürzt, Städteseiten noindex, amtliche Warnungen DWD)
+const DE_REF = 'eb65424'; // 18.12.2026: iPhone und iPad neutral beschrieben, Abschnitt „Kontakt und Hilfe“
 const CODES = ['de', 'en', 'fr', 'it', 'nl', 'pl', 'cs', 'hu', 'ro', 'bg', 'fi', 'sv', 'nb', 'da'];
 const SEITEN = CODES.filter((c) => c !== 'de');
 const HL = { en: 'en', fr: 'fr', it: 'it', nl: 'nl', pl: 'pl', cs: 'cs', hu: 'hu', ro: 'ro', bg: 'bg', fi: 'fi', sv: 'sv', nb: 'no', da: 'da' };
@@ -216,6 +216,7 @@ function pruefen(dateien, hinweise, app) {
     const ausserhalbDach = links(ohneDach);
     let playZahl = 0;
     for (const l of alle) {
+      if (l === 'mailto:info@dexware.app' || l === 'tel:+436603741411') continue; // Kontakt wie im Impressum
       if (l.startsWith('mailto:')) { if (!/^mailto:support@dexware\.app(\?|$)/u.test(l)) f(datei, `Mail-Adresse ${l}`); continue; }
       if (l.startsWith('https://') && !l.startsWith(BASIS)) {
         const u = new URL(l);
