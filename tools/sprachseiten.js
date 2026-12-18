@@ -9,8 +9,9 @@
  *   node tools/sprachseiten.js --og                     zusätzlich /<code>/og-image.png (Microsoft Edge, tools/gen-og.js)
  *
  * Inhalt je Seite = Store-Text der Sprache (gleiche Aussagen wie bei Google Play: keine Preise, keine Rechtsbehauptungen,
- * keine Wetter-Funktionen, die es außerhalb DE/AT/CH nicht gibt). Rechtstexte nach der rechtsUrl-Regel: jede Sprache außer
- * Deutsch → /en/… . Beschriftungen der Rechtstexte und der PDF-Links (Einführung, Fahrer-Anleitung je Sprache unter
+ * keine Wetter-Funktionen, die es außerhalb DE/AT/CH nicht gibt). Rechtstexte in der Sprache der Seite (/<code>/imprint.html,
+ * privacy.html, terms.html, dpa.html, delete-account.html; Liste RECHT_EIGEN), sonst die englische Fassung /en/… mit „(EN)“.
+ * Beschriftungen der Rechtstexte und der PDF-Links (Einführung, Fahrer-Anleitung je Sprache unter
  * /assets/einfuehrung-<code>.pdf und /assets/fahrer-<code>.pdf) wortgleich aus der App: tools/sprachseiten-app-texte.json.
  * „Verträge hier kündigen“ und „Vertrag widerrufen“ (§ 312k BGB, § 356a BGB) auf die Sprachfassung von dexware.app
  * (/<code>/kuendigen.html bzw. widerrufen.html?app=winterdex), Wortlaut wie dort: tools/vertrag-links.json.
@@ -52,8 +53,15 @@ const NEU = CODES.filter((c) => c !== 'de' && c !== 'en');
 const pfad = (c) => SPRACHEN[c].pfad ?? `/${c}/`;
 /** Sprachen mit eigener Einführung und Fahrer-Anleitung als PDF (wie in der App: alle außer Deutsch) */
 const PDF_CODES = CODES.filter((c) => c !== 'de');
-/** Rechtstexte für jede Sprache außer Deutsch (rechtsUrl-Regel): Reihenfolge wie RECHT_SCHLUESSEL in tools/app-texte.js */
-const RECHT_EN = ['/en/imprint.html', '/en/privacy.html', '/en/terms.html', '/en/dpa.html', '/en/delete-account.html'];
+/** Rechtstexte (Dateinamen wie unter /en/): Reihenfolge wie RECHT_SCHLUESSEL in tools/app-texte.js */
+const RECHT_DATEIEN = ['imprint', 'privacy', 'terms', 'dpa', 'delete-account'];
+/** Sprachen mit eigenen Rechtstexten unter /<code>/ (übersetzte Seiten seit 18.12.2026). Jede andere Sprache außer Deutsch
+ *  verlinkt die englische Fassung /en/… mit „(EN)“. */
+const RECHT_EIGEN = new Set(['fr', 'it', 'nl', 'pl', 'cs', 'hu', 'ro', 'bg', 'fi', 'sv', 'nb', 'da']);
+const rechtLinks = (c, app) =>
+  RECHT_SCHLUESSEL.map((k, i) => (RECHT_EIGEN.has(c)
+    ? `<a href="/${c}/${RECHT_DATEIEN[i]}.html" hreflang="${c}">${esc(app[k])}</a>`
+    : `<a href="/en/${RECHT_DATEIEN[i]}.html" hreflang="en">${esc(app[k])} (EN)</a>`)).join('');
 /** Verträge kündigen / Vertrag widerrufen: Sprachfassung auf dexware.app (gleiche Ordner wie unsere Sprachcodes) */
 const VERTRAG = JSON.parse(fs.readFileSync(path.join(__dirname, 'vertrag-links.json'), 'utf8'));
 const vertragLinks = (c) =>
@@ -236,7 +244,7 @@ function seite(c, d, app) {
     const m = x.match(/^(.{2,60}?)([\s\u00a0\u202f]?:)\s(.+)$/u);
     return m ? `<li><b>${esc(m[1])}</b>${esc(m[3])}</li>` : `<li>${esc(x)}</li>`;
   };
-  const recht = RECHT_SCHLUESSEL.map((k, i) => `<a href="${RECHT_EN[i]}" hreflang="en">${esc(app[k])} (EN)</a>`).join('') + vertragLinks(c);
+  const recht = rechtLinks(c, app) + vertragLinks(c);
   return `<!DOCTYPE html>
 <html lang="${c}" class="dark">
 <head>
