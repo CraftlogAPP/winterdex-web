@@ -30,19 +30,21 @@ function zeichenkette(roh) {
   });
 }
 
-/** i18nOrdner = mobile/src/i18n der App; Ergebnis: { <code>: { <schlüssel>: text } } */
-function appTexteLesen(i18nOrdner, codes) {
+/** i18nOrdner = mobile/src/i18n der App; Ergebnis: { <code>: { <schlüssel>: text } }. Die Datei ergibt sich aus dem Schlüssel
+ *  ('einstellungen.…' → einstellungen.ts). */
+function appTexteLesen(i18nOrdner, codes, schluessel = SCHLUESSEL) {
   const aus = {};
   for (const c of codes) {
-    const datei = path.join(i18nOrdner, c, 'einstellungen.ts');
-    if (!fs.existsSync(datei)) throw new Error(`App-Texte: ${c}/einstellungen.ts fehlt in ${i18nOrdner}`);
-    const ts = fs.readFileSync(datei, 'utf8');
     aus[c] = {};
-    for (const k of SCHLUESSEL) {
+    for (const k of schluessel) {
+      const name = `${k.split('.')[0]}.ts`;
+      const datei = path.join(i18nOrdner, c, name);
+      if (!fs.existsSync(datei)) throw new Error(`App-Texte: ${c}/${name} fehlt in ${i18nOrdner}`);
+      const ts = fs.readFileSync(datei, 'utf8');
       const roh = [...ts.matchAll(new RegExp(`'${k.replace(/\./g, '\\.')}'\\s*:`, 'g'))];
       const treffer = [...ts.matchAll(new RegExp(`'${k.replace(/\./g, '\\.')}'\\s*:\\s*(${ZEICHENKETTE})\\s*[,}]`, 'g'))];
       if (roh.length !== 1 || treffer.length !== 1) {
-        throw new Error(`App-Texte ${c}/einstellungen.ts: „${k}“ ${roh.length}× gefunden, davon ${treffer.length}× als einfache Zeichenkette (erwartet je 1)`);
+        throw new Error(`App-Texte ${c}/${name}: „${k}“ ${roh.length}× gefunden, davon ${treffer.length}× als einfache Zeichenkette (erwartet je 1)`);
       }
       const text = zeichenkette(treffer[0][1]);
       if (!text.trim() || /\{\{|\}\}/.test(text)) throw new Error(`App-Texte ${c}: „${k}“ ist leer oder hat Platzhalter: „${text}“`);

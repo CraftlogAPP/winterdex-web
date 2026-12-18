@@ -1,0 +1,156 @@
+{
+  "de": {
+    "konto.auth.vergessen": "Passwort vergessen?",
+    "konto.mail.erneutSenden": "Bestätigungs-Mail erneut senden",
+    "app.tab.einstellungen": "Einstellungen",
+    "einstellungen.abo.verwalten": "Abo verwalten",
+    "einstellungen.abo.freischalten": "Pro freischalten",
+    "kauf.wiederherstellen.knopf": "Käufe wiederherstellen",
+    "einstellungen.recht.kontoLoeschen": "Konto löschen",
+    "einstellungen.recht.impressum": "Impressum",
+    "einstellungen.recht.datenschutz": "Datenschutz"
+  },
+  "en": {
+    "konto.auth.vergessen": "Forgot password?",
+    "konto.mail.erneutSenden": "Resend confirmation email",
+    "app.tab.einstellungen": "Settings",
+    "einstellungen.abo.verwalten": "Manage subscription",
+    "einstellungen.abo.freischalten": "Unlock Pro",
+    "kauf.wiederherstellen.knopf": "Restore purchases",
+    "einstellungen.recht.kontoLoeschen": "Delete account",
+    "einstellungen.recht.impressum": "Legal notice",
+    "einstellungen.recht.datenschutz": "Privacy"
+  },
+  "fr": {
+    "konto.auth.vergessen": "Mot de passe oublié ?",
+    "konto.mail.erneutSenden": "Renvoyer l’e-mail de confirmation",
+    "app.tab.einstellungen": "Paramètres",
+    "einstellungen.abo.verwalten": "Gérer l’abonnement",
+    "einstellungen.abo.freischalten": "Débloquer Pro",
+    "kauf.wiederherstellen.knopf": "Restaurer les achats",
+    "einstellungen.recht.kontoLoeschen": "Supprimer le compte",
+    "einstellungen.recht.impressum": "Mentions légales",
+    "einstellungen.recht.datenschutz": "Confidentialité"
+  },
+  "it": {
+    "konto.auth.vergessen": "Password dimenticata?",
+    "konto.mail.erneutSenden": "Invia di nuovo l’e-mail di conferma",
+    "app.tab.einstellungen": "Impostazioni",
+    "einstellungen.abo.verwalten": "Gestisci abbonamento",
+    "einstellungen.abo.freischalten": "Sblocca Pro",
+    "kauf.wiederherstellen.knopf": "Ripristina acquisti",
+    "einstellungen.recht.kontoLoeschen": "Elimina account",
+    "einstellungen.recht.impressum": "Note legali",
+    "einstellungen.recht.datenschutz": "Privacy"
+  },
+  "nl": {
+    "konto.auth.vergessen": "Wachtwoord vergeten?",
+    "konto.mail.erneutSenden": "Bevestigingsmail opnieuw sturen",
+    "app.tab.einstellungen": "Instellingen",
+    "einstellungen.abo.verwalten": "Abonnement beheren",
+    "einstellungen.abo.freischalten": "Pro activeren",
+    "kauf.wiederherstellen.knopf": "Aankopen herstellen",
+    "einstellungen.recht.kontoLoeschen": "Account verwijderen",
+    "einstellungen.recht.impressum": "Colofon",
+    "einstellungen.recht.datenschutz": "Privacy"
+  },
+  "pl": {
+    "konto.auth.vergessen": "Nie pamiętasz hasła?",
+    "konto.mail.erneutSenden": "Wyślij ponownie e-mail z potwierdzeniem",
+    "app.tab.einstellungen": "Ustawienia",
+    "einstellungen.abo.verwalten": "Zarządzaj subskrypcją",
+    "einstellungen.abo.freischalten": "Odblokuj Pro",
+    "kauf.wiederherstellen.knopf": "Przywróć zakupy",
+    "einstellungen.recht.kontoLoeschen": "Usuń konto",
+    "einstellungen.recht.impressum": "Nota prawna",
+    "einstellungen.recht.datenschutz": "Prywatność"
+  },
+  "cs": {
+    "konto.auth.vergessen": "Zapomněli jste heslo?",
+    "konto.mail.erneutSenden": "Znovu poslat potvrzovací e-mail",
+    "app.tab.einstellungen": "Nastavení",
+    "einstellungen.abo.verwalten": "Spravovat předplatné",
+    "einstellungen.abo.freischalten": "Odemknout Pro",
+    "kauf.wiederherstellen.knopf": "Obnovit nákupy",
+    "einstellungen.recht.kontoLoeschen": "Smazat účet",
+    "einstellungen.recht.impressum": "Provozovatel",
+    "einstellungen.recht.datenschutz": "Ochrana údajů"
+  },
+  "hu": {
+    "konto.auth.vergessen": "Elfelejtetted a jelszót?",
+    "konto.mail.erneutSenden": "Megerősítő e-mail újraküldése",
+    "app.tab.einstellungen": "Beállítások",
+    "einstellungen.abo.verwalten": "Előfizetés kezelése",
+    "einstellungen.abo.freischalten": "Pro feloldása",
+    "kauf.wiederherstellen.knopf": "Vásárlások visszaállítása",
+    "einstellungen.recht.kontoLoeschen": "Fiók törlése",
+    "einstellungen.recht.impressum": "Impresszum",
+    "einstellungen.recht.datenschutz": "Adatvédelem"
+  },
+  "ro": {
+    "konto.auth.vergessen": "Ați uitat parola?",
+    "konto.mail.erneutSenden": "Retrimiteți e-mailul de confirmare",
+    "app.tab.einstellungen": "Setări",
+    "einstellungen.abo.verwalten": "Gestionați abonamentul",
+    "einstellungen.abo.freischalten": "Deblocați Pro",
+    "kauf.wiederherstellen.knopf": "Restabiliți achizițiile",
+    "einstellungen.recht.kontoLoeschen": "Ștergeți contul",
+    "einstellungen.recht.impressum": "Informații legale",
+    "einstellungen.recht.datenschutz": "Confidențialitate"
+  },
+  "bg": {
+    "konto.auth.vergessen": "Забравена парола?",
+    "konto.mail.erneutSenden": "Изпратете отново имейла за потвърждение",
+    "app.tab.einstellungen": "Настройки",
+    "einstellungen.abo.verwalten": "Управление на абонамента",
+    "einstellungen.abo.freischalten": "Отключете Pro",
+    "kauf.wiederherstellen.knopf": "Възстановете покупките",
+    "einstellungen.recht.kontoLoeschen": "Изтрийте профила",
+    "einstellungen.recht.impressum": "Правна информация",
+    "einstellungen.recht.datenschutz": "Поверителност"
+  },
+  "fi": {
+    "konto.auth.vergessen": "Unohditko salasanan?",
+    "konto.mail.erneutSenden": "Lähetä vahvistusviesti uudelleen",
+    "app.tab.einstellungen": "Asetukset",
+    "einstellungen.abo.verwalten": "Hallitse tilausta",
+    "einstellungen.abo.freischalten": "Avaa Pro",
+    "kauf.wiederherstellen.knopf": "Palauta ostot",
+    "einstellungen.recht.kontoLoeschen": "Poista tili",
+    "einstellungen.recht.impressum": "Julkaisutiedot",
+    "einstellungen.recht.datenschutz": "Tietosuoja"
+  },
+  "sv": {
+    "konto.auth.vergessen": "Glömt lösenordet?",
+    "konto.mail.erneutSenden": "Skicka bekräftelsemejlet igen",
+    "app.tab.einstellungen": "Inställningar",
+    "einstellungen.abo.verwalten": "Hantera prenumeration",
+    "einstellungen.abo.freischalten": "Lås upp Pro",
+    "kauf.wiederherstellen.knopf": "Återställ köp",
+    "einstellungen.recht.kontoLoeschen": "Radera konto",
+    "einstellungen.recht.impressum": "Företagsinfo",
+    "einstellungen.recht.datenschutz": "Integritetspolicy"
+  },
+  "nb": {
+    "konto.auth.vergessen": "Glemt passordet?",
+    "konto.mail.erneutSenden": "Send bekreftelses-e-post på nytt",
+    "app.tab.einstellungen": "Innstillinger",
+    "einstellungen.abo.verwalten": "Administrer abonnement",
+    "einstellungen.abo.freischalten": "Lås opp Pro",
+    "kauf.wiederherstellen.knopf": "Gjenopprett kjøp",
+    "einstellungen.recht.kontoLoeschen": "Slett konto",
+    "einstellungen.recht.impressum": "Juridisk info",
+    "einstellungen.recht.datenschutz": "Personvern"
+  },
+  "da": {
+    "konto.auth.vergessen": "Glemt adgangskode?",
+    "konto.mail.erneutSenden": "Send bekræftelsesmail igen",
+    "app.tab.einstellungen": "Indstillinger",
+    "einstellungen.abo.verwalten": "Administrer abo",
+    "einstellungen.abo.freischalten": "Lås Pro op",
+    "kauf.wiederherstellen.knopf": "Gendan køb",
+    "einstellungen.recht.kontoLoeschen": "Slet konto",
+    "einstellungen.recht.impressum": "Juridisk info",
+    "einstellungen.recht.datenschutz": "Privatliv"
+  }
+}
