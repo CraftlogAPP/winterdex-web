@@ -188,20 +188,20 @@
   };
 
   var HINWEIS = {
-    de: 'Ansicht für iPhone und iPad: Abschnitte zu Käufen außerhalb des App Store sind hier ausgeblendet. Vollständige Fassung: ',
-    en: 'View for iPhone and iPad: sections about purchases outside the App Store are hidden here. Full version: ',
-    fr: 'Affichage pour iPhone et iPad : les passages sur les achats hors de l’App Store sont masqués ici. Version complète : ',
-    it: 'Vista per iPhone e iPad: le parti sugli acquisti al di fuori dell’App Store sono nascoste qui. Versione completa: ',
-    nl: 'Weergave voor iPhone en iPad: passages over aankopen buiten de App Store zijn hier verborgen. Volledige versie: ',
-    nb: 'Visning for iPhone og iPad: Avsnitt om kjøp utenfor App Store er skjult her. Fullstendig versjon: ',
-    da: 'Visning til iPhone og iPad: Afsnit om køb uden for App Store er skjult her. Fuld version: ',
-    sv: 'Vy för iPhone och iPad: Avsnitt om köp utanför App Store är dolda här. Fullständig version: ',
-    fi: 'Näkymä iPhonelle ja iPadille: App Storen ulkopuolisia ostoja koskevat kohdat on piilotettu tästä. Koko versio: ',
-    pl: 'Widok dla iPhone’a i iPada: fragmenty o zakupach poza App Store są tu ukryte. Pełna wersja: ',
-    cs: 'Zobrazení pro iPhone a iPad: Části o nákupech mimo App Store jsou zde skryté. Úplné znění: ',
-    hu: 'Nézet iPhone-ra és iPadre: az App Store-on kívüli vásárlásokról szóló részek itt rejtve vannak. Teljes változat: ',
-    ro: 'Afișare pentru iPhone și iPad: secțiunile despre achizițiile din afara App Store sunt ascunse aici. Versiunea completă: ',
-    bg: 'Изглед за iPhone и iPad: частите за покупки извън App Store са скрити тук. Пълна версия: '
+    de: 'Fassung für die App auf iPhone und iPad. Vollständige Fassung: ',
+    en: 'Version for the app on iPhone and iPad. Full version: ',
+    fr: 'Version pour l’application sur iPhone et iPad. Version complète : ',
+    it: 'Versione per l’app su iPhone e iPad. Versione completa: ',
+    nl: 'Versie voor de app op iPhone en iPad. Volledige versie: ',
+    nb: 'Versjon for appen på iPhone og iPad. Fullstendig versjon: ',
+    da: 'Version til appen på iPhone og iPad. Fuld version: ',
+    sv: 'Version för appen på iPhone och iPad. Fullständig version: ',
+    fi: 'Versio iPhonen ja iPadin sovellukselle. Koko versio: ',
+    pl: 'Wersja dla aplikacji na iPhonie i iPadzie. Pełna wersja: ',
+    cs: 'Znění pro aplikaci na iPhonu a iPadu. Úplné znění: ',
+    hu: 'Változat az iPhone-on és iPaden futó alkalmazáshoz. Teljes változat: ',
+    ro: 'Versiune pentru aplicația de pe iPhone și iPad. Versiunea completă: ',
+    bg: 'Версия за приложението на iPhone и iPad. Пълна версия: '
   };
 
   var alle = function (wahl, in_) {
