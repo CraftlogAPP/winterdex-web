@@ -1,0 +1,331 @@
+/* Ansicht für die WinterDex-App auf iPhone und iPad.
+   Die App öffnet unsere Seiten mit „?app=ios“. Dann zeigen Rechtstexte und Ratgeber nur ihren Inhalt: ohne Kauf über andere
+   Wege, ohne andere Läden und ohne Weg zur Startseite. Die Kennung wandert beim Weiterklicken mit.
+   Ohne Kennung lädt keine Seite diese Datei (siehe die eine Zeile im <head>). Nichts wird gespeichert, kein Cookie.
+   Rechtstexte: Es wird nur ausgeblendet, nie umgeschrieben; oben steht dann ein Hinweis auf die vollständige Fassung. */
+(function () {
+  'use strict';
+  var KENNUNG = 'app=ios';
+  var wurzel = document.documentElement;
+  wurzel.classList.add('app-ios');
+
+  var stil = document.createElement('style');
+  stil.textContent =
+    '.app-ios [hidden],.app-ios a.back,.app-ios .cta,.app-ios .sitehead nav{display:none!important}' +
+    '.app-ios a:not([href]){color:inherit;text-decoration:none;cursor:default}';
+  document.head.appendChild(stil);
+
+  // Stellen in AGB und Datenschutz, die nur Käufe außerhalb des App Store betreffen: vor{weg}nach, „…“ = beliebiger Text
+  var STELLEN = {
+    de: [
+      '{WinterDex ist nicht Teil des Abonnements „Dexware Suite“…ununterbrochen läuft.}',
+      'Apple App Store{ bzw. Google Play})',
+      'App-Store{ bzw. Paddle})',
+      'Apple-ID{ bzw. Google-Konto})',
+      'Google-Konto){, bei Käufen über die Webseite…oder unseren Support}.',
+      'Abonnement{ oder Kauf auf Rechnung})',
+      '{Den Widerruf eines Kaufs über die Webseite…per E-Mail. }Die Abwicklung',
+      'App-Stores{, bei Käufen über die Webseite durch Paddle nach dessen Bedingungen}.',
+      'über {Google Play bzw. }den Apple App Store',
+      '{Google Play bzw. }Apple App Store / RevenueCat'
+    ],
+    en: [
+      '{WinterDex is not part of the “Dexware Suite” subscription…without interruption.}',
+      'Apple App Store{ or Google Play})',
+      'app store{ or Paddle})',
+      'Apple ID{ or Google account})',
+      'Google account){; for purchases via the website…or our support}.',
+      'subscription{ or purchase on invoice})',
+      '{The consumer can declare withdrawal from a purchase via the website…by email. }Refunds',
+      'app store{, for purchases via the website by Paddle in accordance with its terms}.',
+      'via {Google Play or }the Apple App Store',
+      '{Google Play or }Apple App Store / RevenueCat'
+    ],
+    fr: [
+      '{WinterDex ne fait pas partie de l’abonnement « Dexware Suite »…sans interruption.}',
+      'Apple App Store{ ou Google Play})',
+      'store d’applications{ ou Paddle})',
+      'identifiant Apple{ ou compte Google})',
+      'compte Google){ ; pour les achats via le site web…via notre support}.',
+      'abonnement{ ou achat sur facture})',
+      '{Pour un achat effectué via le site web…par e-mail. }Le traitement',
+      'concerné{ et, pour les achats via le site web, par Paddle conformément à ses conditions}.',
+      'via {Google Play ou }l’Apple App Store',
+      '{Google Play ou }Apple App Store / RevenueCat'
+    ],
+    it: [
+      '{WinterDex non fa parte dell’abbonamento «Dexware Suite»…senza interruzioni.}',
+      'Apple App Store{ o Google Play})',
+      'app store{ o Paddle})',
+      'ID Apple{ o account Google})',
+      'account Google){; per gli acquisti tramite il sito web…il nostro supporto}.',
+      'abbonamento{ o acquisto su fattura})',
+      '{Per un acquisto effettuato tramite il sito web…via e-mail. }La gestione',
+      'app store{, per gli acquisti tramite il sito web da parte di Paddle secondo le proprie condizioni}.',
+      'tramite {Google Play o }l’Apple App Store',
+      '{Google Play o }Apple App Store / RevenueCat'
+    ],
+    nl: [
+      '{WinterDex maakt geen deel uit van het abonnement ‘Dexware Suite’…ononderbroken loopt.}',
+      'Apple App Store{ resp. Google Play})',
+      'app store{ resp. Paddle})',
+      'Apple ID{ resp. Google-account})',
+      'Google-account){, bij aankopen via de website…of onze support}.',
+      'abonnement{ of aankoop op factuur})',
+      '{De herroeping van een aankoop via de website…per e-mail. }De afhandeling',
+      'app store{, bij aankopen via de website door Paddle volgens diens voorwaarden}.',
+      'via {Google Play resp. }de Apple App Store',
+      '{Google Play resp. }Apple App Store / RevenueCat'
+    ],
+    nb: [
+      '{WinterDex er ikke en del av abonnementet «Dexware Suite»…uten avbrudd.}',
+      'Apple App Store{ eller Google Play})',
+      'appbutikk{ eller Paddle})',
+      'Apple-ID{ eller Google-konto})',
+      'Google-konto){, ved kjøp via nettstedet…via supporten vår}.',
+      'abonnement{ eller kjøp mot faktura})',
+      '{Angring av et kjøp via nettstedet…på e-post. }Refusjoner',
+      'appbutikken{, ved kjøp via nettstedet av Paddle etter Paddles vilkår}.',
+      'via {Google Play eller }Apple App Store',
+      '{Google Play eller }Apple App Store / RevenueCat'
+    ],
+    da: [
+      '{WinterDex er ikke en del af abonnementet »Dexware Suite«…løber uafbrudt.}',
+      'Apple App Store{ eller Google Play})',
+      'app-butikken{ eller Paddle})',
+      'Apple-id{ eller Google-konto})',
+      'Google-konto){, ved køb via webstedet…eller vores support}.',
+      'abonnement{ eller køb på faktura})',
+      '{Fortrydelse af et køb via webstedet…pr. e-mail. }Refusioner',
+      'bestemmelser{, ved køb via webstedet af Paddle efter Paddles betingelser}.',
+      'via {Google Play eller }Apple App Store',
+      '{Google Play eller }Apple App Store / RevenueCat'
+    ],
+    sv: [
+      '{WinterDex ingår inte i prenumerationen ”Dexware Suite”…utan avbrott.}',
+      'Apple App Store{ eller Google Play})',
+      'appbutik{ respektive Paddle})',
+      'Apple-ID{ respektive Google-konto})',
+      'Google-konto){, vid köp via webbplatsen…eller vår support}.',
+      'prenumeration{ eller köp mot faktura})',
+      '{Ångerrätten vid ett köp via webbplatsen…per e-post. }Återbetalningar',
+      'bestämmelser{, vid köp via webbplatsen av Paddle enligt dess villkor}.',
+      'via {Google Play respektive }Apple App Store',
+      '{Google Play respektive }Apple App Store / RevenueCat'
+    ],
+    fi: [
+      '{WinterDex ei kuulu tilaukseen ”Dexware Suite”…jatkuu keskeytyksettä.}',
+      'Apple App Store{ tai Google Play})',
+      'sovelluskauppa{ tai Paddle})',
+      'Apple ID{ tai Google-tili})',
+      'Google-tili){, verkkosivuston kautta…tai tukemme kautta}.',
+      'tilaus{ tai osto laskulla})',
+      '{Kuluttaja voi ilmoittaa verkkosivuston kautta tehdyn oston peruuttamisesta…sähköpostitse. }Maksujen',
+      'mukaisesti{, verkkosivuston kautta tehdyissä ostoissa Paddlen toimesta sen ehtojen mukaisesti}.',
+      'hoidetaan {Google Playn tai }Apple App Storen',
+      '{Google Play tai }Apple App Store / RevenueCat'
+    ],
+    pl: [
+      '{WinterDex nie jest częścią subskrypcji „Dexware Suite”…trwa bez przerwy.}',
+      'Apple App Store{ lub Google Play})',
+      'sklepu z aplikacjami{ lub Paddle})',
+      'Apple ID{ lub konto Google})',
+      'konto Google){, a w przypadku zakupów przez stronę internetową…nasz dział wsparcia}.',
+      'subskrypcja{ lub zakup na fakturę})',
+      '{Oświadczenie o odstąpieniu od umowy zakupu przez stronę internetową…potwierdzenie otrzymania. }Zwroty',
+      'aplikacjami{, a w przypadku zakupów przez stronę internetową – przez Paddle zgodnie z jego warunkami}.',
+      'pośrednictwem {Google Play lub }Apple App Store',
+      '{Google Play lub }Apple App Store / RevenueCat'
+    ],
+    cs: [
+      '{WinterDex není součástí předplatného „Dexware Suite“…nepřetržitě trvá.}',
+      'Apple App Store{, resp. Google Play})',
+      'obchodu s aplikacemi{, resp. Paddle})',
+      'Apple ID{, resp. účet Google})',
+      'účet Google){, u nákupů přes webové stránky…přes naši podporu}.',
+      'předplatné{ nebo nákup na fakturu})',
+      '{Odstoupení od nákupu přes webové stránky…e-mailem. }Vrácení',
+      'aplikacemi{, u nákupů přes webové stránky prostřednictvím Paddle podle jeho podmínek}.',
+      'přes {Google Play, resp. }Apple App Store',
+      '{Google Play, resp. }Apple App Store / RevenueCat'
+    ],
+    hu: [
+      '{A WinterDex nem része a „Dexware Suite” előfizetésnek…megszakítás nélkül fut.}',
+      'Apple App Store{, illetve Google Play})',
+      'alkalmazásáruház{, illetve Paddle})',
+      'Apple ID{, illetve Google-fiók})',
+      'történik{, a weboldalon keresztül történt vásárlásoknál a Paddle vásárlási…ügyfélszolgálatunkon keresztül}.',
+      'előfizetés{ vagy vásárlás számlára})',
+      '{A weboldalon keresztül történt vásárlásra vonatkozó elállási…visszaigazolást kap. }A visszatérítések',
+      'rendelkezései szerint{, a weboldalon keresztül történt vásárlásoknál a Paddle által, annak feltételei szerint} történik',
+      'lebonyolítása {a Google Playen, illetve }az Apple App Store',
+      '{Google Play, illetve }Apple App Store / RevenueCat'
+    ],
+    ro: [
+      '{WinterDex nu face parte din abonamentul „Dexware Suite”…fără întrerupere.}',
+      'Apple App Store{, respectiv Google Play})',
+      'magazinul de aplicații{, respectiv Paddle})',
+      'ID Apple{, respectiv cont Google})',
+      'cont Google){, iar în cazul achizițiilor prin site…echipa noastră de asistență}.',
+      'abonamentul{ sau achiziția pe bază de factură})',
+      '{Retragerea dintr-o achiziție prin site…prin e-mail. }Rambursările',
+      'respectiv{, iar în cazul achizițiilor prin site, de către Paddle, conform condițiilor sale}.',
+      'prin {Google Play, respectiv }Apple App Store',
+      '{Google Play, respectiv }Apple App Store / RevenueCat'
+    ],
+    bg: [
+      '{WinterDex не е част от абонамента „Dexware Suite“…без прекъсване.}',
+      'Apple App Store{ или Google Play})',
+      'магазина за приложения{, съответно Paddle})',
+      'Apple ID{, съответно профил в Google})',
+      'профил в Google){, а при покупки чрез уебсайта…чрез нашата поддръжка}.',
+      'абонамент{ или покупка срещу фактура})',
+      '{Отказ от покупка чрез уебсайта…по имейл. }Обработката',
+      'приложения{, а при покупки чрез уебсайта – от Paddle съгласно неговите условия}.',
+      'чрез {Google Play, съответно }Apple App Store',
+      '{Google Play, съответно }Apple App Store / RevenueCat'
+    ]
+  };
+
+  var HINWEIS = {
+    de: 'Ansicht für iPhone und iPad: Abschnitte zu Käufen außerhalb des App Store sind hier ausgeblendet. Vollständige Fassung: ',
+    en: 'View for iPhone and iPad: sections about purchases outside the App Store are hidden here. Full version: ',
+    fr: 'Affichage pour iPhone et iPad : les passages sur les achats hors de l’App Store sont masqués ici. Version complète : ',
+    it: 'Vista per iPhone e iPad: le parti sugli acquisti al di fuori dell’App Store sono nascoste qui. Versione completa: ',
+    nl: 'Weergave voor iPhone en iPad: passages over aankopen buiten de App Store zijn hier verborgen. Volledige versie: ',
+    nb: 'Visning for iPhone og iPad: Avsnitt om kjøp utenfor App Store er skjult her. Fullstendig versjon: ',
+    da: 'Visning til iPhone og iPad: Afsnit om køb uden for App Store er skjult her. Fuld version: ',
+    sv: 'Vy för iPhone och iPad: Avsnitt om köp utanför App Store är dolda här. Fullständig version: ',
+    fi: 'Näkymä iPhonelle ja iPadille: App Storen ulkopuolisia ostoja koskevat kohdat on piilotettu tästä. Koko versio: ',
+    pl: 'Widok dla iPhone’a i iPada: fragmenty o zakupach poza App Store są tu ukryte. Pełna wersja: ',
+    cs: 'Zobrazení pro iPhone a iPad: Části o nákupech mimo App Store jsou zde skryté. Úplné znění: ',
+    hu: 'Nézet iPhone-ra és iPadre: az App Store-on kívüli vásárlásokról szóló részek itt rejtve vannak. Teljes változat: ',
+    ro: 'Afișare pentru iPhone și iPad: secțiunile despre achizițiile din afara App Store sunt ascunse aici. Versiunea completă: ',
+    bg: 'Изглед за iPhone и iPad: частите за покупки извън App Store са скрити тук. Пълна версия: '
+  };
+
+  var alle = function (wahl, in_) {
+    return Array.prototype.slice.call((in_ || document).querySelectorAll(wahl));
+  };
+  var zuRegex = function (s) {
+    return s
+      .replace(/[.*+?^$()|[\]\\\/]/g, '\\$&')
+      .replace(/\s+/g, '\\s+')
+      .replace(/…/g, '[\\s\\S]*?');
+  };
+
+  /** Textstück [von, bis) eines Elements ausblenden, auch über Links hinweg */
+  function ausblenden(el, von, bis) {
+    var gang = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var knoten = [];
+    var ort = 0;
+    while (gang.nextNode()) {
+      knoten.push([gang.currentNode, ort]);
+      ort += gang.currentNode.data.length;
+    }
+    knoten.forEach(function (k) {
+      var a = Math.max(von - k[1], 0);
+      var b = Math.min(bis - k[1], k[0].data.length);
+      if (a >= b) return;
+      var teil = a ? k[0].splitText(a) : k[0];
+      if (b - a < teil.data.length) teil.splitText(b - a);
+      var huelle = document.createElement('span');
+      huelle.hidden = true;
+      teil.parentNode.replaceChild(huelle, teil);
+      huelle.appendChild(teil);
+    });
+  }
+
+  /** Was man von einem Element noch sieht */
+  function sichtbar(el) {
+    var k = el.cloneNode(true);
+    alle('[hidden]', k).forEach(function (x) {
+      x.parentNode.removeChild(x);
+    });
+    return k.textContent;
+  }
+
+  /** Überschrift samt allem bis zur nächsten */
+  function abschnittWeg(h) {
+    h.hidden = true;
+    for (var n = h.nextElementSibling; n && n.tagName !== 'H2'; n = n.nextElementSibling) n.hidden = true;
+  }
+
+  function rechtstext() {
+    var sprache = (wurzel.lang || 'de').slice(0, 2);
+    var bloecke = alle('.wrap p, .wrap li');
+    (STELLEN[sprache] || []).forEach(function (s) {
+      var t = /^([\s\S]*)\{([\s\S]*)\}([\s\S]*)$/.exec(s);
+      var re = new RegExp('(' + zuRegex(t[1]) + ')(' + zuRegex(t[2]) + ')' + zuRegex(t[3]));
+      bloecke.forEach(function (el) {
+        var m = re.exec(el.textContent);
+        if (m) ausblenden(el, m.index + m[1].length, m.index + m[1].length + m[2].length);
+      });
+    });
+    // § 4a (Rechnung) und § 4b (Ganzjahres-Paket) samt Überschrift
+    alle('.wrap h2').forEach(function (h) {
+      if (/§\s*4[ab]\b|\b4[ab]\.\s*§/.test(h.textContent)) abschnittWeg(h);
+    });
+    // Was danach noch einen anderen Verkäufer nennt, betrifft nur Käufe dort
+    bloecke.forEach(function (el) {
+      if (/Paddle|Google Play/.test(sichtbar(el))) el.hidden = true;
+    });
+    var h1 = document.querySelector('.wrap h1');
+    if (h1 && HINWEIS[sprache]) {
+      var n = document.createElement('div');
+      n.className = 'note';
+      n.textContent = HINWEIS[sprache] + location.host + location.pathname;
+      h1.parentNode.insertBefore(n, h1.nextSibling);
+    }
+  }
+
+  /** Ratgeber: Abschnitte und Fragen zu WinterDex selbst (Pakete, Preise) — die App ist ja schon da */
+  function ratgeber() {
+    alle('article h2[id="app"],article h2[id="preis"],article h2[id="vergleich"]').forEach(function (h) {
+      abschnittWeg(h);
+      alle('a[href="#' + h.id + '"]').forEach(function (a) {
+        (a.closest('li') || a).hidden = true;
+      });
+    });
+    alle('article details').forEach(function (d) {
+      var s = d.querySelector('summary');
+      if (s && /kostet WinterDex|\bAbo\b/.test(s.textContent)) d.hidden = true;
+    });
+  }
+
+  // --------------------------------------------------------------------------------------------------------------- Links
+  var EIGEN = /(^|\.)winterdex\.dexware\.app$/;
+  function ziel(a) {
+    try {
+      return new URL(a.getAttribute('href'), location.href);
+    } catch (e) {
+      return null;
+    }
+  }
+  function link(a) {
+    var u = ziel(a);
+    if (!u || !/^https?:$/.test(u.protocol)) return;
+    var hier = u.host === location.host || EIGEN.test(u.host);
+    if (hier && /^\/([a-z]{2}\/)?(index\.html)?$/.test(u.pathname)) {
+      // Startseiten: in Leisten verschwindet der Eintrag, im Text bleibt nur das Wort
+      if (a.closest('nav')) a.hidden = true;
+      else a.removeAttribute('href');
+    } else if (hier && /(\.html|\/)$/.test(u.pathname)) {
+      if (u.search.slice(1).split('&').indexOf(KENNUNG) < 0) u.search += (u.search ? '&' : '?') + KENNUNG;
+      a.setAttribute('href', u.host === location.host ? u.pathname + u.search + u.hash : u.href);
+    } else if (u.host === 'play.google.com') {
+      a.hidden = true;
+    } else if (!hier && /(^|\.)(dexware\.app|paddle\.net|paddle\.com)$/.test(u.host)) {
+      a.removeAttribute('href');
+      a.removeAttribute('target');
+    }
+  }
+
+  function los() {
+    if (/\/(agb|datenschutz|[a-z]{2}\/(terms|privacy))(\.html)?$/.test(location.pathname)) rechtstext();
+    else ratgeber();
+    alle('a[href]').forEach(link);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los);
+  else los();
+})();

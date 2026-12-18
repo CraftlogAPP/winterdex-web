@@ -45,7 +45,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - Keine Behörden-App: WinterDex ist ein privates Produkt von Dexware und nicht mit Behörden, Gemeinden oder Wetterdiensten verbunden.
 - Keine Rechtsberatung: WinterDex dokumentiert. Räumen, Streuen und Kontrollieren bleibt bei der Person oder Firma, die die Pflicht trägt.
 - Keine Fahrzeug-Telematik oder Disposition: WinterDex dokumentiert Einsätze und Strecken, es steuert keine Streufahrzeuge.
-- Eine iPhone-App im App Store gibt es noch nicht; am iPhone und iPad läuft WinterDex im Browser (Einsätze erfassen und Strecken fahren).
+- Am iPhone und iPad läuft WinterDex im Browser (Einsätze erfassen und Strecken fahren).
 
 ## Kurz beantwortet
 
@@ -67,7 +67,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - [Häufige Fragen](https://winterdex.dexware.app/#faq): Nachweis, Strecken, Glätte-Frühwarnung, Team, Streuprotokoll
 - [Papier-Streubuch oder App](https://winterdex.dexware.app/ratgeber-streuprotokoll-vorlage.html#digital): Vergleich im Ratgeber Streuprotokoll-Vorlage
 - [Ratgeber zum Winterdienst](https://winterdex.dexware.app/#wissen): alle Ratgeber zu Räum- und Streupflicht in Deutschland, Österreich und der Schweiz
-- [WinterDex am iPhone](https://winterdex.dexware.app/#iphone): im Browser, ohne App Store
+- [WinterDex am iPhone](https://winterdex.dexware.app/#iphone): im Browser
 - [Dexware-Dashboard](https://dashboard.dexware.app/app/winterdex): Auswertung am PC mit demselben Konto
 - [Google Play](https://play.google.com/store/apps/details?id=com.winterdex.app): Android-App
 - [Dexware für Gemeinden](https://dexware.app/kommunal/): Gemeinde-Pauschale und Kommunal-Lizenz
