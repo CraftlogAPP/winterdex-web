@@ -1605,7 +1605,8 @@
       var letzteAntwort = null;
 
       // Deutsche Seitentexte aus dem HTML merken (Quelle), die der anderen Sprachen aus T.<code>.seite.
-      // Links (data-t-href) führen außer auf Deutsch zu den englischen Seiten (andere Sprachfassungen gibt es dort nicht).
+      // Links (data-t-href) führen außer auf Deutsch zur Fassung der gewählten Sprache (/en/… → /<sprache>/…; alle 13 Sprachen
+      // haben seit 18.12.2026 Startseite, Datenschutz und Impressum unter /<sprache>/).
       var DE_SEITE = { titel: document.title, felder: [], links: [], ph: feld.getAttribute('placeholder') };
       Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { DE_SEITE.felder.push([el, el.innerHTML]); });
       Array.prototype.forEach.call(document.querySelectorAll('[data-t-href]'), function (el) { DE_SEITE.links.push([el, el.getAttribute('href')]); });
@@ -1620,7 +1621,7 @@
           var k = f[0].getAttribute('data-t');
           f[0].innerHTML = s ? (k === 'knopf' ? T[neu].knopf : s[k]) : f[1];
         });
-        DE_SEITE.links.forEach(function (l) { l[0].setAttribute('href', s ? l[0].getAttribute('data-t-href') : l[1]); });
+        DE_SEITE.links.forEach(function (l) { l[0].setAttribute('href', s ? l[0].getAttribute('data-t-href').replace(/^\/en\//, '/' + neu + '/') : l[1]); });
         wechselZeigen();
       }
       // Umschalter nur, wo er nötig ist: auf jeder anderen Sprache immer („Deutsch“), auf Deutsch nur für

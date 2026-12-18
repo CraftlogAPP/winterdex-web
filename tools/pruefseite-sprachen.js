@@ -238,7 +238,8 @@ function pruefeSprache(code, name, r, opt) {
     const soll = k === 'knopf' ? T[code].knopf : s[k];
     pruefe(name + ': Seitentext ' + k, typeof soll === 'string' && v.join('=') === soll, v.join('=').slice(0, 80));
   });
-  pruefe(name + ': Links', r.links.split('§').every((h, i) => h === MARKIERT.filter((a) => 'data-t-href' in a)[i]['data-t-href']), r.links);
+  // seit 18.12.2026: jede Sprache auf ihre eigene Fassung (/en/… → /<code>/…), Startseite, Datenschutz und Impressum gibt es in allen 13
+  pruefe(name + ': Links', r.links.split('§').every((h, i) => h === MARKIERT.filter((a) => 'data-t-href' in a)[i]['data-t-href'].replace(/^\/en\//, '/' + code + '/')), r.links);
   pruefe(name + ': Umschalter „Deutsch“', /^false\|Deutsch\|\?l=de(#|\||$)/.test(r.wechsel) && /\|de$/.test(r.wechsel), r.wechsel);
   const alles = r.ergebnis + ' ' + r.felder + ' ' + r.titel + ' ' + r.knopf + ' ' + r.ph + ' ' + r.wechsel;
   pruefe(name + ': kein undefined/NaN/null', !/undefined|NaN|\[object|\bnull\b/.test(alles), (alles.match(/.{0,60}(undefined|NaN|\[object|\bnull\b).{0,30}/) || [''])[0]);
