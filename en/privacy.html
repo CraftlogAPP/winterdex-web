@@ -94,7 +94,7 @@
     <h2>2. Overview</h2>
     <ul>
       <li>No advertising, no advertising tracking, no sale of data.</li>
-      <li>Location is stored <strong>only when a job is logged</strong> and <strong>during a route drive you have started</strong> — never otherwise. In the open tour and when the property list is opened, the app uses it only on your device (arrival at the property or the notice “You are at …”), without storing or transmitting it.</li>
+      <li>Location is stored <strong>only when a job is logged</strong> and <strong>during a route drive you have started</strong> — never otherwise. On the open property route and when the property list is opened, the app uses it only on your device (arrival at the property or the notice “You are at …”), without storing or transmitting it.</li>
       <li>Your data is in your account (EU data centre) and belongs to you.</li>
       <li>Account deletion at any time directly in the app (Settings → Delete account).</li>
       <li>Client link (Pro, optional): your client sees the records of a property without an account — without GPS coordinates, without notes, names of team members only if you switch them on.</li>
@@ -130,7 +130,7 @@
       the purpose is that a record can later be checked as unchanged (letter l).</p>
     <p><strong>Coordination in the team.</strong> Members of your business see in the app when a property was last
       logged and by whom (name from “Logged by”), and who started a new round (name and
-      time). If a member opens the job form of a property or arrives there in the tour, the
+      time). If a member opens the job form of a property or arrives there on the property route, the
       other members of the business see the notice “… is there” – as long as the form is open or the person stays
       nearby, at most 20 minutes after the app's last sign of life. For this we store only property, account,
       name and time – no coordinates, no history; we do not evaluate this information. Legal basis: Art. 6(1)(b) and (f) GDPR
@@ -151,12 +151,12 @@
     <p>Location is used in five cases:</p>
     <ul>
       <li><strong>Logging a job:</strong> once, the current position as the GPS stamp of the record.</li>
-      <li><strong>Tour (property route):</strong> As long as the tour is open and the app is running in the foreground, the
+      <li><strong>Property route (route covering several properties):</strong> As long as the property route is open and the app is running in the foreground, the
         app uses the current position to detect the distance to the next property and the arrival there. This position
         stays on the device; it is neither stored nor transmitted to us. On arrival, the other
         members of your business only see the notice “… is there” without coordinates (letter c).</li>
       <li><strong>Property list (“You are at …”, from app version 0.7.19):</strong> When the property list is opened and when you
-        bring the app back to the foreground (at most every 20 seconds), the app determines the current
+        bring the app back to the foreground (at most once every 20 seconds), the app determines the current
         position once — the last known position of your device (at most 2 minutes old) or a single new location fix,
         which is cancelled after 8 seconds. It compares this position on the device with the map points of your
         properties and shows the nearest property that is still open within about 150 m at the top of the list. This happens only
@@ -179,10 +179,10 @@
       recording only takes place as long as the person has started a drive themselves. The permission can be withdrawn at any time in
       the system settings; the app remains usable (record then without GPS stamp or without
       route).</p>
-    <h3>d2) Use in the browser (dashboard and “field service”)</h3>
+    <h3>d2) Use in the browser (dashboard and “Field service”)</h3>
     <p>WinterDex can also be used with the same account in the browser at
       <a href="https://dashboard.dexware.app" target="_blank" rel="noopener">dashboard.dexware.app</a>: in the dashboard
-      (evaluation on screen) and in “field service” (logging jobs and routes directly on site, e.g. on an iPhone).
+      (evaluation on screen) and in “Field service” (logging jobs and routes directly on site, e.g. on an iPhone).
       The same data is processed as in the app (letters a to g; push notifications under letter f only arrive
       in the app). Special features in the browser:</p>
     <ul>
@@ -207,7 +207,7 @@
         the location search can be switched off. The import file and the search results are processed only in
         your browser's working memory and are not stored on the device; only the created
         properties are stored in your account.</li>
-      <li><strong>Maps:</strong> For the maps in the dashboard and in “field service” (e.g. drives, properties, PDF report),
+      <li><strong>Maps:</strong> For the maps in the dashboard and in “Field service” (e.g. drives, properties, PDF report),
         your browser loads map tiles from OpenStreetMap — see letter j.</li>
       <li><strong>Purchase in the browser:</strong> If you buy WinterDex Pro in the dashboard, Paddle's checkout opens
         as a window on the page — see letter g.</li>
@@ -392,7 +392,7 @@
     <ul>
       <li><strong>Map in the drive report and in the browser:</strong> If you create the PDF report of a drive, the app loads
         the necessary map tiles from the map server of the OpenStreetMap Foundation (tile.openstreetmap.org); in the dashboard and
-        in “field service”, your browser loads the tiles of the maps displayed. For technical reasons, your
+        in “Field service”, your browser loads the tiles of the maps displayed. For technical reasons, your
         IP address and the map area (tile numbers) are transmitted, not the track itself — your device draws the
         line. The OpenStreetMap Foundation delivers the tiles via a worldwide network of caching servers
         (content delivery network). The app keeps loaded tiles in your device's cache for up to 14 days,
@@ -531,7 +531,7 @@
     <ul>
       <li><strong>Sending on the instruction of the business:</strong> By switching it on, the business instructs us to send this information to the
         stored address. It ensures that it is allowed to send the records to its client by email
-        (e.g. agreed in the winter service contract). The sender shown is the name of the business with the addition “via WinterDex”
+        (e.g. agreed in the winter service contract). The sender shown is the name of the business with the addition “via WinterDex” („über WinterDex“)
         and our address support@dexware.app; replies to the email go directly to the business.</li>
       <li><strong>Unsubscribing:</strong> Every email contains an unsubscribe link (also as one-click unsubscribe in the email program).
         After unsubscribing or a spam report, no more emails are sent to this address; the business cannot switch it back
