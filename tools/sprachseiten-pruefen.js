@@ -14,12 +14,15 @@
  *  - html lang, canonical, og:url/og:locale/og:image, hreflang-Gruppe vollständig und auf allen Seiten gleich
  *    (de, en, 12 Sprachen, x-default)
  *  - Links: jedes interne Ziel gibt es im Zweig (Datei und #Anker), Google Play mit hl der Sprache, Mail nur
- *    support@dexware.app, fremde Adressen nur aus einer Liste; Rechtstexte nach der rechtsUrl-Regel (/en/…), nie die
- *    deutschen Seiten; Hinweis „privates Produkt, keine Rechtsberatung“ vorhanden
+ *    support@dexware.app, fremde Adressen nur aus einer Liste; Rechtstexte in der Sprache der Seite (/<code>/…, Liste
+ *    RECHT_EIGEN; die Dateien müssen im Zweig liegen), sonst /en/…; nie die deutschen Seiten und auf Seiten mit eigenen
+ *    Rechtstexten nie die englischen; Hinweis „privates Produkt, keine Rechtsberatung“ vorhanden
  *  - PDFs: jede Seite (en + 12) verlinkt genau einmal /assets/einfuehrung-<code>.pdf und /assets/fahrer-<code>.pdf, die Datei
  *    gibt es im Zweig, sie beginnt mit %PDF- und ist ≤ 3 MB; Linktext = Beschriftung + Unterzeile der App
  *    (tools/sprachseiten-app-texte.json); kein PDF einer anderen Sprache und keins der deutschen (en: dazu nur das
- *    Beispiel-Nachweis-PDF); Rechtstext-Links (12 Sprachen) beschriftet wie in der App + „(EN)“
+ *    Beispiel-Nachweis-PDF); Rechtstext-Links (12 Sprachen) beschriftet wie in der App, „(EN)“ nur bei /en/…
+ *  - „Verträge hier kündigen“ / „Vertrag widerrufen“ je Seite genau einmal auf dexware.app/<code>/… ?app=winterdex,
+ *    Wortlaut aus tools/vertrag-links.json; nie die deutsche Seite dexware.app/kuendigen.html bzw. widerrufen.html
  *  - index.html (Deutsch): bis auf die hreflang-Zeilen und den Fußzeilen-Link „English“ Zeichen für Zeichen wie die
  *    Startseite des zuletzt übernommenen main-Stands (DE_REF; nach jedem Übernehmen von main nachziehen); der Link
  *    „English“ steht genau einmal darin
@@ -39,7 +42,13 @@ const SEITEN = CODES.filter((c) => c !== 'de');
 const HL = { en: 'en', fr: 'fr', it: 'it', nl: 'nl', pl: 'pl', cs: 'cs', hu: 'hu', ro: 'ro', bg: 'bg', fi: 'fi', sv: 'sv', nb: 'no', da: 'da' };
 const pfad = (c) => (c === 'de' ? '/' : `/${c}/`);
 const X_DEFAULT = '/en/';
-const RECHT_EN = ['/en/imprint.html', '/en/privacy.html', '/en/terms.html', '/en/dpa.html', '/en/delete-account.html'];
+const RECHT_DATEIEN = ['imprint', 'privacy', 'terms', 'dpa', 'delete-account'];
+/** Sprachen mit eigenen Rechtstexten unter /<code>/ (Reihenfolge der Links wie RECHT_SCHLUESSEL in tools/app-texte.js) */
+const RECHT_EIGEN = new Set(['fr', 'it', 'nl', 'pl', 'cs', 'hu', 'ro', 'bg', 'fi', 'sv', 'nb', 'da']);
+/** Soll-Ziele der Rechtstext-Links einer Seite (en und Sprachen ohne eigene Rechtstexte: /en/…) */
+const rechtSoll = (c) => RECHT_DATEIEN.map((d) => `/${RECHT_EIGEN.has(c) ? c : 'en'}/${d}.html`);
+const RECHT_EN_SEITE = /^\/en\/(imprint|privacy|terms|dpa|delete-account)\.html(?:[?#]|$)/u;
+const VERTRAG = JSON.parse(fs.readFileSync(path.join(__dirname, 'vertrag-links.json'), 'utf8'));
 const RECHT_DE = /(?:^|\/)(impressum|datenschutz|agb|avv|konto-loeschung)\.html/;
 const PDF_MAX = 3 * 1024 * 1024;
 /** en verlinkt zusätzlich das (deutsche) Beispiel-Nachweis-PDF, so beschriftet */
@@ -221,11 +230,12 @@ function pruefen(dateien, hinweise, app) {
       const z = ziel(l, datei);
       if (!gibt(z.datei)) { f(datei, `Link ins Leere: ${l} (${z.datei})`); continue; }
       if (z.anker && !new RegExp(`\\sid="${z.anker}"`).test(inhalt(z.datei))) f(datei, `Anker fehlt: ${l}`);
-      if (RECHT_DE.test(z.datei)) f(datei, `deutsche Rechtsseite verlinkt (rechtsUrl-Regel: /en/…): ${l}`);
+      if (RECHT_DE.test(z.datei)) f(datei, `deutsche Rechtsseite verlinkt: ${l}`);
+      if (RECHT_EIGEN.has(c) && RECHT_EN_SEITE.test(l)) f(datei, `englische Rechtsseite verlinkt, obwohl es /${c}/… gibt: ${l}`);
     }
     for (const l of ausserhalbDach) if (/^https:\/\//u.test(l) && FREMD_DACH.has(new URL(l).host)) f(datei, `${new URL(l).host} außerhalb des DACH-Abschnitts`);
     if (!playZahl) f(datei, 'kein Google-Play-Link');
-    for (const r of RECHT_EN) if (!alle.includes(r)) f(datei, `Rechtstext fehlt: ${r}`);
+    for (const r of rechtSoll(c)) if (!alle.includes(r)) f(datei, `Rechtstext fehlt: ${r}`);
     // --- PDFs je Sprache (Beschriftung wie in der App) und Rechtstext-Beschriftungen
     const anker = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gu)].map((m) => ({ href: entity(m[1].match(/\shref="([^"]*)"/u)?.[1] ?? ''), text: klartext(m[2]) }));
     const a = app[c] ?? {};
@@ -246,12 +256,21 @@ function pruefen(dateien, hinweise, app) {
     }
     if (c !== 'en') {
       RECHT_SCHLUESSEL.forEach((k, i) => {
-        const r = anker.filter((x) => x.href === RECHT_EN[i]);
-        const text = `${a[k]} (EN)`;
-        if (r.length !== 1) f(datei, `Rechtstext-Link ${RECHT_EN[i]} ${r.length}× statt 1×`);
-        else if (r[0].text !== text) f(datei, `Rechtstext-Link ${RECHT_EN[i]}: „${r[0].text}“ ≠ App „${text}“`);
+        const href = rechtSoll(c)[i];
+        const r = anker.filter((x) => x.href === href);
+        const text = RECHT_EIGEN.has(c) ? a[k] : `${a[k]} (EN)`;
+        if (r.length !== 1) f(datei, `Rechtstext-Link ${href} ${r.length}× statt 1×`);
+        else if (r[0].text !== text) f(datei, `Rechtstext-Link ${href}: „${r[0].text}“ ≠ App „${text}“`);
       });
     }
+    // --- Verträge kündigen / Vertrag widerrufen: Sprachfassung auf dexware.app, Wortlaut wie dort
+    for (const seite of ['kuendigen', 'widerrufen']) {
+      const soll = `https://dexware.app/${c}/${seite}.html?app=winterdex`;
+      const r = anker.filter((x) => x.href === soll);
+      if (r.length !== 1) f(datei, `Link ${soll} ${r.length}× statt 1×`);
+      else if (r[0].text !== VERTRAG[c]?.[seite]) f(datei, `Link ${soll}: „${r[0].text}“ ≠ „${VERTRAG[c]?.[seite]}“ (tools/vertrag-links.json)`);
+    }
+    for (const x of anker) if (/^https:\/\/dexware\.app\/(kuendigen|widerrufen)\.html/u.test(x.href)) f(datei, `deutsche Seite auf dexware.app verlinkt: ${x.href}`);
   }
 
   // --- Deutsch: nur hreflang-Zeilen und der Link „English“ anders
@@ -303,7 +322,8 @@ if (process.argv.includes('--gegenprobe')) {
     ['Rechtsbehauptung pl', { 'pl/index.html': lesen(path.join(ROOT, 'pl/index.html')).replace('</h1>', ' – dowód w sądzie</h1>') }],
     ['KI', { 'it/index.html': lesen(path.join(ROOT, 'it/index.html')).replace('</h1>', ' con AI</h1>') }],
     ['deutscher Rest', { 'nl/index.html': lesen(path.join(ROOT, 'nl/index.html')).replace('</h1>', ' Einsatz</h1>') }],
-    ['deutsche Rechtsseite', { 'cs/index.html': lesen(path.join(ROOT, 'cs/index.html')).replace('/en/privacy.html', '/datenschutz.html') }],
+    ['deutsche Rechtsseite', { 'cs/index.html': lesen(path.join(ROOT, 'cs/index.html')).replace('/cs/privacy.html', '/datenschutz.html') }],
+    ['englische Rechtsseite statt der eigenen', { 'sv/index.html': lesen(path.join(ROOT, 'sv/index.html')).replace('/sv/terms.html', '/en/terms.html') }],
     ['Link ins Leere', { 'hu/index.html': lesen(path.join(ROOT, 'hu/index.html')).replace('/assets/apps/winterdex.webp', '/assets/apps/fehlt.webp') }],
     ['Anker fehlt', { 'en/index.html': en.replace('href="#faq"', 'href="#gibtsnicht"') }],
     ['Play ohne hl', { 'nb/index.html': lesen(path.join(ROOT, 'nb/index.html')).replace(/&amp;hl=no/u, '') }],
@@ -321,7 +341,11 @@ if (process.argv.includes('--gegenprobe')) {
     ['PDF der falschen Sprache', { 'it/index.html': lesen(path.join(ROOT, 'it/index.html')).replace('/assets/einfuehrung-it.pdf', '/assets/einfuehrung-fr.pdf') }],
     ['deutsches PDF auf fremder Seite', { 'nl/index.html': lesen(path.join(ROOT, 'nl/index.html')).replace('<p class="lead">', '<p class="lead"><a href="/assets/fahrer.pdf">PDF</a> ') }],
     ['PDF-Linktext nicht wie in der App', { 'en/index.html': en.replace('Guide for drivers (PDF)', 'Driver manual (PDF)') }],
-    ['Rechtstext-Beschriftung nicht wie in der App', { 'fi/index.html': lesen(path.join(ROOT, 'fi/index.html')).replace('Tietosuoja (EN)', 'Yksityisyys (EN)') }],
+    ['Rechtstext-Beschriftung nicht wie in der App', { 'fi/index.html': lesen(path.join(ROOT, 'fi/index.html')).replace('>Tietosuoja</a>', '>Yksityisyys</a>') }],
+    ['„(EN)“ an eigener Rechtsseite', { 'nl/index.html': lesen(path.join(ROOT, 'nl/index.html')).replace(/(<a href="\/nl\/dpa\.html"[^>]*>[^<]*)<\/a>/u, '$1 (EN)</a>') }],
+    ['Kündigen-Link fehlt', { 'fr/index.html': fr.replace(/<a href="https:\/\/dexware\.app\/fr\/kuendigen\.html\?app=winterdex"[^>]*>[^<]*<\/a>/u, '') }],
+    ['Widerrufen auf die deutsche Seite', { 'en/index.html': en.replace('https://dexware.app/en/widerrufen.html?app=winterdex', 'https://dexware.app/widerrufen.html?app=winterdex') }],
+    ['Kündigen-Linktext ro „Anulați“', { 'ro/index.html': lesen(path.join(ROOT, 'ro/index.html')).replace('Reziliați contractele aici', 'Anulați contractele aici') }],
   ];
   // Ausgangsstand muss fehlerfrei sein, sonst „erkennt“ jede Probe nur die alten Fehler
   const basis = pruefen({}, hinweise, appTexte);

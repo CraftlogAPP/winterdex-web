@@ -1,0 +1,55 @@
+{
+  "_zweck": "Fußzeile der Sprachseiten: „Verträge hier kündigen“ und „Vertrag widerrufen“ → dexware.app/<sprache>/kuendigen.html bzw. widerrufen.html?app=winterdex. Wortlaut wie die Fußzeilen der Rechtstexte auf dexware.app (ro: „Reziliați“ wie das Dashboard, Kündigung ≠ Abbrechen).",
+  "en": {
+    "kuendigen": "Cancel contracts here",
+    "widerrufen": "Withdraw from contract"
+  },
+  "fr": {
+    "kuendigen": "Résilier les contrats ici",
+    "widerrufen": "Se rétracter du contrat"
+  },
+  "it": {
+    "kuendigen": "Disdici i contratti qui",
+    "widerrufen": "Recedi dal contratto"
+  },
+  "nl": {
+    "kuendigen": "Contracten hier opzeggen",
+    "widerrufen": "Contract herroepen"
+  },
+  "pl": {
+    "kuendigen": "Wypowiedz umowy tutaj",
+    "widerrufen": "Odstąp od umowy"
+  },
+  "cs": {
+    "kuendigen": "Vypovědět smlouvy zde",
+    "widerrufen": "Odstoupit od smlouvy"
+  },
+  "hu": {
+    "kuendigen": "Szerződések felmondása itt",
+    "widerrufen": "Elállás a szerződéstől"
+  },
+  "ro": {
+    "kuendigen": "Reziliați contractele aici",
+    "widerrufen": "Retrageți-vă din contract"
+  },
+  "bg": {
+    "kuendigen": "Прекратете договорите тук",
+    "widerrufen": "Отказ от договора"
+  },
+  "fi": {
+    "kuendigen": "Irtisano sopimukset tästä",
+    "widerrufen": "Peruuta sopimus"
+  },
+  "sv": {
+    "kuendigen": "Säg upp avtal här",
+    "widerrufen": "Ångra avtal"
+  },
+  "nb": {
+    "kuendigen": "Si opp avtaler her",
+    "widerrufen": "Gå fra avtalen"
+  },
+  "da": {
+    "kuendigen": "Opsig aftaler her",
+    "widerrufen": "Fortryd aftalen"
+  }
+}
