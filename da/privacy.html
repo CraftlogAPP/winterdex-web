@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privatlivspolitik — WinterDex</title>
+  <meta name="description" content="WinterDex' privatlivspolitik: hvilke data der behandles, til hvilket formål, hvor de opbevares, og hvilke rettigheder de registrerede har." />
+  <meta name="robots" content="all" />
+  <meta name="theme-color" content="#0A1520" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/da/privacy.html" />
+  <link rel="alternate" hreflang="de" href="https://winterdex.dexware.app/datenschutz.html" />
+  <link rel="alternate" hreflang="en" href="https://winterdex.dexware.app/en/privacy.html" />
+  <link rel="alternate" hreflang="fr" href="https://winterdex.dexware.app/fr/privacy.html" />
+  <link rel="alternate" hreflang="it" href="https://winterdex.dexware.app/it/privacy.html" />
+  <link rel="alternate" hreflang="nl" href="https://winterdex.dexware.app/nl/privacy.html" />
+  <link rel="alternate" hreflang="pl" href="https://winterdex.dexware.app/pl/privacy.html" />
+  <link rel="alternate" hreflang="cs" href="https://winterdex.dexware.app/cs/privacy.html" />
+  <link rel="alternate" hreflang="hu" href="https://winterdex.dexware.app/hu/privacy.html" />
+  <link rel="alternate" hreflang="ro" href="https://winterdex.dexware.app/ro/privacy.html" />
+  <link rel="alternate" hreflang="bg" href="https://winterdex.dexware.app/bg/privacy.html" />
+  <link rel="alternate" hreflang="fi" href="https://winterdex.dexware.app/fi/privacy.html" />
+  <link rel="alternate" hreflang="sv" href="https://winterdex.dexware.app/sv/privacy.html" />
+  <link rel="alternate" hreflang="nb" href="https://winterdex.dexware.app/nb/privacy.html" />
+  <link rel="alternate" hreflang="da" href="https://winterdex.dexware.app/da/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://winterdex.dexware.app/datenschutz.html" />
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA; --blue: #0284C7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 64px; }
+    header { padding: 28px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; background: var(--blue); border-radius: 9px; display: grid; place-items: center; }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    a { color: #7DCBF7; }
+    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 18px 0 6px; }
+    h2 { font-size: 19px; font-weight: 700; margin: 30px 0 8px; }
+    h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
+    p, li { font-size: 15px; margin-bottom: 8px; }
+    ul { padding-left: 22px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .stand { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--muted); }
+    .back { display: inline-block; margin-top: 32px; }
+    a.brand { color: var(--text); text-decoration: none; }
+    header .lang-switch { margin-left: auto; font-size: 14px; }
+    .translation { border-left: 3px solid var(--blue); background: rgba(37,99,235,.08); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    nav.langs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+    nav.langs [aria-current] { color: var(--text); font-weight: 600; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="da_DK" />
+  <meta property="og:title" content="Privatlivspolitik — WinterDex" />
+  <meta property="og:description" content="WinterDex' privatlivspolitik: hvilke data der behandles, til hvilket formål, hvor de opbevares, og hvilke rettigheder de registrerede har." />
+  <meta property="og:url" content="https://winterdex.dexware.app/da/privacy.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/da/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://winterdex.dexware.app/da/privacy.html#webpage","url":"https://winterdex.dexware.app/da/privacy.html","name":"Privatlivspolitik","description":"WinterDex' privatlivspolitik: hvilke data der behandles, til hvilket formål, hvor de opbevares, og hvilke rettigheder de registrerede har.","inLanguage":"da","isPartOf":{"@type":"WebSite","url":"https://winterdex.dexware.app/da/","name":"WinterDex"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/da/"},{"@type":"ListItem","position":2,"name":"Privatlivspolitik","item":"https://winterdex.dexware.app/da/privacy.html"}]}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+          <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+        </svg>
+      </span>
+      <a class="brand" href="/da/">WinterDex</a>
+      <a class="lang-switch" href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a>
+    </header>
+
+    <p class="translation" role="note">Dette er en oversættelse. Det er <a href="/datenschutz.html" hreflang="de" lang="de">den tyske version</a>, der er juridisk bindende.</p>
+
+    <h1>Privatlivspolitik</h1>
+    <p class="stand">Senest opdateret: 17.12.2026 · Gælder for mobilappen »WinterDex«, brugen i browseren (dashboard.dexware.app), dette websted og vores enkeltstående præsentationsmail til kommuner.</p>
+
+    <h2>1. Dataansvarlig</h2>
+    <p>
+      Alexander Pfalz<br/>
+      Hofsatz 29, 7082 Donnerskirchen, Østrig<br/>
+      E-mail: datenschutz@dexware.app
+    </p>
+
+    <h2>2. Kort overblik</h2>
+    <ul>
+      <li>Ingen reklamer, ingen reklamesporing, intet salg af data.</li>
+      <li>Positionen gemmes <strong>kun ved dokumentation af en opgave</strong> og <strong>under en rutekørsel, som du selv har startet</strong> — ellers aldrig. På den åbne ejendomsrute og når ejendomslisten åbnes, bruger appen den kun på din enhed (ankomst ved ejendommen eller meddelelsen »Du er ved …«) uden at gemme eller overføre den.</li>
+      <li>Dine data ligger på din konto (datacenter i EU) og tilhører dig.</li>
+      <li>Sletning af kontoen når som helst direkte i appen (Indstillinger → Slet konto).</li>
+      <li>Kundelink (Pro, frivilligt): Din kunde ser dokumentationen for en ejendom uden konto — uden GPS-koordinater, uden noter, medarbejdernavne kun, hvis du slår dem til.</li>
+      <li>Kontrolside: Den, der kender en kontrolkode fra en af dine rapporter, kan uden konto kontrollere, om dokumentationen er uændret — der vises kun nøgleoplysninger som dato, indsats og omtrentligt sted, uden navne og uden adresse (litra l).</li>
+      <li>Dokumentation pr. mail (Pro, frivilligt): Din kunde modtager dokumentationen pr. mail efter hver dag med opgaver — med de samme oplysninger som kundelinket, kan afmeldes med ét klik, uden analyse af åbninger og klik (litra m).</li>
+    </ul>
+
+    <h2>3. Hvilke data vi behandler</h2>
+    <h3>a) Konto</h3>
+    <p>E-mailadresse og adgangskode (krypteret) til login. Retsgrundlag: art. 6, stk. 1, litra b,
+      i GDPR (opfyldelse af aftalen).</p>
+    <p>Så længe din virksomhed endnu ikke er oprettet, gemmer vi på din konto det senest nåede
+      opsætningstrin (f.eks. »Formular«), så du kan fortsætte derfra. Det analyseres kun som antal
+      for at gøre opsætningen mere forståelig. Noteringen slettes, så snart din virksomhed er oprettet.
+      Retsgrundlag: art. 6, stk. 1, litra b, i GDPR og art. 6, stk. 1, litra f, i GDPR (legitim interesse i en
+      forståelig opsætning).</p>
+    <h3>b) Virksomheds- og ejendomsdata</h3>
+    <p>Oplysninger, som du indtaster om din virksomhed og dine ejendomme (navn, adresser, arealer,
+      pligttider, kunde). Ejendommenes adresser omregnes til koordinater (kortpunkt) for at kunne tilknytte vejrdata
+      — i appen via din enheds positionstjeneste (Android: Google, iPhone: Apple), i
+      dashboardet og på vores server via OpenStreetMap (se litra d2 og j). Retsgrundlag: art. 6, stk. 1,
+      litra b, i GDPR.</p>
+    <h3>c) Opgavedokumentation</h3>
+    <p>Ved dokumentation af en opgave gemmer vi tidspunkt, indsats, strømiddel, valgfrie
+      noter og fotos, enhedens aktuelle position (GPS-stempel) samt vejrforholdene ved ejendommen.
+      Disse data tjener som dokumentation for opfyldelsen af pligten til at rydde sne og strø (bevisformål).
+      Retsgrundlag: art. 6, stk. 1, litra b og f, i GDPR (legitim interesse i sporbar
+      dokumentation).</p>
+    <p><strong>Kontrolkode, kontrolsummer for fotos og forhold på stedet.</strong> Ved modtagelsen danner serveren en kontrolkode (SHA-256) over
+      dokumentationsfelterne for en opgave eller en kørsel. For nyere registreringer indgår desuden en kontrolsum
+      (SHA-256) for hvert foto, som appen beregner på enheden før upload (en talværdi uden billedindhold), samt
+      den frivillige angivelse »Forhold på stedet« (tørt, vådt, rimfrost/is, sne eller isslag). Retsgrundlag som ovenfor;
+      formålet er, at dokumentationen senere kan kontrolleres som uændret (litra l).</p>
+    <p><strong>Koordinering i teamet.</strong> Medlemmer af din virksomhed ser i appen, hvornår en ejendom sidst
+      blev dokumenteret og af hvem (navn fra »Registreret af«), samt hvem der har startet en ny runde (navn og
+      klokkeslæt). Åbner et medlem opgaveformularen for en ejendom eller ankommer det dertil på ejendomsruten, ser
+      virksomhedens øvrige medlemmer meddelelsen »… er der« – så længe formularen er åben, eller personen bliver i
+      nærheden, dog højst 20 minutter efter appens seneste livstegn. Til det formål gemmer vi kun ejendom, konto,
+      navn og klokkeslæt – ingen koordinater, intet forløb; vi analyserer ikke oplysningen. Retsgrundlag: art. 6,
+      stk. 1, litra b og f, i GDPR (koordinering i teamet, undgåelse af dobbelte opgaver). For de ansattes data er
+      virksomheden dataansvarlig; vi behandler dem på dens vegne (se
+      <a href="/da/dpa.html">databehandleraftalen</a>). Enkeltvirksomheder (kun én konto) sender ikke denne meddelelse.</p>
+    <p><strong>Udkald og ansvarsfordeling (frivilligt, fra appversion 0.7.29).</strong> Sender ejeren eller
+      en administrator et udkald, gemmer vi, hvem der har sendt det og hvornår, fra hvornår det gælder, de valgte
+      ejendomme eller »alle«, hvem det gik til (konti), den valgfrie note (højst 300 tegn), om og hvornår det blev afsluttet,
+      og til hvor mange enheder notifikationen blev leveret. Trykker et medlem på »Set«, gemmer vi konto,
+      visningsnavn og klokkeslæt for bekræftelsen; ejere og administratorer ser, hvem der har bekræftet hvornår. Fastlægger virksomheden, hvem der er ansvarlig for en
+      ejendom, gemmer vi ejendom og konto for de ansvarlige medlemmer; medlemmerne ser denne tilknytning
+      i appen. Om ejendomme kun regnes som åbne efter udkald, er en indstilling for virksomheden, som ikke er personhenførbar.
+      Retsgrundlag: art. 6, stk. 1, litra b og f, i GDPR (organisering af vintertjenesten i teamet); for de
+      ansattes data gælder som ovenfor, at vi behandler dem på virksomhedens vegne.</p>
+    <h3>d) Position</h3>
+    <p>Positionen bruges i fem tilfælde:</p>
+    <ul>
+      <li><strong>Dokumentation af en opgave:</strong> én gang den aktuelle position som dokumentationens GPS-stempel.</li>
+      <li><strong>Ejendomsrute (samlet rute):</strong> Så længe ejendomsruten er åben, og appen kører i forgrunden, bruger
+        appen den aktuelle position til at registrere afstanden til den næste ejendom og ankomsten dertil. Denne position
+        forbliver på enheden; den hverken gemmes eller overføres til os. Ved ankomsten ser de øvrige
+        medlemmer af din virksomhed kun meddelelsen »… er der« uden koordinater (litra c).</li>
+      <li><strong>Ejendomsliste (»Du er ved …«, fra appversion 0.7.19):</strong> Når ejendomslisten åbnes, og når du
+        henter appen frem i forgrunden igen (højst én gang hvert 20. sekund), bestemmer appen én gang den aktuelle
+        position — din enheds senest kendte position (højst 2 minutter gammel) eller en enkelt ny positionsbestemmelse,
+        der afbrydes efter 8 sekunder. Den sammenligner denne position på enheden med kortpunkterne for dine
+        ejendomme og viser øverst i listen den nærmeste endnu åbne ejendom inden for en radius af ca. 150 m. Det sker kun,
+        hvis du allerede har givet appen tilladelse til den præcise position; appen spørger ikke om det til dette formål. Positionen forbliver på
+        enheden; den hverken gemmes eller overføres til os. Uden tilladelse forbliver listen som hidtil.</li>
+      <li><strong>»Kør vejrute« (rutedokumentation):</strong> Efter tryk på »Start« optager appen den
+        kørte strækning (positioner med klokkeslæt og nøjagtighed), indtil du afslutter eller kasserer kørslen — også
+        når skærmen er låst, eller en anden app (f.eks. navigation, telefon) kortvarigt åbnes. Under
+        optagelsen viser Android en vedvarende notifikation, iOS den blå positionsindikator.</li>
+      <li><strong>Vejret på din position:</strong> Så længe der for din virksomhed endnu ikke er kendt et sted for forhåndsvisningen »I nat«,
+        bestemmer appen eller browseren – kun hvis du trykker på »Vis vejret for min placering« eller
+        allerede har givet tilladelse til positionen – én gang den omtrentlige position, afrunder den til ca. 1 km og forespørger dermed
+        vores server om glatføre og temperatur; denne position gemmer vi ikke og knytter den hverken til din konto eller til
+        din virksomhed, kun din enhed husker resultatet inklusive den afrundede position i op til 12 timer.</li>
+    </ul>
+    <p>Uden for en startet kørsel finder <strong>ingen positionsbestemmelse i baggrunden</strong> sted; tilladelsen
+      »Position altid« (»Standort immer«) bruges ikke. Kørselsforløbet gemmes sammen med kørslen (på enheden og i
+      cloud-tilstand på din konto) og tjener som dokumentation for pligten til at rydde sne og strø. Retsgrundlag: art. 6, stk. 1,
+      litra b og f, i GDPR. Bruger en virksomheds medarbejdere appen, informerer virksomheden dem om optagelsen;
+      der optages kun, så længe personen selv har startet en kørsel. Tilladelsen kan når som helst tilbagekaldes i
+      systemindstillingerne; appen kan fortsat bruges (dokumentationen er så uden GPS-stempel eller uden kørt strækning).</p>
+    <h3>d2) Brug i browseren (dashboard og »Feltarbejde«)</h3>
+    <p>WinterDex kan med den samme konto også bruges i browseren på
+      <a href="https://dashboard.dexware.app/app/winterdex" target="_blank" rel="noopener">dashboard.dexware.app</a>: i dashboardet
+      (analyse på skærmen) og i »Feltarbejde« (»Außendienst«) (registrering af opgaver og ruter direkte på stedet, f.eks. på iPhone).
+      Der behandles de samme data som i appen (litra a til g; push-notifikationer efter litra f modtages kun
+      i appen). Særlige forhold i browseren:</p>
+    <ul>
+      <li><strong>Position:</strong> Browseren beder dig om tilladelse. Positionen bruges kun, mens du
+        registrerer en opgave, optager en rute, som du selv har startet, eller henter vejret på din position — og kun, så længe siden er åben og
+        synlig. Positionsbestemmelse i baggrunden eller ved låst enhed finder ikke sted i browseren; afbrydelser
+        noteres i dokumentationen som pause.</li>
+      <li><strong>Mellemlager på din enhed:</strong> For at intet går tabt ved dårlig modtagelse, gemmer
+        browseren påbegyndte og endnu ikke overførte opgaver og kørsler (inklusive fotos og positioner),
+        ejendomslisten, navnet i feltet »Registreret af« samt dit login lokalt på din enhed (browserlager).
+        Disse data bruges kun til overførsel til din konto og fjernes fra enheden efter overførslen, eller når de kasseres.
+        Det er teknisk nødvendigt for den tjeneste, du har anmodet om (§ 165 Abs. 3 TKG 2021); cookies eller
+        lager til reklame- eller analyseformål findes ikke.</li>
+      <li><strong>Fotos:</strong> Du vælger selv fotos via kamera eller mediebibliotek; de formindskes på
+        din enhed før upload.</li>
+      <li><strong>Adressesøgning og import:</strong> Når du i dashboardet opretter eller redigerer en ejendom uden position eller
+        importerer ejendomme fra en Excel- eller CSV-liste, bestemmer browseren positionen ud fra ejendommens adresse via
+        OpenStreetMaps søgetjeneste Nominatim (til glatføre-forvarsel og GPS-afstand; kun for adresser med postnummer og
+        by). Der overføres adressen fra adressefeltet — af tekniske årsager sammen med din IP-adresse —, ikke
+        ejendommens navn og ingen kontaktdata eller opgavedata. Står der desuden et navn i adressefeltet (f.eks. »Fam. Müller«),
+        kan det blive overført med; skriv derfor navne i ejendommens navn, ikke i adressen. Ved import
+        kan positionssøgningen slås fra. Importfilen og søgeresultaterne behandles kun i
+        din browsers arbejdshukommelse og lægges ikke på enheden; der gemmes kun de oprettede
+        ejendomme på din konto.</li>
+      <li><strong>Kort:</strong> Til kortene i dashboardet og i »Feltarbejde« (f.eks. kørsler, ejendomme, PDF-rapport)
+        henter din browser kortfliser fra OpenStreetMap — se litra j.</li>
+      <li><strong>Køb i browseren:</strong> Køber du WinterDex Pro i dashboardet, åbnes bestillingsforløbet hos Paddle
+        som et vindue på siden — se litra g.</li>
+      <li><strong>Levering:</strong> Dashboardet leveres via GitHub Pages (GitHub Inc., USA); i den forbindelse opstår
+        der af tekniske årsager serverlogdata (IP-adresse, tidspunkt). Dine konto-, ejendoms- og opgavedata ligger ikke
+        dér, men ligesom i appen hos Supabase (EU/Frankfurt).</li>
+    </ul>
+    <p>Retsgrundlag: art. 6, stk. 1, litra b og f, i GDPR (som i appen).</p>
+    <h3>e) Vejrdata</h3>
+    <p>Til vejrforhold, glatføre-forvarsel (litra f), vejrguide, forhåndsvisningen »I nat« og
+      vejrforløbet i dokumentationen forespørger vores server (Cloudflare Workers) vejrdata for positionerne af dine ejendomme,
+      ruter, kørsler og arbejdssteder – afrundet til ca. 1 km og uden navne, adresser eller identifikatorer for din
+      virksomhed – hos GeoSphere Austria, hos Deutscher Wetterdienst (for steder i Tyskland) og hos Open-Meteo. Din
+      enhed overfører til det formål arbejdsstedets koordinater til vores server; først denne afrunder dem til midtpunktet
+      af et gitter på ca. 1 km. Deutscher Wetterdienst modtager i den forbindelse kun én gang pr. gitterfelt dettes midtpunkt (lejlighedsvis
+      igen til opdatering), så vi kender den tilhørende kommune og dens højdebeliggenhed; dens
+      snefaldsprognoser, dens vejvejrprognose og prognoserne for enkelte vejrstationer downloader vores
+      server uden at overføre dine steder (pr. station kun dennes offentlige identifikator). Dens officielle varsler
+      forespørger vores server pr. kommune; i den forbindelse modtager Deutscher Wetterdienst kun de offentlige identifikatorer for de
+      kommuner, hvor dine steder ligger. For steder i Schweiz bruger vores server desuden de
+      aktuelle måleværdier fra MeteoSchweiz' vejrstationer; den downloader dem som én fil for alle stationer,
+      og MeteoSchweiz modtager i den forbindelse ingen oplysninger om dine steder. Til løbende kontrol af træfsikkerheden henter vores
+      server desuden måleværdier fra offentlige vejrstationer fra GeoSphere Austria og fra Deutscher Wetterdienst – kun
+      med den pågældende stations offentlige identifikator, uden oplysninger om dine steder; hvilke stationer der forespørges, fremgår af dine steders omtrentlige beliggenhed. Nyberegnede højder for positioner beregner
+      vores server ud fra Copernicus-højdemodellen (GLO-30), som er gemt på vores server; højdeoplysninger forespørger den
+      til det formål ikke længere hos nogen anden tjeneste, allerede gemte højder bruger den fortsat. For at temperaturen beregnes for den rigtige højdebeliggenhed, modtager Open-Meteo
+      ved sine vejrforespørgsler desuden positionens højde over havet, afrundet til 25 m. Vejrtjenesterne
+      modtager af tekniske årsager vores servers IP-adresse, ikke din. Kilder til vejrdataene er GeoSphere
+      Austria, Deutscher Wetterdienst, MeteoSchweiz og Open-Meteo (åbne data under
+      licensen <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>),
+      for tilknytningen af steder i Tyskland til deres kommune kommunegrænserne © GeoBasis-DE / BKG 2021 (data
+      ændret); de analyseres af WinterDex, de nævnte instanser er ikke involveret heri. De vejroplysninger, der hører til en
+      dokumentation, gemmer vi lige så længe som dokumentationen. Retsgrundlag: art. 6, stk. 1, litra b, i GDPR.</p>
+    <h3>f) Glatføre-forvarsel og vejrguide (push-notifikationer)</h3>
+    <p>Med Pro (eget abonnement, prøveperiode eller via dit team) opsætter appen i cloud-tilstand selv push-notifikationerne,
+      så snart notifikationer er tilladt for WinterDex — mangler tilladelsen, spørger appen én gang (på
+      Android til og med version 12 er notifikationer tilladt fra starten; appversioner før 0.7.14 opsætter dem kun, når de
+      slås til i indstillingerne). Til det formål gemmer vi en enhedsidentifikator til
+      push-notifikationer (push-token) for din virksomhed; appen fornyer den ved start og ved tilbagevenden til appen.
+      For hver enhed gemmer vi desuden platformen (Android eller iOS), appversionen, de valgte
+      notifikationstyper og deres indstillinger (f.eks. mængde, tidsvindue og tidspunkt for snevækkeren), om vækkelyden til »Væk om natten« er sat op på enheden, hvornår appen sidst har synkroniseret enheden med vores server, tidspunktet for den seneste
+      vellykkede levering og i givet fald den seneste leveringsfejl. Der findes følgende notifikationer:</p>
+    <ul>
+      <li><strong>Glatføre-forvarsel:</strong> ved risiko for glatføre på dine arbejdssteder tidligt om morgenen på det klokkeslæt, der er
+        indstillet i virksomheden, og aftenen før som forvarsel. Om WinterDex vækker dig om natten (kl. 22 til 6) med lyd
+        (»Væk om natten«), indstiller du pr. enhed: Fra starten er det slået til; teammedlemmer med rollen
+        Medarbejder bliver spurgt af appen første gang. Er det slået til, ringer glatføre-forvarslet – om natten også et
+        glatisvarsel ved isslag eller ved glatføre målt på en vejrstation i nærheden – på Android-enheder som et vækkeur (via alarmlydstyrken, også ved lydløs og »Forstyr
+        ikke«). Er det slået fra, kommer notifikationerne om natten uden lyd og er der om morgenen.</li>
+      <li><strong>Snevækker:</strong> efter ønske en vækkelyd, når der begynder at falde sne på dine arbejdssteder, eller snefald forventes inden for den
+        næste time; fra hvilken mængde, på hvilke klokkeslæt og om en time før eller ved begyndelsen,
+        indstiller du pr. enhed. Fra starten er den kun slået til på ejerens enhed. Tilstanden »Forstyr
+        ikke« tilsidesætter den kun, hvis du tillader det i din enheds indstillinger.</li>
+      <li><strong>Udkald:</strong> sender ejeren eller en administrator i din virksomhed et udkald
+        (litra c), får de valgte teammedlemmer en notifikation via en separat
+        notifikationskanal. Den indeholder kun antallet af ejendomme og det klokkeslæt, fra hvilket udkaldet gælder — note og
+        ejendomme står kun i appen.</li>
+      <li><strong>Vejrguide:</strong> yderligere meddelelser om vejrbegivenheder på dine arbejdssteder, også i løbet af dagen og i
+        hastende tilfælde (f.eks. underafkølet regn) også om natten — f.eks. ved begyndelsen og slutningen af snefald, om underafkølet
+        regn og om officielle vejrvarsler fra GeoSphere Austria. Vi indfører vejrguiden trinvist; hvilke
+        notifikationstyper der er tilgængelige, viser appen.</li>
+      <li><strong>Testnotifikationer,</strong> som du selv udløser i appen.</li>
+    </ul>
+    <p>Notifikationer indeholder kun vejrbegivenhedens type, klokkeslæt og mængder, antallet af berørte ejendomme
+      og ruter (ved »Snefald slut« også, ved hvor mange af disse ejendomme der endnu ikke er registreret en opgave i dag) og
+      i givet fald kommunen eller ordlyden af et officielt varsel — ingen navne eller adresser på ejendomme
+      eller ruter og ingen oplysninger om, hvem der har arbejdet hvor og hvornår. Vores server sender dem via Expos push-tjeneste, som
+      videregiver dem til Google Firebase Cloud Messaging (Android) eller Apple Push Notification Service (iPhone/iPad) til levering;
+      i den forbindelse overføres kun push-tokenet, notifikationens titel og tekst (en kort version til visning og
+      den fulde tekst, så appen kan vise den ved tryk uden yderligere forespørgsel) samt tekniske oplysninger til
+      visningen (f.eks. notifikationens type og løbenummer, notifikationskanal, gyldighedsperiode). Som steder for notifikationerne bruges
+      dine ejendomme, op til 4 punkter pr. aktiv rute og — hvis din virksomhed ikke har nogen aktiv rute —
+      op til 4 punkter fra kørslerne i de seneste 30 dage (højst 8 kørsler); kørselsforløbet bruges altså til dette formål ud over
+      som dokumentation. For disse steder forespørger serveren vejrdata hos GeoSphere Austria, hos Deutscher
+      Wetterdienst og hos Open-Meteo og bruger for steder i Schweiz desuden måleværdier fra MeteoSchweiz (kun
+      koordinater afrundet til ca. 1 km, til Open-Meteo desuden højden afrundet til 25 m, til Deutscher Wetterdienst kun
+      én gang pr. gitterfelt dettes midtpunkt og til de officielle varsler kommunernes identifikatorer, til MeteoSchweiz
+      ingen stedsangivelser, se litra e); mangler en
+      ejendom kortpunktet, finder serveren det ud fra adressen (litra j).</p>
+    <p>Over notifikationerne og de tilhørende vejrbegivenheder fører vi pr. virksomhed en log (tidspunkt, type,
+      titel, kort version og tekst, antal enheder, status) — også for notifikationer, der under indførelsen kun oprettes til afprøvning
+      og ikke sendes. Expos leveringskvitteringer registrerer vi pr. enhed. Om og hvornår en notifikation
+      er blevet åbnet, gemmer vi ikke. Medlemmerne af din virksomhed ser virksomhedens udsendte notifikationer
+      fra de seneste 30 dage i notifikationslisten (klokken) i appen og i dashboardet; hvilke af dem du allerede har set,
+      husker kun din enhed eller din browser (lokalt lager), og det overføres ikke til os.
+      Ejere og administratorer ser desuden pr. teammedlem (e-mailadresse og rolle) kun, om notifikationerne er aktive på
+      en af medlemmets enheder, om leveringen senest er mislykkedes, eller om medlemmet ikke modtager nogen, og om
+      WinterDex vækker medlemmet om natten med lyd (»Væk om natten« ja/nej) — uden klokkeslæt, enhedstype eller push-token.</p>
+    <p>I appens indstillinger under »Glatførevækker (forvarsel)« (i nyere appversioner »Notifikationer«)
+      kan du når som helst slå notifikationerne fra på din enhed: Så slettes push-tokenet, og appen
+      tilmelder ikke enheden igen af sig selv, før du slår dem til igen dér. I nyere appversioner kan
+      du dér også slå enkelte notifikationstyper fra, slå »Væk om natten« fra og indstille snevækkeren; dette valg træffes kun af den, der bruger enheden, ikke af
+      virksomhedens ejer.
+      Retsgrundlag: art. 6, stk. 1, litra b, i GDPR (notifikationerne er en del af Pro-ydelsen); desuden art. 6,
+      stk. 1, litra f, i GDPR for brugen af enkelte kørselspunkter som varslingssteder (legitim interesse i et
+      rettidigt varsel i eget indsatsområde — et formål, der er foreneligt med dokumentationen, art. 6, stk. 4, i GDPR; der
+      sendes i den forbindelse kun afrundede koordinater eller kommuneidentifikatorer uden klokkeslæt eller personhenførbare oplysninger til vejrtjenesterne) samt for log,
+      leveringskvitteringer og enhedsoversigt (din virksomheds og vores legitime interesse i at kunne spore,
+      hvilke notifikationer der er sendt, og om de kommer frem). Opbevaringsperiode: se punkt 5.</p>
+    <p><strong>Gratis prøvevarsel af glatførevarslet:</strong> Virksomheder uden Pro kan i appen under »Notifikationer«
+      én gang pr. vinter (1. oktober til 30. april) afprøve glatførevarslet gratis. Tilmelder ejeren sig til det,
+      gemmer vi, hvilken virksomhed og hvilken person der har tilmeldt sig til hvilken vinter, hvornår det skete, og hvornår
+      varslet blev sendt. Vi gemmer i den forbindelse intet indhold og ingen steder. Varslet sendes kun til
+      denne persons enheder. Med disse oplysninger sikrer vi, at prøvevarslet kun kommer én gang pr. vinter pr. virksomhed og person.
+      De slettes efter vinterens afslutning (fra 1. maj). Tilmeldingen kan trækkes tilbage i appen, indtil varslet
+      kommer (»Fortryd«). Retsgrundlag: art. 6, stk. 1, litra b, i GDPR (ydelse stillet til rådighed efter
+      brugerens ønske).</p>
+    <p>Bruger du WinterDex i samleappen »Dexware – Prüfung &amp; Doku«, gælder det samme med disse forskelle: Push-tokenet
+      hører til Dexware-appen (egen identifikator hos Expo og Google Firebase Cloud Messaging, den samme for alle værktøjer i
+      Dexware-appen). For enheden gemmer vi desuden, at den bruger WinterDex i Dexware-appen, så vores
+      server kan levere notifikationerne adskilt fra WinterDex-appen. Notifikationerne begynder dér med »WinterDex:«; som
+      teknisk oplysning sendes desuden værktøjets navn med, så Dexware-appen kan knytte dem til WinterDex og
+      åbne WinterDex ved tryk. Du kan også slå notifikationerne fra i Dexware-appen under Indstillinger →
+      Notifikationer (Einstellungen → Benachrichtigungen; kontakten WinterDex): Så — og når du logger ud af WinterDex i Dexware-appen — afmelder
+      appen enheden, og push-tokenet slettes hos os. Se også
+      <a href="https://dexware.app/da/datenschutz.html">Dexware-appens privatlivspolitik</a>.</p>
+    <h3>g) Køb, Dexware Suite og anbefalingsprogram</h3>
+    <p>Abonnementer afvikles via Google Play eller Apple App Store; butikkerne behandler betalingsdata under
+      eget ansvar, vi modtager ingen betalingsdata. Til administration af købsstatussen bruger vi RevenueCat. For at
+      et abonnement gælder på tværs af apps (for WinterDex også et Dexware Suite-abonnement tegnet til og med 26.11.2026), bruger
+      vi som købsidentifikator en ikke-reversibel kontrolværdi (SHA-256) af din e-mailadresse i stedet for selve adressen. For
+      sådanne Suite-abonnementer står denne kontrolværdi desuden på en liste over eksisterende abonnementer på vores Suite-server (Supabase, EU),
+      så WinterDex forbliver låst op for dem.</p>
+    <p>Køb i browseren: I dashboardet (dashboard.dexware.app) kan du også købe WinterDex Pro direkte. Så åbnes
+      bestillingsforløbet hos vores salgspartner Paddle (Paddle.com Market Limited, Storbritannien;
+      EU-Kommissionens afgørelse om tilstrækkeligheden af beskyttelsesniveauet; ved køb fra USA: Paddle.com Inc., USA; ved køb fra Canada: Paddle.com (Canada) Ltd., Canada) som et vindue på siden; til det formål henter din browser først ved klik på
+      en plan programkode og bestillingsformular fra Paddles servere. Paddle er ved dette køb sælger og
+      behandler købs- og betalingsdata som selvstændig dataansvarlig; vi modtager ingen betalingsdata. For at
+      købet knyttes til din konto, og du ikke behøver at indtaste adressen igen, modtager RevenueCat og Paddle
+      i den forbindelse ud over købsidentifikatoren også din kontos e-mailadresse. Retsgrundlag: art. 6, stk. 1, litra b, i GDPR.
+      Detaljer: <a href="https://dexware.app/da/datenschutz.html">dexware.app/datenschutz.html</a>, punkt 7a.</p>
+    <p>Anbefalingsprogram (»Anbefal &amp; få 3 måneder gratis«): Hver virksomhed har en anbefalingskode. Indtaster en ny
+      virksomhed en kode, gemmer vi, hvilken virksomhed der har hvervet hvilken, de to ejeres kontoidentifikatorer
+      og den hvervede ejers købsidentifikator (SHA-256 af e-mailen). Med den forespørger vores server hos RevenueCat, om
+      den hvervede virksomhed har et betalt abonnement, og krediterer derefter den hvervende virksomhed 3 måneder Pro. Navne eller
+      e-mailadresser står ikke i loggen; den hvervende virksomhed ser kun antal. Retsgrundlag: art. 6, stk. 1,
+      litra b, i GDPR.</p>
+
+    <p>Helårspakke og kombipris (kun for virksomheder med hjemsted i Tyskland, Østrig, Schweiz eller Liechtenstein, i den tysksprogede version af appsene og Dexware-dashboardet): For at et pakkekøb gælder i WinterDex og ObjektDex, og kombiprisen kun
+      tilbydes årskunder i den respektive anden app, kontrollerer vores Suite-server (Supabase, EU) via købsidentifikatoren (SHA-256 af
+      e-mailadressen), om der løber et abonnement for denne konto i WinterDex eller ObjektDex. Der gemmes kun abonnementsoplysninger
+      (produkt, løbetid, butik eller Paddle, periodetype, ved kombiprisen ordrenummeret) – intet indhold fra
+      appene; de to appkonti forbliver adskilt. Ophører årsabonnementet i den anden app, afslutter vores server via
+      grænsefladen hos Google Play eller – ved køb i Dexware-dashboardet – hos Paddle den automatiske fornyelse af
+      kombiabonnementet (ordrenummer, ingen yderligere data). Køber du pakken eller kombiprisen i Dexware-dashboardet
+      (dashboard.dexware.app), er vores salgspartner Paddle (Paddle.com Market Limited, Storbritannien;
+      EU-Kommissionens afgørelse om tilstrækkeligheden af beskyttelsesniveauet; ved køb fra USA: Paddle.com Inc., USA; ved køb fra Canada: Paddle.com (Canada) Ltd., Canada) sælger og behandler købs- og betalingsdata som selvstændig
+      dataansvarlig; vi modtager ingen betalingsdata. For at købet knyttes til din konto, modtager RevenueCat og
+      Paddle i den forbindelse købsidentifikatoren og din kontos e-mailadresse (detaljer:
+      <a href="https://dexware.app/da/datenschutz.html">dexware.app/datenschutz.html</a>, punkt 7a). Retsgrundlag: art. 6, stk. 1, litra b, i GDPR. Opbevaringsperiode: så længe abonnementet løber,
+      derefter op til 13 måneder (dokumentation ved refusioner og forespørgsler).</p>
+    <h3>h) E-mails fra os</h3>
+    <p>Login-, bekræftelses- og adgangskodemails sender vi via forsendelsestjenesten Brevo (Sendinblue SAS, Frankrig).</p>
+    <p>Når du er logget ind i mindst én Dexware-app, får du desuden om mandagen en kort oversigt over
+      forfaldne og overskredne gøremål og i begyndelsen af måneden en oversigt over de opgaver, der blev afsluttet i den foregående måned. For at du
+      kun får én mail, samler vi til det formål oplysningerne fra alle Dexware-apps, hvor du er logget ind med den samme
+      e-mailadresse; i den forbindelse sammenholder vi din e-mailadresse på tværs af disse apps' databaser. Mailene
+      kan indeholde navne på objekter, udstyr, køretøjer eller personer, der er registreret i din virksomhed.
+      Ugeoversigten kan desuden indeholde korte henvisninger til andre Dexware-apps. Afsendelse via Resend (Plus Five Five,
+      Inc., USA) på grundlag af EU's standardkontraktbestemmelser. Retsgrundlag: vores legitime interesse i at minde dig om
+      frister og desuden sikre din dokumentation i din postkasse (art. 6, stk. 1, litra f, i GDPR). Du kan når som helst
+      afmelde oversigterne via linket i hver mail og når som helst gøre indsigelse mod henvisningerne til andre apps
+      (formløst til support@dexware.app); afmeldingen gemmer vi som kontrolværdi (hash) af din
+      e-mailadresse.</p>
+    <h3>i) Feedback (»Rapportér fejl«, »Foreslå en forbedring«)</h3>
+    <p>Når du sender os feedback i appen eller i dashboardet, gemmer vi din tekst, tidspunktet, appversionen,
+      enhedstype og styresystem samt identifikatoren for din konto og virksomhed, så vi kan svare og i givet fald takke dig
+      (f.eks. med ekstra Pro-dage til din virksomhed). Ved »Rapportér fejl« vedhæfter appen (fra version 0.7.19)
+      desuden de seneste tekniske fejlmeddelelser, som den har registreret på enheden (højst 14 dage gamle,
+      f.eks. hvorfor et foto ikke kunne tilføjes: tidspunkt, område, fejltekst, billedstørrelse) — uden fotos,
+      navne, position eller filstier; vedhæftningen står synligt i din sendte meddelelse. Lagringen sker i appens database hos Supabase
+      (datacenter EU/Frankfurt). Skriv venligst ikke andre personers data i beskeden. Retsgrundlag:
+      art. 6, stk. 1, litra b og f, i GDPR (support og forbedring af appen). Feedback opbevarer vi, så længe vi har
+      brug for den til behandling og videreudvikling; sletter du din konto, adskilles feedbacken fra din konto.
+      Efter ønske sletter vi den fuldstændigt (e-mail til datenschutz@dexware.app).</p>
+    <h3>j) OpenStreetMap: kort, position ud fra adressen og vejnavne</h3>
+    <p>Til kort, kortpunkter og vejnavne bruger vi frie tjenester fra OpenStreetMap-fællesskabet. Til disse
+      tjenester overfører vi kun adresser, koordinater eller kortudsnit som beskrevet nedenfor — ingen ejendomsnavne,
+      kontaktdata, e-mailadresser, konto- eller virksomhedsidentifikatorer, fotos eller opgaveindhold. Det, der står i en
+      ejendoms adressefelt, sendes som adresse til søgetjenesten; skriv derfor navne på personer i ejendommens navn,
+      ikke i adressen.</p>
+    <ul>
+      <li><strong>Kort i kørselsrapporten og i browseren:</strong> Opretter du PDF-rapporten for en kørsel, henter appen
+        de nødvendige kortfliser fra OpenStreetMap Foundations kortserver (tile.openstreetmap.org); i dashboardet og
+        i »Feltarbejde« henter din browser fliserne til de viste kort. I den forbindelse overføres af tekniske årsager din
+        IP-adresse og kortområdet (flisenumre), ikke selve kørselssporet — linjen tegnes af din
+        enhed. Fliserne leveres af OpenStreetMap Foundation via et verdensomspændende netværk af cacheservere
+        (Content Delivery Network). Hentede fliser opbevarer appen i op til 14 dage i din enheds cache,
+        så en yderligere rapport for samme område ikke henter dem igen.</li>
+      <li><strong>Tegning af vejrute i dashboardet:</strong> Opretter eller redigerer ejere eller administratorer en vejrute
+        på kortet i dashboardet, henter din browser vejnettet for det viste område direkte fra
+        Overpass-serveren ovp.dresel.systems (Christian Dresel, Fürth, Tyskland), ved driftsforstyrrelse dér fra
+        overpass.private.coffee (foreningen Private.coffee, Østrig) — så den tegnede linje følger vejene, og
+        vejnavnet foreslås. Der forespørges rektangler fra det samme faste kortgitter som ved
+        kortmatchningen nedenfor (hver ca. 550 × 550 m); i den forbindelse overføres af tekniske årsager din IP-adresse og disse rektangler
+        — ingen navne, kørsler, ejendomme eller identifikatorer for din virksomhed. Det hentede vejnet forbliver kun i
+        din browsers arbejdshukommelse, indtil du forlader siden. Er »Fastgør til veje« (»An Straßen einrasten«)
+        slået fra på siden, forespørger din browser ikke længere noget.</li>
+      <li><strong>Position ud fra adressen (glatføre-forvarsel):</strong> Har en ejendom endnu intet kortpunkt, finder
+        vores server dens position via OpenStreetMap Foundations søgetjeneste Nominatim — kun for virksomheder, der
+        modtager glatførevarsler som push-notifikation, og kun for adresser med postnummer og by. Der overføres
+        kun adressen i formen »Gade husnummer, postnummer by«: Ejendommens navn overføres aldrig, tilføjelser adskilt med komma
+        foran gaden (f.eks. »Fam. Müller, …«) skæres fra. Står et navn i samme del
+        som gade eller by (f.eks. »Hauptstraße 5 bei Müller« eller »8010 Graz (Fam. Müller)«), sendes det med — navne
+        hører derfor hjemme i ejendommens navn, ikke i adressen. Forespørgslen foretages af vores server; din IP-adresse overføres
+        ikke i den forbindelse.
+        Er resultatet præcist på husniveau og entydigt, indfører vi det som kortpunkt i ejendommen (et eksisterende
+        kortpunkt overskriver vi aldrig); ellers bruges det kun til glatførevarslet og ligger i en
+        cache i din database (dér i stedet for adressen kun en kontrolværdi). Angiver du selv kortpunktet for en
+        ejendom, foretages der ingen søgning for denne ejendom.</li>
+      <li><strong>Vejnavne i kørselsrapporten:</strong> For at rapporten viser, hvornår en kørsel var på hvilken vej,
+        bestemmer vores server efter upload af en kørsel (cloud-tilstand) veje og kommuner ud fra OpenStreetMap:
+        <br/>(1) Kortmatchning (normaltilfældet): En serverfunktion hos Supabase (udført i EU-regionen Frankfurt am
+        Main) henter vejnettet for rektangler fra
+        fliserne i et fast kortgitter (hver ca. 550 × 550 m), som kørslen går igennem — ikke selve sporet; rektanglerne
+        viser kun groft området, og allerede gemte fliser hentes ikke igen. Der forespørges
+        hos Overpass-serveren ovp.dresel.systems (Christian Dresel, Fürth, Tyskland), ved driftsforstyrrelse dér hos
+        overpass.private.coffee (foreningen Private.coffee, Østrig). For at bestemme kommunen forespørger funktionen hos søgetjenesten
+        Nominatim under nominatim.dresel.systems (ligeledes Christian Dresel) enkelte punkter, hvis kommune endnu
+        ikke er kendt (som regel få pr. kørsel).
+        <br/>(2) Forespørgsel langs sporet (reserveprocedure): Har en kørsel 6 minutter efter upload endnu ingen
+        vejnavne (f.eks. fordi kortmatchningen er forstyrret eller for langsom), sender vores server hos Cloudflare punkter
+        langs det kørte spor til OpenStreetMap Foundations søgetjeneste Nominatim (nominatim.openstreetmap.org)
+        — op til ca. 60 pr. kørsel, cirka hver 200 m, ved sving og for at bestemme et
+        vejskift mere præcist. Forespørgslerne for en kørsel sendes kort efter hinanden; tilsammen gengiver punkterne kørslens omtrentlige
+        forløb. Er kortmatchningen midlertidigt slået fra (f.eks. efter en driftsforstyrrelse), sker
+        det for hver kørsel straks efter upload. Så snart kortmatchningen fungerer igen, genberegnes resultatet efter (1).
+        Punkter langs sporet sender vi ikke til Christian Dresels tjenester.
+        <br/>I begge tilfælde sendes kun koordinater eller rektangler ud — uden klokkeslæt, navne eller identifikatorer for din
+        virksomhed. Forespørgslerne foretages af vores servere (Supabase eller Cloudflare), ikke af din enhed; din IP-adresse overføres
+        ikke. Som krævet af operatørerne bærer forespørgslerne en programidentifikator med vores
+        kontaktadresse og henvisning til vores websted. De fundne vejnavne gemmer vi sammen med kørslen på din
+        konto; de er ikke en del af kørslens kontrolkode.</li>
+    </ul>
+    <p>OpenStreetMap Foundation (Storbritannien), Christian Dresel (operatør af ovp.dresel.systems og
+      nominatim.dresel.systems, Fürth, Tyskland) og foreningen Private.coffee (Østrig) behandler forespørgslerne
+      som selvstændige dataansvarlige efter deres egne brugs- og databeskyttelsesbestemmelser (OpenStreetMap:
+      <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">osmfoundation.org/wiki/Privacy_Policy</a>;
+      dresel.systems: <a href="https://nominatim.dresel.systems/impressum.html#datenschutz" target="_blank" rel="noopener">nominatim.dresel.systems/impressum.html#datenschutz</a>
+      — dér bl.a. en webserverlog med den hentede adresse inklusive koordinater, vores servers IP-adresse (ved tegning af en vejrute i dashboardet: din IP-adresse)
+      og programidentifikatoren, som slettes efter 14 dage; forespørgsler via IPv4 videresendes krypteret af en forudkoblet server i Tyskland, der ikke
+      drives af ham); de er ikke vores databehandlere. For
+      Storbritannien foreligger en afgørelse fra EU-Kommissionen om tilstrækkeligheden af beskyttelsesniveauet (art. 45 i GDPR, i december 2025 forlænget til
+      udgangen af 2031). Det vejnet, der hentes fra OpenStreetMap,
+      og kommunegrænserne mellemlagrer vi uden forbindelse til kørsler, virksomheder eller konti
+      og genbruger dem til alle kørsler i samme område. Retsgrundlag: art. 6, stk. 1,
+      litra b, i GDPR (de funktioner, du bruger: glatførevarsel, kørselsrapport og tegning af vejrute) og art. 6, stk. 1, litra f, i GDPR
+      (vores legitime interesse i at stille kort og vejnavne til rådighed dataminimerende ud fra frie kortdata i stedet for via kommercielle
+      korttjenester). I det omfang du registrerer data om tredjemand (f.eks. dine kunders adresser), overfører
+      vi dem på dine vegne (se <a href="/da/dpa.html">databehandleraftalen</a>).</p>
+
+    <h3 id="kunden-link">k) Kundelink til din kunde</h3>
+    <p>Med WinterDex Pro kan ejere og administratorer af en virksomhed pr. ejendom oprette et hemmeligt link og give det videre til deres
+      kunde (f.eks. ejendomsadministration, grundejer, kommune). Den, der åbner linket, ser i browseren uden konto
+      de dokumenterede opgaver for netop denne ene ejendom: dato og klokkeslæt, indsats, strømiddel, vejrforhold på
+      opgavetidspunktet, om GPS-stemplet ved ejendommen blev bekræftet, fotos, kontrolkode og modtagelse på serveren samt navn og
+      adresse på ejendom og virksomhed (med Pro-branding logoet). Der vises ikke GPS-koordinater og kørselsspor,
+      noter, begrundelser for annullering, kontaktdata og — medmindre virksomheden udtrykkeligt slår »Initialer« eller »Navn« til
+      — medarbejdernes navne.</p>
+    <ul>
+      <li><strong>Videregivelse efter din instruks:</strong> Ved at oprette og videregive linket instruerer du os i at stille disse
+        oplysninger til rådighed for enhver, der kender linket. Giv det kun videre til personer, der skal se dokumentationen.
+        Du kan når som helst tilbagekalde det eller oprette et nyt (det hidtidige gælder så straks ikke længere) og sætte en
+        udløbsdato. Ophører WinterDex Pro, viser linket efter en respitperiode på 3 dage kun »Dokumentation hviler i øjeblikket«
+        (»Nachweise ruhen derzeit«).</li>
+      <li><strong>Medarbejdernavne:</strong> Slår virksomheden initialer eller navne til, informerer den sine ansatte
+        herom (se <a href="/da/dpa.html">databehandleraftalen</a>, § 4a).</li>
+      <li><strong>Ved opslag</strong> gemmer vi pr. link kun antallet af opslag og tidspunktet for det seneste opslag
+        (synligt for virksomhedens ejere og administratorer). Til beskyttelse mod systematisk afprøvning af links behandler vi
+        opslagets IP-adresse (ved IPv6 kun netværksområdet /64) udelukkende som en saltet kontrolværdi til en
+        begrænsning af antallet af opslag og sletter den senest efter to dage. Navn, e-mailadresse eller andre oplysninger om den
+        person, der foretager opslaget, indsamler vi ikke. Fotos leveres via links, der bliver ugyldige efter 15 minutter.
+        Siden sætter ingen cookies, bruger ingen analyse- eller reklametjenester og indekseres ikke af søgemaskiner.</li>
+      <li><strong>Teknik:</strong> Siden ligger på dashboard.dexware.app (levering via GitHub Pages, se
+        litra d2). Den hemmelige del af linket står efter »#« og overføres ikke af browseren til GitHub;
+        dokumentationen leveres af en serverfunktion hos Supabase (Edge Function, EU-regionen Frankfurt).</li>
+    </ul>
+    <p>Retsgrundlag: For virksomheden art. 6, stk. 1, litra b, i GDPR (opfyldelse af vintertjenesteaftalen med
+      kunden) hhv. litra f i GDPR (legitim interesse i dokumentation over for kunden); vi behandler
+      disse data på dens vegne (art. 28 i GDPR, <a href="/da/dpa.html">databehandleraftalen</a>). For
+      begrænsningen af antallet af opslag art. 6, stk. 1, litra f, i GDPR (beskyttelse mod misbrug).</p>
+
+    <h3 id="pruefseite">l) Offentlig kontrolside for dokumentation</h3>
+    <p>På <a href="/pruefen/">winterdex.dexware.app/pruefen</a> kan enhver, der kender en kontrolkode fra en WinterDex-dokumentation
+      (f.eks. kunde, forsikring eller domstol, som virksomheden har givet rapporten), uden konto kontrollere, om
+      registreringen ligger uændret på serveren. PDF-rapporterne indeholder til det formål en QR-kode og en henvisning til siden.</p>
+    <ul>
+      <li><strong>Der vises</strong> kun: om registreringen er uændret, dato og klokkeslæt (start, slut, onlinesikkerhedskopiering),
+        indsats, »Forhold på stedet«, om der foreligger et GPS-stempel ved ejendommen (uden koordinater), antal fotos og deres
+        kontrolsummer (uden billeder), en annulleringsnote med dato (uden begrundelse) samt ejendommens beliggenhed groft som
+        postnummer og by. Ved rutekørsler den kørte længde og dækning, uden kørselsforløb og uden rutenavne; ved
+        vejrdokumentation den korte sætning om vejrforholdene. Der vises ikke navne på medarbejdere, virksomhed eller ejendom,
+        gade og husnummer, noter, fotos og koordinater.</li>
+      <li><strong>Rapportens kontrolkode:</strong> Opretter et medlem i appen en ejendomsrapport eller en kørebog, gemmer
+        vi kontrolkoden for hele rapporten sammen med kontrolkoderne (eller identifikatorerne) for de indeholdte registreringer, ejendommen,
+        periodebetegnelsen (f.eks. »december 2026«), tidspunktet og den konto, der har oprettet den. Således viser kontrolsiden også
+        for hele rapporten, om alle registreringer er uændrede. Uden netværk oprettes rapporten uden denne registrering.</li>
+      <li><strong>Ved opslag</strong> gemmer vi ikke den indtastede kode. Til beskyttelse mod systematisk afprøvning af koder
+        behandler vi opslagets IP-adresse (ved IPv6 kun netværksområdet /64) udelukkende som en saltet kontrolværdi
+        til en begrænsning af antallet af opslag og sletter den senest efter to dage. Siden sætter ingen cookies og bruger ingen
+        analyse- eller reklametjenester.</li>
+      <li><strong>Teknik:</strong> Siden hører til dette websted (GitHub Pages, se punkt 8). En kontrolkode fra
+        QR-koden står efter »#« og overføres ikke af browseren til GitHub; kontrollen udføres af en databasefunktion
+        hos Supabase (EU-regionen Frankfurt); Supabase behandler i den forbindelse af tekniske årsager din IP-adresse i sine serverlogfiler. Vælger du et foto til sammenligning på siden, beregner din browser
+        kontrolsummen på din enhed; fotoet overføres ikke.</li>
+    </ul>
+    <p>Retsgrundlag: For virksomheden art. 6, stk. 1, litra f, i GDPR (legitim interesse i, at modtagere af en
+      dokumentation selv kan kontrollere, at den er uændret); vi behandler disse data på dens vegne (art. 28 i GDPR,
+      <a href="/da/dpa.html">databehandleraftalen</a>). For begrænsningen af antallet af opslag art. 6, stk. 1, litra f, i GDPR (beskyttelse mod
+      misbrug).</p>
+
+    <h3 id="auftraggeber-bericht">m) Dokumentation pr. mail til din kunde</h3>
+    <p>Med WinterDex Pro kan ejere og administratorer af en virksomhed pr. ejendom angive deres kundes mailadresse
+      (f.eks. ejendomsadministration, grundejer, kommune) og slå til, at kunden efter hver dag med opgaver
+      automatisk modtager dokumentation pr. mail (omkring kl. 18, højst én mail pr. dag; flere ejendomme til samme
+      adresse kommer i én mail). Mailen indeholder pr. ejendom navn og adresse, dato og klokkeslæt for opgaverne, indsats,
+      strømiddel, vejrforhold på opgavetidspunktet, om GPS-stemplet ved ejendommen blev bekræftet, om en opgave blev registreret
+      efterfølgende, antallet af fotos, kontrolkoden, en henvisning til efterfølgende annullerede, allerede indberettede opgaver (dato og
+      indsats, uden begrundelse) samt et link til kundelinkets dokumentationsside (litra k). Der indberettes kun
+      opgaver fra og med den dag, funktionen slås til. Ikke indeholdt er GPS-koordinater, kørselsspor, noter, begrundelser for annullering og
+      – medmindre virksomheden slår »Initialer« eller »Navn« til ved kundelinket – medarbejdernes navne. Uden
+      gyldigt kundelink sendes der ingen mail.</p>
+    <ul>
+      <li><strong>Afsendelse efter virksomhedens instruks:</strong> Ved at slå funktionen til instruerer virksomheden os i at sende disse oplysninger til den
+        angivne adresse. Den sikrer, at den må sende dokumentationen pr. mail til sin kunde
+        (f.eks. aftalt i vintertjenesteaftalen). Som afsender står virksomhedens navn med tilføjelsen »via WinterDex«
+        og vores adresse support@dexware.app; svar på mailen går direkte til virksomheden.</li>
+      <li><strong>Afmelding:</strong> Hver mail indeholder et afmeldingslink (også som afmelding med ét klik i mailprogrammet).
+        Efter afmelding eller en spamrapport sendes der ikke længere mails til denne adresse; virksomheden kan ikke slå den til
+        igen. Adresser, der ikke kan leveres til, stoppes automatisk.</li>
+      <li><strong>Der gemmes</strong> den angivne adresse, dens status (aktiv, afmeldt, kan ikke leveres), en
+        tilfældig afmeldingsnøgle, tidspunkt og antal for mailene, en forsendelseslog uden indhold, og hvilke opgaver
+        der allerede er indberettet (frister, se punkt 5). Ophører WinterDex Pro, sendes der efter en respitperiode på 3 dage ikke længere
+        mails.</li>
+      <li><strong>Åbning og klik:</strong> Vi analyserer ikke, om eller hvornår en mail er blevet åbnet, eller et link i den
+        er blevet klikket. Forsendelsestjenesten Brevo tæller åbninger og klik for disse mails kun anonymt som samlet antal, uden
+        relation til modtagerens adresse. Links i mailen kan gå via en videresendelsesadresse hos Brevo; i den forbindelse
+        behandler Brevo af tekniske årsager opslagets IP-adresse.</li>
+      <li><strong>Teknik:</strong> Afsendelse via Brevo (Sendinblue SAS, Frankrig, behandling i EU); serverfunktionen
+        kører hos Supabase (Edge Function, EU-regionen Frankfurt). Afmeldingssiden ligger på dashboard.dexware.app
+        (levering via GitHub Pages, se litra d2); afmeldingsnøglen står efter »#« og overføres ikke af browseren
+        til GitHub. Siden sætter ingen cookies og indekseres ikke af søgemaskiner.</li>
+    </ul>
+    <p>Retsgrundlag: For virksomheden art. 6, stk. 1, litra b, i GDPR (opfyldelse af vintertjenesteaftalen med
+      kunden) hhv. litra f i GDPR (legitim interesse i dokumentation over for kunden); vi behandler
+      disse data på dens vegne (art. 28 i GDPR, <a href="/da/dpa.html">databehandleraftalen</a>). For stop af
+      adresser, der ikke kan leveres til eller er afmeldt, art. 6, stk. 1, litra f, i GDPR (leveringsdygtighed, beskyttelse mod uønskede
+      mails).</p>
+
+    <h2>4. Databehandlere &amp; modtagere</h2>
+    <ul>
+      <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapore; database &amp; login; dataregion EU/Frankfurt; EU's standardkontraktbestemmelser) — gemmer konto-, ejendoms- og opgavedata; bestemmer desuden med en serverfunktion (Edge Function, ligeledes udført i EU-regionen Frankfurt) vejnavnene for kørsler (litra j).</li>
+      <li><strong>Cloudflare</strong> (Cloudflare, Inc., USA; server/Workers; EU's standardkontraktbestemmelser) — teknisk behandling af vejrforespørgslerne
+        og tidsstyrede opgaver (glatføre-forvarsel, hentning af vejrdata, position ud fra adressen, vejnavne for
+        kørsler).</li>
+      <li><strong>GeoSphere Austria</strong> (Bundesanstalt für Geologie, Geophysik, Klimatologie und Meteorologie, Wien;
+        selvstændigt dataansvarlig) — vejrdata og officielle vejrvarsler; modtager fra vores server udelukkende
+        koordinater afrundet til ca. 1 km uden navne, adresser eller identifikatorer; måleværdier fra vejrstationer henter vores server
+        kun med deres offentlige identifikator (litra e).</li>
+      <li><strong>Open-Meteo</strong> — vejrdata; modtager fra vores server udelukkende koordinater afrundet til ca. 1 km
+        og højden afrundet til 25 m (arbejdssteder; til glatføre-forvarslet: ejendomme samt enkelte punkter
+        fra ruter eller kørsler). Højdeoplysninger forespørger vores server ikke længere hos Open-Meteo (litra e).</li>
+      <li><strong>Deutscher Wetterdienst</strong> (forbundsmyndighed, Offenbach am Main, Tyskland; selvstændigt
+        dataansvarlig) — vejrdata, officielle varsler og tilknytning til kommunen for steder i Tyskland; modtager fra
+        vores server udelukkende én gang pr. gitterfelt dettes midtpunkt (afrundet til ca. 1 km) og til de officielle
+        varsler de offentlige identifikatorer for de berørte kommuner, i alle tilfælde uden navne, adresser eller identifikatorer for din
+        virksomhed;
+        prognoser og måleværdier downloader vores server uden stedsangivelse, pr. vejrstation kun med dennes offentlige
+        identifikator (litra e).</li>
+      <li><strong>OpenStreetMap Foundation</strong> (Storbritannien; selvstændigt dataansvarlig; EU-Kommissionens afgørelse om tilstrækkeligheden
+        af beskyttelsesniveauet) — kortfliser til kort i apprapport og browser (modtager af tekniske årsager IP-adressen og
+        kortområdet) og søgetjenesten Nominatim (modtager ejendomsadresser uden ejendomsnavne eller — kun i reserveproceduren —
+        koordinater for punkter langs kørselssporet, uden klokkeslæt; ved adressesøgning i dashboardet desuden af tekniske
+        årsager din IP-adresse). Se litra d2 og j.</li>
+      <li><strong>Christian Dresel</strong> (Fürth, Tyskland; tjenesterne ovp.dresel.systems og nominatim.dresel.systems;
+        selvstændigt dataansvarlig) — vejnet og kommuner til vejnavnene for kørsler; modtager fra vores server
+        kun rektangler fra fliser i et fast kortgitter og koordinater for enkelte punkter til bestemmelse af kommunen,
+        i alle tilfælde uden klokkeslæt — ingen punkter langs kørselssporet (litra j).</li>
+      <li><strong>Private.coffee</strong> (forening, Østrig; selvstændigt dataansvarlig) — kun ved driftsforstyrrelse hos
+        ovp.dresel.systems: vejnet for rektangler fra fliser i et fast kortgitter (litra j).</li>
+      <li><strong>Expo</strong> (650 Industries, Inc., USA; kun så længe push-notifikationer — glatføre-forvarsel, snevækker, vejrguide — er slået til på enheden, se litra f) — levering af push-notifikationer; modtager push-token, notifikationens titel og tekst (kort version og fuld tekst, uden navne eller adresser på ejendomme eller ruter) og tekniske oplysninger til visningen. Videregivelse til levering til Google Firebase Cloud Messaging (Android) eller Apple Push Notification Service (iPhone/iPad). Overførsel til USA på grundlag af EU's standardkontraktbestemmelser eller databeskyttelsesrammen for EU og USA (EU-US Data Privacy Framework).</li>
+      <li><strong>Korttjeneste</strong> (Android: Google Maps fra Google Ireland Ltd.; iPhone: Apple Kort) — viser kortet over
+        ejendomme og ruter. I den forbindelse henter din enhed kortudsnit direkte hos udbyderen (teknisk nødvendigt: IP-adresse og det
+        viste kortområde). Omregningen af en ejendomsadresse til et kortpunkt i appen foretages af
+        din enheds positionstjeneste (Android: Google, iPhone: Apple); i den forbindelse sendes adressen til denne udbyder.</li>
+      <li><strong>Google</strong> (kun ved brug af Google-login) — autentificering; vi modtager e-mailadresse og navn.</li>
+      <li><strong>Apple</strong> (kun ved brug af »Log ind med Apple« (»Mit Apple anmelden«) på iPhone) — autentificering; vi modtager en identifikator, din e-mailadresse (efter ønske en videresendelsesadresse anonymiseret af Apple) og – hvis frigivet – dit navn.</li>
+      <li><strong>Google Play eller Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; købsstatus med pseudonym identifikator; EU's standardkontraktbestemmelser) — afvikling af køb i appen (hvis du tegner et abonnement); vi modtager ingen betalingsdata.</li>
+      <li><strong>Paddle</strong> (Paddle.com Market Limited, Storbritannien; selvstændigt dataansvarlig; EU-Kommissionens afgørelse om tilstrækkeligheden af beskyttelsesniveauet; ved køb fra USA: Paddle.com Inc., USA; ved køb fra Canada: Paddle.com (Canada) Ltd., Canada) — kun ved køb i browseren (litra g): sælger, bestillingsforløb og betalingshåndtering; modtager din kontos e-mailadresse og købsidentifikator, de data, der indtastes i bestillingsforløbet, og af tekniske årsager din IP-adresse. RevenueCat modtager ved køb i browseren ligeledes din kontos e-mailadresse.</li>
+      <li><strong>Brevo</strong> (Sendinblue SAS, Frankrig; behandling i EU) — afsendelse af login-, bekræftelses- og adgangskodemails samt dokumentationsmails til kunder (litra m).</li>
+      <li><strong>Resend</strong> (Plus Five Five, Inc., USA) — afsendelse af uge- og månedsoversigterne pr. e-mail; EU's standardkontraktbestemmelser.</li>
+      <li><strong>Google</strong> (Gmail; Google Ireland Ltd., Irland, og Google LLC, USA; EU-US Data Privacy Framework) — afsendelse af præsentationsmailen til kommuner og postkasse til svar til support@dexware.app (punkt 9).</li>
+      <li><strong>Virksomhedens kunder</strong> (kun når ejere eller administratorer opretter og videregiver et kundelink, litra k, eller slår dokumentation pr. mail til, litra m) — ser eller modtager de oplysninger om den pågældende ejendom, der er nævnt dér.</li>
+      <li><strong>Den, der kender en kontrolkode</strong> (f.eks. modtagere af en rapport, litra l) — ser på kontrolsiden de nøgleoplysninger, der er nævnt dér, uden navne og uden adresse.</li>
+    </ul>
+    <p>Brug i browseren (Dexware-dashboard, »På stedet« (»Vor Ort«)): se
+      <a href="https://dexware.app/da/datenschutz.html">dexware.app/datenschutz.html</a>, punkt 6a.</p>
+
+    <h2>5. Opbevaringsperiode</h2>
+    <p>Dine data forbliver gemt, så længe din konto eksisterer. Opgavedokumentation er bevidst indrettet,
+      så den ikke kan ændres (bevisformål); ved sletning af kontoen fjernes den fuldstændigt.
+      Undtagelse anbefalingsprogram: Logposten (virksomheds- og kontoidentifikatorer, købsidentifikator som
+      SHA-256-kontrolværdi, uden navne eller e-mailadresser) bevares i op til to år, så en kode ikke kan
+      indløses flere gange ved sletning og nyoprettelse (art. 6, stk. 1, litra f, i GDPR).
+      Cachen fra positionssøgningen (litra j) slettes sammen med den pågældende ejendom, en kørsels vejnavne
+      sammen med kørslen eller med din konto. Det mellemlagrede vejnet og kommunegrænserne fra
+      OpenStreetMap (uden forbindelse til kørsler, virksomheder eller konti) sletter vi efter henholdsvis 180 og 400 dage og henter
+      dem igen efter behov.
+      Push-notifikationer (litra f): Oplysningerne om en enhed sletter vi, så snart du slår notifikationerne fra på enheden,
+      eller push-tjenesten melder, at enheden ikke længere er registreret, senest sammen med din konto;
+      Expos leveringskvitteringer med enhedsrelation senest efter 30 dage (derefter forbliver kun antal uden enhedsrelation),
+      loggen over notifikationer og vejrbegivenheder senest efter 13 måneder.
+      Meddelelsen »… er der« (litra c) slettes senest 30 minutter efter appens seneste livstegn,
+      forløbet af runderne (start, navn) efter 400 dage, ligeledes udkald og bekræftelserne af dem; ansvaret
+      for en ejendom, indtil virksomheden ændrer det, eller ejendommen slettes.
+      Kundelinks (litra k): Et tilbagekaldt eller udløbet link bevares som spærret post (med antal og
+      tidspunkt for seneste opslag) indtil sletning af ejendommen eller din konto, så det samme link aldrig
+      bliver gyldigt igen; kontrolværdierne for begrænsningen af antallet af opslag sletter vi senest efter to dage.
+      Rapporters kontrolkoder (litra l) forbliver ligesom opgaverne gemt indtil sletning af din konto; kontrolværdierne
+      for kontrolsidens begrænsning af antallet af opslag sletter vi senest efter to dage.
+      Dokumentation pr. mail (litra m): Den angivne adresse pr. ejendom forbliver gemt, indtil virksomheden ændrer den,
+      eller ejendommen slettes; posten pr. modtager (adresse, status, afmeldingsnøgle, antal og tidspunkt for
+      mailene) indtil sletning af virksomheden, så en afmelding gælder permanent. Forsendelsesloggen uden indhold sletter
+      vi efter 400 dage, listen over indberettede opgaver efter 90 dage.
+      Lovbestemte opbevaringspligter forbliver uberørte.</p>
+
+    <h2>6. Dine rettigheder</h2>
+    <p>Du har ret til indsigt, berigtigelse, sletning, begrænsning af behandling,
+      dataportabilitet og indsigelse (art. 15–21 i GDPR) samt ret til at klage til den
+      østrigske databeskyttelsesmyndighed (Datenschutzbehörde, § 24 DSG; <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a>)
+      eller en anden tilsynsmyndighed i EU eller EØS, navnlig tilsynsmyndigheden i den stat, hvor du bor eller arbejder, i Tyskland f.eks. tilsynsmyndigheden i din delstat
+      (art. 77 i GDPR).</p>
+
+    <h2>7. Slet konto</h2>
+    <p>Direkte i appen under <strong>Indstillinger → Slet konto</strong> eller pr. e-mail —
+      detaljer: <a href="/da/delete-account.html">Slet konto og data</a>.</p>
+
+    <h2>8. Dette websted</h2>
+    <p>Dette websted leveres via GitHub Pages (GitHub, Inc., USA). Ved besøg behandler GitHub af tekniske
+      årsager serverlogdata (IP-adresse, tidspunkt, hentet side); vi analyserer dem ikke. Retsgrundlag:
+      art. 6, stk. 1, litra f, i GDPR (sikker drift). Overførsel til USA på grundlag af EU-US Data Privacy
+      Framework eller EU's standardkontraktbestemmelser. Webstedet sætter ingen cookies og indlejrer ingen trackere, skrifttyper
+      eller scripts fra tredjeparter.</p>
+    <p id="streuprotokoll-online"><strong>Strøprotokol online (»Streuprotokoll online«).</strong> Det, du indtaster i værktøjet <a href="/streuprotokoll-online.html">Strøprotokol online</a>
+      (ejendom, opgaver, navne, bemærkninger), gemmes kun af din browser på din enhed (Web Storage, »localStorage«), så
+      det stadig er der ved næste besøg. Det overføres hverken til os eller til tredjemand; vi kan ikke se det. Du sletter
+      posterne med »Slet alle opgaver« (»Alle Einsätze löschen«) eller via browserdataene. Lagringen på din enhed er strengt nødvendig for det værktøj,
+      du har anmodet om (§ 25 Abs. 2 Nr. 2 TDDDG hhv. § 165 Abs. 3 TKG 2021); der sættes ingen cookies.</p>
+
+    <h2 id="gemeinde-mail">9. Enkeltstående præsentationsmail til kommuner</h2>
+    <p>Vi præsenterer WinterDex én gang pr. e-mail for kommuner i Østrig, Tyskland og Schweiz. Til det formål bruger
+      vi kommunens navn, landet og den offentligt angivne generelle officielle adresse (f.eks. gemeinde@… eller
+      post@…), desuden til udvælgelsen det offentligt kendte indbyggertal og kommunens websted. Kilden er
+      kommunens websted og det åbne register Wikidata. Adresser på enkelte ansatte finder vi ikke frem.</p>
+    <p>Efter afsendelsen gemmer vi kun kommunens navn, land, e-mailadresse, afsendelsestidspunkt og nummeret på det vedlagte
+      uforpligtende tilbud. På den måde får ingen kommune en ny præsentationsmail, og vi kan henføre svar.
+      Svarer kommunen, behandler vi dens besked og den adresse, der er angivet i den, for at aktivere den ønskede 7-dages test
+      eller besvare dens spørgsmål. For brugen af appen gælder derefter punkt 3 til 7.</p>
+    <p>Retsgrundlag: vores legitime interesse i at gøre et værktøj til den kommunale vintertjeneste kendt hos de kompetente instanser
+      og udelukke gentagelser (art. 6, stk. 1, litra f, i GDPR). For test og tilbud på kommunens anmodning
+      gælder art. 6, stk. 1, litra b, i GDPR.</p>
+    <p>Indsigelse: Du kan når som helst gøre indsigelse mod brugen af din adresse (art. 21, stk. 2, i GDPR). Et svar med
+      »Afmeld« (»Abmelden«) til support@dexware.app er tilstrækkeligt. Adressen står så på vores spærreliste, og det udelukkende for at vi
+      permanent kan respektere indsigelsen.</p>
+    <p>Afsendelse og postkasse: Google (Gmail; Google Ireland Ltd., Irland, og Google LLC, USA; EU-US Data Privacy Framework).</p>
+    <p>Opbevaringsperiode: Poster uden svar sletter vi senest tre år efter afsendelsen. Poster på spærrelisten efter en
+      indsigelse bevares, så længe vi sender sådanne mails. Korrespondance om test eller tilbud sletter vi, så snart den er
+      afsluttet; indgås der en aftale, gælder de lovbestemte opbevaringsfrister (7 år, § 132 BAO).</p>
+
+
+    <a class="back" href="/da/">← Tilbage til forsiden</a>
+    <nav class="langs" aria-label="Sprog"><a href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a><a href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/fr/privacy.html" hreflang="fr" lang="fr">Français</a><a href="/it/privacy.html" hreflang="it" lang="it">Italiano</a><a href="/nl/privacy.html" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/privacy.html" hreflang="pl" lang="pl">Polski</a><a href="/cs/privacy.html" hreflang="cs" lang="cs">Čeština</a><a href="/hu/privacy.html" hreflang="hu" lang="hu">Magyar</a><a href="/ro/privacy.html" hreflang="ro" lang="ro">Română</a><a href="/bg/privacy.html" hreflang="bg" lang="bg">Български</a><a href="/fi/privacy.html" hreflang="fi" lang="fi">Suomi</a><a href="/sv/privacy.html" hreflang="sv" lang="sv">Svenska</a><a href="/nb/privacy.html" hreflang="nb" lang="nb">Norsk bokmål</a><span lang="da" aria-current="page">Dansk</span></nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacyverklaring — WinterDex</title>
+  <meta name="description" content="Privacyverklaring van WinterDex: welke gegevens worden verwerkt, waarvoor, waar ze zijn opgeslagen en welke rechten betrokkenen hebben." />
+  <meta name="robots" content="all" />
+  <meta name="theme-color" content="#0A1520" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/nl/privacy.html" />
+  <link rel="alternate" hreflang="de" href="https://winterdex.dexware.app/datenschutz.html" />
+  <link rel="alternate" hreflang="en" href="https://winterdex.dexware.app/en/privacy.html" />
+  <link rel="alternate" hreflang="fr" href="https://winterdex.dexware.app/fr/privacy.html" />
+  <link rel="alternate" hreflang="it" href="https://winterdex.dexware.app/it/privacy.html" />
+  <link rel="alternate" hreflang="nl" href="https://winterdex.dexware.app/nl/privacy.html" />
+  <link rel="alternate" hreflang="pl" href="https://winterdex.dexware.app/pl/privacy.html" />
+  <link rel="alternate" hreflang="cs" href="https://winterdex.dexware.app/cs/privacy.html" />
+  <link rel="alternate" hreflang="hu" href="https://winterdex.dexware.app/hu/privacy.html" />
+  <link rel="alternate" hreflang="ro" href="https://winterdex.dexware.app/ro/privacy.html" />
+  <link rel="alternate" hreflang="bg" href="https://winterdex.dexware.app/bg/privacy.html" />
+  <link rel="alternate" hreflang="fi" href="https://winterdex.dexware.app/fi/privacy.html" />
+  <link rel="alternate" hreflang="sv" href="https://winterdex.dexware.app/sv/privacy.html" />
+  <link rel="alternate" hreflang="nb" href="https://winterdex.dexware.app/nb/privacy.html" />
+  <link rel="alternate" hreflang="da" href="https://winterdex.dexware.app/da/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://winterdex.dexware.app/datenschutz.html" />
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA; --blue: #0284C7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 64px; }
+    header { padding: 28px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; background: var(--blue); border-radius: 9px; display: grid; place-items: center; }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    a { color: #7DCBF7; }
+    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 18px 0 6px; }
+    h2 { font-size: 19px; font-weight: 700; margin: 30px 0 8px; }
+    h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
+    p, li { font-size: 15px; margin-bottom: 8px; }
+    ul { padding-left: 22px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .stand { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--muted); }
+    .back { display: inline-block; margin-top: 32px; }
+    a.brand { color: var(--text); text-decoration: none; }
+    header .lang-switch { margin-left: auto; font-size: 14px; }
+    .translation { border-left: 3px solid var(--blue); background: rgba(37,99,235,.08); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    nav.langs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+    nav.langs [aria-current] { color: var(--text); font-weight: 600; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:title" content="Privacyverklaring — WinterDex" />
+  <meta property="og:description" content="Privacyverklaring van WinterDex: welke gegevens worden verwerkt, waarvoor, waar ze zijn opgeslagen en welke rechten betrokkenen hebben." />
+  <meta property="og:url" content="https://winterdex.dexware.app/nl/privacy.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/nl/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://winterdex.dexware.app/nl/privacy.html#webpage","url":"https://winterdex.dexware.app/nl/privacy.html","name":"Privacyverklaring","description":"Privacyverklaring van WinterDex: welke gegevens worden verwerkt, waarvoor, waar ze zijn opgeslagen en welke rechten betrokkenen hebben.","inLanguage":"nl","isPartOf":{"@type":"WebSite","url":"https://winterdex.dexware.app/nl/","name":"WinterDex"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/nl/"},{"@type":"ListItem","position":2,"name":"Privacyverklaring","item":"https://winterdex.dexware.app/nl/privacy.html"}]}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+          <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+        </svg>
+      </span>
+      <a class="brand" href="/nl/">WinterDex</a>
+      <a class="lang-switch" href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a>
+    </header>
+
+    <p class="translation" role="note">Dit is een vertaling. Juridisch bindend is <a href="/datenschutz.html" hreflang="de" lang="de">de Duitse versie</a>.</p>
+
+    <h1>Privacyverklaring</h1>
+
+    <p class="stand">Laatst bijgewerkt: 17-12-2026 · Geldt voor de mobiele app ‘WinterDex’, het gebruik in de browser (dashboard.dexware.app), deze website en onze eenmalige kennismakingsmail aan gemeenten.</p>
+
+
+    <h2>1. Verwerkingsverantwoordelijke</h2>
+
+    <p>
+      Alexander Pfalz<br/>
+      Hofsatz 29, 7082 Donnerskirchen, Oostenrijk<br/>
+      E-mail: datenschutz@dexware.app
+    </p>
+
+
+    <h2>2. Kort overzicht</h2>
+
+    <ul>
+      <li>Geen advertenties, geen advertentietracking, geen verkoop van gegevens.</li>
+
+      <li>De locatie wordt <strong>alleen bij het vastleggen van een inzet</strong> en <strong>tijdens een door u gestarte trajectrit</strong> opgeslagen — anders nooit. In de geopende objectroute en bij het openen van de objectenlijst gebruikt de app de locatie alleen op uw apparaat (aankomst bij het object resp. de aanduiding ‘Je bent bij …’), zonder deze op te slaan of te verzenden.</li>
+
+      <li>Uw gegevens staan in uw account (EU-datacenter) en zijn van u.</li>
+
+      <li>Verwijdering van uw account op elk moment direct in de app (Instellingen → Account verwijderen).</li>
+
+      <li>Klantlink (Pro, vrijwillig): uw opdrachtgever ziet de bewijzen van een object zonder account — zonder GPS-coördinaten, zonder notities, namen van medewerkers alleen als u die inschakelt.</li>
+
+      <li>Controlepagina: wie een controlecode uit een van uw verslagen kent, kan zonder account controleren of het bewijs ongewijzigd is — getoond worden alleen kerngegevens zoals datum, maatregel en globale locatie, zonder namen en zonder adres (letter l).</li>
+
+      <li>Verslag per e-mail (Pro, vrijwillig): uw opdrachtgever ontvangt na elke dag met een inzet het verslag per e-mail — met dezelfde gegevens als de klantlink, met één klik af te melden, zonder analyse van openen en klikken (letter m).</li>
+
+    </ul>
+
+
+    <h2>3. Welke gegevens wij verwerken</h2>
+
+    <h3>a) Account</h3>
+
+    <p>E-mailadres en wachtwoord (versleuteld) voor de aanmelding. Rechtsgrond: art. 6 lid 1 sub b
+      AVG (uitvoering van de overeenkomst).</p>
+
+    <p>Zolang uw bedrijf nog niet is aangemaakt, slaan wij in uw account de laatst bereikte stap van de inrichting op
+      (bijv. ‘formulier’), zodat u daar verder kunt gaan. Deze wordt alleen als aantal geanalyseerd,
+      om de inrichting begrijpelijker te maken. De aantekening wordt verwijderd zodra uw bedrijf is aangemaakt.
+      Rechtsgrond: art. 6 lid 1 sub b AVG en art. 6 lid 1 sub f AVG (gerechtvaardigd belang bij een
+      begrijpelijke inrichting).</p>
+
+    <h3>b) Bedrijfs- en objectgegevens</h3>
+
+    <p>Door u ingevoerde gegevens over uw bedrijf en uw objecten (naam, adressen, oppervlakken,
+      verplichte tijden, opdrachtgevers). Objectadressen worden voor de toewijzing van weergegevens omgezet in coördinaten
+      (kaartpunt) — in de app via de locatiedienst van uw apparaat (Android: Google, iPhone: Apple), in het
+      dashboard en op onze server via OpenStreetMap (zie letters d2 en j). Rechtsgrond: art. 6 lid 1
+      sub b AVG.</p>
+
+    <h3>c) Inzetdocumentatie</h3>
+
+    <p>Bij het vastleggen van een inzet slaan wij het tijdstip, de maatregel, het strooimiddel, optionele
+      notities en foto’s, de actuele positie van het apparaat (GPS-stempel) en de weersituatie bij het object op.
+      Deze gegevens dienen als bewijs van de nakoming van de ruim- en strooiplicht (bewijsdoeleinde).
+      Rechtsgrond: art. 6 lid 1 sub b en f AVG (gerechtvaardigd belang bij een navolgbare
+      documentatie).</p>
+
+    <p><strong>Controlecode, controlesommen van foto’s en toestand ter plaatse.</strong> Bij ontvangst vormt de server over de bewijsvelden
+      van een inzet resp. een rit een controlecode (SHA-256). Bij nieuwere registraties worden daarnaast een controlesom
+      (SHA-256) van elke foto meegenomen, die de app vóór het uploaden op het apparaat berekent (een getalswaarde zonder beeldinhoud), evenals
+      de vrijwillige vermelding ‘Toestand ter plaatse’ (droog, nat, rijp/gladheid, sneeuw of ijzel). Rechtsgrond zoals hierboven;
+      doel is dat later kan worden gecontroleerd of een bewijs ongewijzigd is (letter l).</p>
+
+    <p><strong>Afstemming in het team.</strong> Leden van uw bedrijf zien in de app wanneer een object voor het laatst
+      is vastgelegd en door wie (naam uit ‘Vastgelegd door’), en wie een nieuwe ronde heeft gestart (naam en
+      tijd). Opent een lid het inzetformulier van een object of komt het tijdens de objectroute daar aan, dan zien de
+      andere leden van het bedrijf de aanduiding ‘… is daar’ – zolang het formulier geopend is resp. de persoon in de
+      buurt blijft, maximaal 20 minuten na het laatste levensteken van de app. Hiervoor slaan wij alleen object, account,
+      naam en tijd op – geen coördinaten, geen geschiedenis; wij analyseren deze gegevens niet. Rechtsgrond: art. 6
+      lid 1 sub b en f AVG (afstemming in het team, voorkomen van dubbele inzetten). Voor de gegevens van de werknemers is
+      het bedrijf verwerkingsverantwoordelijke; wij verwerken ze in zijn opdracht (zie
+      <a href="/nl/dpa.html">verwerkersovereenkomst</a>). Eenpersoonsbedrijven (slechts één account) versturen deze aanduiding
+      niet.</p>
+
+    <p><strong>Inzetplanning en toewijzing (vrijwillig, vanaf app-versie 0.7.29).</strong> Plant de eigenaar of
+      een beheerder een inzet in, dan slaan wij op wie de inzet wanneer heeft ingepland, vanaf wanneer deze geldt, de geselecteerde
+      objecten resp. ‘alle’, naar wie deze is gegaan (accounts), de optionele notitie (maximaal 300 tekens), of en wanneer deze is beëindigd,
+      en op hoeveel apparaten de melding is bezorgd. Tikt een lid op ‘Gezien’, dan slaan wij account,
+      weergavenaam en tijdstip van de bevestiging op; eigenaar en beheerders zien wie wanneer heeft bevestigd. Legt het bedrijf vast aan wie een
+      object is toegewezen, dan slaan wij object en account van de toegewezen leden op; de leden zien deze toewijzing
+      in de app. Of objecten alleen na een opdracht als openstaand gelden, is een instelling van het bedrijf zonder persoonsgegevens.
+      Rechtsgrond: art. 6 lid 1 sub b en f AVG (organisatie van de winterdienst in het team); voor de gegevens van de
+      werknemers geldt zoals hierboven dat wij ze in opdracht van het bedrijf verwerken.</p>
+
+    <h3>d) Locatie</h3>
+
+    <p>De locatie wordt in vijf gevallen gebruikt:</p>
+
+    <ul>
+      <li><strong>Inzet vastleggen:</strong> eenmalig de actuele positie als GPS-stempel van het bewijs.</li>
+
+      <li><strong>Objectroute (verzamelroute):</strong> Zolang de objectroute geopend is en de app op de voorgrond draait, gebruikt de
+        app de actuele positie om de afstand tot het volgende object en de aankomst daar te herkennen. Deze positie
+        blijft op het apparaat; ze wordt noch opgeslagen noch naar ons verzonden. Bij aankomst zien de andere
+        leden van uw bedrijf alleen de aanduiding ‘… is daar’ zonder coördinaten (letter c).</li>
+
+      <li><strong>Objectenlijst (‘Je bent bij …’, vanaf app-versie 0.7.19):</strong> Bij het openen van de objectenlijst en wanneer u
+        de app weer naar de voorgrond haalt (hoogstens één keer per 20 seconden), bepaalt de app eenmalig de actuele
+        positie — de laatst bekende positie van uw apparaat (hoogstens 2 minuten oud) of een enkele nieuwe plaatsbepaling,
+        die na 8 seconden wordt afgebroken. Ze vergelijkt deze positie op het apparaat met de kaartpunten van uw
+        objecten en toont bovenaan in de lijst het dichtstbijzijnde nog openstaande object binnen een straal van ongeveer 150 m. Dat gebeurt alleen
+        als u de app de exacte locatie al hebt toegestaan; de app vraagt daar niet om. De positie blijft op
+        het apparaat; ze wordt noch opgeslagen noch naar ons verzonden. Zonder toestemming blijft de lijst zoals voorheen.</li>
+
+      <li><strong>‘Straatroute rijden’ (trajectverslag):</strong> Na het tikken op ‘Start’ registreert de app de
+        gereden weg (posities met tijd en nauwkeurigheid) totdat u de rit beëindigt of weggooit — ook
+        wanneer het scherm vergrendeld is of kort een andere app (bijv. navigatie, telefoon) wordt geopend. Tijdens
+        de registratie toont Android een permanente melding, iOS de blauwe locatie-indicator.</li>
+
+      <li><strong>Weer op uw locatie:</strong> Zolang voor uw bedrijf nog geen plaats voor de vooruitblik ‘Vannacht’
+        bekend is, bepaalt de app resp. de browser – alleen als u op ‘Weer voor mijn locatie tonen’ tikt of
+        de locatie al hebt toegestaan – eenmalig de globale positie, rondt deze af op ongeveer 1 km en vraagt daarmee bij
+        onze server gladheid en temperatuur op; deze positie slaan wij niet op en koppelen wij noch aan uw account noch aan
+        uw bedrijf, alleen uw apparaat onthoudt het resultaat inclusief afgeronde positie maximaal 12 uur.</li>
+
+    </ul>
+
+    <p>Buiten een gestarte rit vindt <strong>geen plaatsbepaling op de achtergrond</strong> plaats; de toestemming
+      ‘Locatie altijd’ wordt niet gebruikt. De gereden weg wordt met de rit opgeslagen (op het apparaat en in de
+      cloudmodus in uw account) en dient als bewijs van de ruim- en strooiplicht. Rechtsgrond: art. 6 lid 1
+      sub b en f AVG. Gebruiken medewerkers van een bedrijf de app, dan informeert het bedrijf hen over de registratie;
+      er wordt alleen geregistreerd zolang de persoon zelf een rit heeft gestart. De toestemming kan op elk moment in
+      de systeeminstellingen worden ingetrokken; de app blijft bruikbaar (bewijs dan zonder GPS-stempel resp. zonder
+      traject).</p>
+
+    <h3>d2) Gebruik in de browser (dashboard en ‘Buitendienst’)</h3>
+
+    <p>WinterDex kan met hetzelfde account ook in de browser worden gebruikt op
+      <a href="https://dashboard.dexware.app/app/winterdex" target="_blank" rel="noopener">dashboard.dexware.app</a>: in het dashboard
+      (analyse op het scherm) en in de ‘Buitendienst’ (inzetten en trajecten direct ter plaatse vastleggen, bijv. op de iPhone).
+      Er worden dezelfde gegevens verwerkt als in de app (letters a tot en met g; pushmeldingen volgens letter f komen alleen
+      in de app binnen). Bijzonderheden in de browser:</p>
+
+    <ul>
+      <li><strong>Locatie:</strong> De browser vraagt u om toestemming. De locatie wordt alleen gebruikt terwijl u een
+        inzet vastlegt, een door u gestart traject registreert of het weer op uw locatie opvraagt — en alleen zolang de pagina geopend en
+        zichtbaar is. Een plaatsbepaling op de achtergrond of bij een vergrendeld apparaat vindt in de browser niet plaats; onderbrekingen
+        worden in het bewijs als pauze vermeld.</li>
+
+      <li><strong>Tijdelijke opslag op uw apparaat:</strong> Zodat bij slechte ontvangst niets verloren gaat, slaat de
+        browser begonnen en nog niet verzonden inzetten en ritten (inclusief foto’s en posities), de
+        objectenlijst, de naam in het veld ‘Vastgelegd door’ en uw aanmelding lokaal op uw apparaat op (browseropslag).
+        Deze gegevens worden alleen gebruikt voor de overdracht naar uw account en na de overdracht resp. wanneer u ze weggooit, van het apparaat
+        verwijderd. Dat is technisch noodzakelijk voor de door u gewenste dienst (§ 165 Abs. 3 TKG 2021); cookies of
+        opslag voor advertentie- of analysedoeleinden zijn er niet.</li>
+
+      <li><strong>Foto’s:</strong> U kiest foto’s zelf via camera of mediabibliotheek; ze worden vóór het uploaden op
+        uw apparaat verkleind.</li>
+
+      <li><strong>Adres zoeken en import:</strong> Wanneer u in het dashboard een object zonder locatie aanmaakt of bewerkt of
+        objecten uit een Excel- resp. CSV-lijst importeert, bepaalt de browser de locatie op basis van het objectadres via de
+        zoekdienst Nominatim van OpenStreetMap (voor de vroege gladheidswaarschuwing en de GPS-afstand; alleen bij adressen met postcode en
+        plaats). Verzonden wordt het adres uit het adresveld — om technische redenen met uw IP-adres —, niet de
+        objectnaam en geen contactgegevens of inzetgegevens. Staat in het adresveld daarnaast een naam (bijv. ‘Fam. Müller’),
+        dan kan die worden meegestuurd; vul namen daarom in bij de objectnaam, niet in het adres. Bij de import
+        kan het zoeken naar de locatie worden uitgeschakeld. Het importbestand en de zoekresultaten worden alleen in het
+        werkgeheugen van uw browser verwerkt en niet op het apparaat opgeslagen; opgeslagen worden alleen de aangemaakte
+        objecten in uw account.</li>
+
+      <li><strong>Kaarten:</strong> Voor de kaarten in het dashboard en in de ‘Buitendienst’ (bijv. ritten, objecten, PDF-verslag)
+        laadt uw browser kaarttegels van OpenStreetMap — zie letter j.</li>
+
+      <li><strong>Aankoop in de browser:</strong> Koopt u WinterDex Pro in het dashboard, dan opent het bestelproces van Paddle
+        als venster op de pagina — zie letter g.</li>
+
+      <li><strong>Levering:</strong> Het dashboard wordt geleverd via GitHub Pages (GitHub Inc., VS); daarbij ontstaan
+        om technische redenen serverloggegevens (IP-adres, tijdstip). Uw account-, object- en inzetgegevens staan niet
+        daar, maar net als in de app bij Supabase (EU/Frankfurt).</li>
+
+    </ul>
+
+    <p>Rechtsgrond: art. 6 lid 1 sub b en f AVG (zoals in de app).</p>
+
+    <h3>e) Weergegevens</h3>
+
+    <p>Voor de weersituatie, de vroege gladheidswaarschuwing (letter f), de weergids, de vooruitblik ‘Vannacht’ en het
+      weerverloop in het bewijs vraagt onze server (Cloudflare Workers) weergegevens op over de locaties van uw objecten,
+      trajecten, ritten en inzetlocaties – afgerond op ongeveer 1 km en zonder namen, adressen of identificaties van uw
+      bedrijf – bij GeoSphere Austria, bij de Deutscher Wetterdienst (voor plaatsen in Duitsland) en bij Open-Meteo. Uw
+      apparaat verstuurt daarvoor de coördinaten van de inzetlocatie naar onze server; pas deze rondt ze af op het middelpunt
+      van een raster van ongeveer 1 km. De Deutscher Wetterdienst ontvangt daarbij per rastervak slechts één keer het middelpunt daarvan (ter
+      actualisering af en toe opnieuw), zodat wij de bijbehorende gemeente en haar hoogteligging kennen; zijn
+      sneeuwvalvoorspellingen, zijn wegweervoorspelling en de voorspellingen van afzonderlijke weerstations downloadt onze
+      server zonder uw locaties te verzenden (per station alleen de openbare identificatie daarvan). Zijn officiële waarschuwingen
+      vraagt onze server per gemeente op; daarbij ontvangt de Deutscher Wetterdienst alleen de openbare identificaties van de
+      gemeenten waarin uw locaties liggen. Voor plaatsen in Zwitserland gebruikt onze server daarnaast de
+      actuele meetwaarden van de weerstations van MeteoSchweiz; hij downloadt deze als één bestand voor alle stations,
+      MeteoSchweiz ontvangt daarbij geen gegevens over uw locaties. Voor de doorlopende controle van de trefzekerheid downloadt onze
+      server bovendien meetwaarden van openbare weerstations van GeoSphere Austria en van de Deutscher Wetterdienst – alleen
+      met de openbare identificatie van het betreffende station, zonder gegevens over uw locaties; welke stations worden opgevraagd, volgt uit de globale ligging van uw locaties. Nieuw bepaalde hoogtes van locaties berekent
+      onze server uit het Copernicus-hoogtemodel (GLO-30), dat op onze server is opgeslagen; hoogtegegevens vraagt hij
+      daarvoor bij geen enkele andere dienst meer op, reeds opgeslagen hoogtes blijft hij gebruiken. Opdat de temperatuur voor de juiste hoogteligging wordt berekend, ontvangt Open-Meteo
+      bij zijn weeropvragingen daarnaast de hoogte van de locatie boven zeeniveau, afgerond op 25 m. De weerdiensten
+      ontvangen om technische redenen het IP-adres van onze server, niet het uwe. Bronnen van de weergegevens zijn GeoSphere
+      Austria, de Deutscher Wetterdienst, MeteoSchweiz en Open-Meteo (open data onder de
+      licentie <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>),
+      voor de toewijzing van plaatsen in Duitsland aan hun gemeente de gemeentegrenzen © GeoBasis-DE / BKG 2021 (gegevens
+      gewijzigd); ze worden geanalyseerd door WinterDex, de genoemde instanties zijn daarbij niet betrokken. De bij een bewijs
+      horende weergegevens bewaren wij even lang als het bewijs. Rechtsgrond: art. 6 lid 1 sub b AVG.</p>
+
+    <h3>f) Vroege gladheidswaarschuwing en weergids (pushmeldingen)</h3>
+
+    <p>Met Pro (eigen abonnement, proefperiode of via uw team) stelt de app in de cloudmodus de pushmeldingen
+      vanzelf in zodra meldingen voor WinterDex zijn toegestaan — ontbreekt de toestemming, dan vraagt de app er één keer om (op
+      Android tot en met versie 12 zijn meldingen bij voorbaat toegestaan; app-versies vóór 0.7.14 stellen ze alleen in na
+      inschakeling in de instellingen). Hiervoor slaan wij bij uw bedrijf een apparaat-ID voor
+      pushmeldingen (pushtoken) op; de app vernieuwt deze bij het starten en bij terugkeer naar de app.
+      Per apparaat slaan wij bovendien op: het platform (Android of iOS), de app-versie, de gekozen
+      soorten meldingen en de instellingen daarvan (bijv. hoeveelheid, tijdvenster en tijdstip van de sneeuwwekker), of het wekgeluid voor ‘’s Nachts wekken’ op het apparaat is ingesteld, wanneer de app het apparaat voor het laatst met onze server heeft gesynchroniseerd, het tijdstip van de laatste
+      geslaagde bezorging en eventueel de laatste bezorgfout. Er zijn de volgende meldingen:</p>
+
+    <ul>
+      <li><strong>Vroege gladheidswaarschuwing:</strong> bij gladheidsgevaar op uw inzetlocaties ’s ochtends vroeg op het in het bedrijf
+        ingestelde tijdstip en de avond ervoor als voorwaarschuwing. Of WinterDex u ’s nachts (22 tot 6 uur) met geluid wekt
+        (‘’s Nachts wekken’), stelt u per apparaat in: standaard is het ingeschakeld; aan teamleden met de rol
+        Medewerker vraagt de app dit de eerste keer. Is het ingeschakeld, dan gaat de vroege gladheidswaarschuwing – ’s nachts ook een
+        gladheidswaarschuwing bij ijzel of bij gladheid die bij een weerstation in de buurt is gemeten – op Android-apparaten af als een wekker (op wekkervolume, ook in stille modus en bij ‘Niet
+        storen’). Is het uitgeschakeld, dan komen de meldingen ’s nachts zonder geluid binnen en staan ze er ’s ochtends.</li>
+
+      <li><strong>Sneeuwwekker:</strong> desgewenst een wekgeluid wanneer op uw inzetlocaties sneeuwval begint of in het
+        komende uur wordt verwacht; vanaf welke hoeveelheid, op welke tijden en of een uur van tevoren of bij het begin,
+        stelt u per apparaat in. Standaard ingeschakeld is hij alleen op het apparaat van de eigenaar. De modus ‘Niet
+        storen’ omzeilt hij alleen als u dat in de instellingen van uw apparaat toestaat.</li>
+
+      <li><strong>Inzetplanning:</strong> plant de eigenaar of een beheerder van uw bedrijf een inzet in
+        (letter c), dan krijgen de geselecteerde teamleden een melding via een eigen
+        meldingskanaal. Deze bevat alleen het aantal objecten en het tijdstip vanaf wanneer de inzet geldt — notitie en
+        objecten staan alleen in de app.</li>
+
+      <li><strong>Weergids:</strong> verdere meldingen over weersgebeurtenissen op uw inzetlocaties, ook overdag en in
+        dringende gevallen (bijv. onderkoelde regen) ook ’s nachts — bijvoorbeeld over begin en einde van sneeuwval, over onderkoelde
+        regen en over officiële weerwaarschuwingen van GeoSphere Austria. Wij voeren de weergids stapsgewijs in; welke
+        soorten meldingen beschikbaar zijn, toont de app.</li>
+
+      <li><strong>Testmeldingen,</strong> die u in de app zelf activeert.</li>
+
+    </ul>
+
+    <p>Meldingen bevatten alleen de soort weersgebeurtenis, tijden en hoeveelheden, het aantal betrokken objecten
+      en trajecten (bij ‘Sneeuwval voorbij’ ook bij hoeveel van deze objecten vandaag nog geen inzet is vastgelegd) en
+      eventueel de gemeente resp. de tekst van een officiële waarschuwing — geen namen of adressen van objecten
+      of trajecten en geen gegevens over wie wanneer waar heeft gewerkt. Onze server verstuurt ze via de pushdienst van Expo, die ze ter
+      bezorging doorgeeft aan Google Firebase Cloud Messaging (Android) resp. de Apple Push Notification Service (iPhone/iPad);
+      daarbij worden alleen het pushtoken, titel en tekst van de melding (een korte versie voor de weergave en
+      de volledige tekst, zodat de app die bij het aantikken zonder verdere opvraging kan tonen) en technische gegevens voor de
+      weergave (bijv. soort en volgnummer van de melding, meldingskanaal, geldigheidsduur) verzonden. Als locaties voor de meldingen dienen
+      uw objecten, tot 4 punten per actief traject en — als uw bedrijf geen actief traject heeft —
+      tot 4 punten uit de ritten van de laatste 30 dagen (hoogstens 8 ritten); de gereden weg wordt daarvoor dus aanvullend
+      op het bewijs gebruikt. Voor deze locaties vraagt de server weergegevens op bij GeoSphere Austria, bij de Deutscher
+      Wetterdienst en bij Open-Meteo en gebruikt hij voor plaatsen in Zwitserland daarnaast meetwaarden van MeteoSchweiz (alleen tot op
+      ongeveer 1 km afgeronde coördinaten, aan Open-Meteo daarbij de tot op 25 m afgeronde hoogte, aan de Deutscher Wetterdienst slechts
+      één keer per rastervak het middelpunt daarvan en voor de officiële waarschuwingen de identificaties van de gemeenten, aan MeteoSchweiz
+      geen locatiegegevens, zie letter e); ontbreekt bij een
+      object het kaartpunt, dan zoekt hij dit op basis van het adres (letter j).</p>
+
+    <p>Over de meldingen en de bijbehorende weersgebeurtenissen houden wij per bedrijf een logboek bij (tijdstip, soort,
+      titel, korte versie en tekst, aantal apparaten, status) — ook voor meldingen die tijdens de invoering alleen ter controle worden aangemaakt
+      en niet worden verstuurd. De bezorgbevestigingen van Expo leggen wij per apparaat vast. Of en wanneer een melding
+      is geopend, slaan wij niet op. De leden van uw bedrijf zien de verstuurde meldingen van het bedrijf
+      van de laatste 30 dagen in de meldingenlijst (bel) van de app en van het dashboard; welke u daarvan al hebt bekeken,
+      onthoudt alleen uw apparaat resp. uw browser (lokale opslag); dit wordt niet naar ons verzonden.
+      Eigenaren en beheerders zien bovendien per teamlid (e-mailadres en rol) alleen of de meldingen op
+      een van zijn apparaten actief zijn, of de laatste bezorging is mislukt of dat het lid er geen krijgt, en of
+      WinterDex het lid ’s nachts met geluid wekt (‘’s Nachts wekken’ ja/nee) — zonder tijden, apparaattype of pushtoken.</p>
+
+    <p>In de instellingen van de app onder ‘Gladheidswekker (vroege waarschuwing)’ („Glätte-Wecker (Frühwarnung)“) (in nieuwere app-versies ‘Meldingen’)
+      kunt u de meldingen op uw apparaat op elk moment uitschakelen: dan wordt het pushtoken verwijderd en meldt de app
+      het apparaat niet vanzelf opnieuw aan, totdat u ze daar weer inschakelt. In nieuwere app-versies kunt
+      u daar ook afzonderlijke soorten meldingen uitschakelen, ‘’s Nachts wekken’ uitschakelen en de sneeuwwekker instellen; deze keuze maakt alleen wie het apparaat gebruikt, niet de
+      eigenaar van het bedrijf.
+      Rechtsgrond: art. 6 lid 1 sub b AVG (de meldingen maken deel uit van de Pro-dienst); daarnaast art. 6
+      lid 1 sub f AVG voor het gebruik van afzonderlijke ritpunten als waarschuwingslocaties (gerechtvaardigd belang bij een
+      tijdige waarschuwing in het eigen inzetgebied — een met het bewijs verenigbaar doel, art. 6 lid 4 AVG; daarbij
+      gaan alleen afgeronde coördinaten resp. gemeente-identificaties zonder tijdstip of persoonsgegevens naar de weerdiensten) en voor logboek,
+      bezorgbevestigingen en apparaatoverzicht (gerechtvaardigd belang van uw bedrijf en van ons om te kunnen nagaan
+      welke meldingen zijn verstuurd en of ze aankomen). Bewaartermijn: zie punt 5.</p>
+
+    <p><strong>Gratis proef van de gladheidswaarschuwing:</strong> Bedrijven zonder Pro kunnen in de app onder ‘Meldingen’
+      één keer per winter (1 oktober tot 30 april) de gladheidswaarschuwing gratis uitproberen. Meldt de eigenaar zich daarvoor
+      aan, dan slaan wij op welk bedrijf en welke persoon zich voor welke winter hebben aangemeld, wanneer dat was en wanneer
+      de waarschuwing is verstuurd. Wij slaan daarbij geen inhoud en geen locaties op. De waarschuwing gaat alleen naar de apparaten
+      van deze persoon. Met deze gegevens zorgen wij ervoor dat de proef per bedrijf en persoon slechts één keer per winter
+      komt. Ze worden na het einde van de winter verwijderd (vanaf 1 mei). De aanmelding kan tot de waarschuwing in de app
+      worden ingetrokken (‘Toch niet’). Rechtsgrond: art. 6 lid 1 sub b AVG (op verzoek van de gebruiker
+      geleverde dienst).</p>
+
+    <p>Gebruikt u WinterDex in de verzamelapp ‘Dexware – Prüfung &amp; Doku’, dan geldt hetzelfde met deze verschillen: het
+      pushtoken hoort bij de Dexware-app (eigen identificatie bij Expo en Google Firebase Cloud Messaging, voor alle tools van de
+      Dexware-app dezelfde). Bij het apparaat slaan wij daarnaast op dat het WinterDex in de Dexware-app gebruikt, zodat onze
+      server de meldingen gescheiden van de WinterDex-app bezorgt. De meldingen beginnen daar met ‘WinterDex:’; als
+      technisch gegeven gaat daarnaast de naam van de tool mee, zodat de Dexware-app ze aan WinterDex toewijst en bij het
+      aantikken WinterDex opent. U kunt de meldingen ook in de Dexware-app uitschakelen onder Instellingen →
+      Meldingen („Einstellungen → Benachrichtigungen“) (schakelaar WinterDex): dan — en wanneer u zich in de Dexware-app afmeldt bij WinterDex — meldt
+      de app het apparaat af en wordt het pushtoken bij ons verwijderd. Zie ook de
+      <a href="https://dexware.app/nl/datenschutz.html">privacyverklaring van de Dexware-app</a>.</p>
+
+    <h3>g) Aankopen, Dexware Suite en aanbevelingsprogramma</h3>
+
+    <p>Abonnementen worden afgehandeld via Google Play resp. de Apple App Store; de stores verwerken betaalgegevens onder
+      eigen verantwoordelijkheid, wij ontvangen geen betaalgegevens. Voor het beheer van de aankoopstatus gebruiken wij RevenueCat. Opdat
+      een abonnement app-overstijgend geldt (bij WinterDex ook een tot en met 26-11-2026 afgesloten Dexware-Suite-abonnement), gebruiken
+      wij als aankoopidentificatie een niet-omkeerbare controlewaarde (SHA-256) van uw e-mailadres in plaats van het adres zelf. Voor
+      zulke Suite-abonnementen staat deze controlewaarde bovendien in een lijst van bestaande abonnementen op onze Suite-server (Supabase, EU),
+      zodat WinterDex voor hen geactiveerd blijft.</p>
+
+    <p>Aankoop in de browser: in het dashboard (dashboard.dexware.app) kunt u WinterDex Pro ook direct kopen. Dan opent
+      het bestelproces van onze verkooppartner Paddle (Paddle.com Market Limited, Verenigd Koninkrijk;
+      adequaatheidsbesluit van de Europese Commissie; bij aankopen vanuit de VS: Paddle.com Inc., Verenigde Staten; bij aankopen vanuit Canada: Paddle.com (Canada) Ltd., Canada) als venster op de pagina; daarvoor laadt uw browser pas bij het klikken op
+      een pakket programmacode en bestelformulier van servers van Paddle. Paddle is bij deze aankoop verkoper en
+      verwerkt de aankoop- en betaalgegevens als zelfstandige verwerkingsverantwoordelijke; wij ontvangen geen betaalgegevens. Opdat de
+      aankoop aan uw account wordt gekoppeld en u het adres niet opnieuw hoeft in te typen, ontvangen RevenueCat en Paddle
+      daarbij naast de aankoopidentificatie ook het e-mailadres van uw account. Rechtsgrond: art. 6 lid 1 sub b AVG.
+      Details: <a href="https://dexware.app/nl/datenschutz.html">dexware.app/datenschutz.html</a>, punt 7a.</p>
+
+    <p>Aanbevelingsprogramma (‘Aanbevelen &amp; 3 maanden gratis’): elk bedrijf heeft een aanbevelingscode. Voert een nieuw
+      bedrijf een code in, dan slaan wij op welk bedrijf welk ander bedrijf heeft geworven, de account-identificaties van beide eigenaren
+      en de aankoopidentificatie (SHA-256 van het e-mailadres) van de geworven eigenaar. Daarmee vraagt onze server bij RevenueCat op of
+      het geworven bedrijf een betaald abonnement heeft, en schrijft hij het wervende bedrijf dan 3 maanden Pro bij. Namen of
+      e-mailadressen staan niet in het logboek; het wervende bedrijf ziet alleen aantallen. Rechtsgrond: art. 6 lid 1
+      sub b AVG.</p>
+
+
+    <p>Jaarrondpakket en combiprijs (alleen voor bedrijven die gevestigd zijn in Duitsland, Oostenrijk, Zwitserland of Liechtenstein, in de Duitstalige versie van de apps en het Dexware-dashboard): opdat een aankoop van het jaarrondpakket in WinterDex en ObjektDex geldt en de combiprijs alleen
+      aan jaarklanten van de respectievelijke andere app wordt aangeboden, gaat onze Suite-server (Supabase, EU) via de aankoopidentificatie (SHA-256 van het
+      e-mailadres) na of er voor dit account in WinterDex resp. ObjektDex een abonnement loopt. Opgeslagen worden alleen abonnementsgegevens
+      (product, looptijd, store resp. Paddle, soort periode, bij de combiprijs het bestelnummer) – geen inhoud uit de
+      apps; de beide app-accounts blijven gescheiden. Eindigt het jaarabonnement van de andere app, dan beëindigt onze server via de
+      interface van Google Play resp. – bij aankopen in het Dexware-dashboard – van Paddle de automatische verlenging van het
+      combi-abonnement (bestelnummer, geen verdere gegevens). Koopt u het jaarrondpakket of de combiprijs in het Dexware-dashboard
+      (dashboard.dexware.app), dan is onze verkooppartner Paddle (Paddle.com Market Limited, Verenigd Koninkrijk;
+      adequaatheidsbesluit van de Europese Commissie; bij aankopen vanuit de VS: Paddle.com Inc., Verenigde Staten; bij aankopen vanuit Canada: Paddle.com (Canada) Ltd., Canada) verkoper en verwerkt hij de aankoop- en betaalgegevens als zelfstandige
+      verwerkingsverantwoordelijke; wij ontvangen geen betaalgegevens. Opdat de aankoop aan uw account wordt gekoppeld, ontvangen RevenueCat en
+      Paddle daarbij de aankoopidentificatie en het e-mailadres van uw account (details:
+      <a href="https://dexware.app/nl/datenschutz.html">dexware.app/datenschutz.html</a>, punt 7a). Rechtsgrond: art. 6 lid 1 sub b AVG. Bewaartermijn: zolang het abonnement loopt,
+      daarna tot 13 maanden (bewijs bij terugbetalingen en vragen).</p>
+
+    <h3>h) E-mails van ons</h3>
+
+    <p>Aanmeld-, bevestigings- en wachtwoordmails versturen wij via de verzenddienst Brevo (Sendinblue SAS, Frankrijk).</p>
+
+    <p>Als u in ten minste één Dexware-app bent ingelogd, ontvangt u bovendien op maandag een kort overzicht van de
+      taken die aan de beurt zijn en van de achterstallige taken, en aan het begin van de maand een overzicht van de in de vorige maand afgeronde inzetten. Opdat u
+      maar één mail krijgt, voegen wij daarvoor de gegevens samen van alle Dexware-apps waarin u met hetzelfde
+      e-mailadres bent ingelogd; daartoe vergelijken wij uw e-mailadres tussen de databases van deze apps. De
+      mails kunnen namen bevatten van objecten, apparaten, voertuigen of personen die in uw bedrijf zijn vastgelegd. Het
+      weekoverzicht kan bovendien korte verwijzingen naar andere Dexware-apps bevatten. Verzending via Resend (Plus Five Five,
+      Inc., VS) op basis van de EU-standaardcontractbepalingen. Rechtsgrond: ons gerechtvaardigd belang om u aan
+      termijnen te herinneren en uw bewijsstukken daarnaast in uw mailbox veilig te stellen (art. 6 lid 1 sub f AVG). U kunt de
+      overzichten op elk moment afmelden via de link in elke mail en op elk moment bezwaar maken tegen de verwijzingen naar andere apps
+      (vormvrij aan support@dexware.app); de afmelding slaan wij op als controlewaarde (hash) van uw
+      e-mailadres.</p>
+
+    <h3>i) Feedback (‘Probleem melden’, ‘Verbetering voorstellen’)</h3>
+
+    <p>Wanneer u ons in de app of in het dashboard feedback stuurt, slaan wij uw tekst, het tijdstip, de app-versie,
+      het apparaattype en het besturingssysteem op, evenals de identificatie van uw account en bedrijf, zodat wij kunnen antwoorden en u zo nodig kunnen bedanken
+      (bijv. met extra Pro-dagen voor uw bedrijf). Bij ‘Probleem melden’ voegt de app (vanaf versie 0.7.19)
+      bovendien de laatste technische foutmeldingen toe die ze op het apparaat heeft vastgelegd (hoogstens 14 dagen oud,
+      bijv. waarom een foto niet kon worden overgenomen: tijdstip, onderdeel, fouttekst, afbeeldingsgrootte) — zonder foto’s,
+      namen, locatie of bestandspaden; de bijlage is zichtbaar in uw verzonden melding. De opslag gebeurt in de database van de app bij Supabase
+      (datacenter EU/Frankfurt). Schrijf alstublieft geen gegevens van andere personen in het bericht. Rechtsgrond:
+      art. 6 lid 1 sub b en f AVG (support en verbetering van de app). Feedback bewaren wij zolang wij die
+      nodig hebben voor behandeling en verdere ontwikkeling; verwijdert u uw account, dan wordt de feedback losgekoppeld van uw
+      account. Op verzoek verwijderen wij die volledig (e-mail aan datenschutz@dexware.app).</p>
+
+    <h3>j) OpenStreetMap: kaarten, locatie op basis van het adres en straatnamen</h3>
+
+    <p>Voor kaarten, kaartpunten en straatnamen gebruiken wij vrije diensten van de OpenStreetMap-gemeenschap. Naar deze
+      diensten verzenden wij alleen adressen, coördinaten resp. kaartuitsneden zoals hieronder beschreven — geen objectnamen,
+      contactgegevens, e-mailadressen, account- of bedrijfsidentificaties, foto’s of inzetinhoud. Wat in het adresveld van een
+      object staat, gaat als adres naar de zoekdienst; vul namen van personen daarom in bij de objectnaam,
+      niet in het adres.</p>
+
+    <ul>
+      <li><strong>Kaart in het ritverslag en in de browser:</strong> Maakt u het PDF-verslag van een rit, dan laadt de app
+        de benodigde kaarttegels van de kaartserver van de OpenStreetMap Foundation (tile.openstreetmap.org); in het dashboard en
+        in de ‘Buitendienst’ laadt uw browser de tegels van de getoonde kaarten. Daarbij worden om technische redenen uw
+        IP-adres en het kaartgebied (tegelnummers) verzonden, niet het gereden spoor zelf — de lijn tekent uw
+        apparaat. De tegels levert de OpenStreetMap Foundation via een wereldwijd netwerk van cacheservers
+        (Content Delivery Network). Geladen tegels bewaart de app tot 14 dagen in het cachegeheugen van uw apparaat,
+        zodat een volgend verslag van hetzelfde gebied ze niet opnieuw opvraagt.</li>
+
+      <li><strong>Straatroute in het dashboard tekenen:</strong> Maken eigenaren of beheerders in het dashboard een straatroute
+        op de kaart aan of bewerken zij die daar, dan laadt uw browser het stratennet van het getoonde gebied direct van de
+        Overpass-server ovp.dresel.systems (Christian Dresel, Fürth, Duitsland), bij storing daarvan van
+        overpass.private.coffee (vereniging Private.coffee, Oostenrijk) — zodat de getekende lijn de straten volgt en
+        de straatnaam wordt voorgesteld. Opgevraagd worden rechthoeken uit hetzelfde vaste kaartraster als bij de
+        kaartafstemming hieronder (elk ongeveer 550 × 550 m); daarbij worden om technische redenen uw IP-adres en deze rechthoeken
+        verzonden — geen namen, ritten, objecten of identificaties van uw bedrijf. Het geladen stratennet blijft alleen in het
+        werkgeheugen van uw browser totdat u de pagina verlaat. Is op de pagina ‘Op straten uitlijnen’ („An Straßen einrasten“)
+        uitgeschakeld, dan vraagt uw browser niets meer op.</li>
+
+      <li><strong>Locatie op basis van het adres (vroege gladheidswaarschuwing):</strong> Heeft een object nog geen kaartpunt, dan zoekt
+        onze server de locatie ervan via de zoekdienst Nominatim van de OpenStreetMap Foundation — alleen voor bedrijven die
+        gladheidswaarschuwingen per pushmelding ontvangen, en alleen bij adressen met postcode en plaats. Verzonden wordt
+        alleen het adres in de vorm ‘straat huisnummer, postcode plaats’: de objectnaam wordt nooit verzonden, door een komma
+        gescheiden toevoegingen vóór de straat (bijv. ‘Fam. Müller, …’) worden afgeknipt. Staat een naam in hetzelfde deel
+        als straat of plaats (bijv. ‘Hauptstraße 5 bei Müller’ of ‘8010 Graz (Fam. Müller)’), dan gaat die mee — namen
+        horen daarom in de objectnaam, niet in het adres. De aanvraag doet onze server; uw IP-adres wordt
+        daarbij niet verzonden.
+        Is de treffer nauwkeurig tot op het huisnummer en eenduidig, dan nemen wij hem als kaartpunt op in het object (een bestaand
+        kaartpunt overschrijven wij nooit); anders dient hij alleen voor de gladheidswaarschuwing en staat hij in een
+        tijdelijke opslag in uw database (daar in plaats van het adres alleen een controlewaarde). Stelt u het kaartpunt van een
+        object zelf in, dan vindt voor dit object geen zoekopdracht plaats.</li>
+
+      <li><strong>Straatnamen in het ritverslag:</strong> Opdat het verslag toont wanneer een rit op welke straat was,
+        bepaalt onze server na het uploaden van een rit (cloudmodus) straten en gemeenten uit OpenStreetMap:
+        <br/>(1) Kaartafstemming (standaardgeval): een serverfunctie bij Supabase (uitgevoerd in de EU-regio Frankfurt am
+        Main) laadt het stratennet voor rechthoeken uit de
+        tegels van een vast kaartraster (elk ongeveer 550 × 550 m) waar de rit doorheen loopt — niet het spoor zelf; de
+        rechthoeken laten alleen globaal het gebied herkennen, reeds opgeslagen tegels worden niet opnieuw geladen. Opgevraagd
+        wordt de Overpass-server ovp.dresel.systems (Christian Dresel, Fürth, Duitsland), bij storing daarvan
+        overpass.private.coffee (vereniging Private.coffee, Oostenrijk). Voor de gemeente vraagt de functie bij de zoekdienst
+        Nominatim onder nominatim.dresel.systems (eveneens Christian Dresel) afzonderlijke punten op waarvan de gemeente nog
+        niet bekend is (meestal enkele per rit).
+        <br/>(2) Opvraging langs het spoor (terugvalprocedure): heeft een rit 6 minuten na het uploaden nog geen
+        straatnamen (bijv. omdat de kaartafstemming verstoord of te traag is), dan stuurt onze server bij Cloudflare punten
+        langs het gereden spoor naar de zoekdienst Nominatim van de OpenStreetMap Foundation (nominatim.openstreetmap.org)
+        — tot ongeveer 60 per rit, ongeveer elke 200 m, bij afslagen en voor een nauwkeurigere bepaling van een
+        straatwissel. De aanvragen van een rit gaan kort na elkaar de deur uit; samen geven de punten het globale
+        verloop van de rit weer. Is de kaartafstemming tijdelijk uitgeschakeld (bijv. na een storing), dan gebeurt
+        dat voor elke rit direct na het uploaden. Zodra de kaartafstemming weer werkt, wordt het resultaat volgens (1)
+        opnieuw berekend. Punten langs het spoor sturen wij niet naar de diensten van Christian Dresel.
+        <br/>In beide gevallen gaan alleen coördinaten resp. rechthoeken naar buiten — zonder tijdstip, namen of identificaties van uw
+        bedrijf. De aanvragen doen onze servers (Supabase resp. Cloudflare), niet uw apparaat; uw IP-adres wordt
+        niet verzonden. Zoals door de exploitanten vereist, dragen de aanvragen een programma-identificatie met ons
+        contactadres en de verwijzing naar onze website. De bepaalde straatnamen slaan wij bij de rit in uw
+        account op; ze maken geen deel uit van de controlecode van de rit.</li>
+
+    </ul>
+
+    <p>De OpenStreetMap Foundation (Verenigd Koninkrijk), Christian Dresel (exploitant van ovp.dresel.systems en
+      nominatim.dresel.systems, Fürth, Duitsland) en de vereniging Private.coffee (Oostenrijk) verwerken de aanvragen
+      als zelfstandige verwerkingsverantwoordelijken volgens hun eigen gebruiks- en privacybepalingen (OpenStreetMap:
+      <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">osmfoundation.org/wiki/Privacy_Policy</a>;
+      dresel.systems: <a href="https://nominatim.dresel.systems/impressum.html#datenschutz" target="_blank" rel="noopener">nominatim.dresel.systems/impressum.html#datenschutz</a>
+      — daar o.a. een webserverlogboek met het opgevraagde adres inclusief coördinaten, het IP-adres van onze server (bij het tekenen van een straatroute in het dashboard: uw IP-adres)
+      en de programma-identificatie, dat na 14 dagen wordt verwijderd; aanvragen via IPv4 stuurt een voorgeschakelde, niet door
+      hem geëxploiteerde server in Duitsland versleuteld door); zij zijn geen verwerkers van ons. Voor het
+      Verenigd Koninkrijk bestaat een adequaatheidsbesluit van de Europese Commissie (art. 45 AVG, in december 2025 verlengd tot
+      eind 2031). Het uit OpenStreetMap geladen
+      stratennet en de gemeentegrenzen slaan wij zonder koppeling aan ritten, bedrijven of accounts tijdelijk op
+      en gebruiken ze opnieuw voor alle ritten in hetzelfde gebied. Rechtsgrond: art. 6 lid 1
+      sub b AVG (de door u gebruikte functies gladheidswaarschuwing, ritverslag en straatroute tekenen) en art. 6 lid 1 sub f AVG
+      (ons gerechtvaardigd belang om kaarten en straatnamen dataminimaliserend uit vrije kaartgegevens in plaats van via commerciële
+      kaartdiensten aan te bieden). Voor zover u gegevens van derden vastlegt (bijv. adressen van uw opdrachtgevers), verzenden
+      wij die in uw opdracht (zie <a href="/nl/dpa.html">verwerkersovereenkomst</a>).</p>
+
+
+    <h3 id="kunden-link">k) Klantlink voor uw opdrachtgever</h3>
+
+    <p>Met WinterDex Pro kunnen eigenaren en beheerders van een bedrijf per object een geheime link aanmaken en aan hun
+      opdrachtgever (bijv. vastgoedbeheerder, pandeigenaar, gemeente) doorgeven. Wie de link opent, ziet in de browser zonder account
+      de vastgelegde inzetten van dit ene object: datum en tijd, maatregel, strooimiddel, weersituatie op het tijdstip van de
+      inzet, of de GPS-stempel bij het object is bevestigd, foto’s, controlecode en serverontvangst, evenals naam en
+      adres van object en bedrijf (met Pro-branding het logo). Niet getoond worden GPS-coördinaten en rijsporen,
+      notities, redenen voor annulering, contactgegevens en — tenzij het bedrijf uitdrukkelijk ‘Initialen’ of ‘Naam’ inschakelt
+      — de namen van de medewerkers.</p>
+
+    <ul>
+      <li><strong>Verstrekking op uw instructie:</strong> Door de link aan te maken en door te geven, geeft u ons de instructie deze
+        gegevens beschikbaar te stellen aan iedereen die de link kent. Geef hem alleen door aan personen die de bewijzen te zien
+        moeten krijgen. U kunt hem op elk moment intrekken of opnieuw aanmaken (de vorige geldt dan onmiddellijk niet meer) en een
+        vervaldatum instellen. Eindigt WinterDex Pro, dan toont de link na een respijtperiode van 3 dagen alleen nog ‘Verslagen
+        momenteel gepauzeerd’ („Nachweise ruhen derzeit“).</li>
+
+      <li><strong>Namen van medewerkers:</strong> Schakelt het bedrijf initialen of namen in, dan informeert het zijn werknemers
+        daarover (zie <a href="/nl/dpa.html">verwerkersovereenkomst</a>, § 4a).</li>
+
+      <li><strong>Bij het opvragen</strong> slaan wij per link alleen het aantal opvragingen en het tijdstip van de laatste opvraging op
+        (zichtbaar voor eigenaar en beheerders van het bedrijf). Ter bescherming tegen het één voor één uitproberen van links verwerken wij het
+        IP-adres van de opvraging (bij IPv6 alleen het netwerkbereik /64) uitsluitend als gezouten controlewaarde voor een
+        opvraaglimiet en verwijderen wij deze na uiterlijk twee dagen. Naam, e-mailadres of andere gegevens van de
+        persoon die de link opent, verzamelen wij niet. Foto’s worden geleverd via links die na 15 minuten ongeldig worden. De
+        pagina plaatst geen cookies, gebruikt geen analyse- of advertentiediensten en wordt niet door zoekmachines geïndexeerd.</li>
+
+      <li><strong>Techniek:</strong> De pagina staat op dashboard.dexware.app (levering via GitHub Pages, zie
+        letter d2). Het geheime deel van de link staat achter ‘#’ en wordt door de browser niet naar GitHub verzonden; de
+        bewijzen levert een serverfunctie bij Supabase (Edge Function, EU-regio Frankfurt).</li>
+
+    </ul>
+
+    <p>Rechtsgrond: voor het bedrijf art. 6 lid 1 sub b AVG (uitvoering van de winterdienstovereenkomst met de
+      opdrachtgever) resp. sub f AVG (gerechtvaardigd belang bij het bewijs tegenover de opdrachtgever); wij verwerken
+      deze gegevens in zijn opdracht (art. 28 AVG, <a href="/nl/dpa.html">verwerkersovereenkomst</a>). Voor de
+      opvraaglimiet art. 6 lid 1 sub f AVG (bescherming tegen misbruik).</p>
+
+
+    <h3 id="pruefseite">l) Openbare controlepagina voor bewijzen</h3>
+
+    <p>Op <a href="/pruefen/">winterdex.dexware.app/pruefen</a> kan iedereen die een controlecode uit een WinterDex-bewijs
+      kent (bijv. opdrachtgever, verzekering of rechtbank aan wie het bedrijf het verslag heeft gegeven), zonder account controleren of de
+      registratie ongewijzigd op de server staat. De PDF-verslagen bevatten daarvoor een QR-code en de verwijzing naar de pagina.</p>
+
+    <ul>
+      <li><strong>Getoond worden</strong> alleen: of de registratie ongewijzigd is, datum en tijd (begin, einde, online back-up),
+        maatregel, ‘Toestand ter plaatse’, of er een GPS-stempel bij het object is (zonder coördinaten), aantal foto’s en hun
+        controlesommen (zonder afbeeldingen), een annuleringsvermelding met datum (zonder reden) en de locatie van het object globaal als
+        postcode en plaats. Bij trajectritten gereden lengte en dekking, zonder gereden weg en zonder trajectnamen; bij
+        weerbewijsstukken de korte zin over de weersituatie. Niet getoond worden namen van medewerkers, bedrijf of object,
+        straat en huisnummer, notities, foto’s en coördinaten.</li>
+
+      <li><strong>Controlecode van het verslag:</strong> Maakt een lid in de app een objectverslag of een rittenlogboek, dan slaan
+        wij de controlecode van het hele verslag op, samen met de controlecodes (resp. identificaties) van de opgenomen registraties, het object,
+        de periodeaanduiding (bijv. ‘december 2026’), het tijdstip en het account dat het verslag heeft gemaakt. Zo toont de controlepagina ook
+        voor het hele verslag of alle registraties ongewijzigd zijn. Zonder netwerk ontstaat het verslag zonder deze vastlegging.</li>
+
+      <li><strong>Bij het opvragen</strong> slaan wij de ingevoerde code niet op. Ter bescherming tegen het één voor één uitproberen van codes
+        verwerken wij het IP-adres van de opvraging (bij IPv6 alleen het netwerkbereik /64) uitsluitend als gezouten controlewaarde
+        voor een opvraaglimiet en verwijderen wij deze na uiterlijk twee dagen. De pagina plaatst geen cookies en gebruikt geen
+        analyse- of advertentiediensten.</li>
+
+      <li><strong>Techniek:</strong> De pagina hoort bij deze website (GitHub Pages, zie punt 8). Een controlecode uit de
+        QR-code staat achter ‘#’ en wordt door de browser niet naar GitHub verzonden; de controle voert een databasefunctie
+        bij Supabase uit (EU-regio Frankfurt); Supabase verwerkt daarbij om technische redenen uw IP-adres in zijn serverlogboeken. Kiest u op de pagina een foto ter vergelijking, dan berekent uw browser de
+        controlesom op uw apparaat; de foto wordt niet verzonden.</li>
+
+    </ul>
+
+    <p>Rechtsgrond: voor het bedrijf art. 6 lid 1 sub f AVG (gerechtvaardigd belang erbij dat ontvangers van een
+      bewijs zelf kunnen controleren of het ongewijzigd is); wij verwerken deze gegevens in zijn opdracht (art. 28 AVG,
+      <a href="/nl/dpa.html">verwerkersovereenkomst</a>). Voor de opvraaglimiet art. 6 lid 1 sub f AVG (bescherming tegen
+      misbruik).</p>
+
+
+    <h3 id="auftraggeber-bericht">m) Verslag per e-mail aan uw opdrachtgever</h3>
+
+    <p>Met WinterDex Pro kunnen eigenaren en beheerders van een bedrijf per object het e-mailadres van hun opdrachtgever
+      (bijv. vastgoedbeheerder, pandeigenaar, gemeente) invoeren en inschakelen dat deze na elke dag met een inzet
+      automatisch een verslag per e-mail ontvangt (rond 18 uur, hoogstens één mail per dag; meerdere objecten voor hetzelfde
+      adres komen in één mail). De mail bevat per object naam en adres, datum en tijd van de inzetten, maatregel,
+      strooimiddel, weersituatie op het tijdstip van de inzet, of de GPS-stempel bij het object is bevestigd, of een inzet achteraf is vastgelegd,
+      het aantal foto’s, de controlecode, een vermelding van achteraf geannuleerde, reeds gemelde inzetten (datum en
+      maatregel, zonder reden) en een link naar de bewijspagina van de klantlink (letter k). Gemeld worden alleen
+      inzetten vanaf de dag van inschakeling. Niet opgenomen zijn GPS-coördinaten, rijsporen, notities, redenen voor annulering en
+      – tenzij het bedrijf bij de klantlink ‘Initialen’ of ‘Naam’ inschakelt – de namen van de medewerkers. Zonder
+      geldige klantlink gaat er geen mail uit.</p>
+
+    <ul>
+      <li><strong>Verzending op instructie van het bedrijf:</strong> Door in te schakelen geeft het bedrijf ons de instructie deze gegevens naar het
+        ingevoerde adres te sturen. Het zorgt ervoor dat het zijn opdrachtgever de verslagen per e-mail mag sturen
+        (bijv. overeengekomen in de winterdienstovereenkomst). Als afzender staan de naam van het bedrijf met de toevoeging ‘via WinterDex’ en ons adres support@dexware.app; antwoorden op de mail gaan rechtstreeks naar het bedrijf.</li>
+
+      <li><strong>Afmelden:</strong> Elke mail bevat een afmeldlink (ook als afmelding met één klik in het e-mailprogramma).
+        Na de afmelding of een spammelding gaan er geen mails meer naar dit adres; het bedrijf kan ze niet opnieuw
+        inschakelen. Onbestelbare adressen worden automatisch stopgezet.</li>
+
+      <li><strong>Opgeslagen</strong> worden het ingevoerde adres, de status ervan (actief, afgemeld, onbestelbaar), een
+        willekeurige afmeldsleutel, tijdstip en aantal van de mails, een verzendlogboek zonder inhoud en welke inzetten
+        al zijn gemeld (termijnen zie punt 5). Eindigt WinterDex Pro, dan gaan er na een respijtperiode van 3 dagen geen
+        mails meer uit.</li>
+
+      <li><strong>Openen en klikken:</strong> Wij analyseren niet of en wanneer een mail is geopend of een link daarin
+        is aangeklikt. De verzenddienst Brevo telt het openen en aanklikken van deze mails alleen anoniem als totaal, zonder
+        koppeling aan het adres van de ontvanger. Links in de mail kunnen via een doorverwijsadres van Brevo lopen; daarbij
+        verwerkt Brevo om technische redenen het IP-adres van de opvraging.</li>
+
+      <li><strong>Techniek:</strong> Verzending via Brevo (Sendinblue SAS, Frankrijk, verwerking in de EU); de serverfunctie
+        draait bij Supabase (Edge Function, EU-regio Frankfurt). De afmeldpagina staat op dashboard.dexware.app
+        (levering via GitHub Pages, zie letter d2); de afmeldsleutel staat achter ‘#’ en wordt door de browser
+        niet naar GitHub verzonden. De pagina plaatst geen cookies en wordt niet door zoekmachines geïndexeerd.</li>
+
+    </ul>
+
+    <p>Rechtsgrond: voor het bedrijf art. 6 lid 1 sub b AVG (uitvoering van de winterdienstovereenkomst met de
+      opdrachtgever) resp. sub f AVG (gerechtvaardigd belang bij het bewijs tegenover de opdrachtgever); wij verwerken
+      deze gegevens in zijn opdracht (art. 28 AVG, <a href="/nl/dpa.html">verwerkersovereenkomst</a>). Voor het stopzetten
+      van onbestelbare en afgemelde adressen art. 6 lid 1 sub f AVG (bezorgbaarheid, bescherming tegen ongewenste
+      mails).</p>
+
+
+    <h2>4. Verwerkers &amp; ontvangers</h2>
+
+    <ul>
+      <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapore; database &amp; aanmelding; dataregio EU/Frankfurt; EU-standaardcontractbepalingen) — slaat account-, object- en inzetgegevens op; bepaalt bovendien met een serverfunctie (Edge Function, eveneens uitgevoerd in de EU-regio Frankfurt) de straatnamen bij ritten (letter j).</li>
+
+      <li><strong>Cloudflare</strong> (Cloudflare, Inc., VS; server/Workers; EU-standaardcontractbepalingen) — technische verwerking van de weeraanvragen
+        en van tijdgestuurde taken (vroege gladheidswaarschuwing, ophalen van weergegevens, locatie op basis van het adres, straatnamen bij
+        ritten).</li>
+
+      <li><strong>GeoSphere Austria</strong> (Bundesanstalt für Geologie, Geophysik, Klimatologie und Meteorologie, Wien;
+        zelfstandig verwerkingsverantwoordelijke) — weergegevens en officiële weerwaarschuwingen; ontvangt van onze server uitsluitend tot op
+        ongeveer 1 km afgeronde coördinaten zonder namen, adressen of identificaties; meetwaarden van weerstations haalt onze server
+        alleen met hun openbare identificatie op (letter e).</li>
+
+      <li><strong>Open-Meteo</strong> — weergegevens; ontvangt van onze server uitsluitend tot op ongeveer 1 km afgeronde
+        coördinaten en de tot op 25 m afgeronde hoogte (inzetlocaties; voor de vroege gladheidswaarschuwing objecten en afzonderlijke punten
+        van trajecten resp. ritten). Hoogtegegevens vraagt onze server niet meer op bij Open-Meteo (letter e).</li>
+
+      <li><strong>Deutscher Wetterdienst</strong> (hogere federale autoriteit, Offenbach am Main, Duitsland; zelfstandig
+        verwerkingsverantwoordelijke) — weergegevens, officiële waarschuwingen en toewijzing aan de gemeente voor plaatsen in Duitsland; ontvangt van
+        onze server uitsluitend per rastervak één keer het middelpunt daarvan (afgerond op ongeveer 1 km) en voor de officiële
+        waarschuwingen de openbare identificaties van de betrokken gemeenten, telkens zonder namen, adressen of identificaties van uw
+        bedrijf;
+        voorspellingen en meetwaarden downloadt onze server zonder locatievermelding, per weerstation alleen met de openbare
+        identificatie daarvan (letter e).</li>
+
+      <li><strong>OpenStreetMap Foundation</strong> (Verenigd Koninkrijk; zelfstandig verwerkingsverantwoordelijke; adequaatheidsbesluit
+        van de Europese Commissie) — kaarttegels voor kaarten in app-verslag en browser (ontvangt om technische redenen het IP-adres en het
+        kaartgebied) en zoekdienst Nominatim (ontvangt objectadressen zonder objectnamen resp. — alleen in de terugvalprocedure —
+        coördinaten van punten langs het gereden spoor, zonder tijdstip; bij het zoeken naar adressen in het dashboard daarnaast om technische
+        redenen uw IP-adres). Zie letters d2 en j.</li>
+
+      <li><strong>Christian Dresel</strong> (Fürth, Duitsland; diensten ovp.dresel.systems en nominatim.dresel.systems;
+        zelfstandig verwerkingsverantwoordelijke) — stratennet en gemeenten voor de straatnamen bij ritten; ontvangt van onze server
+        alleen rechthoeken uit tegels van een vast kaartraster en coördinaten van afzonderlijke punten voor de bepaling van de gemeente,
+        telkens zonder tijdstip — geen punten langs het gereden spoor (letter j).</li>
+
+      <li><strong>Private.coffee</strong> (vereniging, Oostenrijk; zelfstandig verwerkingsverantwoordelijke) — alleen bij storing van
+        ovp.dresel.systems: stratennet voor rechthoeken uit tegels van een vast kaartraster (letter j).</li>
+
+      <li><strong>Expo</strong> (650 Industries, Inc., VS; alleen zolang pushmeldingen — vroege gladheidswaarschuwing, sneeuwwekker, weergids — op het apparaat zijn ingeschakeld, zie letter f) — bezorging van pushmeldingen; ontvangt pushtoken, titel en tekst van de melding (korte versie en volledige tekst, zonder namen of adressen van objecten of trajecten) en technische gegevens voor de weergave. Doorgeven ter bezorging aan Google Firebase Cloud Messaging (Android) resp. de Apple Push Notification Service (iPhone/iPad). Doorgifte naar de VS op basis van de EU-standaardcontractbepalingen resp. het EU-VS-kader voor gegevensbescherming.</li>
+
+      <li><strong>Kaartdienst</strong> (Android: Google Maps van Google Ireland Ltd.; iPhone: Apple Kaarten) — toont de kaart van de
+        objecten en trajecten. Daarbij laadt uw apparaat kaartuitsneden direct bij de aanbieder (technisch noodzakelijk: IP-adres en het
+        getoonde kaartgebied). Het omzetten van een objectadres in een kaartpunt in de app gebeurt door de
+        locatiedienst van uw apparaat (Android: Google, iPhone: Apple); daarbij gaat het adres naar deze aanbieder.</li>
+
+      <li><strong>Google</strong> (alleen bij gebruik van de Google-aanmelding) — authenticatie; wij ontvangen e-mailadres en naam.</li>
+
+      <li><strong>Apple</strong> (alleen bij gebruik van ‘Inloggen met Apple’ op de iPhone) — authenticatie; wij ontvangen een identificatie, uw e-mailadres (desgewenst een door Apple geanonimiseerd doorstuuradres) en – indien vrijgegeven – uw naam.</li>
+
+      <li><strong>Google Play resp. Apple App Store / RevenueCat</strong> (RevenueCat, Inc., VS; aankoopstatus met pseudonieme identificatie; EU-standaardcontractbepalingen) — afhandeling van in-app-aankopen (voor zover u een abonnement afsluit); wij ontvangen geen betaalgegevens.</li>
+
+      <li><strong>Paddle</strong> (Paddle.com Market Limited, Verenigd Koninkrijk; zelfstandig verwerkingsverantwoordelijke; adequaatheidsbesluit van de Europese Commissie; bij aankopen vanuit de VS: Paddle.com Inc., Verenigde Staten; bij aankopen vanuit Canada: Paddle.com (Canada) Ltd., Canada) — alleen bij een aankoop in de browser (letter g): verkoper, bestelproces en betalingsafhandeling; ontvangt het e-mailadres en de aankoopidentificatie van uw account, de in het bestelproces ingevoerde gegevens en om technische redenen uw IP-adres. RevenueCat ontvangt bij een aankoop in de browser eveneens het e-mailadres van uw account.</li>
+
+      <li><strong>Brevo</strong> (Sendinblue SAS, Frankrijk; verwerking in de EU) — verzending van aanmeld-, bevestigings- en wachtwoordmails en van de verslagmails aan opdrachtgevers (letter m).</li>
+
+      <li><strong>Resend</strong> (Plus Five Five, Inc., VS) — verzending van de week- en maandoverzichten per e-mail; EU-standaardcontractbepalingen.</li>
+
+      <li><strong>Google</strong> (Gmail; Google Ireland Ltd., Ierland, en Google LLC, VS; EU-VS-kader voor gegevensbescherming) — verzending van de kennismakingsmail aan gemeenten en mailbox voor antwoorden aan support@dexware.app (punt 9).</li>
+
+      <li><strong>Opdrachtgevers van het bedrijf</strong> (alleen als eigenaren of beheerders een klantlink aanmaken en doorgeven, letter k, resp. het verslag per e-mail inschakelen, letter m) — zien resp. ontvangen de daar genoemde gegevens over het betreffende object.</li>
+
+      <li><strong>Wie een controlecode kent</strong> (bijv. ontvangers van een verslag, letter l) — ziet op de controlepagina de daar genoemde kerngegevens, zonder namen en zonder adres.</li>
+
+    </ul>
+
+    <p>Gebruik in de browser (Dexware-dashboard, ‘Ter plaatse’ („Vor Ort“)): zie
+      <a href="https://dexware.app/nl/datenschutz.html">dexware.app/datenschutz.html</a>, punt 6a.</p>
+
+
+    <h2>5. Bewaartermijn</h2>
+
+    <p>Uw gegevens blijven opgeslagen zolang uw account bestaat. De inzetdocumentatie is bewust
+      onveranderlijk opgezet (bewijsdoeleinde); bij het verwijderen van het account wordt deze volledig verwijderd.
+      Uitzondering aanbevelingsprogramma: de logboekvermelding (bedrijfs- en account-identificaties, aankoopidentificatie als
+      SHA-256-controlewaarde, zonder namen of e-mailadressen) blijft tot twee jaar bewaard, zodat een code niet door
+      verwijderen en opnieuw aanmaken meermaals kan worden ingewisseld (art. 6 lid 1 sub f AVG).
+      De tijdelijke opslag uit het zoeken naar locaties (letter j) wordt met het betreffende object verwijderd, de straatnamen
+      van een rit met de rit resp. met uw account. Het tijdelijk opgeslagen stratennet en de gemeentegrenzen uit
+      OpenStreetMap (zonder koppeling aan ritten, bedrijven of accounts) verwijderen wij na 180 resp. 400 dagen en halen
+      ze zo nodig opnieuw op.
+      Pushmeldingen (letter f): de gegevens over een apparaat verwijderen wij zodra u de meldingen op het apparaat
+      uitschakelt of de pushdienst het apparaat als niet meer geregistreerd meldt, uiterlijk met uw account; de
+      bezorgbevestigingen van Expo met apparaatkoppeling na uiterlijk 30 dagen (daarna blijven alleen aantallen zonder apparaatkoppeling over),
+      het logboek van de meldingen en weersgebeurtenissen na uiterlijk 13 maanden.
+      De aanduiding ‘… is daar’ (letter c) wordt uiterlijk 30 minuten na het laatste levensteken van de app verwijderd,
+      de geschiedenis van de rondes (begin, naam) na 400 dagen, evenals inzetplanningen en hun bevestigingen; de
+      toewijzing van een object totdat het bedrijf deze wijzigt of het object wordt verwijderd.
+      Klantlinks (letter k): een ingetrokken of verlopen link blijft als geblokkeerde vermelding (met het aantal opvragingen en het
+      tijdstip van de laatste opvraging) bewaard tot het object resp. uw account wordt verwijderd, zodat dezelfde link nooit meer
+      geldig wordt; de controlewaarden van de opvraaglimiet verwijderen wij na uiterlijk twee dagen.
+      Controlecodes van verslagen (letter l) blijven net als de inzetten opgeslagen tot uw account wordt verwijderd; de controlewaarden
+      van de opvraaglimiet van de controlepagina verwijderen wij na uiterlijk twee dagen.
+      Verslag per e-mail (letter m): het ingevoerde adres per object blijft opgeslagen totdat het bedrijf het wijzigt
+      of het object wordt verwijderd; de vermelding per ontvanger (adres, status, afmeldsleutel, aantal en tijdstip van de
+      mails) tot het bedrijf wordt verwijderd, zodat een afmelding blijvend geldt. Het verzendlogboek zonder inhoud verwijderen
+      wij na 400 dagen, de lijst van gemelde inzetten na 90 dagen.
+      Wettelijke bewaarplichten blijven onverlet.</p>
+
+
+    <h2>6. Uw rechten</h2>
+
+    <p>U hebt recht op inzage, rectificatie, wissing, beperking van de verwerking,
+      overdraagbaarheid van gegevens en bezwaar (art. 15–21 AVG) en het recht om een klacht in te dienen bij de
+      Oostenrijkse Datenschutzbehörde (§ 24 DSG; <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a>)
+      of bij een andere toezichthoudende autoriteit in de EU of de EER, in het bijzonder bij de toezichthoudende autoriteit van de staat waar u woont of werkt, in Duitsland bijv. bij de toezichthoudende autoriteit van uw deelstaat
+      (art. 77 AVG).</p>
+
+
+    <h2>7. Account verwijderen</h2>
+
+    <p>Direct in de app onder <strong>Instellingen → Account verwijderen</strong> of per e-mail —
+      details: <a href="/nl/delete-account.html">Account en gegevens verwijderen</a>.</p>
+
+
+    <h2>8. Deze website</h2>
+
+    <p>Deze website wordt geleverd via GitHub Pages (GitHub, Inc., VS). Bij het opvragen verwerkt GitHub om technische
+      redenen serverloggegevens (IP-adres, tijdstip, opgevraagde pagina); wij analyseren deze niet. Rechtsgrond:
+      art. 6 lid 1 sub f AVG (veilige werking). Doorgifte naar de VS op basis van het EU-VS-kader voor
+      gegevensbescherming resp. de EU-standaardcontractbepalingen. De website plaatst geen cookies en bindt geen trackers, lettertypen
+      of scripts van derden in.</p>
+
+    <p id="streuprotokoll-online"><strong>Strooiprotocol online.</strong> Wat u invoert in de tool <a href="/streuprotokoll-online.html">Streuprotokoll online</a>
+      (object, inzetten, namen, opmerkingen), slaat alleen uw browser op uw apparaat op (webopslag, ‘localStorage’), zodat
+      het bij het volgende bezoek nog aanwezig is. Het wordt niet naar ons of naar derden verzonden; wij kunnen het niet inzien. U verwijdert
+      de vermeldingen met ‘Alle inzetten verwijderen’ („Alle Einsätze löschen“) of via de browsergegevens. Het opslaan op uw apparaat is strikt noodzakelijk voor de door u
+      gewenste tool (§ 25 Abs. 2 Nr. 2 TDDDG resp. § 165 Abs. 3 TKG 2021); er worden geen cookies geplaatst.</p>
+
+
+    <h2 id="gemeinde-mail">9. Eenmalige kennismakingsmail aan gemeenten</h2>
+
+    <p>Wij stellen WinterDex eenmalig per e-mail voor aan gemeenten in Oostenrijk, Duitsland en Zwitserland. Daarvoor gebruiken
+      wij de naam van de gemeente, het land en het openbaar vermelde algemene officiële adres (bijv. gemeinde@… of
+      post@…), daarnaast voor de selectie het openbaar bekende inwonertal en de website van de gemeente. Bronnen zijn de
+      website van de gemeente en het open register Wikidata. Adressen van individuele ambtenaren zoeken wij niet op.</p>
+
+    <p>Na de verzending slaan wij alleen gemeentenaam, land, e-mailadres, verzendtijdstip en het nummer van de bijgevoegde
+      vrijblijvende offerte op. Zo krijgt geen enkele gemeente een tweede kennismakingsmail en kunnen wij antwoorden toewijzen.
+      Antwoordt de gemeente, dan verwerken wij haar bericht en het daarin genoemde adres om de gewenste 7-daagse test
+      te activeren of haar vraag te beantwoorden. Voor het gebruik van de app gelden dan de punten 3 tot en met 7.</p>
+
+    <p>Rechtsgrond: ons gerechtvaardigd belang om een tool voor de gemeentelijke winterdienst bekend te maken bij de bevoegde instanties
+      en herhalingen uit te sluiten (art. 6 lid 1 sub f AVG). Voor test en offerte op verzoek van de
+      gemeente geldt art. 6 lid 1 sub b AVG.</p>
+
+    <p>Bezwaar: u kunt op elk moment bezwaar maken tegen het gebruik van uw adres (art. 21 lid 2 AVG). Een antwoord met
+      ‘Afmelden’ („Abmelden“) aan support@dexware.app volstaat. Het adres staat dan op onze blokkeerlijst, en wel uitsluitend zodat wij het
+      bezwaar blijvend kunnen respecteren.</p>
+
+    <p>Verzending en mailbox: Google (Gmail; Google Ireland Ltd., Ierland, en Google LLC, VS; EU-VS-kader voor gegevensbescherming).</p>
+
+    <p>Bewaartermijn: vermeldingen zonder antwoord verwijderen wij uiterlijk drie jaar na de verzending. Vermeldingen op de blokkeerlijst na een
+      bezwaar blijven bewaard zolang wij zulke mails versturen. Correspondentie over test of offerte verwijderen wij zodra deze
+      is afgehandeld; komt er een overeenkomst tot stand, dan gelden de wettelijke bewaartermijnen (7 jaar, § 132 BAO).</p>
+
+
+
+    <a class="back" href="/nl/">← Terug naar de startpagina</a>
+    <nav class="langs" aria-label="Taal"><a href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a><a href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/fr/privacy.html" hreflang="fr" lang="fr">Français</a><a href="/it/privacy.html" hreflang="it" lang="it">Italiano</a><span lang="nl" aria-current="page">Nederlands</span><a href="/pl/privacy.html" hreflang="pl" lang="pl">Polski</a><a href="/cs/privacy.html" hreflang="cs" lang="cs">Čeština</a><a href="/hu/privacy.html" hreflang="hu" lang="hu">Magyar</a><a href="/ro/privacy.html" hreflang="ro" lang="ro">Română</a><a href="/bg/privacy.html" hreflang="bg" lang="bg">Български</a><a href="/fi/privacy.html" hreflang="fi" lang="fi">Suomi</a><a href="/sv/privacy.html" hreflang="sv" lang="sv">Svenska</a><a href="/nb/privacy.html" hreflang="nb" lang="nb">Norsk bokmål</a><a href="/da/privacy.html" hreflang="da" lang="da">Dansk</a></nav>
+  </div>
+</body>
+</html>

@@ -147,10 +147,10 @@
             <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
           </svg>
         </span>
-        <a class="brand" href="/">WinterDex</a>
+        <a class="brand" href="/" data-t-href="/en/">WinterDex</a>
         <nav>
-          <a href="/">Start</a>
-          <a href="/datenschutz.html">Datenschutz</a>
+          <a href="/" data-t="navStart" data-t-href="/en/">Start</a>
+          <a href="/datenschutz.html" data-t="navDatenschutz" data-t-href="/en/privacy.html">Datenschutz</a><a id="sprache" href="?l=en" hidden></a>
         </nav>
       </header>
     </div>
@@ -158,22 +158,22 @@
 
   <main class="wrap">
     <div class="kopf">
-      <span class="badge">Nachweis prüfen · ohne Anmeldung</span>
-      <h1>WinterDex-Nachweis <span class="hl">prüfen</span></h1>
-      <p class="lead">
+      <span class="badge" data-t="badge">Nachweis prüfen · ohne Anmeldung</span>
+      <h1 data-t="h1">WinterDex-Nachweis <span class="hl">prüfen</span></h1>
+      <p class="lead" data-t="lead">
         Du hast einen Winterdienst-Nachweis aus WinterDex erhalten, etwa als Versicherung, Hausverwaltung oder Gericht?
         Gib den Prüfcode aus dem PDF ein oder scanne den QR-Code. Die Seite zeigt, ob der Eintrag seit der Online-Sicherung unverändert ist.
       </p>
     </div>
 
     <form class="karte" id="form" autocomplete="off" novalidate>
-      <label class="t" for="code">Prüfcode</label>
+      <label class="t" for="code" data-t="label">Prüfcode</label>
       <div class="eingabe">
         <input id="code" name="code" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="200"
-               placeholder="z. B. 3f9a1c0b72de" aria-describedby="code-hilfe" />
-        <button class="knopf" id="knopf" type="submit">Prüfen</button>
+               placeholder="z. B. 3f9a1c0b72de" data-t-ph="placeholder" aria-describedby="code-hilfe" />
+        <button class="knopf" id="knopf" type="submit" data-t="knopf">Prüfen</button>
       </div>
-      <p class="hilfe" id="code-hilfe">
+      <p class="hilfe" id="code-hilfe" data-t="hilfe">
         Der Prüfcode des ganzen Berichts steht unten im PDF, der eines Eintrags in der Tabelle (12 Zeichen genügen).
         Er besteht aus den Ziffern 0–9 und den Buchstaben a–f; Leerzeichen und Zeilenumbrüche sind egal.
       </p>
@@ -181,7 +181,7 @@
 
     <div id="ergebnis" aria-live="polite"></div>
 
-    <section class="info">
+    <section class="info" data-t="info">
       <h2>So funktioniert die Prüfung</h2>
       <p>
         Jeder Einsatz bekommt bei der Online-Sicherung in WinterDex einen Prüfcode: eine SHA-256-Prüfsumme über alle Nachweisfelder
@@ -211,9 +211,9 @@
     <footer>
       <span>© 2026 WinterDex · Dexware</span>
       <nav>
-        <a href="/">Start</a>
-        <a href="/impressum.html">Impressum</a>
-        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="/" data-t="navStart" data-t-href="/en/">Start</a>
+        <a href="/impressum.html" data-t="navImpressum" data-t-href="/en/imprint.html">Impressum</a>
+        <a href="/datenschutz.html" data-t="navDatenschutz" data-t-href="/en/privacy.html">Datenschutz</a>
       </nav>
     </footer>
   </main>
@@ -226,39 +226,1484 @@
       var API = 'https://nppmhxpnynziuavvqmvd.supabase.co/rest/v1/rpc/nachweis_pruefen';
       var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wcG1oeHBueW56aXVhdnZxbXZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5MzYyNDksImV4cCI6MjA5ODUxMjI0OX0.OzKb4TrZHM4CMLABT3ek9Vtm3UsSqbJK0hUXGj-opFw';
 
-      var MASSNAHME = { cleared: 'Geräumt', gritted: 'Gestreut', cleared_gritted: 'Geräumt + gestreut', checked_no_action: 'Kontrolliert, keine Maßnahme nötig' };
-      var ZUSTAND = { trocken: 'Trocken', nass: 'Nass', glaette: 'Reif/Glätte', schnee: 'Schnee', eisregen: 'Eisregen' };
-      var GPS = { vor_ort: 'GPS-Stempel am Objekt', gps: 'GPS-Stempel vorhanden', ohne: 'ohne GPS-Stempel' };
-      var STATUS = {
-        unveraendert: ['unverändert', 'g'], storniert: ['storniert (dokumentiert)', 'a'], veraendert: ['verändert', 'r'],
-        fehlt: ['nicht mehr vorhanden', 'r'], nicht_uebertragen: ['beim Erstellen noch nicht übertragen', 'n'],
-        spaeter_uebertragen: ['später übertragen', 'n'], ohne_pruefcode: ['ohne Prüfcode (vor Einführung)', 'n']
+      // ------------------------------------------------------------------ Sprache (14 Sprachen)
+      // Deutsch ist die Quelle und bleibt Zeichen für Zeichen wie vor der Mehrsprachigkeit
+      // (Beweis: node tools/pruefseite-deutsch-unveraendert.js; Englisch und die übrigen Sprachen:
+      // node tools/pruefseite-sprachen.js). Die deutschen Seitentexte stehen im HTML; die Tabelle T enthält
+      // die Texte der Prüf-Antworten und je Sprache außer Deutsch die Seitentexte (seite).
+      // Reihenfolge: ?l=<code> erzwingt (jede Sprache aus T) · sonst Feld „sprache“ der Antwort (nicht in T → en)
+      // · sonst „land“ (DE/AT/CH/LI → de, sonst en) · vor der Antwort der Browser (erste Sprache der Liste, die
+      // in T steht; Englisch nur, wenn „de…“ nirgends in der Liste steht – wie bisher; sonst en).
+      var T = {
+        de: {
+          massnahme: { cleared: 'Geräumt', gritted: 'Gestreut', cleared_gritted: 'Geräumt + gestreut', checked_no_action: 'Kontrolliert, keine Maßnahme nötig' },
+          zustand: { trocken: 'Trocken', nass: 'Nass', glaette: 'Reif/Glätte', schnee: 'Schnee', eisregen: 'Eisregen' },
+          gps: { vor_ort: 'GPS-Stempel am Objekt', gps: 'GPS-Stempel vorhanden', ohne: 'ohne GPS-Stempel' },
+          status: {
+            unveraendert: 'unverändert', storniert: 'storniert (dokumentiert)', veraendert: 'verändert',
+            fehlt: 'nicht mehr vorhanden', nicht_uebertragen: 'beim Erstellen noch nicht übertragen',
+            spaeter_uebertragen: 'später übertragen', ohne_pruefcode: 'ohne Prüfcode (vor Einführung)'
+          },
+          uhr: ' Uhr', bis: ' bis ', keine: 'keine',
+          knopf: 'Prüfen', knopfLaeuft: 'Wird geprüft …', laeuft: 'Prüfcode wird geprüft …',
+          lZeit: 'Zeit', lMassnahme: 'Maßnahme', lZustand: 'Zustand vor Ort', lGefahren: 'Gefahren', lStrassen: 'Straßen',
+          lAbdeckung: 'Abdeckung', lOrt: 'Ort (grob)', lGps: 'GPS', lFotos: 'Fotos', lGesichert: 'Online gesichert', lCode: 'Prüfcode',
+          lZeitraum: 'Zeitraum', lGehoert: 'Gehört zu', lErstellt: 'Erstellt', lBericht: 'Bericht', lVonBis: 'Einsätze von – bis', lBerichtErstellt: 'Bericht erstellt',
+          einsatzFalschTitel: 'Dieser Eintrag stimmt nicht mehr mit seinem Prüfcode überein',
+          einsatzFalschText: '<p>Die gespeicherten Daten wurden nach der Online-Sicherung verändert. Der Eintrag taugt in dieser Form nicht als Nachweis. ' +
+            'Bitte wende dich an den ausführenden Betrieb oder an <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ' bei einem Objekt in ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Fahrt einer Straßen-Tour am ' : art === 'fahrt' ? 'Strecken-Fahrt am ' : 'Einsatz am ') + tag + ' um ' + zeit + uhr + wo + ', erfasst mit WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' von ' + n + ' gefahren' + (z > 0 ? ' · dazu ' + z + ' zusätzliche, vom Fahrer markiert' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % der Straßen' : ' % der Strecke'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' Foto' : ' Fotos') + (mit ? ' · Prüfsumme jedes Fotos im Prüfcode' : ''); },
+          storno: function (am) { return 'Storniert' + (am ? ' am ' + am : '') + '. Der Eintrag bleibt dokumentiert, zählt aber nicht als Einsatz.'; },
+          nachgetragen: 'Nachträglich erfasst: ohne GPS-Beginn und erst mehr als 15 Minuten nach dem Ende übertragen.',
+          einsatzGutTitel: 'Dieser Nachweis ist unverändert',
+          wetterFalschTitel: 'Dieser Wetter-Beleg stimmt nicht mehr mit seinem Prüfcode überein',
+          wetterFalschText: '<p>Die gespeicherten Daten wurden nach dem Erstellen verändert.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Strecken-Fahrt' : 'Einsatz') + ' am ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Dieser Wetter-Beleg ist unverändert',
+          neuereFassung: 'Zu diesem Einsatz gibt es eine neuere Fassung des Wetter-Belegs (z. B. nach dem Eintreffen genauerer Messwerte).',
+          zugehoerig: 'Zugehörigen Eintrag prüfen',
+          berichtAlle: function (n) { return 'Alle ' + n + ' Einträge dieses Berichts sind unverändert'; },
+          berichtNichtAlle: 'Nicht alle Einträge dieses Berichts sind unverändert',
+          berichtGeprueft: 'Bericht geprüft: kein Eintrag verändert',
+          zUnveraendert: ' unverändert', zStorniert: ' storniert (dokumentiert)', zVeraendert: ' verändert', zFehlt: ' nicht mehr vorhanden', zOffen: ' ohne Prüfcode im Bericht',
+          streckenFahrt: 'Strecken-Fahrt',
+          einzeln: function (n) { return 'Einträge einzeln (' + n + ')'; },
+          kopf: ['Nr.', 'Beginn', 'Maßnahme', 'Prüfcode', 'Status'],
+          gekuerzt: 'Gezeigt werden die ersten 1000 Einträge; gezählt sind alle.',
+          berichtGutText: 'Der Bericht wurde mit WinterDex erstellt und online hinterlegt. Kein enthaltener Eintrag wurde seit der Online-Sicherung verändert.',
+          berichtOffenText: ' Einträge „ohne Prüfcode im Bericht“ waren beim Erstellen noch nicht übertragen bzw. stammen aus der Zeit vor dem Prüfcode.',
+          berichtFalschText: '<p>Mindestens ein Eintrag stimmt nicht mehr mit seinem Prüfcode überein oder ist nicht mehr vorhanden. Bitte wende dich an den ausführenden Betrieb.</p>',
+          fotoTitel: 'Originalfoto vergleichen (freiwillig)',
+          fotoText: 'Hast du ein Foto zu diesem Einsatz als Originaldatei, etwa über den Kunden-Link? Wähle es aus: Die Prüfsumme wird nur hier im Browser berechnet, das Foto wird nicht hochgeladen. ' +
+            'Verkleinerte oder weitergeleitete Kopien (z. B. aus Messenger-Apps) haben eine andere Prüfsumme.',
+          fotoWaehlen: 'Foto auswählen', fotoLaeuft: 'Wird verglichen …',
+          fotoTreffer: function (nr) { return '✓ Dieses Foto ist Foto ' + nr + ' des Nachweises, unverändert.'; },
+          fotoKein: '✕ Diese Datei gehört nicht unverändert zu diesem Nachweis (oder ist eine verkleinerte Kopie).',
+          fotoFehler: 'Die Datei konnte nicht gelesen werden.',
+          keineAntwort: 'Keine Antwort vom Prüfdienst', spaeter: '<p>Bitte später erneut versuchen.</p>',
+          nichtGefundenTitel: 'Kein Nachweis mit diesem Prüfcode gefunden',
+          nichtGefundenText: '<p>Mögliche Gründe:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Tippfehler: bitte die Zeichen vergleichen (0–9 und a–f).</li>' +
+            '<li>Der Bericht wurde ohne Netz erstellt; dann ist sein Prüfcode nicht hinterlegt. Die Prüfcodes der einzelnen Einträge lassen sich trotzdem prüfen.</li>' +
+            '<li>Der Eintrag war beim Erstellen noch nicht übertragen, oder das Konto des Betriebs wurde gelöscht.</li></ul>' +
+            '<p>Das allein heißt nicht, dass der Nachweis verändert wurde.</p>',
+          mehrdeutigTitel: 'Mehrere Einträge beginnen mit diesen Zeichen', mehrdeutigText: '<p>Bitte mehr Zeichen des Prüfcodes eingeben.</p>',
+          ungueltigTitel: 'Das sieht nicht nach einem Prüfcode aus', ungueltigText: '<p>Ein Prüfcode hat 12 bis 64 Zeichen aus 0–9 und a–f.</p>',
+          gedrosseltTitel: 'Gerade zu viele Abfragen',
+          gedrosseltText: function (min) { return '<p>Zum Schutz vor Missbrauch ist die Zahl der Prüfungen begrenzt. Bitte in etwa ' + min + ' Minute' + (min === 1 ? '' : 'n') + ' erneut versuchen.</p>'; },
+          unerwartet: 'Unerwartete Antwort',
+          offlineTitel: 'Der Prüfdienst ist gerade nicht erreichbar', offlineText: '<p>Bitte die Internetverbindung prüfen und es gleich noch einmal versuchen.</p>',
+          wechsel: 'Deutsch'
+        },
+        en: {
+          massnahme: { cleared: 'Cleared', gritted: 'Gritted', cleared_gritted: 'Cleared + gritted', checked_no_action: 'Checked — no action needed' },
+          zustand: { trocken: 'Dry', nass: 'Wet', glaette: 'Frost/ice', schnee: 'Snow', eisregen: 'Freezing rain' },
+          gps: { vor_ort: 'GPS stamp at the property', gps: 'GPS stamp present', ohne: 'no GPS stamp' },
+          status: {
+            unveraendert: 'unchanged', storniert: 'cancelled (documented)', veraendert: 'changed',
+            fehlt: 'no longer present', nicht_uebertragen: 'not yet uploaded when the report was created',
+            spaeter_uebertragen: 'uploaded later', ohne_pruefcode: 'no verification code (from before its introduction)'
+          },
+          uhr: '', bis: ' to ', keine: 'none',
+          knopf: 'Check', knopfLaeuft: 'Checking …', laeuft: 'Checking the verification code …',
+          lZeit: 'Time', lMassnahme: 'Action', lZustand: 'Condition on site', lGefahren: 'Driven', lStrassen: 'Streets',
+          lAbdeckung: 'Coverage', lOrt: 'Location (approx.)', lGps: 'GPS', lFotos: 'Photos', lGesichert: 'Backed up online', lCode: 'Verification code',
+          lZeitraum: 'Period', lGehoert: 'Belongs to', lErstellt: 'Created', lBericht: 'Report', lVonBis: 'Jobs from – to', lBerichtErstellt: 'Report created',
+          einsatzFalschTitel: 'This entry no longer matches its verification code',
+          einsatzFalschText: '<p>The stored data was changed after the online backup. In this form, the entry is not valid as a record. ' +
+            'Please contact the business that did the work or <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ', at a property in ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Drive on a street route on ' : art === 'fahrt' ? 'Route drive on ' : 'Job on ') + tag + ' at ' + zeit + uhr + wo + ', logged with WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' of ' + n + ' driven' + (z > 0 ? ' · plus ' + z + ' extra, marked by the driver' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % of the streets' : ' % of the route'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' photo' : ' photos') + (mit ? ' · checksum of each photo included in the verification code' : ''); },
+          storno: function (am) { return 'Cancelled' + (am ? ' on ' + am : '') + '. The entry remains documented but does not count as a job.'; },
+          nachgetragen: 'Logged afterwards: no GPS at the start and uploaded more than 15 minutes after the end.',
+          einsatzGutTitel: 'This record is unchanged',
+          wetterFalschTitel: 'This weather record no longer matches its verification code',
+          wetterFalschText: '<p>The stored data was changed after it was created.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Route drive' : 'Job') + ' on ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'This weather record is unchanged',
+          neuereFassung: 'There is a newer version of the weather record for this job (e.g. after more precise readings arrived).',
+          zugehoerig: 'Check the related entry',
+          berichtAlle: function (n) { return 'All ' + n + ' entries in this report are unchanged'; },
+          berichtNichtAlle: 'Not all entries in this report are unchanged',
+          berichtGeprueft: 'Report checked: no entry changed',
+          zUnveraendert: ' unchanged', zStorniert: ' cancelled (documented)', zVeraendert: ' changed', zFehlt: ' no longer present', zOffen: ' without verification code in the report',
+          streckenFahrt: 'Route drive',
+          einzeln: function (n) { return 'Entries one by one (' + n + ')'; },
+          kopf: ['No.', 'Start', 'Action', 'Verification code', 'Status'],
+          gekuerzt: 'Showing the first 1000 entries; all of them are counted.',
+          berichtGutText: 'The report was created with WinterDex and stored online. No entry it contains has been changed since the online backup.',
+          berichtOffenText: ' Entries “without verification code in the report” had not yet been uploaded when it was created, or date from before verification codes were introduced.',
+          berichtFalschText: '<p>At least one entry no longer matches its verification code or no longer exists. Please contact the business that did the work.</p>',
+          fotoTitel: 'Compare the original photo (optional)',
+          fotoText: 'Do you have a photo of this job as the original file, for example via the client link? Select it: the checksum is calculated only here in your browser; the photo is not uploaded. ' +
+            'Resized or forwarded copies (e.g. from messenger apps) have a different checksum.',
+          fotoWaehlen: 'Select photo', fotoLaeuft: 'Comparing …',
+          fotoTreffer: function (nr) { return '✓ This photo is photo ' + nr + ' of the record, unchanged.'; },
+          fotoKein: '✕ This file does not belong unchanged to this record (or it is a resized copy).',
+          fotoFehler: 'The file could not be read.',
+          keineAntwort: 'No response from the verification service', spaeter: '<p>Please try again later.</p>',
+          nichtGefundenTitel: 'No record found with this verification code',
+          nichtGefundenText: '<p>Possible reasons:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Typo: please compare the characters (0–9 and a–f).</li>' +
+            '<li>The report was created without a connection; then its verification code is not stored. The verification codes of the individual entries can still be checked.</li>' +
+            '<li>The entry had not yet been uploaded when the report was created, or the business’s account has been deleted.</li></ul>' +
+            '<p>This alone does not mean that the record was changed.</p>',
+          mehrdeutigTitel: 'Several entries begin with these characters', mehrdeutigText: '<p>Please enter more characters of the verification code.</p>',
+          ungueltigTitel: 'That does not look like a verification code', ungueltigText: '<p>A verification code has 12 to 64 characters from 0–9 and a–f.</p>',
+          gedrosseltTitel: 'Too many checks right now',
+          gedrosseltText: function (min) { return '<p>To prevent misuse, the number of checks is limited. Please try again in about ' + min + ' minute' + (min === 1 ? '' : 's') + '.</p>'; },
+          unerwartet: 'Unexpected response',
+          offlineTitel: 'The verification service cannot be reached right now', offlineText: '<p>Please check your internet connection and try again in a moment.</p>',
+          wechsel: 'English',
+          // Seitentexte (die deutschen stehen im HTML)
+          seite: {
+            titel: 'Verify a record | WinterDex',
+            navStart: 'Home', navDatenschutz: 'Privacy', navImpressum: 'Imprint',
+            badge: 'Verify a record · no sign-in',
+            h1: '<span class="hl">Verify</span> a WinterDex record',
+            lead: '\n        Have you received a winter service record from WinterDex, for example as an insurer, property manager or court?\n' +
+              '        Enter the verification code from the PDF or scan the QR code. The page shows whether the entry is unchanged since the online backup.\n      ',
+            label: 'Verification code', placeholder: 'e.g. 3f9a1c0b72de',
+            hilfe: '\n        The verification code of the whole report is at the bottom of the PDF; that of an entry is in the table (12 characters are enough).\n' +
+              '        It consists of the digits 0–9 and the letters a–f; spaces and line breaks don’t matter.\n      ',
+            info: '\n      <h2>How the check works</h2>\n' +
+              '      <p>\n        When a job is backed up online in WinterDex, it gets a verification code: a SHA-256 checksum over all record fields\n' +
+              '        (times, action, GPS stamp, photos, weather conditions, note). Any later change is technically blocked;\n' +
+              '        corrections are only possible as a marked cancellation with a reason. For newer entries, the verification code also\n' +
+              '        includes the checksum of each photo.\n      </p>\n' +
+              '      <p>\n        When you check, WinterDex recalculates the verification code from the stored data and compares it with the original\n' +
+              '        code. If both match, the entry has not been changed since the online backup.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Only date, time, action, condition on site and the approximate location (postcode and town) are shown.</li>\n' +
+              '        <li>No names, no address, no photos, no notes.</li>\n' +
+              '        <li>The code you enter is not stored. To prevent mass guessing, WinterDex briefly counts the checks per network, only as a hashed value.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        The check confirms that the data is unchanged since the online backup. Whether the information itself is accurate,\n' +
+              '        it cannot confirm. For that, the report contains GPS stamps, photos and weather data.\n      </p>\n' +
+              '      <p>\n        Questions about a record are answered by the business that did the work. Questions about the check:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        fr: {
+          massnahme: { cleared: 'Déneigé', gritted: 'Traité', cleared_gritted: 'Déneigé + traité', checked_no_action: 'Contrôlé — aucune mesure nécessaire' },
+          zustand: { trocken: 'Sec', nass: 'Mouillé', glaette: 'Givre/verglas', schnee: 'Neige', eisregen: 'Pluie verglaçante' },
+          gps: { vor_ort: 'Tampon GPS sur le site', gps: 'Tampon GPS présent', ohne: 'sans tampon GPS' },
+          status: {
+            unveraendert: 'inchangée', storniert: 'annulée (documentée)', veraendert: 'modifiée',
+            fehlt: 'n’existe plus', nicht_uebertragen: 'pas encore transmise lors de la création du rapport',
+            spaeter_uebertragen: 'transmise plus tard', ohne_pruefcode: 'sans code de vérification (antérieure à son introduction)'
+          },
+          uhr: '', bis: ' jusqu’au ', keine: 'aucune',
+          knopf: 'Vérifier', knopfLaeuft: 'Vérification …', laeuft: 'Vérification du code en cours …',
+          lZeit: 'Heure', lMassnahme: 'Mesure', lZustand: 'État sur place', lGefahren: 'Distance parcourue', lStrassen: 'Rues',
+          lAbdeckung: 'Couverture', lOrt: 'Lieu (approximatif)', lGps: 'GPS', lFotos: 'Photos', lGesichert: 'Sauvegardé en ligne', lCode: 'Code de vérification',
+          lZeitraum: 'Période', lGehoert: 'Se rapporte à', lErstellt: 'Créé', lBericht: 'Rapport', lVonBis: 'Interventions du – au', lBerichtErstellt: 'Rapport créé',
+          einsatzFalschTitel: 'Cette entrée ne correspond plus à son code de vérification',
+          einsatzFalschText: '<p>Les données enregistrées ont été modifiées après la sauvegarde en ligne. Sous cette forme, l’entrée ne peut pas servir de justificatif. ' +
+            'Veuillez vous adresser à l’entreprise qui a effectué le travail ou à <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ', sur un site à ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Trajet d’une tournée de rues le ' : art === 'fahrt' ? 'Trajet sur parcours le ' : 'Intervention le ') + tag + ' à ' + zeit + uhr + wo +
+              (art === 'tour' || art === 'fahrt' ? ', enregistré avec WinterDex.' : ', enregistrée avec WinterDex.');
+          },
+          strassen: function (g, n, z) {
+            return g + ' sur ' + n + (g < 2 ? ' parcourue' : ' parcourues') +
+              (z > 0 ? ' · plus ' + z + (z < 2 ? ' supplémentaire, marquée' : ' supplémentaires, marquées') + ' par le conducteur' : '');
+          },
+          abdeckung: function (p, tour) { return p + (tour ? ' % des rues' : ' % du parcours'); },
+          fotos: function (n, mit) { return n + (n < 2 ? ' photo' : ' photos') + (mit ? ' · somme de contrôle de chaque photo comprise dans le code de vérification' : ''); },
+          storno: function (am) { return 'Annulée' + (am ? ' le ' + am : '') + '. L’entrée reste documentée, mais ne compte pas comme intervention.'; },
+          nachgetragen: 'Saisie a posteriori : sans GPS au début et transmise plus de 15 minutes après la fin.',
+          einsatzGutTitel: 'Ce justificatif est inchangé',
+          wetterFalschTitel: 'Ce relevé météo ne correspond plus à son code de vérification',
+          wetterFalschText: '<p>Les données enregistrées ont été modifiées après leur création.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Trajet sur parcours' : 'Intervention') + ' du ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Ce relevé météo est inchangé',
+          neuereFassung: 'Il existe une version plus récente du relevé météo pour cette intervention (p. ex. après l’arrivée de mesures plus précises).',
+          zugehoerig: 'Vérifier l’entrée associée',
+          berichtAlle: function (n) { return n === 1 ? 'L’entrée de ce rapport est inchangée' : 'Les ' + n + ' entrées de ce rapport sont toutes inchangées'; },
+          berichtNichtAlle: 'Les entrées de ce rapport ne sont pas toutes inchangées',
+          berichtGeprueft: 'Rapport vérifié : aucune entrée modifiée',
+          zUnveraendert: ' sans modification', zStorniert: ' avec annulation (documentée)', zVeraendert: ' avec modification', zFehlt: ' n’existant plus', zOffen: ' sans code de vérification dans le rapport',
+          streckenFahrt: 'Trajet sur parcours',
+          einzeln: function (n) { return (n < 2 ? 'Détail de l’entrée (' : 'Détail des entrées (') + n + ')'; },
+          kopf: ['N°', 'Début', 'Mesure', 'Code de vérification', 'Statut'],
+          gekuerzt: 'Les 1 000 premières entrées sont affichées ; toutes sont comptées.',
+          berichtGutText: 'Le rapport a été créé avec WinterDex et enregistré en ligne. Aucune entrée qu’il contient n’a été modifiée depuis la sauvegarde en ligne.',
+          berichtOffenText: ' Les entrées « sans code de vérification dans le rapport » n’étaient pas encore transmises lors de sa création ou datent d’avant l’introduction du code de vérification.',
+          berichtFalschText: '<p>Au moins une entrée ne correspond plus à son code de vérification ou n’existe plus. Veuillez vous adresser à l’entreprise qui a effectué le travail.</p>',
+          fotoTitel: 'Comparer la photo originale (facultatif)',
+          fotoText: 'Vous avez une photo de cette intervention sous forme de fichier original, par exemple via le lien client ? Sélectionnez-la : la somme de contrôle est calculée uniquement ici, dans votre navigateur ; la photo n’est pas envoyée. ' +
+            'Les copies réduites ou transférées (p. ex. depuis des messageries) ont une autre somme de contrôle.',
+          fotoWaehlen: 'Choisir une photo', fotoLaeuft: 'Comparaison …',
+          fotoTreffer: function (nr) { return '✓ Cette photo est la photo ' + nr + ' du justificatif, inchangée.'; },
+          fotoKein: '✕ Ce fichier ne correspond pas tel quel à ce justificatif (ou il s’agit d’une copie réduite).',
+          fotoFehler: 'Le fichier n’a pas pu être lu.',
+          keineAntwort: 'Pas de réponse du service de vérification', spaeter: '<p>Veuillez réessayer plus tard.</p>',
+          nichtGefundenTitel: 'Aucun justificatif trouvé avec ce code de vérification',
+          nichtGefundenText: '<p>Raisons possibles :</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Faute de frappe : veuillez comparer les caractères (0–9 et a–f).</li>' +
+            '<li>Le rapport a été créé sans connexion ; son code de vérification n’est alors pas enregistré. Les codes de vérification des différentes entrées peuvent tout de même être vérifiés.</li>' +
+            '<li>L’entrée n’était pas encore transmise lors de la création du rapport, ou le compte de l’entreprise a été supprimé.</li></ul>' +
+            '<p>Cela seul ne signifie pas que le justificatif a été modifié.</p>',
+          mehrdeutigTitel: 'Plusieurs entrées commencent par ces caractères', mehrdeutigText: '<p>Veuillez saisir davantage de caractères du code de vérification.</p>',
+          ungueltigTitel: 'Cela ne ressemble pas à un code de vérification', ungueltigText: '<p>Un code de vérification comporte de 12 à 64 caractères parmi 0–9 et a–f.</p>',
+          gedrosseltTitel: 'Trop de vérifications en ce moment',
+          gedrosseltText: function (min) { return '<p>Pour éviter les abus, le nombre de vérifications est limité. Veuillez réessayer dans environ ' + min + (min < 2 ? ' minute' : ' minutes') + '.</p>'; },
+          unerwartet: 'Réponse inattendue',
+          offlineTitel: 'Le service de vérification est actuellement injoignable', offlineText: '<p>Veuillez vérifier votre connexion Internet et réessayer dans un instant.</p>',
+          wechsel: 'Français',
+          // Seitentexte
+          seite: {
+            titel: 'Vérifier un justificatif | WinterDex',
+            navStart: 'Accueil', navDatenschutz: 'Confidentialité', navImpressum: 'Mentions légales',
+            badge: 'Vérifier un justificatif · sans compte',
+            h1: '<span class="hl">Vérifier</span> un justificatif WinterDex',
+            lead: '\n        Vous avez reçu un relevé de service hivernal de WinterDex, par exemple en tant qu’assureur, gestionnaire immobilier ou tribunal ?\n' +
+              '        Saisissez le code de vérification figurant sur le PDF ou scannez le code QR. La page indique si l’entrée est inchangée depuis la sauvegarde en ligne.\n      ',
+            label: 'Code de vérification', placeholder: 'p. ex. 3f9a1c0b72de',
+            hilfe: '\n        Le code de vérification du rapport complet se trouve en bas du PDF ; celui d’une entrée figure dans le tableau (12 caractères suffisent).\n' +
+              '        Il se compose des chiffres 0–9 et des lettres a–f ; les espaces et les retours à la ligne ne comptent pas.\n      ',
+            info: '\n      <h2>Comment fonctionne la vérification</h2>\n' +
+              '      <p>\n        Lorsqu’une intervention est sauvegardée en ligne dans WinterDex, elle reçoit un code de vérification : une somme de contrôle SHA-256 sur tous les champs du justificatif\n' +
+              '        (heures, mesure, tampon GPS, photos, conditions météo, note). Toute modification ultérieure est techniquement bloquée ;\n' +
+              '        les corrections ne sont possibles que sous forme d’annulation signalée et motivée. Pour les entrées plus récentes, le code de vérification\n' +
+              '        couvre aussi la somme de contrôle de chaque photo.\n      </p>\n' +
+              '      <p>\n        Lors de la vérification, WinterDex recalcule le code de vérification à partir des données enregistrées et le compare au code\n' +
+              '        d’origine. S’ils concordent, l’entrée n’a pas été modifiée depuis la sauvegarde en ligne.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Seuls la date, l’heure, la mesure, l’état sur place et le lieu approximatif (code postal et localité) sont affichés.</li>\n' +
+              '        <li>Pas de noms, pas d’adresse, pas de photos, pas de notes.</li>\n' +
+              '        <li>Le code saisi n’est pas enregistré. Pour empêcher les essais en masse, WinterDex compte brièvement les vérifications par réseau, uniquement sous forme de valeur hachée.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        La vérification confirme que les données sont inchangées depuis la sauvegarde en ligne. Elle ne peut pas confirmer\n' +
+              '        l’exactitude des informations elles-mêmes. Pour cela, le rapport contient les tampons GPS, les photos et les données météo.\n      </p>\n' +
+              '      <p>\n        Les questions sur un justificatif sont traitées par l’entreprise qui a effectué le travail. Questions sur la vérification :\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        it: {
+          massnahme: { cleared: 'Sgombero', gritted: 'Spargimento', cleared_gritted: 'Sgombero + spargimento', checked_no_action: 'Controllo — nessun intervento necessario' },
+          zustand: { trocken: 'Asciutto', nass: 'Bagnato', glaette: 'Brina/ghiaccio', schnee: 'Neve', eisregen: 'Gelicidio' },
+          gps: { vor_ort: 'Timbro GPS presso l’immobile', gps: 'Timbro GPS presente', ohne: 'nessun timbro GPS' },
+          status: {
+            unveraendert: 'invariato', storniert: 'annullato (documentato)', veraendert: 'modificato',
+            fehlt: 'non più in archivio', nicht_uebertragen: 'non ancora trasmesso alla creazione del rapporto',
+            spaeter_uebertragen: 'trasmesso in seguito', ohne_pruefcode: 'nessun codice di verifica (precedente alla sua introduzione)'
+          },
+          uhr: '', bis: ' – ', keine: 'nessuna',
+          knopf: 'Verifica', knopfLaeuft: 'Verifica in corso …', laeuft: 'Controllo del codice di verifica in corso …',
+          lZeit: 'Ora', lMassnahme: 'Operazione', lZustand: 'Condizioni sul posto', lGefahren: 'Distanza percorsa', lStrassen: 'Strade',
+          lAbdeckung: 'Copertura', lOrt: 'Località (approssimativa)', lGps: 'GPS', lFotos: 'Foto', lGesichert: 'Salvato online', lCode: 'Codice di verifica',
+          lZeitraum: 'Periodo', lGehoert: 'Appartiene a', lErstellt: 'Creato', lBericht: 'Rapporto', lVonBis: 'Interventi dal – al', lBerichtErstellt: 'Rapporto creato',
+          einsatzFalschTitel: 'Questa voce non corrisponde più al suo codice di verifica',
+          einsatzFalschText: '<p>I dati salvati sono stati modificati dopo il salvataggio online. In questa forma la voce non è valida come registro. ' +
+            'La preghiamo di contattare l’azienda che ha eseguito il lavoro oppure <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ', presso un immobile a ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Giro su percorso stradale del ' : art === 'fahrt' ? 'Giro su percorso del ' : 'Intervento del ') + tag + ' alle ' + zeit + uhr + wo + ', registrato con WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' su ' + n + (g === 1 ? ' percorsa' : ' percorse') + (z > 0 ? ' · più ' + z + (z === 1 ? ' aggiuntiva, segnata' : ' aggiuntive, segnate') + ' dal conducente' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % delle strade' : ' % del percorso'); },
+          fotos: function (n, mit) { return n + ' foto' + (mit ? ' · checksum di ogni foto incluso nel codice di verifica' : ''); },
+          storno: function (am) { return 'Annullato' + (am ? ' il ' + am : '') + '. La voce resta documentata, ma non conta come intervento.'; },
+          nachgetragen: 'Registrato a posteriori: nessun GPS all’inizio e trasmesso oltre 15 minuti dopo la fine.',
+          einsatzGutTitel: 'Questo registro è invariato',
+          wetterFalschTitel: 'Questo registro meteo non corrisponde più al suo codice di verifica',
+          wetterFalschText: '<p>I dati salvati sono stati modificati dopo la loro creazione.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Giro su percorso' : 'Intervento') + ' del ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Questo registro meteo è invariato',
+          neuereFassung: 'Esiste una versione più recente del registro meteo per questo intervento (ad es. dopo l’arrivo di misurazioni più precise).',
+          zugehoerig: 'Verificare la voce collegata',
+          berichtAlle: function (n) { return n === 1 ? 'La voce di questo rapporto è invariata' : 'Tutte le ' + n + ' voci di questo rapporto sono invariate'; },
+          berichtNichtAlle: 'Non tutte le voci di questo rapporto sono invariate',
+          berichtGeprueft: 'Rapporto verificato: nessuna voce modificata',
+          zUnveraendert: ' senza modifiche', zStorniert: ' con annullamento (documentato)', zVeraendert: ' con modifiche', zFehlt: ' non più in archivio', zOffen: ' senza codice di verifica nel rapporto',
+          streckenFahrt: 'Giro su percorso',
+          einzeln: function (n) { return 'Singole voci (' + n + ')'; },
+          kopf: ['N.', 'Inizio', 'Operazione', 'Codice di verifica', 'Stato'],
+          gekuerzt: 'Sono mostrate le prime 1.000 voci; vengono conteggiate tutte.',
+          berichtGutText: 'Il rapporto è stato creato con WinterDex e salvato online. Nessuna delle voci che contiene è stata modificata dal salvataggio online.',
+          berichtOffenText: ' Le voci «senza codice di verifica nel rapporto» non erano ancora state trasmesse al momento della sua creazione oppure risalgono a prima dell’introduzione dei codici di verifica.',
+          berichtFalschText: '<p>Almeno una voce non corrisponde più al suo codice di verifica o non esiste più. La preghiamo di contattare l’azienda che ha eseguito il lavoro.</p>',
+          fotoTitel: 'Confrontare la foto originale (facoltativo)',
+          fotoText: 'Ha una foto di questo intervento come file originale, ad esempio tramite il link cliente? La selezioni: il checksum viene calcolato solo qui nel Suo browser; la foto non viene caricata. ' +
+            'Le copie ridimensionate o inoltrate (ad es. da app di messaggistica) hanno un checksum diverso.',
+          fotoWaehlen: 'Seleziona foto', fotoLaeuft: 'Confronto in corso …',
+          fotoTreffer: function (nr) { return '✓ Questa foto è la foto ' + nr + ' del registro, invariata.'; },
+          fotoKein: '✕ Questo file non appartiene in forma invariata a questo registro (oppure è una copia ridimensionata).',
+          fotoFehler: 'Impossibile leggere il file.',
+          keineAntwort: 'Nessuna risposta dal servizio di verifica', spaeter: '<p>Riprovi più tardi.</p>',
+          nichtGefundenTitel: 'Nessun registro trovato con questo codice di verifica',
+          nichtGefundenText: '<p>Possibili motivi:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Errore di battitura: confronti i caratteri (0–9 e a–f).</li>' +
+            '<li>Il rapporto è stato creato senza connessione; in tal caso il suo codice di verifica non è salvato. I codici di verifica delle singole voci possono comunque essere verificati.</li>' +
+            '<li>La voce non era ancora stata trasmessa al momento della creazione del rapporto, oppure l’account dell’azienda è stato eliminato.</li></ul>' +
+            '<p>Questo da solo non significa che il registro sia stato modificato.</p>',
+          mehrdeutigTitel: 'Più voci iniziano con questi caratteri', mehrdeutigText: '<p>Inserisca altri caratteri del codice di verifica.</p>',
+          ungueltigTitel: 'Non sembra un codice di verifica', ungueltigText: '<p>Un codice di verifica ha da 12 a 64 caratteri tra 0–9 e a–f.</p>',
+          gedrosseltTitel: 'Troppe verifiche in questo momento',
+          gedrosseltText: function (min) { return '<p>Per evitare abusi, il numero di verifiche è limitato. Riprovi tra circa ' + min + (min === 1 ? ' minuto' : ' minuti') + '.</p>'; },
+          unerwartet: 'Risposta inattesa',
+          offlineTitel: 'Il servizio di verifica non è raggiungibile al momento', offlineText: '<p>Controlli la connessione a internet e riprovi tra un momento.</p>',
+          wechsel: 'Italiano',
+          seite: {
+            titel: 'Verificare un registro | WinterDex',
+            navStart: 'Home', navDatenschutz: 'Privacy', navImpressum: 'Note legali',
+            badge: 'Verifica di un registro · senza accesso',
+            h1: '<span class="hl">Verificare</span> un registro WinterDex',
+            lead: '\n        Ha ricevuto un registro del servizio invernale da WinterDex, ad esempio come compagnia assicurativa, amministratore di condominio o tribunale?\n' +
+              '        Inserisca il codice di verifica dal PDF o scansioni il codice QR. La pagina mostra se la voce è invariata dal salvataggio online.\n      ',
+            label: 'Codice di verifica', placeholder: 'es. 3f9a1c0b72de',
+            hilfe: '\n        Il codice di verifica dell’intero rapporto si trova in fondo al PDF; quello di una voce si trova nella tabella (bastano 12 caratteri).\n' +
+              '        È composto dalle cifre 0–9 e dalle lettere a–f; spazi e a capo non contano.\n      ',
+            info: '\n      <h2>Come funziona la verifica</h2>\n' +
+              '      <p>\n        Quando un intervento viene salvato online in WinterDex, riceve un codice di verifica: un checksum SHA-256 su tutti i campi del registro\n' +
+              '        (orari, operazione, timbro GPS, foto, condizioni meteo, nota). Qualsiasi modifica successiva è tecnicamente bloccata;\n' +
+              '        le correzioni sono possibili solo come annullamento contrassegnato con motivazione. Per le voci più recenti il codice di verifica comprende anche\n' +
+              '        il checksum di ogni foto.\n      </p>\n' +
+              '      <p>\n        Durante la verifica, WinterDex ricalcola il codice di verifica dai dati salvati e lo confronta con il codice\n' +
+              '        originale. Se coincidono, la voce non è stata modificata dal salvataggio online.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Vengono mostrati solo data, ora, operazione, condizioni sul posto e la posizione approssimativa (CAP e località).</li>\n' +
+              '        <li>Nessun nome, nessun indirizzo, nessuna foto, nessuna nota.</li>\n' +
+              '        <li>Il codice inserito non viene salvato. Per impedire tentativi in massa, WinterDex conta brevemente le verifiche per rete, solo come valore hash.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        La verifica conferma che i dati sono invariati dal salvataggio online. Se le informazioni stesse siano corrette,\n' +
+              '        non può confermarlo. A questo scopo il rapporto contiene timbri GPS, foto e dati meteo.\n      </p>\n' +
+              '      <p>\n        Alle domande su un registro risponde l’azienda che ha eseguito il lavoro. Domande sulla verifica:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        nl: {
+          massnahme: { cleared: 'Geruimd', gritted: 'Gestrooid', cleared_gritted: 'Geruimd + gestrooid', checked_no_action: 'Gecontroleerd — geen maatregel nodig' },
+          zustand: { trocken: 'Droog', nass: 'Nat', glaette: 'Rijp/gladheid', schnee: 'Sneeuw', eisregen: 'IJzel' },
+          gps: { vor_ort: 'GPS-stempel bij het object', gps: 'GPS-stempel aanwezig', ohne: 'zonder GPS-stempel' },
+          status: {
+            unveraendert: 'ongewijzigd', storniert: 'geannuleerd (vastgelegd)', veraendert: 'gewijzigd',
+            fehlt: 'niet meer aanwezig', nicht_uebertragen: 'nog niet verzonden toen het verslag werd gemaakt',
+            spaeter_uebertragen: 'later verzonden', ohne_pruefcode: 'zonder controlecode (van vóór de invoering)'
+          },
+          uhr: '', bis: ' tot ', keine: 'geen',
+          knopf: 'Controleren', knopfLaeuft: 'Wordt gecontroleerd …', laeuft: 'Controlecode wordt gecontroleerd …',
+          lZeit: 'Tijd', lMassnahme: 'Maatregel', lZustand: 'Toestand ter plaatse', lGefahren: 'Gereden', lStrassen: 'Straten',
+          lAbdeckung: 'Dekking', lOrt: 'Locatie (globaal)', lGps: 'GPS', lFotos: 'Foto’s', lGesichert: 'Online opgeslagen', lCode: 'Controlecode',
+          lZeitraum: 'Periode', lGehoert: 'Hoort bij', lErstellt: 'Gemaakt', lBericht: 'Verslag', lVonBis: 'Inzetten van – tot', lBerichtErstellt: 'Verslag gemaakt',
+          einsatzFalschTitel: 'Deze registratie komt niet meer overeen met de controlecode',
+          einsatzFalschText: '<p>De opgeslagen gegevens zijn na de online back-up gewijzigd. In deze vorm is de registratie niet bruikbaar als bewijs. ' +
+            'Neem contact op met het bedrijf dat het werk heeft uitgevoerd of met <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ', bij een object in ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Rit van een straatroute op ' : art === 'fahrt' ? 'Trajectrit op ' : 'Inzet op ') + tag + ' om ' + zeit + uhr + wo + ', vastgelegd met WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' van ' + n + ' gereden' + (z > 0 ? ' · plus ' + z + ' extra, gemarkeerd door de bestuurder' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % van de straten' : ' % van het traject'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' foto' : ' foto’s') + (mit ? ' · controlesom van elke foto in de controlecode' : ''); },
+          storno: function (am) { return 'Geannuleerd' + (am ? ' op ' + am : '') + '. De registratie blijft vastgelegd, maar telt niet als inzet.'; },
+          nachgetragen: 'Achteraf vastgelegd: zonder GPS bij het begin en pas meer dan 15 minuten na het einde verzonden.',
+          einsatzGutTitel: 'Deze registratie is ongewijzigd',
+          wetterFalschTitel: 'Dit weerbewijs komt niet meer overeen met de controlecode',
+          wetterFalschText: '<p>De opgeslagen gegevens zijn na het aanmaken gewijzigd.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Trajectrit' : 'Inzet') + ' op ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Dit weerbewijs is ongewijzigd',
+          neuereFassung: 'Voor deze inzet bestaat een nieuwere versie van het weerbewijs (bv. nadat nauwkeurigere meetwaarden zijn binnengekomen).',
+          zugehoerig: 'Bijbehorende registratie controleren',
+          berichtAlle: function (n) { return 'Alle ' + n + ' registraties in dit verslag zijn ongewijzigd'; },
+          berichtNichtAlle: 'Niet alle registraties in dit verslag zijn ongewijzigd',
+          berichtGeprueft: 'Verslag gecontroleerd: geen registratie gewijzigd',
+          zUnveraendert: ' ongewijzigd', zStorniert: ' geannuleerd (vastgelegd)', zVeraendert: ' gewijzigd', zFehlt: ' niet meer aanwezig', zOffen: ' zonder controlecode in het verslag',
+          streckenFahrt: 'Trajectrit',
+          einzeln: function (n) { return 'Registraties afzonderlijk (' + n + ')'; },
+          kopf: ['Nr.', 'Begin', 'Maatregel', 'Controlecode', 'Status'],
+          gekuerzt: 'De eerste 1000 registraties worden getoond; alle zijn meegeteld.',
+          berichtGutText: 'Het verslag is met WinterDex gemaakt en online opgeslagen. Geen enkele registratie erin is sinds de online back-up gewijzigd.',
+          berichtOffenText: ' Registraties ‘zonder controlecode in het verslag’ waren bij het maken nog niet verzonden of dateren van vóór de invoering van de controlecode.',
+          berichtFalschText: '<p>Minstens één registratie komt niet meer overeen met de controlecode of is niet meer aanwezig. Neem contact op met het bedrijf dat het werk heeft uitgevoerd.</p>',
+          fotoTitel: 'Originele foto vergelijken (optioneel)',
+          fotoText: 'Hebt u een foto van deze inzet als origineel bestand, bijvoorbeeld via de klantlink? Selecteer hem: de controlesom wordt alleen hier in uw browser berekend, de foto wordt niet geüpload. ' +
+            'Verkleinde of doorgestuurde kopieën (bv. uit chat-apps) hebben een andere controlesom.',
+          fotoWaehlen: 'Foto selecteren', fotoLaeuft: 'Wordt vergeleken …',
+          fotoTreffer: function (nr) { return '✓ Deze foto is foto ' + nr + ' van de registratie, ongewijzigd.'; },
+          fotoKein: '✕ Dit bestand hoort niet ongewijzigd bij deze registratie (of het is een verkleinde kopie).',
+          fotoFehler: 'Het bestand kon niet worden gelezen.',
+          keineAntwort: 'Geen antwoord van de controledienst', spaeter: '<p>Probeer het later opnieuw.</p>',
+          nichtGefundenTitel: 'Geen registratie of verslag met deze controlecode gevonden',
+          nichtGefundenText: '<p>Mogelijke oorzaken:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Typfout: vergelijk de tekens (0–9 en a–f).</li>' +
+            '<li>Het verslag is zonder verbinding gemaakt; dan is de controlecode ervan niet opgeslagen. De controlecodes van de afzonderlijke registraties kunt u wel controleren.</li>' +
+            '<li>De registratie was bij het maken van het verslag nog niet verzonden, of het account van het bedrijf is verwijderd.</li></ul>' +
+            '<p>Dat alleen betekent niet dat het verslag is gewijzigd.</p>',
+          mehrdeutigTitel: 'Meerdere registraties beginnen met deze tekens', mehrdeutigText: '<p>Voer meer tekens van de controlecode in.</p>',
+          ungueltigTitel: 'Dit lijkt geen controlecode', ungueltigText: '<p>Een controlecode heeft 12 tot 64 tekens uit 0–9 en a–f.</p>',
+          gedrosseltTitel: 'Op dit moment te veel controles',
+          gedrosseltText: function (min) { return '<p>Ter bescherming tegen misbruik is het aantal controles beperkt. Probeer het over ongeveer ' + min + (min === 1 ? ' minuut' : ' minuten') + ' opnieuw.</p>'; },
+          unerwartet: 'Onverwacht antwoord',
+          offlineTitel: 'De controledienst is op dit moment niet bereikbaar', offlineText: '<p>Controleer uw internetverbinding en probeer het zo meteen opnieuw.</p>',
+          wechsel: 'Nederlands',
+          seite: {
+            titel: 'Verslag controleren | WinterDex',
+            navStart: 'Start', navDatenschutz: 'Privacy', navImpressum: 'Colofon',
+            badge: 'Verslag controleren · zonder inloggen',
+            h1: 'WinterDex-verslag <span class="hl">controleren</span>',
+            lead: '\n        Hebt u een winterdienstverslag uit WinterDex ontvangen, bijvoorbeeld als verzekeraar, vastgoedbeheerder of rechtbank?\n' +
+              '        Voer de controlecode uit de PDF in of scan de QR-code. De pagina toont of de registratie sinds de online back-up ongewijzigd is.\n      ',
+            label: 'Controlecode', placeholder: 'bv. 3f9a1c0b72de',
+            hilfe: '\n        De controlecode van het hele verslag staat onderaan in de PDF; de code van een registratie staat in de tabel (12 tekens zijn genoeg).\n' +
+              '        Hij bestaat uit de cijfers 0–9 en de letters a–f; spaties en regeleinden maken niet uit.\n      ',
+            info: '\n      <h2>Zo werkt de controle</h2>\n' +
+              '      <p>\n        Elke inzet krijgt bij de online back-up in WinterDex een controlecode: een SHA-256-controlesom over alle bewijsvelden\n' +
+              '        (tijden, maatregel, GPS-stempel, foto’s, weersituatie, notitie). Een latere wijziging is technisch geblokkeerd;\n' +
+              '        correcties zijn alleen mogelijk als gemarkeerde annulering met reden. Bij nieuwere registraties omvat de controlecode ook\n' +
+              '        de controlesom van elke foto.\n      </p>\n' +
+              '      <p>\n        Bij het controleren berekent WinterDex de controlecode opnieuw uit de opgeslagen gegevens en vergelijkt deze met de\n' +
+              '        oorspronkelijke code. Komen beide overeen, dan is de registratie sinds de online back-up niet gewijzigd.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Alleen datum, tijd, maatregel, toestand ter plaatse en de globale locatie (postcode en plaats) worden getoond.</li>\n' +
+              '        <li>Geen namen, geen adres, geen foto’s, geen notities.</li>\n' +
+              '        <li>De ingevoerde code wordt niet opgeslagen. Om massaal uitproberen te voorkomen, telt WinterDex de controles per netwerk kort mee, alleen als gehashte waarde.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        De controle bevestigt dat de gegevens sinds de online back-up ongewijzigd zijn. Of de gegevens zelf kloppen,\n' +
+              '        kan ze niet bevestigen. Daarvoor bevat het verslag GPS-stempels, foto’s en weergegevens.\n      </p>\n' +
+              '      <p>\n        Vragen over een verslag beantwoordt het bedrijf dat het werk heeft uitgevoerd. Vragen over de controle:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        fi: {
+          massnahme: { cleared: 'Aurattu', gritted: 'Liukkaudentorjunta', cleared_gritted: 'Aurattu + liukkaudentorjunta', checked_no_action: 'Tarkastettu — ei toimenpidetarvetta' },
+          zustand: { trocken: 'Kuiva', nass: 'Märkä', glaette: 'Kuura/liukkaus', schnee: 'Lumi', eisregen: 'Jäätävä sade' },
+          gps: { vor_ort: 'GPS-leima kohteessa', gps: 'GPS-leima tallessa', ohne: 'ei GPS-leimaa' },
+          status: {
+            unveraendert: 'ennallaan', storniert: 'peruttu (dokumentoitu)', veraendert: 'muutettu',
+            fehlt: 'ei enää olemassa', nicht_uebertragen: 'ei vielä siirretty raporttia luotaessa',
+            spaeter_uebertragen: 'siirretty myöhemmin', ohne_pruefcode: 'ei tarkistuskoodia (ajalta ennen sen käyttöönottoa)'
+          },
+          uhr: '', bis: ' – ', keine: 'ei yhtään',
+          knopf: 'Tarkista', knopfLaeuft: 'Tarkistetaan …', laeuft: 'Tarkistuskoodia tarkistetaan …',
+          lZeit: 'Aika', lMassnahme: 'Toimenpide', lZustand: 'Olosuhteet paikalla', lGefahren: 'Ajettu', lStrassen: 'Kadut',
+          lAbdeckung: 'Kattavuus', lOrt: 'Sijainti (likimääräinen)', lGps: 'GPS', lFotos: 'Kuvat', lGesichert: 'Varmuuskopioitu verkkoon', lCode: 'Tarkistuskoodi',
+          lZeitraum: 'Aikaväli', lGehoert: 'Liittyy', lErstellt: 'Luotu', lBericht: 'Raportti', lVonBis: 'Käyntien aikaväli', lBerichtErstellt: 'Raportti luotu',
+          einsatzFalschTitel: 'Tämä merkintä ei enää vastaa tarkistuskoodiaan',
+          einsatzFalschText: '<p>Tallennettuja tietoja on muutettu verkkovarmuuskopioinnin jälkeen. Tässä muodossa merkintä ei kelpaa todisteeksi. ' +
+            'Ottakaa yhteyttä työn tehneeseen yritykseen tai osoitteeseen <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ', kohteessa paikkakunnalla ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Katureitin ajo ' : art === 'fahrt' ? 'Reittiajo ' : 'Käynti ') + tag + ' klo ' + zeit + uhr + wo + ', kirjattu WinterDexillä.';
+          },
+          strassen: function (g, n, z) { return g + '/' + n + ' ajettu' + (z > 0 ? ' · lisäksi ' + z + (z === 1 ? ' ylimääräinen katu, kuljettajan merkitsemä' : ' ylimääräistä katua, kuljettajan merkitsemiä') : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % kaduista' : ' % reittipohjasta'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' kuva' : ' kuvaa') + (mit ? ' · jokaisen kuvan tarkistussumma sisältyy tarkistuskoodiin' : ''); },
+          storno: function (am) { return 'Peruttu' + (am ? ' ' + am : '') + '. Merkintä pysyy dokumentoituna, mutta sitä ei lasketa käynniksi.'; },
+          nachgetragen: 'Kirjattu jälkikäteen: ei GPS-leimaa alussa, ja siirretty yli 15 minuuttia päättymisen jälkeen.',
+          einsatzGutTitel: 'Tämä merkintä on ennallaan',
+          wetterFalschTitel: 'Tämä säämerkintä ei enää vastaa tarkistuskoodiaan',
+          wetterFalschText: '<p>Tallennettuja tietoja on muutettu luomisen jälkeen.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Reittiajo' : 'Käynti') + ' ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Tämä säämerkintä on ennallaan',
+          neuereFassung: 'Tästä käynnistä on säämerkinnän uudempi versio (esim. tarkempien mittausarvojen saavuttua).',
+          zugehoerig: 'Tarkista liittyvä merkintä',
+          berichtAlle: function (n) { return n === 1 ? 'Raportin ' + n + ' merkintä on ennallaan' : 'Raportin kaikki ' + n + ' merkintää ovat ennallaan'; },
+          berichtNichtAlle: 'Kaikki raportin merkinnät eivät ole ennallaan',
+          berichtGeprueft: 'Raportti tarkistettu: yhtään merkintää ei ole muutettu',
+          zUnveraendert: ' ennallaan', zStorniert: ' peruttu (dokumentoitu)', zVeraendert: ' muutettu', zFehlt: ' ei enää olemassa', zOffen: ' ilman tarkistuskoodia raportissa',
+          streckenFahrt: 'Reittiajo',
+          einzeln: function (n) { return 'Merkinnät yksitellen (' + n + ')'; },
+          kopf: ['Nro', 'Alku', 'Toimenpide', 'Tarkistuskoodi', 'Tila'],
+          gekuerzt: 'Näytetään ensimmäiset 1000 merkintää; laskuissa ovat mukana kaikki.',
+          berichtGutText: 'Raportti on luotu WinterDexillä ja tallennettu verkkoon. Yhtäkään sen sisältämää merkintää ei ole muutettu verkkovarmuuskopioinnin jälkeen.',
+          berichtOffenText: ' Merkinnät ”ilman tarkistuskoodia raportissa” eivät olleet vielä siirtyneet raporttia luotaessa, tai ne ovat ajalta ennen tarkistuskoodien käyttöönottoa.',
+          berichtFalschText: '<p>Vähintään yksi merkintä ei enää vastaa tarkistuskoodiaan tai sitä ei ole enää olemassa. Ottakaa yhteyttä työn tehneeseen yritykseen.</p>',
+          fotoTitel: 'Alkuperäisen kuvan vertailu (vapaaehtoinen)',
+          fotoText: 'Onko teillä tästä käynnistä kuva alkuperäisenä tiedostona, esimerkiksi asiakaslinkin kautta? Valitkaa se: tarkistussumma lasketaan vain täällä selaimessanne, eikä kuvaa ladata palvelimelle. ' +
+            'Pienennetyillä tai edelleen lähetetyillä kopioilla (esim. pikaviestisovelluksista) on eri tarkistussumma.',
+          fotoWaehlen: 'Valitse kuva', fotoLaeuft: 'Verrataan …',
+          fotoTreffer: function (nr) { return '✓ Tämä kuva on merkinnän kuva ' + nr + ', ennallaan.'; },
+          fotoKein: '✕ Tämä tiedosto ei kuulu ennallaan tähän merkintään (tai se on pienennetty kopio).',
+          fotoFehler: 'Tiedostoa ei voitu lukea.',
+          keineAntwort: 'Tarkistuspalvelu ei vastannut', spaeter: '<p>Yrittäkää myöhemmin uudelleen.</p>',
+          nichtGefundenTitel: 'Tällä tarkistuskoodilla ei löytynyt merkintää',
+          nichtGefundenText: '<p>Mahdollisia syitä:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Kirjoitusvirhe: verratkaa merkkejä (0–9 ja a–f).</li>' +
+            '<li>Raportti on luotu ilman verkkoyhteyttä; silloin sen tarkistuskoodia ei ole tallennettu. Yksittäisten merkintöjen tarkistuskoodit voi silti tarkistaa.</li>' +
+            '<li>Merkintää ei ollut vielä siirretty raporttia luotaessa, tai yrityksen tili on poistettu.</li></ul>' +
+            '<p>Tämä ei yksinään tarkoita, että merkintää olisi muutettu.</p>',
+          mehrdeutigTitel: 'Useampi merkintä alkaa näillä merkeillä', mehrdeutigText: '<p>Syöttäkää tarkistuskoodista enemmän merkkejä.</p>',
+          ungueltigTitel: 'Tämä ei näytä tarkistuskoodilta', ungueltigText: '<p>Tarkistuskoodissa on 12–64 merkkiä, jotka ovat 0–9 ja a–f.</p>',
+          gedrosseltTitel: 'Liian monta tarkistusta juuri nyt',
+          gedrosseltText: function (min) { return '<p>Väärinkäytön estämiseksi tarkistusten määrää on rajoitettu. Yrittäkää uudelleen noin ' + min + ' minuutin kuluttua.</p>'; },
+          unerwartet: 'Odottamaton vastaus',
+          offlineTitel: 'Tarkistuspalvelu ei ole juuri nyt tavoitettavissa', offlineText: '<p>Tarkistakaa internetyhteys ja yrittäkää hetken kuluttua uudelleen.</p>',
+          wechsel: 'Suomi',
+          seite: {
+            titel: 'Tarkista raportti | WinterDex',
+            navStart: 'Etusivu', navDatenschutz: 'Tietosuoja', navImpressum: 'Julkaisutiedot',
+            badge: 'Raportin tarkistus · ilman kirjautumista',
+            h1: '<span class="hl">Tarkista</span> WinterDex-raportti',
+            lead: '\n        Oletteko saaneet WinterDexillä tehdyn talvihoitoraportin esimerkiksi vakuutusyhtiönä, isännöitsijänä tai tuomioistuimena?\n' +
+              '        Syöttäkää PDF:n tarkistuskoodi tai skannatkaa QR-koodi. Sivu näyttää, onko merkintä ennallaan verkkovarmuuskopioinnin jälkeen.\n      ',
+            label: 'Tarkistuskoodi', placeholder: 'esim. 3f9a1c0b72de',
+            hilfe: '\n        Koko raportin tarkistuskoodi on PDF:n alareunassa, yksittäisen merkinnän koodi taulukossa (12 merkkiä riittää).\n' +
+              '        Se koostuu numeroista 0–9 ja kirjaimista a–f; välilyönneillä ja rivinvaihdoilla ei ole merkitystä.\n      ',
+            info: '\n      <h2>Näin tarkistus toimii</h2>\n' +
+              '      <p>\n        Kun käynti varmuuskopioidaan WinterDexissä verkkoon, se saa tarkistuskoodin: SHA-256-tarkistussumman kaikista raportin kentistä\n' +
+              '        (ajat, toimenpide, GPS-leima, kuvat, säätila, huomautus). Myöhempi muutos on teknisesti estetty;\n' +
+              '        korjaukset ovat mahdollisia vain merkittyinä, perusteltuina peruutuksina. Uudemmissa merkinnöissä tarkistuskoodi kattaa\n' +
+              '        lisäksi jokaisen kuvan tarkistussumman.\n      </p>\n' +
+              '      <p>\n        Tarkistuksessa WinterDex laskee tarkistuskoodin uudelleen tallennetuista tiedoista ja vertaa sitä alkuperäiseen\n' +
+              '        koodiin. Jos ne täsmäävät, merkintää ei ole muutettu verkkovarmuuskopioinnin jälkeen.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Näytetään vain päivämäärä, kellonaika, toimenpide, olosuhteet paikalla ja likimääräinen sijainti (postinumero ja paikkakunta).</li>\n' +
+              '        <li>Ei nimiä, ei osoitetta, ei kuvia, ei huomautuksia.</li>\n' +
+              '        <li>Syöttämäänne koodia ei tallenneta. Massa-arvailun estämiseksi WinterDex laskee tarkistukset hetken ajan verkkokohtaisesti, vain tiivisteenä.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Tarkistus vahvistaa, että tiedot ovat ennallaan verkkovarmuuskopioinnin jälkeen. Sitä, pitävätkö tiedot itsessään paikkansa,\n' +
+              '        se ei voi vahvistaa. Sitä varten raportissa on GPS-leimat, kuvat ja säätiedot.\n      </p>\n' +
+              '      <p>\n        Raporttia koskeviin kysymyksiin vastaa työn tehnyt yritys. Kysymykset tarkistuksesta:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        sv: {
+          massnahme: { cleared: 'Snöröjt', gritted: 'Halkbekämpat', cleared_gritted: 'Snöröjt + halkbekämpat', checked_no_action: 'Kontrollerat – ingen åtgärd behövs' },
+          zustand: { trocken: 'Torrt', nass: 'Vått', glaette: 'Rimfrost/halka', schnee: 'Snö', eisregen: 'Isregn' },
+          gps: { vor_ort: 'GPS-stämpel vid fastigheten', gps: 'GPS-stämpel finns', ohne: 'ingen GPS-stämpel' },
+          status: {
+            unveraendert: 'oförändrad', storniert: 'makulerad (dokumenterad)', veraendert: 'ändrad',
+            fehlt: 'finns inte längre', nicht_uebertragen: 'ännu inte överförd när rapporten skapades',
+            spaeter_uebertragen: 'överförd senare', ohne_pruefcode: 'utan verifieringskod (från före införandet)'
+          },
+          uhr: '', bis: ' till ', keine: 'inga',
+          knopf: 'Verifiera', knopfLaeuft: 'Verifierar …', laeuft: 'Verifieringskoden kontrolleras …',
+          lZeit: 'Tid', lMassnahme: 'Åtgärd', lZustand: 'Underlag på plats', lGefahren: 'Kört', lStrassen: 'Gator',
+          lAbdeckung: 'Täckning', lOrt: 'Plats (ungefärlig)', lGps: 'GPS', lFotos: 'Foton', lGesichert: 'Säkerhetskopierad online', lCode: 'Verifieringskod',
+          lZeitraum: 'Period', lGehoert: 'Hör till', lErstellt: 'Skapad', lBericht: 'Rapport', lVonBis: 'Insatser från – till', lBerichtErstellt: 'Rapport skapad',
+          einsatzFalschTitel: 'Den här posten stämmer inte längre med sin verifieringskod',
+          einsatzFalschText: '<p>De sparade uppgifterna ändrades efter säkerhetskopieringen online. I den här formen duger posten inte som dokumentation. ' +
+            'Kontakta företaget som utförde arbetet eller <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ' vid en fastighet i ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Körning på en gaturutt den ' : art === 'fahrt' ? 'Sträckkörning den ' : 'Insats den ') + tag + ' kl. ' + zeit + uhr + wo + ', registrerad med WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' av ' + n + ' körda' + (z > 0 ? ' · dessutom ' + z + (z === 1 ? ' extra gata, markerad' : ' extra gator, markerade') + ' av föraren' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % av gatorna' : ' % av sträckan'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' foto' : ' foton') + (mit ? ' · kontrollsumman för varje foto ingår i verifieringskoden' : ''); },
+          storno: function (am) { return 'Makulerad' + (am ? ' den ' + am : '') + '. Posten finns kvar som dokumentation men räknas inte som insats.'; },
+          nachgetragen: 'Registrerad i efterhand: utan GPS vid start och överförd först mer än 15 minuter efter slutet.',
+          einsatzGutTitel: 'Den här posten är oförändrad',
+          wetterFalschTitel: 'Den här väderrapporten stämmer inte längre med sin verifieringskod',
+          wetterFalschText: '<p>De sparade uppgifterna ändrades efter att de skapades.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Sträckkörning' : 'Insats') + ' den ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Den här väderrapporten är oförändrad',
+          neuereFassung: 'Det finns en nyare version av väderrapporten för den här insatsen (t.ex. efter att mer exakta mätvärden har kommit in).',
+          zugehoerig: 'Verifiera tillhörande post',
+          berichtAlle: function (n) { return n === 1 ? 'Posten i den här rapporten är oförändrad' : 'Alla ' + n + ' poster i den här rapporten är oförändrade'; },
+          berichtNichtAlle: 'Inte alla poster i den här rapporten är oförändrade',
+          berichtGeprueft: 'Rapporten verifierad: ingen post ändrad',
+          zUnveraendert: ' utan ändring', zStorniert: ' med makulering (dokumenterad)', zVeraendert: ' med ändring', zFehlt: ' finns inte längre', zOffen: ' utan verifieringskod i rapporten',
+          streckenFahrt: 'Sträckkörning',
+          einzeln: function (n) { return 'Enskilda poster (' + n + ')'; },
+          kopf: ['Nr', 'Start', 'Åtgärd', 'Verifieringskod', 'Status'],
+          gekuerzt: 'De första 1 000 posterna visas; alla räknas.',
+          berichtGutText: 'Rapporten skapades med WinterDex och sparades online. Ingen av posterna i den har ändrats sedan säkerhetskopieringen online.',
+          berichtOffenText: ' Poster ”utan verifieringskod i rapporten” var ännu inte överförda när rapporten skapades eller är från tiden före verifieringskoden.',
+          berichtFalschText: '<p>Minst en post stämmer inte längre med sin verifieringskod eller finns inte längre. Kontakta företaget som utförde arbetet.</p>',
+          fotoTitel: 'Jämför originalfoto (frivilligt)',
+          fotoText: 'Har du ett foto av den här insatsen som originalfil, till exempel via kundlänken? Välj det: kontrollsumman beräknas bara här i din webbläsare, fotot laddas inte upp. ' +
+            'Förminskade eller vidarebefordrade kopior (t.ex. från chattappar) har en annan kontrollsumma.',
+          fotoWaehlen: 'Välj foto', fotoLaeuft: 'Jämför …',
+          fotoTreffer: function (nr) { return '✓ Det här fotot är foto ' + nr + ' i posten, oförändrat.'; },
+          fotoKein: '✕ Den här filen hör inte oförändrad till den här posten (eller är en förminskad kopia).',
+          fotoFehler: 'Filen kunde inte läsas.',
+          keineAntwort: 'Inget svar från verifieringstjänsten', spaeter: '<p>Försök igen senare.</p>',
+          nichtGefundenTitel: 'Ingen rapport hittades med den här verifieringskoden',
+          nichtGefundenText: '<p>Möjliga orsaker:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Skrivfel: jämför tecknen (0–9 och a–f).</li>' +
+            '<li>Rapporten skapades utan nätverk; då är dess verifieringskod inte sparad. Verifieringskoderna för de enskilda posterna kan ändå verifieras.</li>' +
+            '<li>Posten var ännu inte överförd när rapporten skapades, eller företagets konto har raderats.</li></ul>' +
+            '<p>Det betyder inte i sig att rapporten har ändrats.</p>',
+          mehrdeutigTitel: 'Flera poster börjar med de här tecknen', mehrdeutigText: '<p>Ange fler tecken av verifieringskoden.</p>',
+          ungueltigTitel: 'Det där ser inte ut som en verifieringskod', ungueltigText: '<p>En verifieringskod har 12 till 64 tecken av 0–9 och a–f.</p>',
+          gedrosseltTitel: 'För många verifieringar just nu',
+          gedrosseltText: function (min) { return '<p>För att förhindra missbruk är antalet verifieringar begränsat. Försök igen om ungefär ' + min + (min === 1 ? ' minut' : ' minuter') + '.</p>'; },
+          unerwartet: 'Oväntat svar',
+          offlineTitel: 'Verifieringstjänsten kan inte nås just nu', offlineText: '<p>Kontrollera internetanslutningen och försök igen om en stund.</p>',
+          wechsel: 'Svenska',
+          seite: {
+            titel: 'Verifiera en rapport | WinterDex',
+            navStart: 'Start', navDatenschutz: 'Integritetspolicy', navImpressum: 'Företagsinfo',
+            badge: 'Verifiera en rapport · utan inloggning',
+            h1: '<span class="hl">Verifiera</span> en rapport från WinterDex',
+            lead: '\n        Har du fått en vinterunderhållsrapport från WinterDex, till exempel som försäkringsbolag, fastighetsförvaltare eller domstol?\n' +
+              '        Ange verifieringskoden från PDF:en eller skanna QR-koden. Sidan visar om posten är oförändrad sedan säkerhetskopieringen online.\n      ',
+            label: 'Verifieringskod', placeholder: 't.ex. 3f9a1c0b72de',
+            hilfe: '\n        Verifieringskoden för hela rapporten står längst ner i PDF:en; koden för en post står i tabellen (12 tecken räcker).\n' +
+              '        Den består av siffrorna 0–9 och bokstäverna a–f; mellanslag och radbrytningar spelar ingen roll.\n      ',
+            info: '\n      <h2>Så fungerar verifieringen</h2>\n' +
+              '      <p>\n        När en insats säkerhetskopieras online i WinterDex får den en verifieringskod: en SHA-256-kontrollsumma över alla rapportfält\n' +
+              '        (tider, åtgärd, GPS-stämpel, foton, väderläge, anteckning). Varje senare ändring är tekniskt spärrad;\n' +
+              '        rättelser är bara möjliga som markerad makulering med angivet skäl. För nyare poster omfattar verifieringskoden dessutom\n' +
+              '        kontrollsumman för varje foto.\n      </p>\n' +
+              '      <p>\n        När du verifierar räknar WinterDex om verifieringskoden från de sparade uppgifterna och jämför den med den ursprungliga\n' +
+              '        koden. Om båda stämmer överens har posten inte ändrats sedan säkerhetskopieringen online.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Endast datum, tid, åtgärd, underlag på plats och ungefärlig plats (postnummer och ort) visas.</li>\n' +
+              '        <li>Inga namn, ingen adress, inga foton, inga anteckningar.</li>\n' +
+              '        <li>Koden du anger sparas inte. För att förhindra massgissning räknar WinterDex kortvarigt antalet verifieringar per nätverk, bara som hashat värde.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Verifieringen bekräftar att uppgifterna är oförändrade sedan säkerhetskopieringen online. Om själva uppgifterna stämmer\n' +
+              '        kan den inte bekräfta. För det innehåller rapporten GPS-stämplar, foton och väderdata.\n      </p>\n' +
+              '      <p>\n        Frågor om en rapport besvaras av företaget som utförde arbetet. Frågor om verifieringen:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        nb: {
+          massnahme: { cleared: 'Brøytet', gritted: 'Strødd', cleared_gritted: 'Brøytet + strødd', checked_no_action: 'Kontrollert – ingen tiltak nødvendig' },
+          zustand: { trocken: 'Tørt', nass: 'Vått', glaette: 'Rim/glatte', schnee: 'Snø', eisregen: 'Isregn' },
+          gps: { vor_ort: 'GPS-stempel ved eiendommen', gps: 'GPS-stempel finnes', ohne: 'uten GPS-stempel' },
+          status: {
+            unveraendert: 'uendret', storniert: 'annullert (dokumentert)', veraendert: 'endret',
+            fehlt: 'finnes ikke lenger', nicht_uebertragen: 'ikke overført ennå da rapporten ble laget',
+            spaeter_uebertragen: 'overført senere', ohne_pruefcode: 'uten kontrollkode (fra før innføringen)'
+          },
+          uhr: '', bis: ' til ', keine: 'ingen',
+          knopf: 'Kontroller', knopfLaeuft: 'Kontrollerer …', laeuft: 'Kontrollerer kontrollkoden …',
+          lZeit: 'Tid', lMassnahme: 'Tiltak', lZustand: 'Forhold på stedet', lGefahren: 'Kjørt', lStrassen: 'Veier',
+          lAbdeckung: 'Dekning', lOrt: 'Sted (omtrentlig)', lGps: 'GPS', lFotos: 'Bilder', lGesichert: 'Sikret på nett', lCode: 'Kontrollkode',
+          lZeitraum: 'Periode', lGehoert: 'Hører til', lErstellt: 'Laget', lBericht: 'Rapport', lVonBis: 'Oppdrag fra – til', lBerichtErstellt: 'Rapport laget',
+          einsatzFalschTitel: 'Denne oppføringen stemmer ikke lenger med kontrollkoden sin',
+          einsatzFalschText: '<p>De lagrede dataene ble endret etter sikkerhetskopieringen på nett. I denne formen duger oppføringen ikke som dokumentasjon. ' +
+            'Ta kontakt med bedriften som utførte arbeidet, eller med <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ' ved en eiendom i ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Kjøring på en veirute den ' : art === 'fahrt' ? 'Rutekjøring den ' : 'Oppdrag den ') + tag + ' kl. ' + zeit + uhr + wo + ', registrert med WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' av ' + n + ' kjørt' + (z > 0 ? ' · i tillegg ' + z + ' ekstra, markert av sjåføren' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % av veiene' : ' % av rutemalen'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' bilde' : ' bilder') + (mit ? ' · sjekksummen for hvert bilde inngår i kontrollkoden' : ''); },
+          storno: function (am) { return 'Annullert' + (am ? ' den ' + am : '') + '. Oppføringen forblir dokumentert, men teller ikke som oppdrag.'; },
+          nachgetragen: 'Registrert i ettertid: uten GPS ved start og overført mer enn 15 minutter etter slutt.',
+          einsatzGutTitel: 'Denne dokumentasjonen er uendret',
+          wetterFalschTitel: 'Denne værdokumentasjonen stemmer ikke lenger med kontrollkoden sin',
+          wetterFalschText: '<p>De lagrede dataene ble endret etter at de ble laget.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Rutekjøring' : 'Oppdrag') + ' den ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Denne værdokumentasjonen er uendret',
+          neuereFassung: 'Det finnes en nyere versjon av værdokumentasjonen for dette oppdraget (f.eks. etter at mer nøyaktige måleverdier kom inn).',
+          zugehoerig: 'Kontroller tilhørende oppføring',
+          berichtAlle: function (n) { return n === 1 ? 'Oppføringen i denne rapporten er uendret' : 'Alle ' + n + ' oppføringene i denne rapporten er uendret'; },
+          berichtNichtAlle: 'Ikke alle oppføringene i denne rapporten er uendret',
+          berichtGeprueft: 'Rapport kontrollert: ingen oppføring endret',
+          zUnveraendert: ' uendret', zStorniert: ' annullert (dokumentert)', zVeraendert: ' endret', zFehlt: ' finnes ikke lenger', zOffen: ' uten kontrollkode i rapporten',
+          streckenFahrt: 'Rutekjøring',
+          einzeln: function (n) { return 'Oppføringer enkeltvis (' + n + ')'; },
+          kopf: ['Nr.', 'Start', 'Tiltak', 'Kontrollkode', 'Status'],
+          gekuerzt: 'Viser de første 1000 oppføringene; alle er talt med.',
+          berichtGutText: 'Rapporten ble laget med WinterDex og lagret på nett. Ingen av oppføringene i den er endret siden sikkerhetskopieringen på nett.',
+          berichtOffenText: ' Oppføringer «uten kontrollkode i rapporten» var ikke overført ennå da rapporten ble laget, eller er fra tiden før kontrollkoder ble innført.',
+          berichtFalschText: '<p>Minst én oppføring stemmer ikke lenger med kontrollkoden sin eller finnes ikke lenger. Ta kontakt med bedriften som utførte arbeidet.</p>',
+          fotoTitel: 'Sammenlign originalbildet (valgfritt)',
+          fotoText: 'Har du et bilde fra dette oppdraget som originalfil, f.eks. via kundelenken? Velg det: sjekksummen beregnes bare her i nettleseren, bildet lastes ikke opp. ' +
+            'Forminskede eller videresendte kopier (f.eks. fra meldingsapper) har en annen sjekksum.',
+          fotoWaehlen: 'Velg bilde', fotoLaeuft: 'Sammenligner …',
+          fotoTreffer: function (nr) { return '✓ Dette bildet er bilde ' + nr + ' i dokumentasjonen, uendret.'; },
+          fotoKein: '✕ Denne filen hører ikke uendret til denne dokumentasjonen (eller er en forminsket kopi).',
+          fotoFehler: 'Filen kunne ikke leses.',
+          keineAntwort: 'Ingen svar fra kontrolltjenesten', spaeter: '<p>Prøv igjen senere.</p>',
+          nichtGefundenTitel: 'Fant ingen dokumentasjon med denne kontrollkoden',
+          nichtGefundenText: '<p>Mulige årsaker:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Skrivefeil: sammenlign tegnene (0–9 og a–f).</li>' +
+            '<li>Rapporten ble laget uten nett; da er kontrollkoden for rapporten ikke lagret. Kontrollkodene for de enkelte oppføringene kan likevel kontrolleres.</li>' +
+            '<li>Oppføringen var ikke overført ennå da rapporten ble laget, eller bedriftens konto er slettet.</li></ul>' +
+            '<p>Dette alene betyr ikke at dokumentasjonen er endret.</p>',
+          mehrdeutigTitel: 'Flere oppføringer begynner med disse tegnene', mehrdeutigText: '<p>Skriv inn flere tegn av kontrollkoden.</p>',
+          ungueltigTitel: 'Dette ser ikke ut som en kontrollkode', ungueltigText: '<p>En kontrollkode har 12 til 64 tegn fra 0–9 og a–f.</p>',
+          gedrosseltTitel: 'For mange kontroller akkurat nå',
+          gedrosseltText: function (min) { return '<p>For å hindre misbruk er antallet kontroller begrenset. Prøv igjen om ca. ' + min + (min === 1 ? ' minutt' : ' minutter') + '.</p>'; },
+          unerwartet: 'Uventet svar',
+          offlineTitel: 'Kontrolltjenesten kan ikke nås akkurat nå', offlineText: '<p>Sjekk internettforbindelsen og prøv igjen om et øyeblikk.</p>',
+          wechsel: 'Norsk',
+          seite: {
+            titel: 'Kontroller dokumentasjon | WinterDex',
+            navStart: 'Start', navDatenschutz: 'Personvern', navImpressum: 'Selskapsinformasjon',
+            badge: 'Kontroller dokumentasjon · uten innlogging',
+            h1: '<span class="hl">Kontroller</span> dokumentasjon fra WinterDex',
+            lead: '\n        Har du fått dokumentasjon av vinterdrift fra WinterDex, for eksempel som forsikringsselskap, eiendomsforvalter eller domstol?\n' +
+              '        Skriv inn kontrollkoden fra PDF-en eller skann QR-koden. Siden viser om oppføringen er uendret siden sikkerhetskopieringen på nett.\n      ',
+            label: 'Kontrollkode', placeholder: 'f.eks. 3f9a1c0b72de',
+            hilfe: '\n        Kontrollkoden for hele rapporten står nederst i PDF-en; koden for en oppføring står i tabellen (12 tegn er nok).\n' +
+              '        Den består av sifrene 0–9 og bokstavene a–f; mellomrom og linjeskift spiller ingen rolle.\n      ',
+            info: '\n      <h2>Slik fungerer kontrollen</h2>\n' +
+              '      <p>\n        Når et oppdrag sikkerhetskopieres på nett i WinterDex, får det en kontrollkode: en SHA-256-sjekksum over alle dokumentasjonsfelt\n' +
+              '        (tidspunkter, tiltak, GPS-stempel, bilder, værforhold, notat). Enhver senere endring er teknisk sperret;\n' +
+              '        rettelser er bare mulige som merket annullering med begrunnelse. For nyere oppføringer omfatter kontrollkoden også\n' +
+              '        sjekksummen for hvert bilde.\n      </p>\n' +
+              '      <p>\n        Når du kontrollerer, beregner WinterDex kontrollkoden på nytt ut fra de lagrede dataene og sammenligner den med den opprinnelige\n' +
+              '        koden. Stemmer de overens, er oppføringen ikke endret siden sikkerhetskopieringen på nett.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Bare dato, klokkeslett, tiltak, forhold på stedet og omtrentlig sted (postnummer og sted) vises.</li>\n' +
+              '        <li>Ingen navn, ingen adresse, ingen bilder, ingen notater.</li>\n' +
+              '        <li>Koden du skriver inn, lagres ikke. For å hindre massegjetting teller WinterDex kontrollene per nettverk i kort tid, bare som hash-verdi.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Kontrollen bekrefter at dataene er uendret siden sikkerhetskopieringen på nett. Om opplysningene i seg selv er riktige,\n' +
+              '        kan den ikke bekrefte. Til det inneholder rapporten GPS-stempler, bilder og værdata.\n      </p>\n' +
+              '      <p>\n        Spørsmål om en dokumentasjon besvares av bedriften som utførte arbeidet. Spørsmål om kontrollen:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        da: {
+          massnahme: { cleared: 'Ryddet', gritted: 'Strøet', cleared_gritted: 'Ryddet + strøet', checked_no_action: 'Kontrolleret – ingen indsats nødvendig' },
+          zustand: { trocken: 'Tørt', nass: 'Vådt', glaette: 'Rimfrost/is', schnee: 'Sne', eisregen: 'Isslag' },
+          gps: { vor_ort: 'GPS-stempel ved ejendommen', gps: 'GPS-stempel findes', ohne: 'intet GPS-stempel' },
+          status: {
+            unveraendert: 'uændret', storniert: 'annulleret (dokumenteret)', veraendert: 'ændret',
+            fehlt: 'findes ikke længere', nicht_uebertragen: 'endnu ikke overført, da rapporten blev oprettet',
+            spaeter_uebertragen: 'overført senere', ohne_pruefcode: 'uden kontrolkode (fra før indførelsen)'
+          },
+          uhr: '', bis: ' til ', keine: 'ingen',
+          knopf: 'Tjek', knopfLaeuft: 'Tjekker …', laeuft: 'Kontrolkoden tjekkes …',
+          lZeit: 'Tid', lMassnahme: 'Indsats', lZustand: 'Forhold på stedet', lGefahren: 'Kørt', lStrassen: 'Veje',
+          lAbdeckung: 'Dækning', lOrt: 'Sted (omtrentligt)', lGps: 'GPS', lFotos: 'Fotos', lGesichert: 'Gemt online', lCode: 'Kontrolkode',
+          lZeitraum: 'Periode', lGehoert: 'Hører til', lErstellt: 'Oprettet', lBericht: 'Rapport', lVonBis: 'Opgaver fra – til', lBerichtErstellt: 'Rapport oprettet',
+          einsatzFalschTitel: 'Denne registrering stemmer ikke længere overens med sin kontrolkode',
+          einsatzFalschText: '<p>De gemte data er blevet ændret, efter at de blev gemt online. I denne form kan registreringen ikke bruges som dokumentation. ' +
+            'Kontakt den virksomhed, som udførte arbejdet, eller <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ' ved en ejendom i ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Kørsel på en vejrute den ' : art === 'fahrt' ? 'Rutekørsel den ' : 'Opgave den ') + tag + ' kl. ' + zeit + uhr + wo + ', registreret med WinterDex.';
+          },
+          strassen: function (g, n, z) { return g + ' af ' + n + ' kørt' + (z > 0 ? ' · desuden ' + z + ' ekstra, markeret af føreren' : ''); },
+          abdeckung: function (p, tour) { return p + (tour ? ' % af vejene' : ' % af ruten'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' foto' : ' fotos') + (mit ? ' · kontrolsummen for hvert foto indgår i kontrolkoden' : ''); },
+          storno: function (am) { return 'Annulleret' + (am ? ' den ' + am : '') + '. Registreringen forbliver dokumenteret, men tæller ikke som opgave.'; },
+          nachgetragen: 'Registreret efterfølgende: uden GPS ved start og først overført mere end 15 minutter efter afslutningen.',
+          einsatzGutTitel: 'Denne dokumentation er uændret',
+          wetterFalschTitel: 'Denne vejrdokumentation stemmer ikke længere overens med sin kontrolkode',
+          wetterFalschText: '<p>De gemte data er blevet ændret, efter at de blev oprettet.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Rutekørsel' : 'Opgave') + ' den ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Denne vejrdokumentation er uændret',
+          neuereFassung: 'Til denne opgave findes en nyere version af vejrdokumentationen (f.eks. efter at mere præcise måleværdier er kommet ind).',
+          zugehoerig: 'Tjek den tilhørende registrering',
+          berichtAlle: function (n) { return 'Alle ' + n + ' registreringer i denne rapport er uændrede'; },
+          berichtNichtAlle: 'Ikke alle registreringer i denne rapport er uændrede',
+          berichtGeprueft: 'Rapport tjekket: ingen registrering ændret',
+          zUnveraendert: ' uændret', zStorniert: ' annulleret (dokumenteret)', zVeraendert: ' ændret', zFehlt: ' findes ikke længere', zOffen: ' uden kontrolkode i rapporten',
+          streckenFahrt: 'Rutekørsel',
+          einzeln: function (n) { return 'Registreringer enkeltvis (' + n + ')'; },
+          kopf: ['Nr.', 'Start', 'Indsats', 'Kontrolkode', 'Status'],
+          gekuerzt: 'Viser de første 1000 registreringer; alle er talt med.',
+          berichtGutText: 'Rapporten blev oprettet med WinterDex og gemt online. Ingen registrering i rapporten er ændret, siden den blev gemt online.',
+          berichtOffenText: ' Registreringer »uden kontrolkode i rapporten« var endnu ikke overført, da rapporten blev oprettet, eller stammer fra tiden før kontrolkoden.',
+          berichtFalschText: '<p>Mindst én registrering stemmer ikke længere overens med sin kontrolkode eller findes ikke længere. Kontakt den virksomhed, som udførte arbejdet.</p>',
+          fotoTitel: 'Sammenlign originalfoto (frivilligt)',
+          fotoText: 'Har du et foto fra denne opgave som originalfil, f.eks. via kundelinket? Vælg det: Kontrolsummen beregnes kun her i browseren, fotoet uploades ikke. ' +
+            'Formindskede eller videresendte kopier (f.eks. fra beskedapps) har en anden kontrolsum.',
+          fotoWaehlen: 'Vælg foto', fotoLaeuft: 'Sammenligner …',
+          fotoTreffer: function (nr) { return '✓ Dette foto er foto ' + nr + ' i dokumentationen, uændret.'; },
+          fotoKein: '✕ Denne fil hører ikke uændret til denne dokumentation (eller er en formindsket kopi).',
+          fotoFehler: 'Filen kunne ikke læses.',
+          keineAntwort: 'Intet svar fra kontroltjenesten', spaeter: '<p>Prøv igen senere.</p>',
+          nichtGefundenTitel: 'Ingen dokumentation fundet med denne kontrolkode',
+          nichtGefundenText: '<p>Mulige årsager:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Tastefejl: sammenlign tegnene (0–9 og a–f).</li>' +
+            '<li>Rapporten blev oprettet uden forbindelse; så er dens kontrolkode ikke gemt. Kontrolkoderne for de enkelte registreringer kan stadig tjekkes.</li>' +
+            '<li>Registreringen var endnu ikke overført, da rapporten blev oprettet, eller virksomhedens konto er blevet slettet.</li></ul>' +
+            '<p>Det alene betyder ikke, at dokumentationen er blevet ændret.</p>',
+          mehrdeutigTitel: 'Flere registreringer begynder med disse tegn', mehrdeutigText: '<p>Indtast flere tegn af kontrolkoden.</p>',
+          ungueltigTitel: 'Det ligner ikke en kontrolkode', ungueltigText: '<p>En kontrolkode har 12 til 64 tegn fra 0–9 og a–f.</p>',
+          gedrosseltTitel: 'For mange tjek lige nu',
+          gedrosseltText: function (min) { return '<p>For at forhindre misbrug er antallet af tjek begrænset. Prøv igen om ca. ' + min + (min === 1 ? ' minut' : ' minutter') + '.</p>'; },
+          unerwartet: 'Uventet svar',
+          offlineTitel: 'Kontroltjenesten kan ikke nås lige nu', offlineText: '<p>Tjek internetforbindelsen, og prøv igen om et øjeblik.</p>',
+          wechsel: 'Dansk',
+          seite: {
+            titel: 'Tjek en dokumentation | WinterDex',
+            navStart: 'Forside', navDatenschutz: 'Privatliv', navImpressum: 'Juridisk info',
+            badge: 'Tjek dokumentation · uden login',
+            h1: '<span class="hl">Tjek</span> en WinterDex-dokumentation',
+            lead: '\n        Har du fået en dokumentation for vintertjeneste fra WinterDex, f.eks. som forsikringsselskab, ejendomsadministrator eller domstol?\n' +
+              '        Indtast kontrolkoden fra PDF’en, eller scan QR-koden. Siden viser, om registreringen er uændret, siden den blev gemt online.\n      ',
+            label: 'Kontrolkode', placeholder: 'f.eks. 3f9a1c0b72de',
+            hilfe: '\n        Kontrolkoden for hele rapporten står nederst i PDF’en; kontrolkoden for en registrering står i tabellen (12 tegn er nok).\n' +
+              '        Den består af cifrene 0–9 og bogstaverne a–f; mellemrum og linjeskift er ligegyldige.\n      ',
+            info: '\n      <h2>Sådan fungerer kontrollen</h2>\n' +
+              '      <p>\n        Hver opgave får en kontrolkode, når den gemmes online i WinterDex: en SHA-256-kontrolsum over alle dokumentationsfelter\n' +
+              '        (tidspunkter, indsats, GPS-stempel, fotos, vejrforhold, note). En senere ændring er teknisk spærret;\n' +
+              '        rettelser sker udelukkende som markerede annulleringer med begrundelse. For nyere registreringer indgår også\n' +
+              '        kontrolsummen for hvert foto i kontrolkoden.\n      </p>\n' +
+              '      <p>\n        Når du tjekker, beregner WinterDex kontrolkoden igen ud fra de gemte data og sammenligner den med den oprindelige\n' +
+              '        kode. Stemmer de overens, er registreringen ikke ændret, siden den blev gemt online.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Kun dato, klokkeslæt, indsats, forhold på stedet og den omtrentlige placering (postnummer og by) vises.</li>\n' +
+              '        <li>Ingen navne, ingen adresse, ingen fotos, ingen noter.</li>\n' +
+              '        <li>Den indtastede kode gemmes ikke. For at forhindre gætteri i stor stil tæller WinterDex kortvarigt tjekkene pr. netværk, kun som hashværdi.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Kontrollen bekræfter, at data er uændrede, siden de blev gemt online. Om oplysningerne selv er korrekte,\n' +
+              '        kan den ikke bekræfte. Til det indeholder rapporten GPS-stempler, fotos og vejrdata.\n      </p>\n' +
+              '      <p>\n        Spørgsmål om en dokumentation besvares af den virksomhed, som udførte arbejdet. Spørgsmål om kontrollen:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        pl: {
+          massnahme: { cleared: 'Odśnieżono', gritted: 'Posypano', cleared_gritted: 'Odśnieżono + posypano', checked_no_action: 'Sprawdzono — działania zbędne' },
+          zustand: { trocken: 'Sucho', nass: 'Mokro', glaette: 'Szron/lód', schnee: 'Śnieg', eisregen: 'Marznący deszcz' },
+          gps: { vor_ort: 'pieczątka GPS przy obiekcie', gps: 'jest pieczątka GPS', ohne: 'brak pieczątki GPS' },
+          status: {
+            unveraendert: 'bez zmian', storniert: 'anulowano (udokumentowano)', veraendert: 'zmieniono',
+            fehlt: 'już nie istnieje', nicht_uebertragen: 'nieprzesłane w chwili tworzenia raportu',
+            spaeter_uebertragen: 'przesłano później', ohne_pruefcode: 'bez kodu weryfikacyjnego (sprzed jego wprowadzenia)'
+          },
+          uhr: '', bis: ' do ', keine: 'brak',
+          knopf: 'Sprawdź', knopfLaeuft: 'Sprawdzanie …', laeuft: 'Sprawdzanie kodu weryfikacyjnego …',
+          lZeit: 'Czas', lMassnahme: 'Czynność', lZustand: 'Stan na miejscu', lGefahren: 'Przejechano', lStrassen: 'Ulice',
+          lAbdeckung: 'Pokrycie', lOrt: 'Lokalizacja (przybliżona)', lGps: 'GPS', lFotos: 'Zdjęcia', lGesichert: 'Kopia online', lCode: 'Kod weryfikacyjny',
+          lZeitraum: 'Okres', lGehoert: 'Należy do', lErstellt: 'Utworzono', lBericht: 'Raport', lVonBis: 'Zlecenia od – do', lBerichtErstellt: 'Raport utworzony',
+          einsatzFalschTitel: 'Ten wpis nie zgadza się już ze swoim kodem weryfikacyjnym',
+          einsatzFalschText: '<p>Zapisane dane zostały zmienione po utworzeniu kopii online. W tej postaci wpis nie może służyć jako dowód wykonania. ' +
+            'Prosimy o kontakt z firmą, która wykonała usługę, lub z <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ', przy obiekcie w miejscowości ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Przejazd trasy ulicznej dnia ' : art === 'fahrt' ? 'Przejazd po trasie dnia ' : 'Zlecenie dnia ') + tag + ' o ' + zeit + uhr + wo +
+              (art === 'tour' || art === 'fahrt' ? ', zarejestrowany w WinterDex.' : ', udokumentowane w WinterDex.');
+          },
+          strassen: function (g, n, z) {
+            var i10 = z % 10, i100 = z % 100;
+            var dodatkowe = z === 1 ? ' dodatkowa, oznaczona' : (i10 >= 2 && i10 <= 4 && (i100 < 12 || i100 > 14)) ? ' dodatkowe, oznaczone' : ' dodatkowych, oznaczonych';
+            return 'przejechano ' + g + ' z ' + n + (z > 0 ? ' · do tego ' + z + dodatkowe + ' przez kierowcę' : '');
+          },
+          abdeckung: function (p, tour) { return p + (tour ? ' % ulic' : ' % trasy'); },
+          fotos: function (n, mit) {
+            var i10 = n % 10, i100 = n % 100;
+            return n + (n === 1 ? ' zdjęcie' : (i10 >= 2 && i10 <= 4 && (i100 < 12 || i100 > 14)) ? ' zdjęcia' : ' zdjęć') +
+              (mit ? ' · suma kontrolna każdego zdjęcia zawarta w kodzie weryfikacyjnym' : '');
+          },
+          storno: function (am) { return 'Anulowano' + (am ? ' dnia ' + am : '') + '. Wpis pozostaje udokumentowany, ale nie liczy się jako zlecenie.'; },
+          nachgetragen: 'Wpisano później: bez GPS na początku i przesłano ponad 15 minut po zakończeniu.',
+          einsatzGutTitel: 'Ten raport nie został zmieniony',
+          wetterFalschTitel: 'Ten zapis pogody nie zgadza się już ze swoim kodem weryfikacyjnym',
+          wetterFalschText: '<p>Zapisane dane zostały zmienione po ich utworzeniu.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Przejazd po trasie' : 'Zlecenie') + ' dnia ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Ten zapis pogody nie został zmieniony',
+          neuereFassung: 'Dla tego zlecenia istnieje nowsza wersja zapisu pogody (np. po nadejściu dokładniejszych pomiarów).',
+          zugehoerig: 'Sprawdź powiązany wpis',
+          berichtAlle: function (n) { return n === 1 ? 'Jedyny wpis tego raportu jest bez zmian' : 'Wszystkie wpisy tego raportu (' + n + ') są bez zmian'; },
+          berichtNichtAlle: 'Nie wszystkie wpisy tego raportu są bez zmian',
+          berichtGeprueft: 'Raport sprawdzony: żaden wpis nie został zmieniony',
+          zUnveraendert: ' bez zmian', zStorniert: ' – anulowano (udokumentowano)', zVeraendert: ' – zmieniono', zFehlt: ' – już nie istnieje', zOffen: ' bez kodu weryfikacyjnego w raporcie',
+          streckenFahrt: 'Przejazd po trasie',
+          einzeln: function (n) { return 'Poszczególne wpisy (' + n + ')'; },
+          kopf: ['Nr', 'Początek', 'Czynność', 'Kod weryfikacyjny', 'Status'],
+          gekuerzt: 'Wyświetlono pierwsze 1000 wpisów; policzone są wszystkie.',
+          berichtGutText: 'Raport został utworzony w WinterDex i zapisany online. Żaden zawarty w nim wpis nie został zmieniony od czasu utworzenia kopii online.',
+          berichtOffenText: ' Wpisy „bez kodu weryfikacyjnego w raporcie” nie były jeszcze przesłane w chwili tworzenia raportu albo pochodzą sprzed wprowadzenia kodów weryfikacyjnych.',
+          berichtFalschText: '<p>Co najmniej jeden wpis nie zgadza się już ze swoim kodem weryfikacyjnym lub już nie istnieje. Prosimy o kontakt z firmą, która wykonała usługę.</p>',
+          fotoTitel: 'Porównanie oryginalnego zdjęcia (opcjonalnie)',
+          fotoText: 'Czy mają Państwo zdjęcie z tego zlecenia jako oryginalny plik, np. z linku dla klienta? Prosimy je wybrać: suma kontrolna jest obliczana tylko tutaj, w przeglądarce, a zdjęcie nie jest przesyłane. ' +
+            'Pomniejszone lub przekazane dalej kopie (np. z komunikatorów) mają inną sumę kontrolną.',
+          fotoWaehlen: 'Wybierz zdjęcie', fotoLaeuft: 'Porównywanie …',
+          fotoTreffer: function (nr) { return '✓ To zdjęcie jest zdjęciem nr ' + nr + ' z raportu, bez zmian.'; },
+          fotoKein: '✕ Ten plik nie należy w niezmienionej postaci do tego raportu (lub jest pomniejszoną kopią).',
+          fotoFehler: 'Nie udało się odczytać pliku.',
+          keineAntwort: 'Brak odpowiedzi od usługi weryfikacji', spaeter: '<p>Prosimy spróbować ponownie później.</p>',
+          nichtGefundenTitel: 'Nie znaleziono raportu z tym kodem weryfikacyjnym',
+          nichtGefundenText: '<p>Możliwe przyczyny:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Literówka: prosimy porównać znaki (0–9 i a–f).</li>' +
+            '<li>Raport został utworzony bez zasięgu; wtedy jego kod weryfikacyjny nie jest zapisany. Kody weryfikacyjne poszczególnych wpisów można mimo to sprawdzić.</li>' +
+            '<li>Wpis nie był jeszcze przesłany w chwili tworzenia raportu albo konto firmy zostało usunięte.</li></ul>' +
+            '<p>Samo to nie oznacza, że raport został zmieniony.</p>',
+          mehrdeutigTitel: 'Kilka wpisów zaczyna się od tych znaków', mehrdeutigText: '<p>Prosimy wpisać więcej znaków kodu weryfikacyjnego.</p>',
+          ungueltigTitel: 'To nie wygląda na kod weryfikacyjny', ungueltigText: '<p>Kod weryfikacyjny ma od 12 do 64 znaków z zakresu 0–9 i a–f.</p>',
+          gedrosseltTitel: 'Obecnie zbyt wiele zapytań',
+          gedrosseltText: function (min) {
+            var i10 = min % 10, i100 = min % 100;
+            return '<p>W celu ochrony przed nadużyciami liczba sprawdzeń jest ograniczona. Prosimy spróbować ponownie za ok. ' + min +
+              (min === 1 ? ' minutę' : (i10 >= 2 && i10 <= 4 && (i100 < 12 || i100 > 14)) ? ' minuty' : ' minut') + '.</p>';
+          },
+          unerwartet: 'Nieoczekiwana odpowiedź',
+          offlineTitel: 'Usługa weryfikacji jest obecnie niedostępna', offlineText: '<p>Prosimy sprawdzić połączenie z internetem i za chwilę spróbować ponownie.</p>',
+          wechsel: 'Polski',
+          seite: {
+            titel: 'Weryfikacja raportu | WinterDex',
+            navStart: 'Strona główna', navDatenschutz: 'Prywatność', navImpressum: 'Nota prawna',
+            badge: 'Weryfikacja raportu · bez logowania',
+            h1: '<span class="hl">Weryfikacja</span> raportu WinterDex',
+            lead: '\n        Otrzymali Państwo raport z zimowego utrzymania z WinterDex, np. jako ubezpieczyciel, zarządca nieruchomości lub sąd?\n' +
+              '        Prosimy wpisać kod weryfikacyjny z pliku PDF lub zeskanować kod QR. Strona pokaże, czy wpis jest bez zmian od czasu utworzenia kopii online.\n      ',
+            label: 'Kod weryfikacyjny', placeholder: 'np. 3f9a1c0b72de',
+            hilfe: '\n        Kod weryfikacyjny całego raportu znajduje się na dole pliku PDF, a kod wpisu – w tabeli (wystarczy 12 znaków).\n' +
+              '        Składa się z cyfr 0–9 i liter a–f; spacje i podziały wierszy nie mają znaczenia.\n      ',
+            info: '\n      <h2>Jak działa weryfikacja</h2>\n' +
+              '      <p>\n        Gdy zlecenie zostaje zapisane online w WinterDex, otrzymuje kod weryfikacyjny: sumę kontrolną SHA-256 ze wszystkich pól raportu\n' +
+              '        (godziny, czynność, pieczątka GPS, zdjęcia, warunki pogodowe, notatka). Każda późniejsza zmiana jest technicznie zablokowana;\n' +
+              '        korekty są możliwe tylko jako oznaczone anulowanie z podaniem przyczyny. W przypadku nowszych wpisów kod weryfikacyjny obejmuje\n' +
+              '        także sumę kontrolną każdego zdjęcia.\n      </p>\n' +
+              '      <p>\n        Podczas weryfikacji WinterDex ponownie oblicza kod weryfikacyjny z zapisanych danych i porównuje go z pierwotnym\n' +
+              '        kodem. Jeśli oba się zgadzają, wpis nie został zmieniony od czasu utworzenia kopii online.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Wyświetlane są tylko data, godzina, czynność, stan na miejscu i przybliżona lokalizacja (kod pocztowy i miejscowość).</li>\n' +
+              '        <li>Bez nazwisk, bez adresu, bez zdjęć, bez notatek.</li>\n' +
+              '        <li>Wpisany kod nie jest zapisywany. Aby zapobiec masowemu zgadywaniu, WinterDex przez krótki czas zlicza sprawdzenia z każdej sieci – wyłącznie jako wartość skrótu (hash).</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Weryfikacja potwierdza, że dane nie zostały zmienione od czasu utworzenia kopii online. Nie może natomiast potwierdzić,\n' +
+              '        czy same informacje są prawidłowe. Do tego raport zawiera pieczątki GPS, zdjęcia i dane pogodowe.\n      </p>\n' +
+              '      <p>\n        Na pytania dotyczące raportu odpowiada firma, która wykonała usługę. Pytania dotyczące weryfikacji:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        hu: {
+          massnahme: { cleared: 'Eltakarítva', gritted: 'Leszórva', cleared_gritted: 'Eltakarítva + leszórva', checked_no_action: 'Ellenőrizve – nincs teendő' },
+          zustand: { trocken: 'Száraz', nass: 'Nedves', glaette: 'Dér/síkosság', schnee: 'Hó', eisregen: 'Ónos eső' },
+          gps: { vor_ort: 'GPS-bélyegző az ingatlannál', gps: 'GPS-bélyegző megvan', ohne: 'GPS-bélyegző nélkül' },
+          status: {
+            unveraendert: 'változatlan', storniert: 'sztornózva (dokumentálva)', veraendert: 'módosítva',
+            fehlt: 'már nem létezik', nicht_uebertragen: 'a jelentés készítésekor még nem volt továbbítva',
+            spaeter_uebertragen: 'később továbbítva', ohne_pruefcode: 'ellenőrző kód nélkül (a bevezetése előttről)'
+          },
+          uhr: '', bis: ' – ', keine: 'nincs',
+          knopf: 'Ellenőrzés', knopfLaeuft: 'Ellenőrzés …', laeuft: 'Az ellenőrző kód ellenőrzése …',
+          lZeit: 'Időpont', lMassnahme: 'Művelet', lZustand: 'Helyszíni állapot', lGefahren: 'Megtéve', lStrassen: 'Utcák',
+          lAbdeckung: 'Lefedettség', lOrt: 'Hely (hozzávetőleges)', lGps: 'GPS', lFotos: 'Fotók', lGesichert: 'Online mentve', lCode: 'Ellenőrző kód',
+          lZeitraum: 'Időszak', lGehoert: 'Ehhez tartozik', lErstellt: 'Készült', lBericht: 'Jelentés', lVonBis: 'Munkák ettől – eddig', lBerichtErstellt: 'Jelentés készült',
+          einsatzFalschTitel: 'Ez a bejegyzés már nem egyezik az ellenőrző kódjával',
+          einsatzFalschText: '<p>A tárolt adatokat az online mentés után módosították. Ebben a formában a bejegyzés nem alkalmas igazolásnak. ' +
+            'Kérjük, forduljon a munkát végző szolgáltatóhoz, vagy írjon a <a href="mailto:support@dexware.app">support@dexware.app</a> címre.</p>',
+          wo: function (ort) { return ', egy ingatlannál (' + ort + ')'; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Utcakör-menet: ' : art === 'fahrt' ? 'Útvonal-menet: ' : 'Munka: ') + tag + ' ' + zeit + uhr + wo + ', WinterDexszel rögzítve.';
+          },
+          strassen: function (g, n, z) { return g + '/' + n + ' bejárva' + (z > 0 ? ' · továbbá ' + z + ' kiegészítő utca, a sofőr jelölte meg' : ''); },
+          abdeckung: function (p, tour) { return (tour ? 'az utcák ' : 'az útvonal ') + p + '%-a'; },
+          fotos: function (n, mit) { return n + ' fotó' + (mit ? ' · minden fotó ellenőrzőösszege benne van az ellenőrző kódban' : ''); },
+          storno: function (am) { return 'Sztornózva' + (am ? ' (' + am + ')' : '') + '. A bejegyzés dokumentálva marad, de nem számít munkának.'; },
+          nachgetragen: 'Utólag rögzítve: a kezdéskor nem volt GPS, és a befejezés után több mint 15 perccel lett továbbítva.',
+          einsatzGutTitel: 'Ez az igazolás változatlan',
+          wetterFalschTitel: 'Ez az időjárási igazolás már nem egyezik az ellenőrző kódjával',
+          wetterFalschText: '<p>A tárolt adatokat a létrehozásuk után módosították.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Útvonal-menet' : 'Munka') + ': ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Ez az időjárási igazolás változatlan',
+          neuereFassung: 'Ehhez a munkához az időjárási igazolásnak van újabb változata (pl. pontosabb mérési adatok beérkezése után).',
+          zugehoerig: 'A kapcsolódó bejegyzés ellenőrzése',
+          berichtAlle: function (n) { return 'A jelentés összes bejegyzése (' + n + ') változatlan'; },
+          berichtNichtAlle: 'A jelentés nem minden bejegyzése változatlan',
+          berichtGeprueft: 'Jelentés ellenőrizve: egyetlen bejegyzés sem módosult',
+          zUnveraendert: ' változatlan', zStorniert: ' sztornózva (dokumentálva)', zVeraendert: ' módosítva', zFehlt: ' már nem létezik', zOffen: ' ellenőrző kód nélkül a jelentésben',
+          streckenFahrt: 'Útvonal-menet',
+          einzeln: function (n) { return 'Bejegyzések egyenként (' + n + ')'; },
+          kopf: ['Ssz.', 'Kezdés', 'Művelet', 'Ellenőrző kód', 'Állapot'],
+          gekuerzt: 'Az első 1000 bejegyzés látható; a számlálás mindegyikre kiterjed.',
+          berichtGutText: 'A jelentés a WinterDexszel készült, és online tárolták. A benne lévő bejegyzések egyike sem módosult az online mentés óta.',
+          berichtOffenText: ' Az „ellenőrző kód nélkül a jelentésben” jelölésű bejegyzések a jelentés készítésekor még nem voltak továbbítva, vagy az ellenőrző kód bevezetése előttről származnak.',
+          berichtFalschText: '<p>Legalább egy bejegyzés már nem egyezik az ellenőrző kódjával, vagy már nem létezik. Kérjük, forduljon a munkát végző szolgáltatóhoz.</p>',
+          fotoTitel: 'Eredeti fotó összevetése (nem kötelező)',
+          fotoText: 'Van ehhez a munkához egy fotója eredeti fájlként, például az ügyféllinkről? Válassza ki: az ellenőrzőösszeg csak itt, a böngészőben készül, a fotó nem kerül feltöltésre. ' +
+            'A kicsinyített vagy továbbított másolatok (pl. üzenetküldő appokból) ellenőrzőösszege eltér.',
+          fotoWaehlen: 'Fotó kiválasztása', fotoLaeuft: 'Összevetés …',
+          fotoTreffer: function (nr) { return '✓ Ez a fotó az igazolás ' + nr + '. fotója, változatlan.'; },
+          fotoKein: '✕ Ez a fájl nem változatlan formában tartozik ehhez az igazoláshoz (vagy kicsinyített másolat).',
+          fotoFehler: 'A fájlt nem sikerült beolvasni.',
+          keineAntwort: 'Nincs válasz az ellenőrző szolgáltatástól', spaeter: '<p>Kérjük, próbálja újra később.</p>',
+          nichtGefundenTitel: 'Nem található igazolás ezzel az ellenőrző kóddal',
+          nichtGefundenText: '<p>Lehetséges okok:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Elírás: kérjük, vesse össze a karaktereket (0–9 és a–f).</li>' +
+            '<li>A jelentés hálózat nélkül készült; ilyenkor az ellenőrző kódja nincs tárolva. Az egyes bejegyzések ellenőrző kódjai ettől még ellenőrizhetők.</li>' +
+            '<li>A bejegyzés a jelentés készítésekor még nem volt továbbítva, vagy a szolgáltató fiókját törölték.</li></ul>' +
+            '<p>Ez önmagában nem jelenti azt, hogy az igazolást módosították.</p>',
+          mehrdeutigTitel: 'Több bejegyzés is ezekkel a karakterekkel kezdődik', mehrdeutigText: '<p>Kérjük, adja meg az ellenőrző kód több karakterét.</p>',
+          ungueltigTitel: 'Ez nem tűnik ellenőrző kódnak', ungueltigText: '<p>Az ellenőrző kód 12–64 karakterből áll (0–9 és a–f).</p>',
+          gedrosseltTitel: 'Jelenleg túl sok a lekérdezés',
+          gedrosseltText: function (min) { return '<p>A visszaélések megelőzése érdekében az ellenőrzések száma korlátozott. Kérjük, kb. ' + min + ' perc múlva próbálja újra.</p>'; },
+          unerwartet: 'Váratlan válasz',
+          offlineTitel: 'Az ellenőrző szolgáltatás jelenleg nem érhető el', offlineText: '<p>Kérjük, ellenőrizze az internetkapcsolatot, és próbálja újra egy pillanat múlva.</p>',
+          wechsel: 'Magyar',
+          seite: {
+            titel: 'Igazolás ellenőrzése | WinterDex',
+            navStart: 'Kezdőlap', navDatenschutz: 'Adatvédelem', navImpressum: 'Impresszum',
+            badge: 'Igazolás ellenőrzése · bejelentkezés nélkül',
+            h1: 'WinterDex-igazolás <span class="hl">ellenőrzése</span>',
+            lead: '\n        WinterDexszel készült téli üzemeltetési igazolást kapott, például biztosítóként, ingatlankezelőként vagy bíróságként?\n' +
+              '        Adja meg a PDF-ben található ellenőrző kódot, vagy olvassa be a QR-kódot. Az oldal megmutatja, hogy a bejegyzés változatlan-e az online mentés óta.\n      ',
+            label: 'Ellenőrző kód', placeholder: 'pl. 3f9a1c0b72de',
+            hilfe: '\n        A teljes jelentés ellenőrző kódja a PDF alján található, egy bejegyzésé a táblázatban (12 karakter elég).\n' +
+              '        A kód a 0–9 számjegyekből és az a–f betűkből áll; a szóközök és a sortörések nem számítanak.\n      ',
+            info: '\n      <h2>Így működik az ellenőrzés</h2>\n' +
+              '      <p>\n        Amikor egy munka online mentésre kerül a WinterDexben, ellenőrző kódot kap: egy SHA-256 ellenőrzőösszeget az összes igazolási mezőre\n' +
+              '        (időpontok, művelet, GPS-bélyegző, fotók, időjárási helyzet, megjegyzés). A későbbi módosítás technikailag tiltott;\n' +
+              '        javítás csak megjelölt, indokolt sztornóként lehetséges. Újabb bejegyzéseknél az ellenőrző kód minden fotó\n' +
+              '        ellenőrzőösszegére is kiterjed.\n      </p>\n' +
+              '      <p>\n        Ellenőrzéskor a WinterDex a tárolt adatokból újraszámítja az ellenőrző kódot, és összeveti az eredeti\n' +
+              '        kóddal. Ha a kettő egyezik, a bejegyzés nem módosult az online mentés óta.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Csak a dátum, az időpont, a művelet, a helyszíni állapot és a hozzávetőleges hely (irányítószám és település) látható.</li>\n' +
+              '        <li>Nincsenek nevek, cím, fotók és megjegyzések.</li>\n' +
+              '        <li>A megadott kód nem tárolódik. A tömeges próbálgatás ellen a WinterDex hálózatonként rövid ideig számolja a lekérdezéseket, csak hash-értékként.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Az ellenőrzés azt igazolja, hogy az adatok az online mentés óta változatlanok. Azt, hogy maguk az adatok helytállóak-e,\n' +
+              '        nem tudja igazolni. Ehhez a jelentésben GPS-bélyegzők, fotók és időjárási adatok szerepelnek.\n      </p>\n' +
+              '      <p>\n        Az igazolással kapcsolatos kérdésekre a munkát végző szolgáltató válaszol. Az ellenőrzéssel kapcsolatos kérdések:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        cs: {
+          massnahme: { cleared: 'Odklizeno', gritted: 'Posypáno', cleared_gritted: 'Odklizeno + posypáno', checked_no_action: 'Zkontrolováno – zásah není nutný' },
+          zustand: { trocken: 'Sucho', nass: 'Mokro', glaette: 'Námraza/náledí', schnee: 'Sníh', eisregen: 'Mrznoucí déšť' },
+          gps: { vor_ort: 'Razítko GPS u objektu', gps: 'Razítko GPS k dispozici', ohne: 'bez razítka GPS' },
+          status: {
+            unveraendert: 'beze změny', storniert: 'stornováno (zdokumentováno)', veraendert: 'změněno',
+            fehlt: 'už neexistuje', nicht_uebertragen: 'při vytvoření výkazu ještě nepřeneseno',
+            spaeter_uebertragen: 'přeneseno později', ohne_pruefcode: 'bez ověřovacího kódu (z doby před jeho zavedením)'
+          },
+          uhr: '', bis: ' do ', keine: 'žádné',
+          knopf: 'Ověřit', knopfLaeuft: 'Ověřuje se …', laeuft: 'Probíhá ověření kódu …',
+          lZeit: 'Čas', lMassnahme: 'Úkon', lZustand: 'Stav na místě', lGefahren: 'Ujeto', lStrassen: 'Ulice',
+          lAbdeckung: 'Pokrytí', lOrt: 'Místo (přibližně)', lGps: 'GPS', lFotos: 'Fotky', lGesichert: 'Zálohováno online', lCode: 'Ověřovací kód',
+          lZeitraum: 'Období', lGehoert: 'Patří k', lErstellt: 'Vytvořeno', lBericht: 'Výkaz', lVonBis: 'Zásahy od – do', lBerichtErstellt: 'Výkaz vytvořen',
+          einsatzFalschTitel: 'Tento záznam už neodpovídá svému ověřovacímu kódu',
+          einsatzFalschText: '<p>Uložená data byla po online zálohování změněna. V této podobě nemůže záznam sloužit jako doklad. ' +
+            'Obraťte se prosím na firmu, která práci provedla, nebo na <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ' u objektu v lokalitě ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Jízda po trase ulic dne ' : art === 'fahrt' ? 'Jízda po trase dne ' : 'Zásah dne ') + tag + ' v ' + zeit + uhr + wo +
+              (art === 'tour' || art === 'fahrt' ? ', zaznamenaná' : ', zaznamenaný') + ' v aplikaci WinterDex.';
+          },
+          strassen: function (g, n, z) {
+            var x = Number(z);
+            return g + ' z ' + n + ' projeto' +
+              (x > 0 ? ' · navíc ' + z + (x === 1 ? ' ulice, označená řidičem' : x >= 2 && x <= 4 ? ' ulice, označené řidičem' : ' ulic, označených řidičem') : '');
+          },
+          abdeckung: function (p, tour) { return p + (tour ? ' % ulic' : ' % trasy'); },
+          fotos: function (n, mit) {
+            var x = Number(n);
+            return n + (x === 1 ? ' fotka' : x >= 2 && x <= 4 ? ' fotky' : ' fotek') + (mit ? ' · kontrolní součet každé fotky je součástí ověřovacího kódu' : '');
+          },
+          storno: function (am) { return 'Stornováno' + (am ? ' dne ' + am : '') + '. Záznam zůstává zdokumentován, ale nepočítá se jako zásah.'; },
+          nachgetragen: 'Zaznamenáno dodatečně: bez GPS na začátku a přeneseno až více než 15 minut po skončení.',
+          einsatzGutTitel: 'Tento doklad je beze změny',
+          wetterFalschTitel: 'Tento záznam o počasí už neodpovídá svému ověřovacímu kódu',
+          wetterFalschText: '<p>Uložená data byla po vytvoření změněna.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Jízda po trase' : 'Zásah') + ' dne ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Tento záznam o počasí je beze změny',
+          neuereFassung: 'K tomuto zásahu existuje novější verze záznamu o počasí (např. po doručení přesnějších naměřených hodnot).',
+          zugehoerig: 'Ověřit související záznam',
+          berichtAlle: function (n) {
+            var x = Number(n);
+            return x === 1 ? 'Jediný záznam tohoto výkazu je beze změny'
+              : x >= 2 && x <= 4 ? 'Všechny ' + n + ' záznamy tohoto výkazu jsou beze změny'
+              : 'Všech ' + n + ' záznamů tohoto výkazu je beze změny';
+          },
+          berichtNichtAlle: 'Ne všechny záznamy tohoto výkazu jsou beze změny',
+          berichtGeprueft: 'Výkaz ověřen: žádný záznam nebyl změněn',
+          zUnveraendert: ' beze změny', zStorniert: ' stornováno (zdokumentováno)', zVeraendert: ' se změnou', zFehlt: ' chybí', zOffen: ' bez ověřovacího kódu ve výkazu',
+          streckenFahrt: 'Jízda po trase',
+          einzeln: function (n) { return 'Jednotlivé záznamy (' + n + ')'; },
+          kopf: ['Č.', 'Začátek', 'Úkon', 'Ověřovací kód', 'Stav'],
+          gekuerzt: 'Zobrazuje se prvních 1 000 záznamů; započítány jsou všechny.',
+          berichtGutText: 'Výkaz byl vytvořen v aplikaci WinterDex a uložen online. Žádný záznam, který obsahuje, nebyl od online zálohování změněn.',
+          berichtOffenText: ' Záznamy „bez ověřovacího kódu ve výkazu“ nebyly při jeho vytvoření ještě přeneseny, nebo pocházejí z doby před zavedením ověřovacích kódů.',
+          berichtFalschText: '<p>Alespoň jeden záznam už neodpovídá svému ověřovacímu kódu nebo už neexistuje. Obraťte se prosím na firmu, která práci provedla.</p>',
+          fotoTitel: 'Porovnat původní fotku (dobrovolné)',
+          fotoText: 'Máte fotku k tomuto zásahu jako původní soubor, například přes zákaznický odkaz? Vyberte ji: kontrolní součet se počítá jen zde ve vašem prohlížeči, fotka se nenahrává. ' +
+            'Zmenšené nebo přeposlané kopie (např. z aplikací pro zasílání zpráv) mají jiný kontrolní součet.',
+          fotoWaehlen: 'Vybrat fotku', fotoLaeuft: 'Porovnává se …',
+          fotoTreffer: function (nr) { return '✓ Tato fotka je fotkou č. ' + nr + ' tohoto dokladu, beze změny.'; },
+          fotoKein: '✕ Tento soubor nepatří beze změny k tomuto dokladu (nebo jde o zmenšenou kopii).',
+          fotoFehler: 'Soubor se nepodařilo načíst.',
+          keineAntwort: 'Žádná odpověď od ověřovací služby', spaeter: '<p>Zkuste to prosím později znovu.</p>',
+          nichtGefundenTitel: 'S tímto ověřovacím kódem nebyl nalezen žádný doklad',
+          nichtGefundenText: '<p>Možné důvody:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Překlep: porovnejte prosím znaky (číslice 0–9 a písmena a–f).</li>' +
+            '<li>Výkaz byl vytvořen bez připojení; jeho ověřovací kód pak není uložen. Ověřovací kódy jednotlivých záznamů lze přesto ověřit.</li>' +
+            '<li>Záznam nebyl při vytvoření výkazu ještě přenesen, nebo byl účet firmy smazán.</li></ul>' +
+            '<p>Samo o sobě to neznamená, že byl doklad změněn.</p>',
+          mehrdeutigTitel: 'Těmito znaky začíná více záznamů', mehrdeutigText: '<p>Zadejte prosím více znaků ověřovacího kódu.</p>',
+          ungueltigTitel: 'Toto nevypadá jako ověřovací kód', ungueltigText: '<p>Ověřovací kód má 12 až 64 znaků – číslice 0–9 a písmena a–f.</p>',
+          gedrosseltTitel: 'Právě příliš mnoho ověření',
+          gedrosseltText: function (min) {
+            var x = Number(min);
+            return '<p>Na ochranu před zneužitím je počet ověření omezen. Zkuste to prosím znovu asi za ' + min +
+              (x === 1 ? ' minutu' : x >= 2 && x <= 4 ? ' minuty' : ' minut') + '.</p>';
+          },
+          unerwartet: 'Neočekávaná odpověď',
+          offlineTitel: 'Ověřovací služba je právě nedostupná', offlineText: '<p>Zkontrolujte prosím připojení k internetu a zkuste to za chvíli znovu.</p>',
+          wechsel: 'Čeština',
+          seite: {
+            titel: 'Ověřit doklad | WinterDex',
+            navStart: 'Úvod', navDatenschutz: 'Ochrana osobních údajů', navImpressum: 'Provozovatel',
+            badge: 'Ověření dokladu · bez přihlášení',
+            h1: '<span class="hl">Ověřte</span> doklad WinterDex',
+            lead: '\n        Dostali jste doklad o zimní údržbě z aplikace WinterDex, například jako pojišťovna, správce nemovitosti nebo soud?\n' +
+              '        Zadejte ověřovací kód z PDF nebo naskenujte QR kód. Stránka ukáže, zda je záznam od online zálohování beze změny.\n      ',
+            label: 'Ověřovací kód', placeholder: 'např. 3f9a1c0b72de',
+            hilfe: '\n        Ověřovací kód celého výkazu najdete dole v PDF, kód jednotlivého záznamu v tabulce (stačí 12 znaků).\n' +
+              '        Skládá se z číslic 0–9 a písmen a–f; na mezerách a zalomení řádků nezáleží.\n      ',
+            info: '\n      <h2>Jak ověření funguje</h2>\n' +
+              '      <p>\n        Když se zásah v aplikaci WinterDex zálohuje online, dostane ověřovací kód: kontrolní součet SHA-256 ze všech polí záznamu\n' +
+              '        (časy, úkon, razítko GPS, fotky, počasí, poznámka). Jakákoli pozdější změna je technicky zablokována;\n' +
+              '        opravy jsou možné jen jako označené storno s uvedením důvodu. U novějších záznamů obsahuje ověřovací kód také\n' +
+              '        kontrolní součet každé fotky.\n      </p>\n' +
+              '      <p>\n        Při ověření WinterDex znovu vypočítá ověřovací kód z uložených dat a porovná ho s původním\n' +
+              '        kódem. Pokud se oba shodují, záznam nebyl od online zálohování změněn.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Zobrazí se jen datum, čas, úkon, stav na místě a přibližné místo (PSČ a obec).</li>\n' +
+              '        <li>Žádná jména, žádná adresa, žádné fotky, žádné poznámky.</li>\n' +
+              '        <li>Zadaný kód se neukládá. Aby se zabránilo hromadnému zkoušení kódů, WinterDex krátce počítá ověření z každé sítě, a to jen jako hašovanou hodnotu.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Ověření potvrzuje, že data jsou od online zálohování beze změny. Zda jsou samotné údaje správné,\n' +
+              '        potvrdit nemůže. K tomu výkaz obsahuje razítka GPS, fotky a údaje o počasí.\n      </p>\n' +
+              '      <p>\n        Na dotazy k dokladu odpovídá firma, která práci provedla. Dotazy k ověření:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        ro: {
+          massnahme: { cleared: 'Deszăpezit', gritted: 'Antiderapant', cleared_gritted: 'Deszăpezit + antiderapant', checked_no_action: 'Verificat – nicio măsură necesară' },
+          zustand: { trocken: 'Uscat', nass: 'Umed', glaette: 'Brumă/polei', schnee: 'Zăpadă', eisregen: 'Ploaie înghețată' },
+          gps: { vor_ort: 'Ștampilă GPS la obiectiv', gps: 'Ștampilă GPS prezentă', ohne: 'fără ștampilă GPS' },
+          status: {
+            unveraendert: 'neschimbat', storniert: 'anulat (documentat)', veraendert: 'modificat',
+            fehlt: 'nu mai există', nicht_uebertragen: 'netransmis încă la crearea raportului',
+            spaeter_uebertragen: 'transmis ulterior', ohne_pruefcode: 'fără cod de verificare (dinainte de introducerea acestuia)'
+          },
+          uhr: '', bis: ' până la ', keine: 'niciuna',
+          knopf: 'Verificați', knopfLaeuft: 'Se verifică …', laeuft: 'Se verifică codul de verificare …',
+          lZeit: 'Ora', lMassnahme: 'Măsură', lZustand: 'Stare pe teren', lGefahren: 'Parcurs', lStrassen: 'Străzi',
+          lAbdeckung: 'Acoperire', lOrt: 'Loc (aproximativ)', lGps: 'GPS', lFotos: 'Fotografii', lGesichert: 'Salvat online', lCode: 'Cod de verificare',
+          lZeitraum: 'Perioadă', lGehoert: 'Aparține de', lErstellt: 'Creat', lBericht: 'Raport', lVonBis: 'Intervenții de la – până la', lBerichtErstellt: 'Raport creat',
+          einsatzFalschTitel: 'Această înregistrare nu mai corespunde codului său de verificare',
+          einsatzFalschText: '<p>Datele stocate au fost modificate după copia de siguranță online. În această formă, înregistrarea nu este valabilă ca dovadă. ' +
+            'Vă rugăm să vă adresați firmei care a executat lucrarea sau la <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ', la un obiectiv din ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Cursă pe un traseu de străzi din ' : art === 'fahrt' ? 'Cursă pe traseu din ' : 'Intervenție din ') + tag + ', ora ' + zeit + uhr + wo + ', înregistrată cu WinterDex.';
+          },
+          strassen: function (g, n, z) {
+            var r = z % 100;
+            return g + ' din ' + n + (g === 1 ? ' parcursă' : ' parcurse') +
+              (z > 0 ? ' · plus ' + z + (z === 1 ? ' stradă suplimentară, marcată' : (r >= 1 && r <= 19) ? ' străzi suplimentare, marcate' : ' de străzi suplimentare, marcate') + ' de șofer' : '');
+          },
+          abdeckung: function (p, tour) { return p + (tour ? '% din străzi' : '% din traseu'); },
+          fotos: function (n, mit) {
+            var r = n % 100;
+            return n + (n === 1 ? ' fotografie' : (n === 0 || (r >= 1 && r <= 19)) ? ' fotografii' : ' de fotografii') + (mit ? ' · suma de control a fiecărei fotografii este inclusă în codul de verificare' : '');
+          },
+          storno: function (am) { return 'Anulat' + (am ? ' la ' + am : '') + '. Înregistrarea rămâne documentată, dar nu contează ca intervenție.'; },
+          nachgetragen: 'Înregistrat ulterior: fără GPS la început și transmis la peste 15 minute după final.',
+          einsatzGutTitel: 'Această dovadă este neschimbată',
+          wetterFalschTitel: 'Această evidență meteo nu mai corespunde codului său de verificare',
+          wetterFalschText: '<p>Datele stocate au fost modificate după creare.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Cursă pe traseu' : 'Intervenție') + ' din ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Această evidență meteo este neschimbată',
+          neuereFassung: 'Pentru această intervenție există o versiune mai nouă a evidenței meteo (de ex. după sosirea unor valori măsurate mai precise).',
+          zugehoerig: 'Verificați înregistrarea asociată',
+          berichtAlle: function (n) {
+            var r = n % 100;
+            return n === 1 ? 'Singura înregistrare a acestui raport este neschimbată'
+              : 'Toate cele ' + n + ((n === 0 || (r >= 1 && r <= 19)) ? ' înregistrări' : ' de înregistrări') + ' ale acestui raport sunt neschimbate';
+          },
+          berichtNichtAlle: 'Nu toate înregistrările acestui raport sunt neschimbate',
+          berichtGeprueft: 'Raport verificat: nicio înregistrare modificată',
+          zUnveraendert: ' fără modificări', zStorniert: ' cu anulare documentată', zVeraendert: ' cu modificări', zFehlt: ' care nu mai există', zOffen: ' fără cod de verificare în raport',
+          streckenFahrt: 'Cursă pe traseu',
+          einzeln: function (n) { return 'Înregistrări individuale (' + n + ')'; },
+          kopf: ['Nr.', 'Început', 'Măsură', 'Cod de verificare', 'Stare'],
+          gekuerzt: 'Sunt afișate primele 1000 de înregistrări; sunt numărate toate.',
+          berichtGutText: 'Raportul a fost creat cu WinterDex și stocat online. Nicio înregistrare inclusă nu a fost modificată de la copia de siguranță online.',
+          berichtOffenText: ' Înregistrările „fără cod de verificare în raport” nu fuseseră încă transmise la crearea acestuia sau datează dinainte de introducerea codului de verificare.',
+          berichtFalschText: '<p>Cel puțin o înregistrare nu mai corespunde codului său de verificare sau nu mai există. Vă rugăm să vă adresați firmei care a executat lucrarea.</p>',
+          fotoTitel: 'Comparați fotografia originală (opțional)',
+          fotoText: 'Aveți o fotografie a acestei intervenții ca fișier original, de exemplu prin linkul pentru client? Selectați-o: suma de control este calculată doar aici, în browser; fotografia nu este încărcată. ' +
+            'Copiile micșorate sau redirecționate (de ex. din aplicații de mesagerie) au o altă sumă de control.',
+          fotoWaehlen: 'Selectați fotografia', fotoLaeuft: 'Se compară …',
+          fotoTreffer: function (nr) { return '✓ Această fotografie este fotografia ' + nr + ' a dovezii, neschimbată.'; },
+          fotoKein: '✕ Acest fișier nu aparține neschimbat acestei dovezi (sau este o copie micșorată).',
+          fotoFehler: 'Fișierul nu a putut fi citit.',
+          keineAntwort: 'Niciun răspuns de la serviciul de verificare', spaeter: '<p>Vă rugăm să încercați din nou mai târziu.</p>',
+          nichtGefundenTitel: 'Nu a fost găsită nicio dovadă cu acest cod de verificare',
+          nichtGefundenText: '<p>Motive posibile:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Greșeală de tastare: vă rugăm să comparați caracterele (0–9 și a–f).</li>' +
+            '<li>Raportul a fost creat fără conexiune; în acest caz, codul său de verificare nu este stocat. Codurile de verificare ale înregistrărilor individuale pot fi totuși verificate.</li>' +
+            '<li>Înregistrarea nu fusese încă transmisă la crearea raportului sau contul firmei a fost șters.</li></ul>' +
+            '<p>Acest lucru nu înseamnă, în sine, că dovada a fost modificată.</p>',
+          mehrdeutigTitel: 'Mai multe înregistrări încep cu aceste caractere', mehrdeutigText: '<p>Vă rugăm să introduceți mai multe caractere ale codului de verificare.</p>',
+          ungueltigTitel: 'Acesta nu pare a fi un cod de verificare', ungueltigText: '<p>Un cod de verificare are între 12 și 64 de caractere din 0–9 și a–f.</p>',
+          gedrosseltTitel: 'Prea multe verificări momentan',
+          gedrosseltText: function (min) {
+            var r = min % 100;
+            return '<p>Pentru a preveni abuzurile, numărul verificărilor este limitat. Vă rugăm să încercați din nou în aproximativ ' + min +
+              (min === 1 ? ' minut' : (min === 0 || (r >= 1 && r <= 19)) ? ' minute' : ' de minute') + '.</p>';
+          },
+          unerwartet: 'Răspuns neașteptat',
+          offlineTitel: 'Serviciul de verificare nu poate fi accesat momentan', offlineText: '<p>Vă rugăm să verificați conexiunea la internet și să încercați din nou imediat.</p>',
+          wechsel: 'Română',
+          seite: {
+            titel: 'Verificați o dovadă | WinterDex',
+            navStart: 'Acasă', navDatenschutz: 'Confidențialitate', navImpressum: 'Informații legale',
+            badge: 'Verificarea unei dovezi · fără autentificare',
+            h1: '<span class="hl">Verificați</span> o dovadă WinterDex',
+            lead: '\n        Ați primit din WinterDex o evidență a deszăpezirii, de exemplu în calitate de asigurător, administrator de imobil sau instanță?\n' +
+              '        Introduceți codul de verificare din PDF sau scanați codul QR. Pagina arată dacă înregistrarea a rămas neschimbată de la copia de siguranță online.\n      ',
+            label: 'Cod de verificare', placeholder: 'de ex. 3f9a1c0b72de',
+            hilfe: '\n        Codul de verificare al întregului raport se află în partea de jos a PDF-ului; cel al unei înregistrări, în tabel (12 caractere sunt suficiente).\n' +
+              '        Este format din cifrele 0–9 și literele a–f; spațiile și rândurile noi nu contează.\n      ',
+            info: '\n      <h2>Cum funcționează verificarea</h2>\n' +
+              '      <p>\n        Când o intervenție este salvată online în WinterDex, primește un cod de verificare: o sumă de control SHA-256 peste toate câmpurile evidenței\n' +
+              '        (ore, măsură, ștampilă GPS, fotografii, condiții meteo, notă). Orice modificare ulterioară este blocată tehnic;\n' +
+              '        corecturile sunt posibile doar ca anulare marcată, cu motiv. La înregistrările mai noi, codul de verificare cuprinde\n' +
+              '        și suma de control a fiecărei fotografii.\n      </p>\n' +
+              '      <p>\n        La verificare, WinterDex recalculează codul de verificare din datele stocate și îl compară cu codul\n' +
+              '        original. Dacă ambele coincid, înregistrarea nu a fost modificată de la copia de siguranță online.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Sunt afișate doar data, ora, măsura, starea pe teren și locul aproximativ (codul poștal și localitatea).</li>\n' +
+              '        <li>Fără nume, fără adresă, fără fotografii, fără note.</li>\n' +
+              '        <li>Codul introdus nu este stocat. Pentru a preveni ghicirea în masă, WinterDex numără pentru scurt timp verificările pe rețea, doar sub formă de valoare hash.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Verificarea confirmă că datele sunt neschimbate de la copia de siguranță online. Nu poate confirma însă\n' +
+              '        dacă informațiile în sine sunt corecte. Pentru aceasta, raportul conține ștampile GPS, fotografii și date meteo.\n      </p>\n' +
+              '      <p>\n        La întrebările despre o dovadă răspunde firma care a executat lucrarea. Întrebări despre verificare:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        },
+        bg: {
+          massnahme: { cleared: 'Почистено', gritted: 'Посипано', cleared_gritted: 'Почистено + посипано', checked_no_action: 'Проверено — не са нужни мерки' },
+          zustand: { trocken: 'Сухо', nass: 'Мокро', glaette: 'Скреж/заледяване', schnee: 'Сняг', eisregen: 'Леден дъжд' },
+          gps: { vor_ort: 'GPS печат при обекта', gps: 'Има GPS печат', ohne: 'без GPS печат' },
+          status: {
+            unveraendert: 'непроменен', storniert: 'анулиран (документиран)', veraendert: 'променен',
+            fehlt: 'вече не съществува', nicht_uebertragen: 'още не е бил качен при създаването на отчета',
+            spaeter_uebertragen: 'качен по-късно', ohne_pruefcode: 'без код за проверка (отпреди въвеждането му)'
+          },
+          uhr: ' ч.', bis: ' до ', keine: 'няма',
+          knopf: 'Проверете', knopfLaeuft: 'Проверява се …', laeuft: 'Кодът за проверка се проверява …',
+          lZeit: 'Дата и час', lMassnahme: 'Действие', lZustand: 'Състояние на място', lGefahren: 'Изминато', lStrassen: 'Улици',
+          lAbdeckung: 'Покритие', lOrt: 'Място (приблизително)', lGps: 'GPS', lFotos: 'Снимки', lGesichert: 'Архивирано онлайн', lCode: 'Код за проверка',
+          lZeitraum: 'Период', lGehoert: 'Принадлежи към', lErstellt: 'Създадено', lBericht: 'Отчет', lVonBis: 'Обслужвания от – до', lBerichtErstellt: 'Отчетът е създаден',
+          einsatzFalschTitel: 'Този запис вече не съответства на своя код за проверка',
+          einsatzFalschText: '<p>Запазените данни са били променени след онлайн архивирането. В този вид записът не е валиден като доказателство. ' +
+            'Моля, обърнете се към фирмата, извършила работата, или към <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>',
+          wo: function (ort) { return ' при обект в ' + ort; },
+          satz: function (art, tag, zeit, uhr, wo) {
+            return (art === 'tour' ? 'Курс по маршрут по улици на ' : art === 'fahrt' ? 'Курс по маршрут на ' : 'Обслужване на ') + tag + ' в ' + zeit + uhr + wo +
+              (art === 'tour' || art === 'fahrt' ? ', записан с WinterDex.' : ', записано с WinterDex.');
+          },
+          strassen: function (g, n, z) {
+            return 'изминати ' + g + ' от ' + n + (z > 0 ? ' · плюс ' + z + (z === 1 ? ' допълнителна, отбелязана от водача' : ' допълнителни, отбелязани от водача') : '');
+          },
+          abdeckung: function (p, tour) { return p + (tour ? '% от улиците' : '% от маршрута'); },
+          fotos: function (n, mit) { return n + (n === 1 ? ' снимка' : ' снимки') + (mit ? ' · контролната сума на всяка снимка е включена в кода за проверка' : ''); },
+          storno: function (am) { return 'Анулирано' + (am ? ' на ' + am : '') + '. Записът остава документиран, но не се брои за обслужване.'; },
+          nachgetragen: 'Въведено впоследствие: без GPS в началото и предадено повече от 15 минути след края.',
+          einsatzGutTitel: 'Този протокол е непроменен',
+          wetterFalschTitel: 'Този запис за метеоусловията вече не съответства на своя код за проверка',
+          wetterFalschText: '<p>Запазените данни са били променени след създаването им.</p>',
+          zu: function (fahrt, wann, ort) { return (fahrt ? 'Курс по маршрут' : 'Обслужване') + ' на ' + wann + (ort ? ' · ' + ort : ''); },
+          wetterGutTitel: 'Този запис за метеоусловията е непроменен',
+          neuereFassung: 'За това обслужване има по-нова версия на записа за метеоусловията (напр. след получаване на по-точни измервания).',
+          zugehoerig: 'Проверете свързания запис',
+          berichtAlle: function (n) { return n === 1 ? 'Записът в този отчет е непроменен' : 'Всички ' + n + ' записа в този отчет са непроменени'; },
+          berichtNichtAlle: 'Не всички записи в този отчет са непроменени',
+          berichtGeprueft: 'Отчетът е проверен: няма променен запис',
+          zUnveraendert: ' без промяна', zStorniert: ' анулирани (документирани)', zVeraendert: ' с промяна', zFehlt: ' вече не съществуват', zOffen: ' без код за проверка в отчета',
+          streckenFahrt: 'Курс по маршрут',
+          einzeln: function (n) { return 'Записите поотделно (' + n + ')'; },
+          kopf: ['№', 'Начало', 'Действие', 'Код за проверка', 'Статус'],
+          gekuerzt: 'Показани са първите 1000 записа; преброени са всички.',
+          berichtGutText: 'Отчетът е създаден с WinterDex и е съхранен онлайн. Нито един от записите в него не е променян след онлайн архивирането.',
+          berichtOffenText: ' Записите „без код за проверка в отчета“ още не са били качени при създаването му или са отпреди въвеждането на кодовете за проверка.',
+          berichtFalschText: '<p>Поне един запис вече не съответства на своя код за проверка или вече не съществува. Моля, обърнете се към фирмата, извършила работата.</p>',
+          fotoTitel: 'Сравнете оригиналната снимка (по желание)',
+          fotoText: 'Имате ли снимка от това обслужване като оригинален файл, например чрез линка за клиента? Изберете я: контролната сума се изчислява само тук, в браузъра ви; снимката не се качва. ' +
+            'Намалените или препратените копия (напр. от приложения за съобщения) имат различна контролна сума.',
+          fotoWaehlen: 'Изберете снимка', fotoLaeuft: 'Сравнява се …',
+          fotoTreffer: function (nr) { return '✓ Тази снимка е снимка ' + nr + ' от протокола, непроменена.'; },
+          fotoKein: '✕ Този файл не принадлежи в непроменен вид към този протокол (или е намалено копие).',
+          fotoFehler: 'Файлът не можа да бъде прочетен.',
+          keineAntwort: 'Няма отговор от услугата за проверка', spaeter: '<p>Моля, опитайте отново по-късно.</p>',
+          nichtGefundenTitel: 'Не е намерен протокол с този код за проверка',
+          nichtGefundenText: '<p>Възможни причини:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
+            '<li>Грешка при въвеждането: моля, сравнете знаците (0–9 и a–f).</li>' +
+            '<li>Отчетът е създаден без връзка; тогава кодът му за проверка не е съхранен. Кодовете за проверка на отделните записи все пак могат да бъдат проверени.</li>' +
+            '<li>Записът още не е бил качен при създаването на отчета или профилът на фирмата е изтрит.</li></ul>' +
+            '<p>Само по себе си това не означава, че протоколът е бил променен.</p>',
+          mehrdeutigTitel: 'Няколко записа започват с тези знаци', mehrdeutigText: '<p>Моля, въведете повече знаци от кода за проверка.</p>',
+          ungueltigTitel: 'Това не прилича на код за проверка', ungueltigText: '<p>Кодът за проверка има от 12 до 64 знака от 0–9 и a–f.</p>',
+          gedrosseltTitel: 'В момента има твърде много проверки',
+          gedrosseltText: function (min) { return '<p>За защита от злоупотреби броят на проверките е ограничен. Моля, опитайте отново след около ' + min + (min === 1 ? ' минута' : ' минути') + '.</p>'; },
+          unerwartet: 'Неочакван отговор',
+          offlineTitel: 'Услугата за проверка в момента е недостъпна', offlineText: '<p>Моля, проверете интернет връзката си и опитайте отново след малко.</p>',
+          wechsel: 'Български',
+          seite: {
+            titel: 'Проверка на протокол | WinterDex',
+            navStart: 'Начало', navDatenschutz: 'Поверителност', navImpressum: 'Правна информация',
+            badge: 'Проверка на протокол · без вход',
+            h1: '<span class="hl">Проверете</span> протокол от WinterDex',
+            lead: '\n        Получили ли сте протокол за зимно поддържане от WinterDex, например като застраховател, домоуправител или съд?\n' +
+              '        Въведете кода за проверка от PDF файла или сканирайте QR кода. Страницата показва дали записът е непроменен след онлайн архивирането.\n      ',
+            label: 'Код за проверка', placeholder: 'напр. 3f9a1c0b72de',
+            hilfe: '\n        Кодът за проверка на целия отчет е най-долу в PDF файла; този на отделен запис е в таблицата (достатъчни са 12 знака).\n' +
+              '        Състои се от цифрите 0–9 и буквите a–f; интервалите и новите редове нямат значение.\n      ',
+            info: '\n      <h2>Как работи проверката</h2>\n' +
+              '      <p>\n        Когато обслужване бъде архивирано онлайн в WinterDex, то получава код за проверка: контролна сума SHA-256 върху всички полета на протокола\n' +
+              '        (часове, действие, GPS печат, снимки, метеоусловия, бележка). Всяка по-късна промяна е технически блокирана;\n' +
+              '        корекции са възможни само като отбелязано анулиране с посочена причина. При по-новите записи кодът за проверка обхваща\n' +
+              '        и контролната сума на всяка снимка.\n      </p>\n' +
+              '      <p>\n        При проверката WinterDex изчислява отново кода за проверка от запазените данни и го сравнява с оригиналния\n' +
+              '        код. Ако двата съвпадат, записът не е променян след онлайн архивирането.\n      </p>\n' +
+              '      <ul>\n' +
+              '        <li>Показват се само дата, час, действие, състояние на място и приблизителното местоположение (пощенски код и населено място).</li>\n' +
+              '        <li>Без имена, без адрес, без снимки, без бележки.</li>\n' +
+              '        <li>Въведеният код не се запазва. За да предотврати масово налучкване, WinterDex за кратко брои проверките за всяка мрежа, само като хеширана стойност.</li>\n' +
+              '      </ul>\n' +
+              '      <p>\n        Проверката потвърждава, че данните са непроменени след онлайн архивирането. Дали самите данни са верни,\n' +
+              '        тя не може да потвърди. За това отчетът съдържа GPS печати, снимки и метеоданни.\n      </p>\n' +
+              '      <p>\n        На въпроси относно протокол отговаря фирмата, извършила работата. Въпроси относно проверката:\n' +
+              '        <a href="mailto:support@dexware.app">support@dexware.app</a>.\n      </p>\n    '
+          }
+        }
       };
+      var STATUS_ART = { unveraendert: 'g', storniert: 'a', veraendert: 'r', fehlt: 'r', nicht_uebertragen: 'n', spaeter_uebertragen: 'n', ohne_pruefcode: 'n' };
+
+      // Sprachkennung (erste zwei Buchstaben) → Schlüssel in T oder null; Norwegisch „no“/„nn“ → Bokmål „nb“
+      var ALIAS = { no: 'nb', nn: 'nb' };
+      function kennung(s) {
+        var k = String(s || '').toLowerCase().slice(0, 2);
+        k = ALIAS[k] || k;
+        return Object.prototype.hasOwnProperty.call(T, k) ? k : null;
+      }
+      var ERZWUNGEN = (function () { var m = /[?&]l=([a-z]{2})(?:&|$)/i.exec(location.search || ''); return m ? kennung(m[1]) : null; })();
+      var BROWSER = (function () {
+        var ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+        var erste = null, deutsch = false;
+        for (var i = 0; i < ls.length; i++) {
+          var k = kennung(ls[i]);
+          if (k === 'de') deutsch = true;
+          if (k && !erste) erste = k;
+        }
+        // Englisch war bisher nur der Rest-Fall: steht „de…“ irgendwo in der Liste, bleibt es Deutsch
+        return erste === 'en' && deutsch ? 'de' : (erste || 'en');
+      })();
+      var sprache = 'de';                       // so steht die Seite im HTML
+      var land = '';                            // Land des Betriebs aus der letzten Antwort (für das Datumsformat)
+      function L() { return T[sprache]; }
+      function spracheFuer(r) {
+        if (ERZWUNGEN) return ERZWUNGEN;
+        if (r && typeof r.sprache === 'string' && r.sprache) return kennung(r.sprache) || 'en';
+        if (r && typeof r.land === 'string' && r.land) return /^(DE|AT|CH|LI)$/i.test(r.land) ? 'de' : 'en';
+        return sprache;
+      }
 
       var form = document.getElementById('form');
       var feld = document.getElementById('code');
       var knopf = document.getElementById('knopf');
       var aus = document.getElementById('ergebnis');
+      var wechsel = document.getElementById('sprache');
       var letzte = null;
+      var letzteAntwort = null;
+
+      // Deutsche Seitentexte aus dem HTML merken (Quelle), die der anderen Sprachen aus T.<code>.seite.
+      // Links (data-t-href) führen außer auf Deutsch zu den englischen Seiten (andere Sprachfassungen gibt es dort nicht).
+      var DE_SEITE = { titel: document.title, felder: [], links: [], ph: feld.getAttribute('placeholder') };
+      Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { DE_SEITE.felder.push([el, el.innerHTML]); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-t-href]'), function (el) { DE_SEITE.links.push([el, el.getAttribute('href')]); });
+      function setzeSprache(neu) {
+        if (!T[neu] || neu === sprache) return;
+        sprache = neu;
+        var s = neu === 'de' ? null : T[neu].seite;
+        document.documentElement.lang = neu;
+        document.title = s ? s.titel : DE_SEITE.titel;
+        feld.setAttribute('placeholder', s ? s.placeholder : DE_SEITE.ph);
+        DE_SEITE.felder.forEach(function (f) {
+          var k = f[0].getAttribute('data-t');
+          f[0].innerHTML = s ? (k === 'knopf' ? T[neu].knopf : s[k]) : f[1];
+        });
+        DE_SEITE.links.forEach(function (l) { l[0].setAttribute('href', s ? l[0].getAttribute('data-t-href') : l[1]); });
+        wechselZeigen();
+      }
+      // Umschalter nur, wo er nötig ist: auf jeder anderen Sprache immer („Deutsch“), auf Deutsch nur für
+      // nicht-deutsche Browser (zur Browser-Sprache, wenn es sie hier gibt, sonst „English“)
+      function wechselZiel() { return sprache !== 'de' ? 'de' : BROWSER !== 'de' ? BROWSER : 'en'; }
+      function wechselZeigen() {
+        if (!wechsel) return;
+        var zeigen = sprache !== 'de' || BROWSER !== 'de';
+        wechsel.hidden = !zeigen;
+        if (!zeigen) { wechsel.textContent = ''; return; }
+        var ziel = wechselZiel();
+        wechsel.textContent = T[ziel].wechsel;
+        wechsel.setAttribute('lang', ziel);
+        wechsel.setAttribute('hreflang', ziel);
+        wechsel.setAttribute('href', '?l=' + ziel + (location.hash || ''));
+      }
+      if (wechsel) wechsel.addEventListener('click', function (e) {
+        e.preventDefault();
+        ERZWUNGEN = wechselZiel();
+        try { history.replaceState(null, '', '?l=' + ERZWUNGEN + (location.hash || '')); } catch (x) { /* egal */ }
+        setzeSprache(ERZWUNGEN);
+        if (letzteAntwort) anzeigen(letzteAntwort);
+      });
 
       function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
       }
       function sauber(s) { return String(s || '').toLowerCase().replace(/[^0-9a-f]/g, ''); }
       function zone(r) { return (r && r.zone) || 'Europe/Vienna'; }
-      function fmt(iso, z, nurDatum) {
+
+      // Datum/Uhrzeit in der Zone der Antwort. Deutsch exakt wie bisher (de-DE, „ Uhr“). Englisch: en-GB mit 24 h,
+      // für America/* en-US mit 12 h. Übrige Sprachen: Gebietsschema der Sprache im Land des Betriebs, wenn Intl es
+      // kennt (z. B. fr-CH, nl-BE, sv-FI), sonst das Standard-Gebiet (GEBIET); Datum in Ziffern, 24 h.
+      // Zonen außer Wien/Berlin/Zürich/Vaduz bekommen ihr Kürzel (z. B. „EET“).
+      var HEIMZONEN = { 'Europe/Vienna': 1, 'Europe/Berlin': 1, 'Europe/Zurich': 1, 'Europe/Vaduz': 1 };
+      var GEBIET = { fr: 'fr-FR', it: 'it-IT', nl: 'nl-NL', fi: 'fi-FI', sv: 'sv-SE', nb: 'nb-NO', da: 'da-DK', pl: 'pl-PL', hu: 'hu-HU', cs: 'cs-CZ', ro: 'ro-RO', bg: 'bg-BG' };
+      var gebietMerk = {};
+      function gebiet() {
+        var g = sprache + '-' + land;
+        if (!(g in gebietMerk)) {
+          var bekannt = false;
+          if (/^[A-Z]{2}$/.test(land)) {
+            try { bekannt = new Intl.DateTimeFormat(g).resolvedOptions().locale === g; } catch (e) { /* unbekannt */ }
+          }
+          gebietMerk[g] = bekannt ? g : GEBIET[sprache];
+        }
+        return gebietMerk[g];
+      }
+      function amerika(z) { return /^America\//.test(z || ''); }
+      function loc(z) { return sprache === 'de' ? 'de-DE' : sprache !== 'en' ? gebiet() : amerika(z) ? 'en-US' : 'en-GB'; }
+      function optDatum(z) {
+        return sprache === 'en' ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: '2-digit', month: '2-digit', year: 'numeric' };
+      }
+      function optZeit(z) {
+        if (sprache === 'de' || (sprache === 'en' && !amerika(z))) return { hour: '2-digit', minute: '2-digit' };
+        return sprache === 'en' ? { hour: 'numeric', minute: '2-digit', hour12: true } : { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+      }
+      function kuerzel(iso, z) {
+        if (HEIMZONEN[z]) return '';
+        try {
+          var p = new Intl.DateTimeFormat(loc(z), { timeZone: z, timeZoneName: 'short' }).formatToParts(new Date(iso));
+          for (var i = 0; i < p.length; i++) if (p[i].type === 'timeZoneName') return ' ' + p[i].value;
+        } catch (e) { /* unbekannte Zone */ }
+        return '';
+      }
+      function uhr(iso, z) { return L().uhr + kuerzel(iso, z); }
+      function fmt(iso, z, nurDatum, ohneUhr) {
         if (!iso) return '—';
         var d = new Date(iso);
         if (isNaN(d)) return '—';
-        var o = nurDatum ? { day: '2-digit', month: '2-digit', year: 'numeric' } : { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
-        try { o.timeZone = z; return d.toLocaleString('de-DE', o) + (nurDatum ? '' : ' Uhr'); }
-        catch (e) { delete o.timeZone; return d.toLocaleString('de-DE', o) + (nurDatum ? '' : ' Uhr'); }
+        var o = optDatum(z);
+        if (!nurDatum) { var oz = optZeit(z); for (var k in oz) o[k] = oz[k]; }
+        var nach = (nurDatum || ohneUhr) ? '' : uhr(iso, z);
+        try { o.timeZone = z; return d.toLocaleString(loc(z), o) + nach; }
+        catch (e) { delete o.timeZone; return d.toLocaleString(loc(z), o) + nach; }
       }
       function zeit(iso, z) {
-        try { return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: z }); }
-        catch (e) { return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+        var o = optZeit(z);
+        try { o.timeZone = z; return new Date(iso).toLocaleTimeString(loc(z), o); }
+        catch (e) { delete o.timeZone; return new Date(iso).toLocaleTimeString(loc(z), o); }
       }
       function tag(iso, z) { return fmt(iso, z, true); }
+      function zahl(x, z, o) { return x.toLocaleString(loc(z), o); }
       function zeile(k, v) { return v ? '<dt>' + esc(k) + '</dt><dd>' + v + '</dd>' : ''; }
       function karte(art, zeichen, titel, inhalt) {
         return '<div class="erg ' + art + '"><h2><span class="zeichen" aria-hidden="true">' + zeichen + '</span><span>' + esc(titel) + '</span></h2>' + inhalt + '</div>';
@@ -266,105 +1711,105 @@
       function zeitraum(r, z) {
         if (!r.beginn) return '';
         var t = tag(r.beginn, z) + ', ' + zeit(r.beginn, z);
-        if (r.ende && r.ende !== r.beginn) t += (tag(r.ende, z) === tag(r.beginn, z) ? '–' + zeit(r.ende, z) : ' bis ' + fmt(r.ende, z).replace(' Uhr', '')) ;
-        return t + ' Uhr';
+        if (r.ende && r.ende !== r.beginn) t += (tag(r.ende, z) === tag(r.beginn, z) ? '–' + zeit(r.ende, z) : L().bis + fmt(r.ende, z, false, true)) ;
+        return t + uhr(r.beginn, z);
       }
       function fotosText(r) {
         var n = r.fotos || 0;
-        if (!n) return 'keine';
+        if (!n) return L().keine;
         var mit = Array.isArray(r.foto_pruefsummen) && r.foto_pruefsummen.some(function (h) { return typeof h === 'string'; });
-        return n + (n === 1 ? ' Foto' : ' Fotos') + (mit ? ' · Prüfsumme jedes Fotos im Prüfcode' : '');
+        return L().fotos(n, mit);
       }
 
       function einsatzKarte(r) {
         var z = zone(r);
+        var t = L();
         var fahrt = r.art === 'fahrt';
         if (!r.unveraendert) {
-          return karte('schlecht', '✕', 'Dieser Eintrag stimmt nicht mehr mit seinem Prüfcode überein',
-            '<p>Die gespeicherten Daten wurden nach der Online-Sicherung verändert. Der Eintrag taugt in dieser Form nicht als Nachweis. ' +
-            'Bitte wende dich an den ausführenden Betrieb oder an <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>' +
-            '<dl class="daten">' + zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>');
+          return karte('schlecht', '✕', t.einsatzFalschTitel,
+            t.einsatzFalschText +
+            '<dl class="daten">' + zeile(t.lCode, '<span class="code">' + esc(r.code) + '</span>') + '</dl>');
         }
-        var wo = r.ort ? ' bei einem Objekt in ' + esc(r.ort) : '';
+        var wo = r.ort ? t.wo(esc(r.ort)) : '';
         // Tour (WinterDex 12.12.2026): Zahl der Straßen vom Server ('strassen'), keine Namen; Abdeckung = der Straßen
         var tour = fahrt && r.strassen && typeof r.strassen.gesamt === 'number';
-        var satz = (tour ? 'Fahrt einer Straßen-Tour am ' : fahrt ? 'Strecken-Fahrt am ' : 'Einsatz am ') + esc(tag(r.beginn, z)) + ' um ' + esc(zeit(r.beginn, z)) + ' Uhr' + (fahrt ? '' : wo) + ', erfasst mit WinterDex.';
+        var satz = t.satz(tour ? 'tour' : fahrt ? 'fahrt' : 'einsatz', esc(tag(r.beginn, z)), esc(zeit(r.beginn, z)), esc(uhr(r.beginn, z)), fahrt ? '' : wo);
         var dl = '<dl class="daten">' +
-          zeile('Zeit', esc(zeitraum(r, z))) +
-          zeile('Maßnahme', esc(MASSNAHME[r.massnahme] || r.massnahme || '')) +
-          zeile('Zustand vor Ort', r.zustand ? esc(ZUSTAND[r.zustand] || r.zustand) : '') +
-          (fahrt ? zeile('Gefahren', r.laenge_m != null ? esc((r.laenge_m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' km') : '') +
-                   (tour ? zeile('Straßen', esc(r.strassen.gefahren + ' von ' + r.strassen.gesamt + ' gefahren' +
-                             (r.strassen.zusatz > 0 ? ' · dazu ' + r.strassen.zusatz + ' zusätzliche, vom Fahrer markiert' : ''))) : '') +
-                   zeile('Abdeckung', r.abdeckung != null ? esc(Math.round(r.abdeckung) + (tour ? ' % der Straßen' : ' % der Strecke')) : '')
-                 : zeile('Ort (grob)', r.ort ? esc(r.ort) : '') + zeile('GPS', esc(GPS[r.gps] || ''))) +
-          zeile('Fotos', esc(fotosText(r))) +
-          zeile('Online gesichert', esc(fmt(r.eingang, z))) +
-          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') +
+          zeile(t.lZeit, esc(zeitraum(r, z))) +
+          zeile(t.lMassnahme, esc(t.massnahme[r.massnahme] || r.massnahme || '')) +
+          zeile(t.lZustand, r.zustand ? esc(t.zustand[r.zustand] || r.zustand) : '') +
+          (fahrt ? zeile(t.lGefahren, r.laenge_m != null ? esc(zahl(r.laenge_m / 1000, z, { maximumFractionDigits: 1 }) + ' km') : '') +
+                   (tour ? zeile(t.lStrassen, esc(t.strassen(r.strassen.gefahren, r.strassen.gesamt, r.strassen.zusatz))) : '') +
+                   zeile(t.lAbdeckung, r.abdeckung != null ? esc(t.abdeckung(Math.round(r.abdeckung), tour)) : '')
+                 : zeile(t.lOrt, r.ort ? esc(r.ort) : '') + zeile(t.lGps, esc(t.gps[r.gps] || ''))) +
+          zeile(t.lFotos, esc(fotosText(r))) +
+          zeile(t.lGesichert, esc(fmt(r.eingang, z))) +
+          zeile(t.lCode, '<span class="code">' + esc(r.code) + '</span>') +
           '</dl>';
         var verm = '';
-        if (r.storniert) verm += '<div class="vermerk">Storniert' + (r.storniert_am ? ' am ' + esc(fmt(r.storniert_am, z)) : '') + '. Der Eintrag bleibt dokumentiert, zählt aber nicht als Einsatz.</div>';
-        if (r.nachgetragen) verm += '<div class="vermerk">Nachträglich erfasst: ohne GPS-Beginn und erst mehr als 15 Minuten nach dem Ende übertragen.</div>';
-        return karte('gut', '✓', 'Dieser Nachweis ist unverändert', '<p class="satz">' + satz + '</p>' + dl + verm + fotoBlock(r));
+        if (r.storniert) verm += '<div class="vermerk">' + t.storno(r.storniert_am ? esc(fmt(r.storniert_am, z)) : '') + '</div>';
+        if (r.nachgetragen) verm += '<div class="vermerk">' + t.nachgetragen + '</div>';
+        return karte('gut', '✓', t.einsatzGutTitel, '<p class="satz">' + satz + '</p>' + dl + verm + fotoBlock(r));
       }
 
       function wetterKarte(r) {
         var z = zone(r);
+        var t = L();
         if (!r.unveraendert) {
-          return karte('schlecht', '✕', 'Dieser Wetter-Beleg stimmt nicht mehr mit seinem Prüfcode überein',
-            '<p>Die gespeicherten Daten wurden nach dem Erstellen verändert.</p>');
+          return karte('schlecht', '✕', t.wetterFalschTitel, t.wetterFalschText);
         }
-        var zu = r.zu ? (r.zu.art === 'fahrt' ? 'Strecken-Fahrt' : 'Einsatz') + ' am ' + esc(fmt(r.zu.beginn, z)) + (r.zu.ort ? ' · ' + esc(r.zu.ort) : '') : '';
-        return karte('gut', '✓', 'Dieser Wetter-Beleg ist unverändert',
+        var zu = r.zu ? t.zu(r.zu.art === 'fahrt', esc(fmt(r.zu.beginn, z)), r.zu.ort ? esc(r.zu.ort) : '') : '';
+        return karte('gut', '✓', t.wetterGutTitel,
           '<p class="satz">' + esc(r.kurz || '') + '</p><dl class="daten">' +
-          zeile('Zeitraum', esc(fmt(r.von, z)) + ' bis ' + esc(fmt(r.bis, z))) +
-          zeile('Gehört zu', zu) +
-          zeile('Erstellt', esc(fmt(r.erstellt, z))) +
-          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>' +
-          (r.neuere_fassung ? '<div class="vermerk">Zu diesem Einsatz gibt es eine neuere Fassung des Wetter-Belegs (z. B. nach dem Eintreffen genauerer Messwerte).</div>' : '') +
-          (r.zu && r.zu.code ? '<p><a href="#' + esc(r.zu.code) + '" data-code="' + esc(r.zu.code) + '">Zugehörigen Eintrag prüfen</a></p>' : ''));
+          zeile(t.lZeitraum, esc(fmt(r.von, z)) + t.bis + esc(fmt(r.bis, z))) +
+          zeile(t.lGehoert, zu) +
+          zeile(t.lErstellt, esc(fmt(r.erstellt, z))) +
+          zeile(t.lCode, '<span class="code">' + esc(r.code) + '</span>') + '</dl>' +
+          (r.neuere_fassung ? '<div class="vermerk">' + t.neuereFassung + '</div>' : '') +
+          (r.zu && r.zu.code ? '<p><a href="#' + esc(r.zu.code) + '" data-code="' + esc(r.zu.code) + '">' + t.zugehoerig + '</a></p>' : ''));
       }
 
       function berichtKarte(r) {
         var z = zone(r);
+        var t = L();
         var alle = r.alle_unveraendert;
-        var titel = alle ? 'Alle ' + r.anzahl + ' Einträge dieses Berichts sind unverändert' : 'Nicht alle Einträge dieses Berichts sind unverändert';
-        if (alle && (r.storniert_n || r.offen_n)) titel = 'Bericht geprüft: kein Eintrag verändert';
+        var titel = alle ? t.berichtAlle(r.anzahl) : t.berichtNichtAlle;
+        if (alle && (r.storniert_n || r.offen_n)) titel = t.berichtGeprueft;
         var zahlen = '<div class="zahlen">' +
-          '<span class="zahl g">' + r.unveraendert_n + ' unverändert</span>' +
-          (r.storniert_n ? '<span class="zahl a">' + r.storniert_n + ' storniert (dokumentiert)</span>' : '') +
-          (r.veraendert_n ? '<span class="zahl r">' + r.veraendert_n + ' verändert</span>' : '') +
-          (r.fehlt_n ? '<span class="zahl r">' + r.fehlt_n + ' nicht mehr vorhanden</span>' : '') +
-          (r.offen_n ? '<span class="zahl">' + r.offen_n + ' ohne Prüfcode im Bericht</span>' : '') + '</div>';
+          '<span class="zahl g">' + r.unveraendert_n + t.zUnveraendert + '</span>' +
+          (r.storniert_n ? '<span class="zahl a">' + r.storniert_n + t.zStorniert + '</span>' : '') +
+          (r.veraendert_n ? '<span class="zahl r">' + r.veraendert_n + t.zVeraendert + '</span>' : '') +
+          (r.fehlt_n ? '<span class="zahl r">' + r.fehlt_n + t.zFehlt + '</span>' : '') +
+          (r.offen_n ? '<span class="zahl">' + r.offen_n + t.zOffen + '</span>' : '') + '</div>';
         var dl = '<dl class="daten">' +
-          zeile('Bericht', esc(r.bezeichnung || '')) +
-          zeile('Ort (grob)', r.ort ? esc(r.ort) : '') +
-          zeile('Einsätze von – bis', r.von ? esc(tag(r.von, z)) + ' – ' + esc(tag(r.bis, z)) : '') +
-          zeile('Bericht erstellt', esc(fmt(r.erstellt, z))) +
-          zeile('Prüfcode', '<span class="code">' + esc(r.code) + '</span>') + '</dl>';
+          zeile(t.lBericht, esc(r.bezeichnung || '')) +
+          zeile(t.lOrt, r.ort ? esc(r.ort) : '') +
+          zeile(t.lVonBis, r.von ? esc(tag(r.von, z)) + ' – ' + esc(tag(r.bis, z)) : '') +
+          zeile(t.lBerichtErstellt, esc(fmt(r.erstellt, z))) +
+          zeile(t.lCode, '<span class="code">' + esc(r.code) + '</span>') + '</dl>';
         var zeilen = (r.eintraege || []).map(function (e) {
-          var s = STATUS[e.status] || [e.status, 'n'];
-          var was = e.massnahme ? esc(MASSNAHME[e.massnahme] || e.massnahme) + (e.zustand ? ' · ' + esc(ZUSTAND[e.zustand] || e.zustand) : '') : (e.art === 'fahrt' ? 'Strecken-Fahrt' : '');
+          var s = t.status[e.status] ? [t.status[e.status], STATUS_ART[e.status]] : [e.status, 'n'];
+          var was = e.massnahme ? esc(t.massnahme[e.massnahme] || e.massnahme) + (e.zustand ? ' · ' + esc(t.zustand[e.zustand] || e.zustand) : '') : (e.art === 'fahrt' ? t.streckenFahrt : '');
           return '<tr><td class="c-nr">' + e.nr + '</td><td>' + (e.beginn ? esc(fmt(e.beginn, z)) : '—') + '</td><td>' + was + '</td><td class="code c-code">' + esc(e.code || '') +
             '</td><td class="st ' + s[1] + '">' + esc(s[0]) + '</td></tr>';
         }).join('');
-        var liste = zeilen ? '<details class="liste"' + ((r.eintraege || []).length <= 12 || !alle ? ' open' : '') + '><summary>Einträge einzeln (' + r.anzahl + ')</summary>' +
-          '<div class="tabelle"><table class="eintr"><thead><tr><th class="c-nr">Nr.</th><th>Beginn</th><th>Maßnahme</th><th class="c-code">Prüfcode</th><th>Status</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>' +
-          (r.gekuerzt ? '<p class="hilfe">Gezeigt werden die ersten 1000 Einträge; gezählt sind alle.</p>' : '') + '</details>' : '';
+        var liste = zeilen ? '<details class="liste"' + ((r.eintraege || []).length <= 12 || !alle ? ' open' : '') + '><summary>' + t.einzeln(r.anzahl) + '</summary>' +
+          '<div class="tabelle"><table class="eintr"><thead><tr><th class="c-nr">' + t.kopf[0] + '</th><th>' + t.kopf[1] + '</th><th>' + t.kopf[2] + '</th><th class="c-code">' + t.kopf[3] + '</th><th>' + t.kopf[4] + '</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>' +
+          (r.gekuerzt ? '<p class="hilfe">' + t.gekuerzt + '</p>' : '') + '</details>' : '';
         var text = alle
-          ? '<p>Der Bericht wurde mit WinterDex erstellt und online hinterlegt. Kein enthaltener Eintrag wurde seit der Online-Sicherung verändert.' +
-            (r.offen_n ? ' Einträge „ohne Prüfcode im Bericht“ waren beim Erstellen noch nicht übertragen bzw. stammen aus der Zeit vor dem Prüfcode.' : '') + '</p>'
-          : '<p>Mindestens ein Eintrag stimmt nicht mehr mit seinem Prüfcode überein oder ist nicht mehr vorhanden. Bitte wende dich an den ausführenden Betrieb.</p>';
+          ? '<p>' + t.berichtGutText +
+            (r.offen_n ? t.berichtOffenText : '') + '</p>'
+          : t.berichtFalschText;
         return karte(alle ? 'gut' : 'schlecht', alle ? '✓' : '✕', titel, text + zahlen + dl + liste);
       }
 
       // Originalfoto vergleichen: Prüfsumme im Browser rechnen (das Foto verlässt das Gerät nicht)
       function fotoBlock(r) {
         if (!Array.isArray(r.foto_pruefsummen) || !r.foto_pruefsummen.some(function (h) { return typeof h === 'string'; }) || !(window.crypto && crypto.subtle)) return '';
-        return '<div class="foto"><h3>Originalfoto vergleichen (freiwillig)</h3>' +
-          '<p>Hast du ein Foto zu diesem Einsatz als Originaldatei, etwa über den Kunden-Link? Wähle es aus: Die Prüfsumme wird nur hier im Browser berechnet, das Foto wird nicht hochgeladen. ' +
-          'Verkleinerte oder weitergeleitete Kopien (z. B. aus Messenger-Apps) haben eine andere Prüfsumme.</p>' +
-          '<label class="datei">Foto auswählen<input type="file" accept="image/jpeg,image/*" id="foto-datei" /></label>' +
+        var t = L();
+        return '<div class="foto"><h3>' + t.fotoTitel + '</h3>' +
+          '<p>' + t.fotoText + '</p>' +
+          '<label class="datei">' + t.fotoWaehlen + '<input type="file" accept="image/jpeg,image/*" id="foto-datei" /></label>' +
           '<div class="foto-erg" id="foto-erg" aria-live="polite"></div></div>';
       }
       function fotoVerbinden(r) {
@@ -375,20 +1820,24 @@
           var f = inp.files && inp.files[0];
           if (!f) return;
           erg.className = 'foto-erg';
-          erg.innerHTML = '<span class="spinner" aria-hidden="true"></span>Wird verglichen …';
+          erg.innerHTML = '<span class="spinner" aria-hidden="true"></span>' + L().fotoLaeuft;
           f.arrayBuffer().then(function (buf) { return crypto.subtle.digest('SHA-256', buf); }).then(function (h) {
             var hex = Array.prototype.map.call(new Uint8Array(h), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
             var i = r.foto_pruefsummen.indexOf(hex);
-            if (i >= 0) { erg.className = 'foto-erg g'; erg.textContent = '✓ Dieses Foto ist Foto ' + (i + 1) + ' des Nachweises, unverändert.'; }
-            else { erg.className = 'foto-erg r'; erg.textContent = '✕ Diese Datei gehört nicht unverändert zu diesem Nachweis (oder ist eine verkleinerte Kopie).'; }
-          }).catch(function () { erg.className = 'foto-erg r'; erg.textContent = 'Die Datei konnte nicht gelesen werden.'; });
+            if (i >= 0) { erg.className = 'foto-erg g'; erg.textContent = L().fotoTreffer(i + 1); }
+            else { erg.className = 'foto-erg r'; erg.textContent = L().fotoKein; }
+          }).catch(function () { erg.className = 'foto-erg r'; erg.textContent = L().fotoFehler; });
           inp.value = '';
         });
       }
 
       function zeigen(html) { aus.innerHTML = html; }
       function anzeigen(r, code) {
-        if (!r || typeof r !== 'object') return zeigen(karte('hinweis', '!', 'Keine Antwort vom Prüfdienst', '<p>Bitte später erneut versuchen.</p>'));
+        if (!r || typeof r !== 'object') return zeigen(karte('hinweis', '!', L().keineAntwort, L().spaeter));
+        letzteAntwort = r;
+        land = typeof r.land === 'string' ? r.land.toUpperCase() : '';
+        setzeSprache(spracheFuer(r));
+        var t = L();
         switch (r.status) {
           case 'gefunden':
             if (r.art === 'bericht') zeigen(berichtKarte(r));
@@ -396,21 +1845,16 @@
             else { zeigen(einsatzKarte(r)); fotoVerbinden(r); }
             return;
           case 'nicht_gefunden':
-            return zeigen(karte('neutral', '?', 'Kein Nachweis mit diesem Prüfcode gefunden',
-              '<p>Mögliche Gründe:</p><ul style="margin:6px 0 0 18px;color:#D3E1EE">' +
-              '<li>Tippfehler: bitte die Zeichen vergleichen (0–9 und a–f).</li>' +
-              '<li>Der Bericht wurde ohne Netz erstellt; dann ist sein Prüfcode nicht hinterlegt. Die Prüfcodes der einzelnen Einträge lassen sich trotzdem prüfen.</li>' +
-              '<li>Der Eintrag war beim Erstellen noch nicht übertragen, oder das Konto des Betriebs wurde gelöscht.</li></ul>' +
-              '<p>Das allein heißt nicht, dass der Nachweis verändert wurde.</p>'));
+            return zeigen(karte('neutral', '?', t.nichtGefundenTitel, t.nichtGefundenText));
           case 'mehrdeutig':
-            return zeigen(karte('hinweis', '!', 'Mehrere Einträge beginnen mit diesen Zeichen', '<p>Bitte mehr Zeichen des Prüfcodes eingeben.</p>'));
+            return zeigen(karte('hinweis', '!', t.mehrdeutigTitel, t.mehrdeutigText));
           case 'ungueltig':
-            return zeigen(karte('hinweis', '!', 'Das sieht nicht nach einem Prüfcode aus', '<p>Ein Prüfcode hat 12 bis 64 Zeichen aus 0–9 und a–f.</p>'));
+            return zeigen(karte('hinweis', '!', t.ungueltigTitel, t.ungueltigText));
           case 'gedrosselt':
             var min = Math.max(1, Math.ceil((r.warten_s || 600) / 60));
-            return zeigen(karte('hinweis', '!', 'Gerade zu viele Abfragen', '<p>Zum Schutz vor Missbrauch ist die Zahl der Prüfungen begrenzt. Bitte in etwa ' + min + ' Minute' + (min === 1 ? '' : 'n') + ' erneut versuchen.</p>'));
+            return zeigen(karte('hinweis', '!', t.gedrosseltTitel, t.gedrosseltText(min)));
           default:
-            return zeigen(karte('hinweis', '!', 'Unerwartete Antwort', '<p>Bitte später erneut versuchen.</p>'));
+            return zeigen(karte('hinweis', '!', t.unerwartet, t.spaeter));
         }
       }
 
@@ -424,8 +1868,8 @@
         if (letzte === code && aus.innerHTML) return;
         letzte = code;
         knopf.disabled = true;
-        knopf.textContent = 'Wird geprüft …';
-        zeigen('<div class="erg neutral"><p><span class="spinner" aria-hidden="true"></span>Prüfcode wird geprüft …</p></div>');
+        knopf.textContent = L().knopfLaeuft;
+        zeigen('<div class="erg neutral"><p><span class="spinner" aria-hidden="true"></span>' + L().laeuft + '</p></div>');
         var ctl = window.AbortController ? new AbortController() : null;
         var t = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
         fetch(API, {
@@ -441,11 +1885,11 @@
           anzeigen(Array.isArray(r) ? r[0] : r, code);
         }).catch(function () {
           letzte = null;
-          zeigen(karte('hinweis', '!', 'Der Prüfdienst ist gerade nicht erreichbar', '<p>Bitte die Internetverbindung prüfen und es gleich noch einmal versuchen.</p>'));
+          zeigen(karte('hinweis', '!', L().offlineTitel, L().offlineText));
         }).then(function () {
           clearTimeout(t);
           knopf.disabled = false;
-          knopf.textContent = 'Prüfen';
+          knopf.textContent = L().knopf;
           var h = aus.querySelector('h2');
           if (h && h.scrollIntoView && aus.getBoundingClientRect().top > window.innerHeight * 0.6) aus.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
@@ -460,6 +1904,9 @@
         feld.value = a.getAttribute('data-code');
         pruefen(feld.value);
       });
+      // Sprache vor der Antwort: erzwungen oder Browser (Deutsch bleibt das HTML, wie es ist)
+      setzeSprache(ERZWUNGEN || BROWSER);
+      wechselZeigen();
       // QR-Code im PDF: https://winterdex.dexware.app/pruefen/#<Prüfcode> (der Code geht nicht an den Webserver)
       function ausLink() {
         var c = sauber(decodeURIComponent((location.hash || '').slice(1)));

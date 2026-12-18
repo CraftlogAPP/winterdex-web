@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zásady ochrany osobních údajů — WinterDex</title>
+  <meta name="description" content="Zásady ochrany osobních údajů WinterDex: jaké údaje se zpracovávají, k jakému účelu, kde jsou uloženy a jaká práva mají subjekty údajů." />
+  <meta name="robots" content="all" />
+  <meta name="theme-color" content="#0A1520" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/cs/privacy.html" />
+  <link rel="alternate" hreflang="de" href="https://winterdex.dexware.app/datenschutz.html" />
+  <link rel="alternate" hreflang="en" href="https://winterdex.dexware.app/en/privacy.html" />
+  <link rel="alternate" hreflang="fr" href="https://winterdex.dexware.app/fr/privacy.html" />
+  <link rel="alternate" hreflang="it" href="https://winterdex.dexware.app/it/privacy.html" />
+  <link rel="alternate" hreflang="nl" href="https://winterdex.dexware.app/nl/privacy.html" />
+  <link rel="alternate" hreflang="pl" href="https://winterdex.dexware.app/pl/privacy.html" />
+  <link rel="alternate" hreflang="cs" href="https://winterdex.dexware.app/cs/privacy.html" />
+  <link rel="alternate" hreflang="hu" href="https://winterdex.dexware.app/hu/privacy.html" />
+  <link rel="alternate" hreflang="ro" href="https://winterdex.dexware.app/ro/privacy.html" />
+  <link rel="alternate" hreflang="bg" href="https://winterdex.dexware.app/bg/privacy.html" />
+  <link rel="alternate" hreflang="fi" href="https://winterdex.dexware.app/fi/privacy.html" />
+  <link rel="alternate" hreflang="sv" href="https://winterdex.dexware.app/sv/privacy.html" />
+  <link rel="alternate" hreflang="nb" href="https://winterdex.dexware.app/nb/privacy.html" />
+  <link rel="alternate" hreflang="da" href="https://winterdex.dexware.app/da/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://winterdex.dexware.app/datenschutz.html" />
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA; --blue: #0284C7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 64px; }
+    header { padding: 28px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; background: var(--blue); border-radius: 9px; display: grid; place-items: center; }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    a { color: #7DCBF7; }
+    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 18px 0 6px; }
+    h2 { font-size: 19px; font-weight: 700; margin: 30px 0 8px; }
+    h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
+    p, li { font-size: 15px; margin-bottom: 8px; }
+    ul { padding-left: 22px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .stand { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--muted); }
+    .back { display: inline-block; margin-top: 32px; }
+    a.brand { color: var(--text); text-decoration: none; }
+    header .lang-switch { margin-left: auto; font-size: 14px; }
+    .translation { border-left: 3px solid var(--blue); background: rgba(37,99,235,.08); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    nav.langs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+    nav.langs [aria-current] { color: var(--text); font-weight: 600; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:title" content="Zásady ochrany osobních údajů — WinterDex" />
+  <meta property="og:description" content="Zásady ochrany osobních údajů WinterDex: jaké údaje se zpracovávají, k jakému účelu, kde jsou uloženy a jaká práva mají subjekty údajů." />
+  <meta property="og:url" content="https://winterdex.dexware.app/cs/privacy.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/cs/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://winterdex.dexware.app/cs/privacy.html#webpage","url":"https://winterdex.dexware.app/cs/privacy.html","name":"Zásady ochrany osobních údajů","description":"Zásady ochrany osobních údajů WinterDex: jaké údaje se zpracovávají, k jakému účelu, kde jsou uloženy a jaká práva mají subjekty údajů.","inLanguage":"cs","isPartOf":{"@type":"WebSite","url":"https://winterdex.dexware.app/cs/","name":"WinterDex"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/cs/"},{"@type":"ListItem","position":2,"name":"Zásady ochrany osobních údajů","item":"https://winterdex.dexware.app/cs/privacy.html"}]}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+          <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+        </svg>
+      </span>
+      <a class="brand" href="/cs/">WinterDex</a>
+      <a class="lang-switch" href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a>
+    </header>
+
+    <p class="translation" role="note">Toto je překlad. Právně závazné je <a href="/datenschutz.html" hreflang="de" lang="de">německé znění</a>.</p>
+
+    <h1>Zásady ochrany osobních údajů</h1>
+    <p class="stand">Stav k 17. 12. 2026 · Platí pro mobilní aplikaci „WinterDex“, používání v prohlížeči (dashboard.dexware.app), tyto webové stránky a náš jednorázový představovací e-mail obcím.</p>
+
+    <h2>1. Správce</h2>
+    <p>
+      Alexander Pfalz<br/>
+      Hofsatz 29, 7082 Donnerskirchen, Rakousko<br/>
+      E-mail: datenschutz@dexware.app
+    </p>
+
+    <h2>2. Stručný přehled</h2>
+    <ul>
+      <li>Žádná reklama, žádné reklamní sledování, žádný prodej údajů.</li>
+      <li>Poloha se ukládá <strong>pouze při zaznamenání zásahu</strong> a <strong>během jízdy po trase ulic, kterou sami spustíte</strong> – jinak nikdy. Při otevřené trase objektů a při otevření seznamu objektů ji aplikace používá pouze ve vašem zařízení (příjezd k objektu, resp. upozornění „Na místě: …“), aniž by ji ukládala nebo předávala.</li>
+      <li>Vaše údaje jsou uloženy ve vašem účtu (datové centrum v EU) a patří vám.</li>
+      <li>Smazání účtu kdykoli přímo v aplikaci (Nastavení → Smazat účet).</li>
+      <li>Zákaznický odkaz (Pro, dobrovolné): váš zákazník vidí doklady k objektu bez účtu – bez souřadnic GPS, bez poznámek, jména pracovníků pouze tehdy, pokud je zapnete.</li>
+      <li>Ověřovací stránka: Kdo zná ověřovací kód z některého z vašich výkazů, může bez účtu ověřit, zda je doklad beze změny – zobrazují se pouze základní údaje, jako je datum, úkon a přibližné místo, bez jmen a bez adresy (písmeno l).</li>
+      <li>Doklad e-mailem (Pro, dobrovolné): váš zákazník dostane po každém dni se zásahem doklad e-mailem – se stejnými údaji jako u zákaznického odkazu, s možností odhlásit jedním kliknutím, bez vyhodnocování otevření a kliknutí (písmeno m).</li>
+    </ul>
+
+    <h2>3. Jaké údaje zpracováváme</h2>
+    <h3>a) Účet</h3>
+    <p>E-mailová adresa a heslo (šifrované) pro přihlášení. Právní základ: čl. 6 odst. 1 písm. b)
+      GDPR (plnění smlouvy).</p>
+    <p>Dokud vaše firma ještě není založena, ukládáme ve vašem účtu naposledy dosažený krok
+      úvodního nastavení (např. „Formulář“), abyste tam mohli pokračovat. Vyhodnocuje se pouze jako počet,
+      aby bylo úvodní nastavení srozumitelnější. Tento záznam se smaže, jakmile je vaše firma založena.
+      Právní základ: čl. 6 odst. 1 písm. b) GDPR a čl. 6 odst. 1 písm. f) GDPR (oprávněný zájem na
+      srozumitelném úvodním nastavení).</p>
+    <h3>b) Údaje o firmě a objektech</h3>
+    <p>Vámi zadané údaje o vaší firmě a vašich objektech (název, adresy, plochy, povinné časy, zákazníci). Adresy objektů se za účelem přiřazení údajů o počasí převádějí na souřadnice
+      (mapový bod) – v aplikaci prostřednictvím lokalizační služby vašeho zařízení (Android: Google, iPhone: Apple), v
+      dashboardu a na našem serveru prostřednictvím OpenStreetMap (viz písmena d2 a j). Právní základ: čl. 6 odst. 1
+      písm. b) GDPR.</p>
+    <h3>c) Dokumentace zásahů</h3>
+    <p>Při zaznamenání zásahu ukládáme čas, úkon, posypový materiál, nepovinné
+      poznámky a fotografie, aktuální polohu zařízení (razítko GPS) a povětrnostní situaci u objektu.
+      Tyto údaje slouží k prokázání splnění povinnosti odklízet a sypat (důkazní účel).
+      Právní základ: čl. 6 odst. 1 písm. b) a f) GDPR (oprávněný zájem na dohledatelné
+      dokumentaci).</p>
+    <p><strong>Ověřovací kód, kontrolní součty fotografií a stav na místě.</strong> Při přijetí vytvoří server z polí dokladu
+      zásahu, resp. jízdy ověřovací kód (SHA-256). U novějších záznamů se do něj navíc započítává kontrolní součet
+      (SHA-256) každé fotografie, který aplikace vypočítá v zařízení před nahráním (číselná hodnota bez obsahu obrázku), a také
+      nepovinný údaj „Stav na místě“ (sucho, mokro, námraza/náledí, sníh nebo mrznoucí déšť). Právní základ jako výše;
+      účelem je, aby bylo možné doklad později ověřit jako nezměněný (písmeno l).</p>
+    <p><strong>Koordinace v týmu.</strong> Členové vaší firmy vidí v aplikaci, kdy byl objekt naposledy
+      zdokumentován a kým (jméno z pole „Kdo zaznamenal“), a také kdo zahájil nové kolo (jméno a
+      čas). Otevře-li člen formulář zásahu u objektu nebo k němu na trase objektů dorazí, vidí
+      ostatní členové firmy upozornění „… je na místě“ – dokud je formulář otevřený, resp. dokud osoba zůstává
+      poblíž, nejdéle 20 minut po posledním signálu aplikace. K tomu ukládáme pouze objekt, účet,
+      jméno a čas – žádné souřadnice, žádnou historii; tento údaj nevyhodnocujeme. Právní základ: čl. 6
+      odst. 1 písm. b) a f) GDPR (koordinace v týmu, předcházení zdvojeným zásahům). Za údaje zaměstnanců
+      odpovídá firma; my je zpracováváme z jejího pověření (viz
+      <a href="/cs/dpa.html">smlouva o zpracování osobních údajů</a>). Firmy s jediným účtem toto upozornění neodesílají.</p>
+    <p><strong>Přidělení zásahu a odpovědnost (dobrovolné, od verze aplikace 0.7.29).</strong> Pokud majitel nebo
+      vedoucí přidělí zásah, ukládáme, kdo ho a kdy přidělil, od kdy platí, vybrané
+      objekty, resp. „všechny“, komu byl určen (účty), nepovinnou poznámku (nejvýše 300 znaků), zda a kdy byl ukončen
+      a na kolik zařízení bylo oznámení doručeno. Klepne-li člen na „Viděno“, ukládáme účet,
+      zobrazované jméno a čas potvrzení; majitel a vedoucí vidí, kdo a kdy potvrdil. Určí-li firma, kdo za
+      objekt odpovídá, ukládáme objekt a účty odpovědných členů; členové toto přiřazení vidí
+      v aplikaci. Zda se objekty považují za otevřené pouze na pokyn, je nastavení firmy bez vazby na osoby.
+      Právní základ: čl. 6 odst. 1 písm. b) a f) GDPR (organizace zimní údržby v týmu); pro údaje
+      zaměstnanců platí jako výše, že je zpracováváme z pověření firmy.</p>
+    <h3>d) Poloha</h3>
+    <p>Poloha se používá v pěti případech:</p>
+    <ul>
+      <li><strong>Zaznamenání zásahu:</strong> jednorázově aktuální poloha jako razítko GPS dokladu.</li>
+      <li><strong>Trasa objektů (celková trasa):</strong> Dokud je trasa objektů otevřená a aplikace běží v popředí, používá
+        aplikace aktuální polohu k rozpoznání vzdálenosti k dalšímu objektu a příjezdu k němu. Tato poloha
+        zůstává v zařízení; není ukládána ani nám předávána. Při příjezdu vidí ostatní
+        členové vaší firmy pouze upozornění „… je na místě“ bez souřadnic (písmeno c).</li>
+      <li><strong>Seznam objektů („Na místě: …“, od verze aplikace 0.7.19):</strong> Při otevření seznamu objektů a když
+        aplikaci znovu přenesete do popředí (nejvýše jednou za 20 sekund), určí aplikace jednorázově aktuální
+        polohu – naposledy známou polohu vašeho zařízení (nejvýše 2 minuty starou) nebo jedno nové určení polohy,
+        které se po 8 sekundách přeruší. Tuto polohu porovná v zařízení s mapovými body vašich
+        objektů a nahoře v seznamu zobrazí nejbližší dosud otevřený objekt v okruhu přibližně 150 m. To se děje pouze tehdy,
+        pokud jste aplikaci přesnou polohu již povolili; aplikace o ni za tímto účelem nežádá. Poloha zůstává
+        v zařízení; není ukládána ani nám předávána. Bez povolení zůstává seznam jako dosud.</li>
+      <li><strong>„Projet trasu ulic“ (doklad o trase):</strong> Po klepnutí na „Start“ zaznamenává aplikace
+        projetou cestu (polohy s časem a přesností), dokud jízdu neukončíte nebo nezahodíte – i
+        když je obrazovka zamčená nebo je krátce otevřena jiná aplikace (např. navigace, telefon). Během
+        záznamu zobrazuje Android trvalé oznámení, iOS modrý indikátor polohy.</li>
+      <li><strong>Počasí ve vaší poloze:</strong> Dokud pro vaši firmu ještě není známo místo pro náhled „Dnes v noci“,
+        určí aplikace, resp. prohlížeč – pouze pokud klepnete na „Zobrazit počasí pro mou polohu“ nebo
+        jste polohu již povolili – jednorázově přibližnou polohu, zaokrouhlí ji na přibližně 1 km a dotáže se s ní
+        našeho serveru na náledí a teplotu; tuto polohu neukládáme a nepřiřazujeme ji ani k vašemu účtu, ani
+        k vaší firmě, pouze vaše zařízení si pamatuje výsledek včetně zaokrouhlené polohy až 12 hodin.</li>
+    </ul>
+    <p>Mimo spuštěnou jízdu <strong>neprobíhá žádné určování polohy na pozadí</strong>; oprávnění
+      „Poloha vždy“ se nepoužívá. Projetá cesta se ukládá spolu s jízdou (v zařízení a v
+      cloudovém režimu ve vašem účtu) a slouží jako doklad o plnění povinnosti odklízet a sypat. Právní základ: čl. 6 odst. 1
+      písm. b) a f) GDPR. Používají-li aplikaci pracovníci firmy, informuje je firma o záznamu;
+      zaznamenává se pouze tehdy, když daná osoba sama spustila jízdu. Oprávnění lze kdykoli odebrat v
+      systémovém nastavení; aplikace zůstává použitelná (doklad pak bez razítka GPS, resp. bez trasy ulic).</p>
+    <h3>d2) Používání v prohlížeči (dashboard a „Terén“ [„Außendienst“])</h3>
+    <p>WinterDex lze se stejným účtem používat i v prohlížeči na adrese
+      <a href="https://dashboard.dexware.app/app/winterdex" target="_blank" rel="noopener">dashboard.dexware.app</a>: v dashboardu
+      (vyhodnocení na obrazovce) a v části „Terén“ (zaznamenávání zásahů a tras ulic přímo na místě, např. na iPhonu).
+      Zpracovávají se stejné údaje jako v aplikaci (písmena a až g; push oznámení podle písmene f přicházejí pouze
+      v aplikaci). Zvláštnosti v prohlížeči:</p>
+    <ul>
+      <li><strong>Poloha:</strong> Prohlížeč vás požádá o povolení. Poloha se používá pouze tehdy, když
+        zaznamenáváte zásah, nahráváte trasu ulic, kterou jste sami spustili, nebo zjišťujete počasí ve vaší poloze – a pouze dokud je stránka otevřená a
+        viditelná. Určování polohy na pozadí nebo při zamčeném zařízení v prohlížeči neprobíhá; přerušení
+        se v dokladu vyznačí jako pauza.</li>
+      <li><strong>Mezipaměť ve vašem zařízení:</strong> Aby se při slabém signálu nic neztratilo, ukládá
+        prohlížeč rozpracované a dosud nepřenesené zásahy a jízdy (včetně fotografií a poloh),
+        seznam objektů, jméno v poli „Kdo zaznamenal“ a vaše přihlášení lokálně ve vašem zařízení (úložiště prohlížeče).
+        Tyto údaje se používají pouze k přenosu do vašeho účtu a po přenosu, resp. při zahození se ze zařízení
+        odstraní. To je pro vámi požadovanou službu technicky nezbytné (§ 165 Abs. 3 TKG 2021); soubory cookie ani
+        úložiště pro reklamní nebo analytické účely neexistují.</li>
+      <li><strong>Fotografie:</strong> Fotografie si vybíráte sami prostřednictvím fotoaparátu nebo knihovny médií; před nahráním se
+        ve vašem zařízení zmenší.</li>
+      <li><strong>Vyhledávání adres a import:</strong> Pokud v dashboardu založíte nebo upravíte objekt bez polohy nebo
+        importujete objekty ze seznamu v Excelu, resp. CSV, určí prohlížeč polohu z adresy objektu prostřednictvím
+        vyhledávací služby Nominatim od OpenStreetMap (pro včasné varování před náledím a vzdálenost GPS; pouze u adres s PSČ a
+        obcí). Předává se adresa z pole adresy – z technických důvodů s vaší IP adresou –, nikoli
+        název objektu ani kontaktní údaje nebo údaje o zásazích. Je-li v poli adresy navíc uvedeno jméno (např. „Fam. Müller“),
+        může být předáno také; jména proto zadávejte do názvu objektu, nikoli do adresy. Při importu
+        lze vyhledávání polohy vypnout. Importovaný soubor a výsledky vyhledávání se zpracovávají pouze v
+        operační paměti vašeho prohlížeče a neukládají se do zařízení; ukládají se pouze založené
+        objekty ve vašem účtu.</li>
+      <li><strong>Mapy:</strong> Pro mapy v dashboardu a v části „Terén“ (např. jízdy, objekty, výkaz PDF)
+        načítá váš prohlížeč mapové dlaždice z OpenStreetMap – viz písmeno j.</li>
+      <li><strong>Nákup v prohlížeči:</strong> Pokud koupíte WinterDex Pro v dashboardu, otevře se objednávkový proces Paddle
+        jako okno na stránce – viz písmeno g.</li>
+      <li><strong>Doručování:</strong> Dashboard je poskytován prostřednictvím GitHub Pages (GitHub Inc., USA); přitom z technických
+        důvodů vznikají serverové logy (IP adresa, čas). Vaše údaje o účtu, objektech a zásazích nejsou uloženy
+        tam, ale stejně jako v aplikaci u Supabase (EU/Frankfurt).</li>
+    </ul>
+    <p>Právní základ: čl. 6 odst. 1 písm. b) a f) GDPR (stejně jako v aplikaci).</p>
+    <h3>e) Údaje o počasí</h3>
+    <p>Pro povětrnostní situaci, včasné varování před náledím (písmeno f), průvodce počasím, náhled „Dnes v noci“ a
+      průběh počasí v dokladu se náš server (Cloudflare Workers) dotazuje na údaje o počasí pro polohy vašich objektů, tras ulic, jízd a míst zásahů – zaokrouhlené na přibližně 1 km a bez jmen, adres nebo identifikátorů vaší
+      firmy – u GeoSphere Austria, u Deutscher Wetterdienst (pro místa v Německu) a u Open-Meteo. Vaše
+      zařízení k tomu předává souřadnice místa zásahu našemu serveru; teprve ten je zaokrouhlí na střed
+      rastru o velikosti přibližně 1 km. Deutscher Wetterdienst přitom obdrží pro každé pole rastru pouze jednou jeho střed (kvůli
+      aktualizaci občas znovu), abychom znali příslušnou obec a její nadmořskou výšku; jeho
+      předpovědi sněžení, jeho předpověď silničního počasí a předpovědi jednotlivých meteorologických stanic stahuje náš
+      server, aniž by předával vaše místa (u každé stanice pouze její veřejný identifikátor). Jeho oficiální výstrahy
+      zjišťuje náš server pro jednotlivé obce; Deutscher Wetterdienst přitom obdrží pouze veřejné identifikátory
+      obcí, v nichž leží vaše místa. Pro místa ve Švýcarsku využívá náš server navíc
+      aktuální naměřené hodnoty meteorologických stanic MeteoSchweiz; stahuje je jako jeden soubor pro všechny stanice,
+      MeteoSchweiz přitom neobdrží žádné údaje o vašich místech. Pro průběžnou kontrolu přesnosti stahuje náš
+      server také naměřené hodnoty veřejných meteorologických stanic GeoSphere Austria a Deutscher Wetterdienst – pouze
+      s veřejným identifikátorem příslušné stanice, bez údajů o vašich místech; na které stanice se dotazuje, vyplývá z přibližné polohy vašich míst. Nově zjišťované nadmořské výšky míst vypočítává
+      náš server z výškového modelu Copernicus (GLO-30), který je uložen na našem serveru; na nadmořské výšky se
+      za tímto účelem již nedotazuje u žádné jiné služby, již uložené výšky nadále používá. Aby se teplota vypočítala pro správnou nadmořskou výšku, obdrží Open-Meteo
+      při svých dotazech na počasí navíc nadmořskou výšku místa, zaokrouhlenou na 25 m. Meteorologické služby
+      obdrží z technických důvodů IP adresu našeho serveru, nikoli vaši. Zdroji údajů o počasí jsou GeoSphere
+      Austria, Deutscher Wetterdienst, MeteoSchweiz a Open-Meteo (otevřená data pod
+      licencí <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>),
+      pro přiřazení míst v Německu k jejich obci hranice obcí © GeoBasis-DE / BKG 2021 (data
+      upravena); vyhodnocuje je WinterDex, uvedené subjekty se na tom nepodílejí. Údaje o počasí patřící
+      k dokladu uchováváme stejně dlouho jako doklad. Právní základ: čl. 6 odst. 1 písm. b) GDPR.</p>
+    <h3>f) Včasné varování před náledím a průvodce počasím (push oznámení)</h3>
+    <p>S Pro (vlastní předplatné, zkušební období nebo prostřednictvím vašeho týmu) nastaví aplikace v cloudovém režimu push oznámení
+      sama, jakmile jsou pro WinterDex povolena oznámení – chybí-li povolení, aplikace se jednou zeptá (v
+      systému Android do verze 12 jsou oznámení povolena předem; verze aplikace starší než 0.7.14 je nastaví pouze po
+      zapnutí v nastavení). K tomu ukládáme k vaší firmě identifikátor zařízení pro
+      push oznámení (push token); aplikace ho obnovuje při spuštění a při návratu do aplikace.
+      Ke každému zařízení dále ukládáme platformu (Android nebo iOS), verzi aplikace, zvolené
+      druhy oznámení a jejich nastavení (např. množství, časové okno a okamžik sněhového budíku), zda je v zařízení nastaven budicí tón pro „Budit v noci“, kdy aplikace naposledy synchronizovala zařízení s naším serverem, čas posledního
+      úspěšného doručení a případně poslední chybu doručení. Existují tato oznámení:</p>
+    <ul>
+      <li><strong>Včasné varování před náledím:</strong> při riziku náledí v místech vašich zásahů časně ráno v čase nastaveném
+        ve firmě a předchozí večer jako předběžné varování. Zda vás WinterDex v noci (od 22 do 6 hodin) budí zvukem
+        („Budit v noci“), nastavujete pro každé zařízení zvlášť: Ve výchozím nastavení je zapnuto; členů týmu s rolí
+        Člen týmu se aplikace zeptá při prvním použití. Je-li zapnuto, zvoní včasné varování před náledím – v noci také
+        varování před ledovkou při mrznoucím dešti nebo při náledí naměřeném na meteorologické stanici v okolí – na zařízeních Android jako budík (hlasitostí budíku, i při ztlumení a v režimu „Nerušit“). Je-li vypnuto, přicházejí oznámení v noci bez zvuku a ráno je najdete.</li>
+      <li><strong>Sněhový budík:</strong> na přání budicí tón, když v místech vašich zásahů začne sněžit nebo se sněžení
+        očekává v příští hodině; od jakého množství, v jakých časech a zda hodinu předem nebo při začátku,
+        nastavujete pro každé zařízení zvlášť. Ve výchozím nastavení je zapnutý pouze v zařízení majitele. Režim „Nerušit“
+        obchází pouze tehdy, pokud to povolíte v nastavení svého zařízení.</li>
+      <li><strong>Přidělení zásahu:</strong> přidělí-li majitel nebo vedoucí vaší firmy zásah
+        (písmeno c), dostanou vybraní členové týmu oznámení prostřednictvím samostatného
+        kanálu oznámení. Obsahuje pouze počet objektů a čas, od kterého zásah platí – poznámka a
+        objekty jsou uvedeny pouze v aplikaci.</li>
+      <li><strong>Průvodce počasím:</strong> další upozornění na meteorologické jevy v místech vašich zásahů, také během dne a v
+        naléhavých případech (např. mrznoucí déšť) i v noci – například na začátek a konec sněžení, na mrznoucí
+        déšť a na oficiální meteorologické výstrahy GeoSphere Austria. Průvodce počasím zavádíme postupně; které
+        druhy oznámení jsou k dispozici, ukazuje aplikace.</li>
+      <li><strong>Testovací oznámení,</strong> která sami spustíte v aplikaci.</li>
+    </ul>
+    <p>Oznámení obsahují pouze druh meteorologického jevu, časy a množství, počet dotčených objektů a tras ulic (u „Sněžení skončilo“ také, u kolika z těchto objektů dnes ještě není zaznamenán žádný zásah) a
+      případně obec, resp. znění oficiální výstrahy – žádné názvy nebo adresy objektů či tras ulic a žádné údaje o tom, kdo kdy kde pracoval. Náš server je odesílá prostřednictvím push služby Expo, která je předává k
+      doručení službě Google Firebase Cloud Messaging (Android), resp. Apple Push Notification Service (iPhone/iPad);
+      přenáší se přitom pouze push token, nadpis a text oznámení (zkrácená verze pro zobrazení a
+      plný text, aby ho aplikace mohla po klepnutí zobrazit bez dalšího dotazu) a technické údaje pro
+      zobrazení (např. druh a pořadové číslo oznámení, kanál oznámení, doba platnosti). Jako místa pro oznámení slouží
+      vaše objekty, až 4 body každé aktivní trasy ulic a – nemá-li vaše firma žádnou aktivní trasu ulic –
+      až 4 body z jízd za posledních 30 dní (nejvýše 8 jízd); projetá cesta se k tomu tedy používá
+      i nad rámec dokladu. Pro tato místa se server dotazuje na údaje o počasí u GeoSphere Austria, u Deutscher
+      Wetterdienst a u Open-Meteo a pro místa ve Švýcarsku využívá navíc naměřené hodnoty MeteoSchweiz (pouze
+      souřadnice zaokrouhlené na přibližně 1 km, službě Open-Meteo navíc nadmořská výška zaokrouhlená na 25 m, službě Deutscher Wetterdienst pouze
+      jednou pro každé pole rastru jeho střed a pro oficiální výstrahy identifikátory obcí, službě MeteoSchweiz
+      žádné údaje o místě, viz písmeno e); chybí-li
+      objektu mapový bod, vyhledá ho server z adresy (písmeno j).</p>
+    <p>O oznámeních a souvisejících meteorologických jevech vedeme pro každou firmu protokol (čas, druh,
+      nadpis, zkrácená verze a text, počet zařízení, stav) – i pro oznámení, která se během zavádění vytvářejí pouze pro kontrolu
+      a neodesílají se. Potvrzení o doručení od Expo zaznamenáváme pro každé zařízení. Zda a kdy bylo oznámení
+      otevřeno, neukládáme. Členové vaší firmy vidí odeslaná oznámení firmy
+      za posledních 30 dní v seznamu oznámení (zvonek) v aplikaci a v dashboardu; která z nich jste už zobrazili,
+      si pamatuje pouze vaše zařízení, resp. váš prohlížeč (lokální úložiště), nám se to nepředává.
+      Majitel a vedoucí navíc vidí u každého člena týmu (e-mailová adresa a role) pouze, zda jsou oznámení aktivní na
+      některém z jeho zařízení, zda doručení naposledy selhalo, nebo zda žádná nedostává, a zda
+      ho WinterDex v noci budí zvukem („Budit v noci“ ano/ne) – bez časů, typu zařízení nebo push tokenu.</p>
+    <p>V nastavení aplikace v části „Budík při náledí (včasné varování)“ [„Glätte-Wecker (Frühwarnung)“] (v novějších verzích aplikace „Oznámení“)
+      můžete oznámení ve svém zařízení kdykoli vypnout: Push token se pak smaže a aplikace
+      zařízení znovu sama nepřihlásí, dokud je tam opět nezapnete. V novějších verzích aplikace tam můžete
+      také vypnout jednotlivé druhy oznámení, vypnout „Budit v noci“ a nastavit sněhový budík; tuto volbu provádí pouze ten, kdo zařízení používá, nikoli
+      majitel firmy.
+      Právní základ: čl. 6 odst. 1 písm. b) GDPR (oznámení jsou součástí služby Pro); navíc čl. 6
+      odst. 1 písm. f) GDPR pro využití jednotlivých bodů jízd jako míst pro varování (oprávněný zájem na
+      včasném varování ve vlastní oblasti zásahů – účel slučitelný s dokladem, čl. 6 odst. 4 GDPR; meteorologickým službám
+      se přitom předávají pouze zaokrouhlené souřadnice, resp. identifikátory obcí bez času nebo vazby na osoby) a také pro protokol,
+      potvrzení o doručení a přehled zařízení (oprávněný zájem vaší firmy i náš na tom, abychom mohli dohledat,
+      která oznámení byla odeslána a zda docházejí). Doba uložení: viz oddíl 5.</p>
+    <p><strong>Bezplatné varování před náledím na zkoušku:</strong> Firmy bez Pro si mohou v aplikaci v části „Oznámení“
+      jednou za zimu (1. října až 30. dubna) bezplatně vyzkoušet varování před náledím. Přihlásí-li se k tomu majitel,
+      ukládáme, která firma a která osoba se přihlásily na kterou zimu, kdy to bylo a kdy
+      bylo varování odesláno. Neukládáme přitom žádný obsah ani místa. Varování jde pouze do zařízení
+      této osoby. Pomocí těchto údajů zajišťujeme, aby varování na zkoušku přišlo pro každou firmu a osobu pouze jednou za zimu.
+      Mažou se po skončení zimy (od 1. května). Přihlášení lze až do odeslání varování v aplikaci
+      zrušit („Raději ne“). Právní základ: čl. 6 odst. 1 písm. b) GDPR (služba poskytnutá na přání
+      uživatele).</p>
+    <p>Používáte-li WinterDex v souhrnné aplikaci „Dexware – Prüfung &amp; Doku“, platí totéž s těmito rozdíly: Push
+      token patří k aplikaci Dexware (vlastní identifikátor u Expo a Google Firebase Cloud Messaging, pro všechny nástroje
+      aplikace Dexware stejný). K zařízení navíc ukládáme, že používá WinterDex v aplikaci Dexware, aby náš
+      server doručoval oznámení odděleně od aplikace WinterDex. Oznámení tam začínají textem „WinterDex:“; jako
+      technický údaj se navíc přenáší název nástroje, aby je aplikace Dexware přiřadila k WinterDex a po
+      klepnutí otevřela WinterDex. Oznámení můžete vypnout také v aplikaci Dexware v části Nastavení →
+      Oznámení [Einstellungen → Benachrichtigungen] (přepínač WinterDex): Pak – a také pokud se v aplikaci Dexware z WinterDex odhlásíte – aplikace
+      zařízení odhlásí a push token se u nás smaže. Viz také
+      <a href="https://dexware.app/cs/datenschutz.html">zásady ochrany osobních údajů aplikace Dexware</a>.</p>
+    <h3>g) Nákupy, Dexware Suite a program doporučení</h3>
+    <p>Předplatná se vyřizují přes Google Play, resp. Apple App Store; obchody zpracovávají platební údaje na
+      vlastní odpovědnost, my žádné platební údaje nedostáváme. Ke správě stavu nákupu používáme RevenueCat. Aby
+      předplatné platilo napříč aplikacemi (u WinterDex také předplatné Dexware Suite uzavřené do 26. 11. 2026 včetně), používáme
+      jako identifikátor nákupu nevratnou kontrolní hodnotu (SHA-256) vaší e-mailové adresy namísto adresy samotné. U
+      takových předplatných Suite je tato kontrolní hodnota navíc uvedena v seznamu stávajících předplatných na našem serveru Suite (Supabase, EU),
+      aby pro ně WinterDex zůstal odemčený.</p>
+    <p>Nákup v prohlížeči: V dashboardu (dashboard.dexware.app) si můžete WinterDex Pro koupit i přímo. Pak se otevře
+      objednávkový proces našeho prodejního partnera Paddle (Paddle.com Market Limited, Spojené království;
+      rozhodnutí Evropské komise o odpovídající ochraně; při nákupech z USA: Paddle.com Inc., USA; při nákupech z Kanady: Paddle.com (Canada) Ltd., Kanada) jako okno na stránce; váš prohlížeč k tomu teprve po kliknutí na
+      tarif načte programový kód a objednávkový formulář ze serverů Paddle. Paddle je při tomto nákupu prodejcem a
+      zpracovává údaje o nákupu a platbě jako samostatný správce; my žádné platební údaje nedostáváme. Aby byl
+      nákup přiřazen k vašemu účtu a nemuseli jste adresu znovu zadávat, obdrží RevenueCat a Paddle
+      přitom kromě identifikátoru nákupu také e-mailovou adresu vašeho účtu. Právní základ: čl. 6 odst. 1 písm. b) GDPR.
+      Podrobnosti: <a href="https://dexware.app/cs/datenschutz.html">dexware.app/datenschutz.html</a>, oddíl 7a.</p>
+    <p>Program doporučení („Doporučit a 3 měsíce zdarma“): Každá firma má kód doporučení. Zadá-li nová
+      firma kód, ukládáme, která firma kterou doporučila, identifikátory účtů obou majitelů
+      a identifikátor nákupu (SHA-256 e-mailu) doporučeného majitele. Pomocí něj se náš server dotazuje u RevenueCat, zda
+      má doporučená firma placené předplatné, a poté doporučující firmě připíše 3 měsíce Pro. Jména ani
+      e-mailové adresy nejsou v protokolu uvedeny; doporučující firma vidí pouze počty. Právní základ: čl. 6 odst. 1
+      písm. b) GDPR.</p>
+
+    <p>Celoroční balíček a kombinovaná cena (pouze pro firmy se sídlem v Německu, Rakousku, Švýcarsku nebo Lichtenštejnsku, v německé jazykové verzi aplikací a dashboardu Dexware): Aby nákup balíčku platil ve WinterDex i v ObjektDex a kombinovaná cena byla nabízena pouze
+      zákazníkům s ročním předplatným druhé aplikace, ověřuje náš server Suite (Supabase, EU) prostřednictvím identifikátoru nákupu (SHA-256
+      e-mailové adresy), zda pro tento účet běží předplatné ve WinterDex, resp. v ObjektDex. Ukládají se pouze údaje o předplatném
+      (produkt, doba trvání, obchod, resp. Paddle, druh období, u kombinované ceny číslo objednávky) – žádný obsah z
+      aplikací; oba účty v aplikacích zůstávají oddělené. Skončí-li roční předplatné druhé aplikace, ukončí náš server prostřednictvím
+      rozhraní Google Play, resp. – u nákupů v dashboardu Dexware – Paddle automatické prodloužení
+      kombi předplatného (číslo objednávky, žádné další údaje). Koupíte-li balíček nebo kombinovanou cenu v dashboardu Dexware
+      (dashboard.dexware.app), je prodejcem náš prodejní partner Paddle (Paddle.com Market Limited, Spojené království;
+      rozhodnutí Evropské komise o odpovídající ochraně; při nákupech z USA: Paddle.com Inc., USA; při nákupech z Kanady: Paddle.com (Canada) Ltd., Kanada), který zpracovává údaje o nákupu a platbě jako samostatný
+      správce; my žádné platební údaje nedostáváme. Aby byl nákup přiřazen k vašemu účtu, obdrží RevenueCat a
+      Paddle přitom identifikátor nákupu a e-mailovou adresu vašeho účtu (podrobnosti:
+      <a href="https://dexware.app/cs/datenschutz.html">dexware.app/datenschutz.html</a>, oddíl 7a). Právní základ: čl. 6 odst. 1 písm. b) GDPR. Doba uložení: po dobu trvání předplatného,
+      poté až 13 měsíců (doklad pro případ vrácení peněz a dotazů).</p>
+    <h3>h) E-maily od nás</h3>
+    <p>E-maily k přihlášení, potvrzení a heslu odesíláme prostřednictvím rozesílací služby Brevo (Sendinblue SAS, Francie).</p>
+    <p>Pokud jste přihlášeni alespoň v jedné aplikaci Dexware, dostáváte navíc v pondělí krátký přehled
+      úkolů, které jsou na řadě, a úkolů po termínu, a na začátku měsíce přehled zásahů dokončených v předchozím měsíci. Abyste
+      dostali pouze jeden e-mail, spojujeme k tomu údaje všech aplikací Dexware, ve kterých jste přihlášeni stejnou
+      e-mailovou adresou; za tím účelem porovnáváme vaši e-mailovou adresu mezi databázemi těchto aplikací. E-maily
+      mohou obsahovat názvy objektů, zařízení, vozidel nebo jména osob, které jsou zaznamenány ve vaší firmě. Týdenní
+      přehled může navíc obsahovat krátká upozornění na jiné aplikace Dexware. Odesílání přes Resend (Plus Five Five,
+      Inc., USA) na základě standardních smluvních doložek EU. Právní základ: náš oprávněný zájem připomínat vám
+      lhůty a dodatečně zajistit vaše doklady ve schránce (čl. 6 odst. 1 písm. f) GDPR). Přehledy můžete
+      kdykoli odhlásit přes odkaz v každém e-mailu a proti upozorněním na jiné aplikace můžete kdykoli
+      vznést námitku (neformálně na support@dexware.app); odhlášení ukládáme jako kontrolní hodnotu (hash) vaší
+      e-mailové adresy.</p>
+    <h3>i) Zpětná vazba („Nahlásit problém“, „Navrhnout vylepšení“)</h3>
+    <p>Když nám v aplikaci nebo v dashboardu pošlete zpětnou vazbu, ukládáme váš text, čas, verzi aplikace,
+      typ zařízení a operační systém a také identifikátor vašeho účtu a firmy, abychom mohli odpovědět a případně poděkovat
+      (např. dalšími dny Pro pro vaši firmu). U „Nahlásit problém“ připojí aplikace (od verze 0.7.19)
+      navíc poslední technická chybová hlášení, která zaznamenala v zařízení (nejvýše 14 dní stará,
+      např. proč nebylo možné přidat fotografii: čas, oblast, text chyby, velikost obrázku) – bez fotografií,
+      jmen, polohy nebo cest k souborům; příloha je viditelná ve vašem odeslaném hlášení. Ukládá se v databázi aplikace u Supabase
+      (datové centrum EU/Frankfurt). Nepište prosím do zprávy žádné údaje jiných osob. Právní základ:
+      čl. 6 odst. 1 písm. b) a f) GDPR (podpora a zlepšování aplikace). Zpětnou vazbu uchováváme, dokud ji
+      potřebujeme ke zpracování a dalšímu vývoji; smažete-li svůj účet, zpětná vazba se od vašeho účtu
+      oddělí. Na přání ji zcela smažeme (e-mail na datenschutz@dexware.app).</p>
+    <h3>j) OpenStreetMap: mapy, poloha z adresy a názvy ulic</h3>
+    <p>Pro mapy, mapové body a názvy ulic používáme volně dostupné služby komunity OpenStreetMap. Těmto
+      službám předáváme pouze adresy, souřadnice, resp. výřezy mapy, jak je popsáno níže – žádné názvy objektů,
+      kontaktní údaje, e-mailové adresy, identifikátory účtů nebo firem, fotografie ani obsah zásahů. Co je uvedeno v poli adresy
+      objektu, putuje jako adresa do vyhledávací služby; jména osob proto zadávejte do názvu objektu,
+      nikoli do adresy.</p>
+    <ul>
+      <li><strong>Mapa ve výkazu jízdy a v prohlížeči:</strong> Vytvoříte-li výkaz PDF k jízdě, načte aplikace
+        potřebné mapové dlaždice z mapového serveru OpenStreetMap Foundation (tile.openstreetmap.org); v dashboardu a
+        v části „Terén“ načítá váš prohlížeč dlaždice zobrazovaných map. Přitom se z technických důvodů přenáší vaše
+        IP adresa a oblast mapy (čísla dlaždic), nikoli samotná stopa jízdy – čáru vykresluje vaše
+        zařízení. Dlaždice doručuje OpenStreetMap Foundation prostřednictvím celosvětové sítě vyrovnávacích serverů
+        (Content Delivery Network). Načtené dlaždice uchovává aplikace až 14 dní v mezipaměti vašeho zařízení,
+        aby je další výkaz ze stejné oblasti nemusel znovu stahovat.</li>
+      <li><strong>Kreslení trasy ulic v dashboardu:</strong> Pokud majitelé nebo vedoucí v dashboardu založí trasu ulic
+        na mapě nebo ji tam upravují, načte váš prohlížeč uliční síť zobrazené oblasti přímo ze
+        serveru Overpass ovp.dresel.systems (Christian Dresel, Fürth, Německo), při jeho poruše ze serveru
+        overpass.private.coffee (spolek Private.coffee, Rakousko) – aby nakreslená čára sledovala ulice a
+        aby byl navržen název ulice. Dotazy se provádějí pro obdélníky ze stejného pevného mapového rastru jako u
+        párování s mapou níže (každý přibližně 550 × 550 m); přitom se z technických důvodů přenáší vaše IP adresa a tyto obdélníky
+        – žádná jména, jízdy, objekty ani identifikátory vaší firmy. Načtená uliční síť zůstává pouze v
+        operační paměti vašeho prohlížeče, dokud stránku neopustíte. Je-li na stránce vypnuto „Přichytávat k ulicím“ [„An Straßen einrasten“],
+        váš prohlížeč se již na nic nedotazuje.</li>
+      <li><strong>Poloha z adresy (včasné varování před náledím):</strong> Nemá-li objekt ještě mapový bod, vyhledá
+        náš server jeho polohu prostřednictvím vyhledávací služby Nominatim nadace OpenStreetMap Foundation – pouze pro firmy, které
+        dostávají varování před náledím jako push oznámení, a pouze u adres s PSČ a obcí. Předává se
+        pouze adresa ve tvaru „ulice číslo domu, PSČ obec“: Název objektu se nikdy nepředává, dodatky před ulicí oddělené
+        čárkou (např. „Fam. Müller, …“) se odříznou. Je-li jméno ve stejné části
+        jako ulice nebo obec (např. „Hauptstraße 5 bei Müller“ nebo „8010 Graz (Fam. Müller)“), předá se také – jména
+        proto patří do názvu objektu, nikoli do adresy. Dotaz zadává náš server, vaše IP adresa se
+        přitom nepředává.
+        Je-li výsledek přesný na úroveň domu a jednoznačný, zapíšeme ho do objektu jako mapový bod (existující
+        mapový bod nikdy nepřepíšeme); jinak slouží pouze pro varování před náledím a je uložen v
+        mezipaměti ve vaší databázi (tam místo adresy pouze kontrolní hodnota). Nastavíte-li mapový bod
+        objektu sami, pro tento objekt žádné vyhledávání neprobíhá.</li>
+      <li><strong>Názvy ulic ve výkazu jízdy:</strong> Aby výkaz ukazoval, kdy byla jízda na které ulici,
+        zjišťuje náš server po nahrání jízdy (cloudový režim) ulice a obce z OpenStreetMap:
+        <br/>(1) Párování s mapou (běžný případ): Serverová funkce u Supabase (spouštěná v regionu EU Frankfurt nad
+        Mohanem) načítá uliční síť pro obdélníky z
+        dlaždic pevného mapového rastru (každý přibližně 550 × 550 m), kterými jízda vede – nikoli samotnou stopu; tyto
+        obdélníky umožňují rozpoznat oblast jen zhruba, již uložené dlaždice se znovu nenačítají. Dotazuje se
+        server Overpass ovp.dresel.systems (Christian Dresel, Fürth, Německo), při jeho poruše
+        overpass.private.coffee (spolek Private.coffee, Rakousko). Pro určení obce se funkce dotazuje vyhledávací služby
+        Nominatim na adrese nominatim.dresel.systems (rovněž Christian Dresel) na jednotlivé body, jejichž obec ještě
+        není známa (většinou několik na jízdu).
+        <br/>(2) Dotaz podél stopy (záložní postup): Nemá-li jízda 6 minut po nahrání ještě žádné
+        názvy ulic (např. protože párování s mapou nefunguje nebo je příliš pomalé), odešle náš server u Cloudflare body
+        podél projeté stopy do vyhledávací služby Nominatim nadace OpenStreetMap Foundation (nominatim.openstreetmap.org)
+        – až přibližně 60 na jízdu, zhruba každých 200 m, v odbočkách a pro přesnější určení
+        změny ulice. Dotazy jedné jízdy se odesílají krátce po sobě; dohromady body odrážejí přibližný
+        průběh jízdy. Je-li párování s mapou dočasně vypnuto (například po poruše), děje se
+        to u každé jízdy hned po nahrání. Jakmile párování s mapou opět funguje, výsledek se podle (1)
+        přepočítá. Body podél stopy neposíláme službám, které provozuje Christian Dresel.
+        <br/>V obou případech odcházejí pouze souřadnice, resp. obdélníky – bez času, jmen nebo identifikátorů vaší
+        firmy. Dotazy zadávají naše servery (Supabase, resp. Cloudflare), nikoli vaše zařízení; vaše IP adresa se
+        nepředává. Jak požadují provozovatelé, nesou dotazy identifikátor programu s naší
+        kontaktní adresou a odkazem na naše webové stránky. Zjištěné názvy ulic ukládáme k jízdě ve vašem
+        účtu; nejsou součástí ověřovacího kódu jízdy.</li>
+    </ul>
+    <p>OpenStreetMap Foundation (Spojené království), Christian Dresel (provozovatel ovp.dresel.systems a
+      nominatim.dresel.systems, Fürth, Německo) a spolek Private.coffee (Rakousko) zpracovávají dotazy
+      jako samostatní správci podle svých vlastních podmínek používání a zásad ochrany osobních údajů (OpenStreetMap:
+      <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">osmfoundation.org/wiki/Privacy_Policy</a>;
+      dresel.systems: <a href="https://nominatim.dresel.systems/impressum.html#datenschutz" target="_blank" rel="noopener">nominatim.dresel.systems/impressum.html#datenschutz</a>
+      – tam mimo jiné protokol webového serveru s vyvolanou adresou včetně souřadnic, IP adresou našeho serveru (při kreslení trasy ulic v dashboardu: vaší IP adresou)
+      a identifikátorem programu, který se po 14 dnech maže; dotazy přes IPv4 šifrovaně předává dál předřazený server v Německu, který
+      on sám neprovozuje); nejsou našimi zpracovateli. Pro
+      Spojené království existuje rozhodnutí Evropské komise o odpovídající ochraně (čl. 45 GDPR, v prosinci 2025 prodloužené do
+      konce roku 2031). Uliční síť načtenou z OpenStreetMap
+      a hranice obcí ukládáme do mezipaměti bez propojení s jízdami, firmami nebo účty
+      a používáme je znovu pro všechny jízdy ve stejné oblasti. Právní základ: čl. 6 odst. 1
+      písm. b) GDPR (vámi používané funkce varování před náledím, výkaz jízdy a kreslení trasy ulic) a čl. 6 odst. 1 písm. f) GDPR
+      (náš oprávněný zájem poskytovat mapy a názvy ulic v souladu se zásadou minimalizace údajů z volných mapových dat namísto prostřednictvím komerčních
+      mapových služeb). Pokud zaznamenáváte údaje třetích osob (např. adresy vašich zákazníků), předáváme
+      je z vašeho pověření (viz <a href="/cs/dpa.html">smlouva o zpracování osobních údajů</a>).</p>
+
+    <h3 id="kunden-link">k) Zákaznický odkaz pro vašeho zákazníka</h3>
+    <p>S WinterDex Pro mohou majitelé a vedoucí firmy pro každý objekt vytvořit tajný odkaz a předat ho svému
+      zákazníkovi (např. správci nemovitosti, vlastníkovi, obci). Kdo odkaz otevře, vidí v prohlížeči bez účtu
+      zaznamenané zásahy tohoto jednoho objektu: datum a čas, úkon, posypový materiál, povětrnostní situaci v době
+      zásahu, zda bylo potvrzeno razítko GPS u objektu, fotografie, ověřovací kód a čas přijetí serverem a také název a
+      adresu objektu a firmy (s brandingem Pro i logo). Nezobrazují se souřadnice GPS a stopy jízd,
+      poznámky, zdůvodnění storna, kontaktní údaje a – pokud firma výslovně nezapne „Iniciály“ nebo „Jméno“
+      – jména pracovníků.</p>
+    <ul>
+      <li><strong>Předání na váš pokyn:</strong> Vytvořením a předáním odkazu nám dáváte pokyn zpřístupnit tyto
+        údaje každému, kdo odkaz zná. Předávejte ho pouze osobám, které mají doklady vidět.
+        Můžete ho kdykoli odvolat nebo vytvořit nový (dosavadní pak okamžitě přestane platit) a nastavit
+        datum vypršení platnosti. Skončí-li WinterDex Pro, zobrazuje odkaz po dodatečné lhůtě 3 dnů už jen „Doklady jsou momentálně
+        pozastaveny“.</li>
+      <li><strong>Jména pracovníků:</strong> Zapne-li firma iniciály nebo jména, informuje o tom své zaměstnance
+        (viz <a href="/cs/dpa.html">smlouva o zpracování osobních údajů</a>, § 4a).</li>
+      <li><strong>Při přístupu</strong> ukládáme pro každý odkaz pouze počet přístupů a čas posledního přístupu
+        (viditelné pro majitele a vedoucí firmy). Na ochranu před systematickým zkoušením odkazů zpracováváme
+        IP adresu požadavku (u IPv6 pouze síťový rozsah /64) výhradně jako solenou kontrolní hodnotu pro omezení
+        počtu přístupů a mažeme ji nejpozději po dvou dnech. Jméno, e-mailovou adresu ani jiné údaje
+        osoby, která odkaz otevírá, neshromažďujeme. Fotografie se doručují prostřednictvím odkazů, které po 15 minutách pozbývají platnosti. Stránka
+        nenastavuje žádné soubory cookie, nepoužívá žádné analytické ani reklamní služby a není indexována vyhledávači.</li>
+      <li><strong>Technika:</strong> Stránka je umístěna na dashboard.dexware.app (doručování prostřednictvím GitHub Pages, viz
+        písmeno d2). Tajná část odkazu je uvedena za „#“ a prohlížeč ji GitHubu nepředává;
+        doklady poskytuje serverová funkce u Supabase (Edge Function, region EU Frankfurt).</li>
+    </ul>
+    <p>Právní základ: Pro firmu čl. 6 odst. 1 písm. b) GDPR (plnění smlouvy o zimní údržbě se
+      zákazníkem), resp. písm. f) GDPR (oprávněný zájem na prokázání vůči zákazníkovi); tyto údaje zpracováváme
+      z jejího pověření (čl. 28 GDPR, <a href="/cs/dpa.html">smlouva o zpracování osobních údajů</a>). Pro
+      omezení počtu přístupů čl. 6 odst. 1 písm. f) GDPR (ochrana před zneužitím).</p>
+
+    <h3 id="pruefseite">l) Veřejná ověřovací stránka pro doklady</h3>
+    <p>Na <a href="/pruefen/">winterdex.dexware.app/pruefen</a> může každý, kdo zná ověřovací kód z dokladu WinterDex
+      (např. zákazník, pojišťovna nebo soud, kterému firma výkaz předala), bez účtu ověřit, zda je
+      záznam na serveru uložen beze změny. Výkazy PDF k tomu obsahují QR kód a odkaz na tuto stránku.</p>
+    <ul>
+      <li><strong>Zobrazuje se</strong> pouze: zda je záznam beze změny, datum a čas (začátek, konec, online záloha),
+        úkon, „Stav na místě“, zda existuje razítko GPS u objektu (bez souřadnic), počet fotografií a jejich
+        kontrolní součty (bez obrázků), poznámka o stornu s datem (bez zdůvodnění) a přibližné místo objektu v podobě
+        PSČ a obce. U jízd po trase ulic ujetá délka a pokrytí, bez projeté cesty a bez názvů tras ulic; u
+        dokladů o počasí krátká věta o povětrnostní situaci. Nezobrazují se jména pracovníků, firmy ani objektu,
+        ulice a číslo domu, poznámky, fotografie a souřadnice.</li>
+      <li><strong>Ověřovací kód výkazu:</strong> Vytvoří-li člen v aplikaci výkaz objektu nebo knihu jízd, ukládáme
+        ověřovací kód celého výkazu spolu s ověřovacími kódy (resp. identifikátory) obsažených záznamů, objektem,
+        označením období (např. „prosinec 2026“), časem a účtem, který výkaz vytvořil. Ověřovací stránka tak i
+        pro celý výkaz ukazuje, zda jsou všechny záznamy beze změny. Bez připojení k síti vznikne výkaz bez tohoto záznamu.</li>
+      <li><strong>Při přístupu</strong> zadaný kód neukládáme. Na ochranu před systematickým zkoušením kódů
+        zpracováváme IP adresu požadavku (u IPv6 pouze síťový rozsah /64) výhradně jako solenou kontrolní hodnotu
+        pro omezení počtu přístupů a mažeme ji nejpozději po dvou dnech. Stránka nenastavuje žádné soubory cookie a nepoužívá žádné
+        analytické ani reklamní služby.</li>
+      <li><strong>Technika:</strong> Stránka patří k těmto webovým stránkám (GitHub Pages, viz oddíl 8). Ověřovací kód z
+        QR kódu je uveden za „#“ a prohlížeč ho GitHubu nepředává; ověření provádí databázová funkce
+        u Supabase (region EU Frankfurt); Supabase přitom z technických důvodů zpracovává vaši IP adresu ve svých serverových protokolech. Vyberete-li na stránce fotografii k porovnání, vypočítá váš prohlížeč
+        kontrolní součet ve vašem zařízení; fotografie se nepředává.</li>
+    </ul>
+    <p>Právní základ: Pro firmu čl. 6 odst. 1 písm. f) GDPR (oprávněný zájem na tom, aby příjemci
+      dokladu mohli sami ověřit, že je nezměněný); tyto údaje zpracováváme z jejího pověření (čl. 28 GDPR,
+      <a href="/cs/dpa.html">smlouva o zpracování osobních údajů</a>). Pro omezení počtu přístupů čl. 6 odst. 1 písm. f) GDPR (ochrana před
+      zneužitím).</p>
+
+    <h3 id="auftraggeber-bericht">m) Doklad e-mailem vašemu zákazníkovi</h3>
+    <p>S WinterDex Pro mohou majitelé a vedoucí firmy pro každý objekt zadat e-mailovou adresu svého zákazníka
+      (např. správce nemovitosti, vlastníka, obce) a zapnout, aby zákazník po každém dni se zásahem
+      automaticky dostával doklad e-mailem (kolem 18. hodiny, nejvýše jeden e-mail denně; více objektů pro stejnou
+      adresu přijde v jednom e-mailu). E-mail obsahuje pro každý objekt název a adresu, datum a čas zásahů, úkon,
+      posypový materiál, povětrnostní situaci v době zásahu, zda bylo potvrzeno razítko GPS u objektu, zda byl zásah zaznamenán
+      dodatečně, počet fotografií, ověřovací kód, upozornění na dodatečně stornované, již nahlášené zásahy (datum a
+      úkon, bez zdůvodnění) a také odkaz na stránku s doklady zákaznického odkazu (písmeno k). Hlásí se pouze
+      zásahy ode dne zapnutí. Neobsahuje souřadnice GPS, stopy jízd, poznámky, zdůvodnění storna ani
+      – pokud firma u zákaznického odkazu nezapne „Iniciály“ nebo „Jméno“ – jména pracovníků. Bez
+      platného zákaznického odkazu se žádný e-mail neodesílá.</p>
+    <ul>
+      <li><strong>Odesílání na pokyn firmy:</strong> Zapnutím nám firma dává pokyn zasílat tyto údaje na
+        zadanou adresu. Firma zajišťuje, že smí svému zákazníkovi zasílat doklady e-mailem
+        (např. sjednáno ve smlouvě o zimní údržbě). Jako odesílatel je uveden název firmy s dodatkem „přes WinterDex“ a naše adresa support@dexware.app; odpovědi na e-mail jdou přímo firmě.</li>
+      <li><strong>Odhlášení:</strong> Každý e-mail obsahuje odkaz pro odhlášení (také jako odhlášení jedním kliknutím v e-mailovém programu).
+        Po odhlášení nebo nahlášení spamu se na tuto adresu již žádné e-maily neposílají; firma je nemůže znovu
+        zapnout. Zasílání na nedoručitelné adresy se automaticky zastaví.</li>
+      <li><strong>Ukládá se</strong> zadaná adresa, její stav (aktivní, odhlášená, nedoručitelná),
+        náhodný klíč pro odhlášení, čas a počet e-mailů, protokol odesílání bez obsahu a informace o tom, které zásahy
+        již byly nahlášeny (lhůty viz oddíl 5). Skončí-li WinterDex Pro, po dodatečné lhůtě 3 dnů se již žádné
+        e-maily neodesílají.</li>
+      <li><strong>Otevření a kliknutí:</strong> Nevyhodnocujeme, zda nebo kdy byl e-mail otevřen nebo zda bylo kliknuto
+        na odkaz v něm. Rozesílací služba Brevo počítá otevření a kliknutí těchto e-mailů pouze anonymně jako celkový počet, bez
+        vazby na adresu příjemce. Odkazy v e-mailu mohou vést přes přesměrovací adresu Brevo; přitom
+        Brevo z technických důvodů zpracovává IP adresu požadavku.</li>
+      <li><strong>Technika:</strong> Odesílání přes Brevo (Sendinblue SAS, Francie, zpracování v EU); serverová funkce
+        běží u Supabase (Edge Function, region EU Frankfurt). Stránka pro odhlášení je umístěna na dashboard.dexware.app
+        (doručování prostřednictvím GitHub Pages, viz písmeno d2); klíč pro odhlášení je uveden za „#“ a prohlížeč ho
+        GitHubu nepředává. Stránka nenastavuje žádné soubory cookie a není indexována vyhledávači.</li>
+    </ul>
+    <p>Právní základ: Pro firmu čl. 6 odst. 1 písm. b) GDPR (plnění smlouvy o zimní údržbě se
+      zákazníkem), resp. písm. f) GDPR (oprávněný zájem na prokázání vůči zákazníkovi); tyto údaje zpracováváme
+      z jejího pověření (čl. 28 GDPR, <a href="/cs/dpa.html">smlouva o zpracování osobních údajů</a>). Pro zastavení
+      zasílání na nedoručitelné a odhlášené adresy čl. 6 odst. 1 písm. f) GDPR (doručitelnost, ochrana před nevyžádanými
+      e-maily).</p>
+
+    <h2>4. Zpracovatelé a příjemci</h2>
+    <ul>
+      <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapur; databáze a přihlašování; datový region EU/Frankfurt; standardní smluvní doložky EU) – ukládá údaje o účtech, objektech a zásazích; dále pomocí serverové funkce (Edge Function, spouštěná rovněž v regionu EU Frankfurt) zjišťuje názvy ulic k jízdám (písmeno j).</li>
+      <li><strong>Cloudflare</strong> (Cloudflare, Inc., USA; server/Workers; standardní smluvní doložky EU) – technické zpracování dotazů na počasí
+        a časově řízených úloh (včasné varování před náledím, stahování údajů o počasí, poloha z adresy, názvy ulic k
+        jízdám).</li>
+      <li><strong>GeoSphere Austria</strong> (Spolkový ústav pro geologii, geofyziku, klimatologii a meteorologii, Vídeň;
+        samostatný správce) – údaje o počasí a oficiální meteorologické výstrahy; od našeho serveru obdrží výhradně souřadnice
+        zaokrouhlené na přibližně 1 km bez jmen, adres nebo identifikátorů; naměřené hodnoty meteorologických stanic stahuje náš server
+        pouze s jejich veřejným identifikátorem (písmeno e).</li>
+      <li><strong>Open-Meteo</strong> – údaje o počasí; od našeho serveru obdrží výhradně souřadnice zaokrouhlené na přibližně 1 km
+        a nadmořskou výšku zaokrouhlenou na 25 m (místa zásahů; pro včasné varování před náledím objekty a jednotlivé body tras ulic, resp. jízd). Na nadmořské výšky se náš server u Open-Meteo již nedotazuje (písmeno e).</li>
+      <li><strong>Deutscher Wetterdienst</strong> (vrchní spolkový úřad, Offenbach nad Mohanem, Německo; samostatný
+        správce) – údaje o počasí, oficiální výstrahy a přiřazení k obci pro místa v Německu; od
+        našeho serveru obdrží výhradně jednou pro každé pole rastru jeho střed (zaokrouhlený na přibližně 1 km) a pro oficiální
+        výstrahy veřejné identifikátory dotčených obcí, vždy bez jmen, adres nebo identifikátorů vaší
+        firmy;
+        předpovědi a naměřené hodnoty stahuje náš server bez uvedení místa, u každé meteorologické stanice pouze s jejím veřejným
+        identifikátorem (písmeno e).</li>
+      <li><strong>OpenStreetMap Foundation</strong> (Spojené království; samostatný správce; rozhodnutí Evropské komise
+        o odpovídající ochraně) – mapové dlaždice pro mapy ve výkazu z aplikace a v prohlížeči (z technických důvodů obdrží IP adresu a
+        oblast mapy) a vyhledávací služba Nominatim (obdrží adresy objektů bez názvů objektů, resp. – pouze v záložním postupu –
+        souřadnice bodů podél stopy jízdy, bez času; při vyhledávání adres v dashboardu navíc z technických
+        důvodů vaši IP adresu). Viz písmena d2 a j.</li>
+      <li><strong>Christian Dresel</strong> (Fürth, Německo; služby ovp.dresel.systems a nominatim.dresel.systems;
+        samostatný správce) – uliční síť a obce pro názvy ulic k jízdám; od našeho serveru obdrží
+        pouze obdélníky z dlaždic pevného mapového rastru a souřadnice jednotlivých bodů pro určení obce,
+        vždy bez času – žádné body podél stopy jízdy (písmeno j).</li>
+      <li><strong>Private.coffee</strong> (spolek, Rakousko; samostatný správce) – pouze při poruše
+        ovp.dresel.systems: uliční síť pro obdélníky z dlaždic pevného mapového rastru (písmeno j).</li>
+      <li><strong>Expo</strong> (650 Industries, Inc., USA; pouze dokud jsou v zařízení zapnuta push oznámení – včasné varování před náledím, sněhový budík, průvodce počasím –, viz písmeno f) – doručování push oznámení; obdrží push token, nadpis a text oznámení (zkrácenou verzi a plný text, bez názvů nebo adres objektů či tras ulic) a technické údaje pro zobrazení. Předávání k doručení službě Google Firebase Cloud Messaging (Android), resp. Apple Push Notification Service (iPhone/iPad). Předání do USA na základě standardních smluvních doložek EU, resp. rámce EU–USA pro ochranu osobních údajů (EU-US Data Privacy Framework).</li>
+      <li><strong>Mapová služba</strong> (Android: Google Maps od Google Ireland Ltd.; iPhone: Apple Mapy) – zobrazuje mapu objektů a tras ulic. Vaše zařízení přitom načítá výřezy mapy přímo od poskytovatele (technicky nezbytné: IP adresa a
+        zobrazená oblast mapy). Převod adresy objektu na mapový bod v aplikaci zajišťuje
+        lokalizační služba vašeho zařízení (Android: Google, iPhone: Apple); adresa přitom putuje k tomuto poskytovateli.</li>
+      <li><strong>Google</strong> (pouze při použití přihlášení přes Google) – autentizace; obdržíme e-mailovou adresu a jméno.</li>
+      <li><strong>Apple</strong> (pouze při použití „Přihlásit přes Apple“ [„Mit Apple anmelden“] na iPhonu) – autentizace; obdržíme identifikátor, vaši e-mailovou adresu (na přání přeposílací adresu anonymizovanou společností Apple) a – pokud ho uvolníte – vaše jméno.</li>
+      <li><strong>Google Play, resp. Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; stav nákupu s pseudonymním identifikátorem; standardní smluvní doložky EU) – vyřizování nákupů v aplikaci (pokud uzavřete předplatné); žádné platební údaje nedostáváme.</li>
+      <li><strong>Paddle</strong> (Paddle.com Market Limited, Spojené království; samostatný správce; rozhodnutí Evropské komise o odpovídající ochraně; při nákupech z USA: Paddle.com Inc., USA; při nákupech z Kanady: Paddle.com (Canada) Ltd., Kanada) – pouze při nákupu v prohlížeči (písmeno g): prodejce, objednávkový proces a zpracování plateb; obdrží e-mailovou adresu a identifikátor nákupu vašeho účtu, údaje zadané v objednávkovém procesu a z technických důvodů vaši IP adresu. RevenueCat při nákupu v prohlížeči rovněž obdrží e-mailovou adresu vašeho účtu.</li>
+      <li><strong>Brevo</strong> (Sendinblue SAS, Francie; zpracování v EU) – odesílání e-mailů k přihlášení, potvrzení a heslu a také e-mailů s doklady zákazníkům (písmeno m).</li>
+      <li><strong>Resend</strong> (Plus Five Five, Inc., USA) – odesílání týdenních a měsíčních přehledů e-mailem; standardní smluvní doložky EU.</li>
+      <li><strong>Google</strong> (Gmail; Google Ireland Ltd., Irsko, a Google LLC, USA; rámec EU–USA pro ochranu osobních údajů, EU-US Data Privacy Framework) – odesílání představovacího e-mailu obcím a schránka pro odpovědi na support@dexware.app (oddíl 9).</li>
+      <li><strong>Zákazníci firmy</strong> (pouze pokud majitel nebo vedoucí vytvoří a předá zákaznický odkaz, písmeno k, resp. zapne doklad e-mailem, písmeno m) – vidí, resp. obdrží tam uvedené údaje k příslušnému objektu.</li>
+      <li><strong>Kdo zná ověřovací kód</strong> (např. příjemci výkazu, písmeno l) – vidí na ověřovací stránce tam uvedené základní údaje, bez jmen a bez adresy.</li>
+    </ul>
+    <p>Používání v prohlížeči (dashboard Dexware, „Na místě“ [„Vor Ort“]): viz
+      <a href="https://dexware.app/cs/datenschutz.html">dexware.app/datenschutz.html</a>, oddíl 6a.</p>
+
+    <h2>5. Doba uložení</h2>
+    <p>Vaše údaje zůstávají uloženy, dokud existuje váš účet. Dokumentace zásahů je záměrně
+      koncipována jako nezměnitelná (důkazní účel); se smazáním účtu se zcela odstraní.
+      Výjimka – program doporučení: Záznam v protokolu (identifikátory firem a účtů, identifikátor nákupu jako
+      kontrolní hodnota SHA-256, bez jmen nebo e-mailových adres) zůstává uchován až dva roky, aby kód nebylo možné
+      uplatnit vícekrát smazáním a opětovným založením (čl. 6 odst. 1 písm. f) GDPR).
+      Mezipaměť z vyhledávání polohy (písmeno j) se maže spolu s příslušným objektem, názvy ulic
+      jízdy spolu s jízdou, resp. s vaším účtem. Uliční síť a hranice obcí z
+      OpenStreetMap uložené v mezipaměti (bez propojení s jízdami, firmami nebo účty) mažeme po 180, resp. 400 dnech a v případě potřeby
+      je načítáme znovu.
+      Push oznámení (písmeno f): Údaje o zařízení mažeme, jakmile v zařízení oznámení
+      vypnete nebo push služba ohlásí, že zařízení již není registrováno, nejpozději s vaším účtem;
+      potvrzení o doručení od Expo s vazbou na zařízení nejpozději po 30 dnech (poté zůstanou pouze počty bez vazby na zařízení),
+      protokol oznámení a meteorologických jevů nejpozději po 13 měsících.
+      Upozornění „… je na místě“ (písmeno c) se maže nejpozději 30 minut po posledním signálu aplikace,
+      historie kol (začátek, jméno) po 400 dnech, stejně jako přidělení zásahů a jejich potvrzení;
+      údaj o odpovědnosti za objekt, dokud ho firma nezmění nebo dokud není objekt smazán.
+      Zákaznické odkazy (písmeno k): Odvolaný odkaz nebo odkaz s vypršenou platností zůstává jako zablokovaný záznam (s počtem a
+      časem posledního přístupu) až do smazání objektu, resp. vašeho účtu, aby tentýž odkaz již nikdy znovu
+      nezačal platit; kontrolní hodnoty pro omezení počtu přístupů mažeme nejpozději po dvou dnech.
+      Ověřovací kódy výkazů (písmeno l) zůstávají stejně jako zásahy uloženy až do smazání vašeho účtu; kontrolní hodnoty
+      pro omezení počtu přístupů na ověřovací stránce mažeme nejpozději po dvou dnech.
+      Doklad e-mailem (písmeno m): Zadaná adresa u každého objektu zůstává uložena, dokud ji firma nezmění
+      nebo dokud není objekt smazán; záznam o každém příjemci (adresa, stav, klíč pro odhlášení, počet a čas
+      e-mailů) až do smazání firmy, aby odhlášení platilo trvale. Protokol odesílání bez obsahu mažeme
+      po 400 dnech, seznam nahlášených zásahů po 90 dnech.
+      Zákonné povinnosti uchovávání tím nejsou dotčeny.</p>
+
+    <h2>6. Vaše práva</h2>
+    <p>Máte právo na přístup, opravu, výmaz, omezení zpracování,
+      přenositelnost údajů a právo vznést námitku (čl. 15–21 GDPR) a také právo podat stížnost u
+      rakouského úřadu pro ochranu osobních údajů (Datenschutzbehörde; § 24 DSG; <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a>)
+      nebo u jiného dozorového úřadu v EU nebo EHP, zejména u dozorového úřadu státu, ve kterém bydlíte nebo pracujete, v Německu např. u dozorového úřadu vaší spolkové země
+      (čl. 77 GDPR).</p>
+
+    <h2>7. Smazání účtu</h2>
+    <p>Přímo v aplikaci v části <strong>Nastavení → Smazat účet</strong> nebo e-mailem –
+      podrobnosti: <a href="/cs/delete-account.html">Smazání účtu a údajů</a>.</p>
+
+    <h2>8. Tyto webové stránky</h2>
+    <p>Tyto webové stránky jsou poskytovány prostřednictvím GitHub Pages (GitHub, Inc., USA). Při jejich načtení zpracovává GitHub z technických
+      důvodů serverové logy (IP adresa, čas, vyvolaná stránka); my je nevyhodnocujeme. Právní základ:
+      čl. 6 odst. 1 písm. f) GDPR (bezpečný provoz). Předání do USA na základě rámce EU–USA pro ochranu osobních údajů (EU-US Data Privacy Framework), resp. standardních smluvních doložek EU. Webové stránky nenastavují žádné soubory cookie a nezačleňují žádné sledovací nástroje, písma
+      ani skripty třetích stran.</p>
+    <p id="streuprotokoll-online"><strong>Online protokol o posypu.</strong> Co zadáte do nástroje <a href="/streuprotokoll-online.html">Online protokol o posypu („Streuprotokoll online“)</a>
+      (objekt, zásahy, jména, poznámky), ukládá pouze váš prohlížeč ve vašem zařízení (Web Storage, „localStorage“), aby
+      to tam bylo i při příští návštěvě. Nepředává se to ani nám, ani třetím stranám; nemůžeme do toho nahlížet. Záznamy smažete
+      pomocí „Smazat všechny zásahy“ („Alle Einsätze löschen“) nebo prostřednictvím dat prohlížeče. Uložení ve vašem zařízení je pro vámi
+      požadovaný nástroj nezbytně nutné (§ 25 Abs. 2 Nr. 2 TDDDG, resp. § 165 Abs. 3 TKG 2021); nenastavují se žádné soubory cookie.</p>
+
+    <h2 id="gemeinde-mail">9. Jednorázový představovací e-mail obcím</h2>
+    <p>WinterDex představujeme obcím v Rakousku, Německu a Švýcarsku jednorázově e-mailem. K tomu používáme
+      název obce, zemi a veřejně uvedenou obecnou úřední adresu (např. gemeinde@… nebo
+      post@…), pro výběr navíc veřejně známý počet obyvatel a webové stránky obce. Zdrojem jsou
+      webové stránky obce a otevřený adresář Wikidata. Adresy jednotlivých zaměstnanců úřadu nevyhledáváme.</p>
+    <p>Po odeslání ukládáme pouze název obce, zemi, e-mailovou adresu, čas odeslání a číslo přiložené
+      nezávazné nabídky. Žádná obec tak nedostane druhý představovací e-mail a my můžeme přiřadit odpovědi.
+      Odpoví-li obec, zpracováváme její zprávu a adresu v ní uvedenou, abychom zpřístupnili požadovaný 7denní test
+      nebo zodpověděli její dotaz. Pro používání aplikace pak platí oddíly 3 až 7.</p>
+    <p>Právní základ: náš oprávněný zájem seznámit příslušná místa s nástrojem pro obecní zimní údržbu
+      a vyloučit opakování (čl. 6 odst. 1 písm. f) GDPR). Pro test a nabídku na přání
+      obce platí čl. 6 odst. 1 písm. b) GDPR.</p>
+    <p>Námitka: Proti použití své adresy můžete kdykoli vznést námitku (čl. 21 odst. 2 GDPR). Stačí odpověď s textem
+      „Odhlásit“ („Abmelden“) na support@dexware.app. Adresa se pak zařadí na náš seznam blokovaných adres, a to pouze proto, abychom mohli
+      námitku trvale respektovat.</p>
+    <p>Odesílání a schránka: Google (Gmail; Google Ireland Ltd., Irsko, a Google LLC, USA; rámec EU–USA pro ochranu osobních údajů, EU-US Data Privacy Framework).</p>
+    <p>Doba uložení: Záznamy bez odpovědi mažeme nejpozději tři roky po odeslání. Záznamy na seznamu blokovaných adres po
+      námitce zůstávají, dokud takové e-maily rozesíláme. Korespondenci k testu nebo nabídce mažeme, jakmile je
+      vyřízena; dojde-li k uzavření smlouvy, platí zákonné lhůty pro uchovávání (7 let, § 132 BAO).</p>
+
+
+    <a class="back" href="/cs/">← Zpět na úvodní stránku</a>
+    <nav class="langs" aria-label="Jazyk"><a href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a><a href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/fr/privacy.html" hreflang="fr" lang="fr">Français</a><a href="/it/privacy.html" hreflang="it" lang="it">Italiano</a><a href="/nl/privacy.html" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/privacy.html" hreflang="pl" lang="pl">Polski</a><span lang="cs" aria-current="page">Čeština</span><a href="/hu/privacy.html" hreflang="hu" lang="hu">Magyar</a><a href="/ro/privacy.html" hreflang="ro" lang="ro">Română</a><a href="/bg/privacy.html" hreflang="bg" lang="bg">Български</a><a href="/fi/privacy.html" hreflang="fi" lang="fi">Suomi</a><a href="/sv/privacy.html" hreflang="sv" lang="sv">Svenska</a><a href="/nb/privacy.html" hreflang="nb" lang="nb">Norsk bokmål</a><a href="/da/privacy.html" hreflang="da" lang="da">Dansk</a></nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polityka prywatności — WinterDex</title>
+  <meta name="description" content="Polityka prywatności WinterDex: jakie dane są przetwarzane, w jakim celu, gdzie są przechowywane i jakie prawa przysługują osobom, których dane dotyczą." />
+  <meta name="robots" content="all" />
+  <meta name="theme-color" content="#0A1520" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/pl/privacy.html" />
+  <link rel="alternate" hreflang="de" href="https://winterdex.dexware.app/datenschutz.html" />
+  <link rel="alternate" hreflang="en" href="https://winterdex.dexware.app/en/privacy.html" />
+  <link rel="alternate" hreflang="fr" href="https://winterdex.dexware.app/fr/privacy.html" />
+  <link rel="alternate" hreflang="it" href="https://winterdex.dexware.app/it/privacy.html" />
+  <link rel="alternate" hreflang="nl" href="https://winterdex.dexware.app/nl/privacy.html" />
+  <link rel="alternate" hreflang="pl" href="https://winterdex.dexware.app/pl/privacy.html" />
+  <link rel="alternate" hreflang="cs" href="https://winterdex.dexware.app/cs/privacy.html" />
+  <link rel="alternate" hreflang="hu" href="https://winterdex.dexware.app/hu/privacy.html" />
+  <link rel="alternate" hreflang="ro" href="https://winterdex.dexware.app/ro/privacy.html" />
+  <link rel="alternate" hreflang="bg" href="https://winterdex.dexware.app/bg/privacy.html" />
+  <link rel="alternate" hreflang="fi" href="https://winterdex.dexware.app/fi/privacy.html" />
+  <link rel="alternate" hreflang="sv" href="https://winterdex.dexware.app/sv/privacy.html" />
+  <link rel="alternate" hreflang="nb" href="https://winterdex.dexware.app/nb/privacy.html" />
+  <link rel="alternate" hreflang="da" href="https://winterdex.dexware.app/da/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://winterdex.dexware.app/datenschutz.html" />
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA; --blue: #0284C7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 64px; }
+    header { padding: 28px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; background: var(--blue); border-radius: 9px; display: grid; place-items: center; }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    a { color: #7DCBF7; }
+    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 18px 0 6px; }
+    h2 { font-size: 19px; font-weight: 700; margin: 30px 0 8px; }
+    h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
+    p, li { font-size: 15px; margin-bottom: 8px; }
+    ul { padding-left: 22px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .stand { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--muted); }
+    .back { display: inline-block; margin-top: 32px; }
+    a.brand { color: var(--text); text-decoration: none; }
+    header .lang-switch { margin-left: auto; font-size: 14px; }
+    .translation { border-left: 3px solid var(--blue); background: rgba(37,99,235,.08); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    nav.langs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+    nav.langs [aria-current] { color: var(--text); font-weight: 600; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:title" content="Polityka prywatności — WinterDex" />
+  <meta property="og:description" content="Polityka prywatności WinterDex: jakie dane są przetwarzane, w jakim celu, gdzie są przechowywane i jakie prawa przysługują osobom, których dane dotyczą." />
+  <meta property="og:url" content="https://winterdex.dexware.app/pl/privacy.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/pl/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://winterdex.dexware.app/pl/privacy.html#webpage","url":"https://winterdex.dexware.app/pl/privacy.html","name":"Polityka prywatności","description":"Polityka prywatności WinterDex: jakie dane są przetwarzane, w jakim celu, gdzie są przechowywane i jakie prawa przysługują osobom, których dane dotyczą.","inLanguage":"pl","isPartOf":{"@type":"WebSite","url":"https://winterdex.dexware.app/pl/","name":"WinterDex"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/pl/"},{"@type":"ListItem","position":2,"name":"Polityka prywatności","item":"https://winterdex.dexware.app/pl/privacy.html"}]}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+          <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+        </svg>
+      </span>
+      <a class="brand" href="/pl/">WinterDex</a>
+      <a class="lang-switch" href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a>
+    </header>
+
+    <p class="translation" role="note">To jest tłumaczenie. Prawnie wiążąca jest <a href="/datenschutz.html" hreflang="de" lang="de">wersja niemiecka</a>.</p>
+
+    <h1>Polityka prywatności</h1>
+    <p class="stand">Stan na: 17.12.2026 · Dotyczy aplikacji mobilnej „WinterDex”, korzystania z niej w przeglądarce (dashboard.dexware.app), niniejszej strony internetowej oraz naszego jednorazowego e-maila z prezentacją wysyłanego do gmin.</p>
+
+    <h2>1. Administrator</h2>
+    <p>
+      Alexander Pfalz<br/>
+      Hofsatz 29, 7082 Donnerskirchen, Austria<br/>
+      E-mail: datenschutz@dexware.app
+    </p>
+
+    <h2>2. Krótki przegląd</h2>
+    <ul>
+      <li>Brak reklam, brak śledzenia reklamowego, brak sprzedaży danych.</li>
+      <li>Lokalizacja jest zapisywana <strong>wyłącznie podczas dokumentowania zlecenia</strong> oraz <strong>w trakcie rozpoczętego przez Państwa przejazdu trasy</strong> – poza tym nigdy. Na otwartej trasie po obiektach oraz przy otwieraniu listy obiektów aplikacja wykorzystuje ją wyłącznie na Państwa urządzeniu (dotarcie do obiektu lub komunikat „Jesteś przy: …”), bez jej zapisywania ani przesyłania.</li>
+      <li>Państwa dane znajdują się na Państwa koncie (centrum danych w UE) i należą do Państwa.</li>
+      <li>Usunięcie konta w każdej chwili bezpośrednio w aplikacji (Ustawienia → Usuń konto).</li>
+      <li>Link dla klienta (Pro, dobrowolnie): Państwa zleceniodawca widzi raporty dotyczące obiektu bez konta – bez współrzędnych GPS, bez notatek, a imiona i nazwiska pracowników tylko wtedy, gdy Państwo je włączą.</li>
+      <li>Strona weryfikacji: kto zna kod weryfikacyjny z jednego z Państwa raportów, może bez konta sprawdzić, czy raport jest niezmieniony – wyświetlane są tylko podstawowe dane, takie jak data, czynność i przybliżona lokalizacja, bez imion i nazwisk i bez adresu (litera l).</li>
+      <li>Raport e-mailem (Pro, dobrowolnie): Państwa zleceniodawca po każdym dniu ze zleceniem otrzymuje raport e-mailem – z tymi samymi informacjami co w linku dla klienta, z możliwością rezygnacji jednym kliknięciem, bez analizy otwarć i kliknięć (litera m).</li>
+    </ul>
+
+    <h2>3. Jakie dane przetwarzamy</h2>
+    <h3>a) Konto</h3>
+    <p>Adres e-mail i hasło (zaszyfrowane) do logowania. Podstawa prawna: art. 6 ust. 1 lit. b
+      RODO (wykonanie umowy).</p>
+    <p>Dopóki Państwa firma nie została jeszcze utworzona, zapisujemy na Państwa koncie ostatni osiągnięty
+      etap konfiguracji (np. „Formularz” [„Formular”]), aby mogli Państwo kontynuować od tego miejsca. Analizujemy go wyłącznie liczbowo,
+      aby konfiguracja była bardziej zrozumiała. Adnotacja jest usuwana, gdy tylko Państwa firma zostanie utworzona.
+      Podstawa prawna: art. 6 ust. 1 lit. b RODO i art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes polegający na
+      zrozumiałej konfiguracji).</p>
+    <h3>b) Dane firmy i obiektów</h3>
+    <p>Wprowadzone przez Państwa informacje o Państwa firmie i Państwa obiektach (nazwa, adresy, powierzchnie,
+      godziny obowiązkowe, zleceniodawcy). Adresy obiektów są przeliczane na współrzędne (punkt na mapie) w celu
+      przypisania danych pogodowych – w aplikacji za pomocą usługi lokalizacyjnej Państwa urządzenia (Android: Google, iPhone: Apple), w
+      dashboardzie i na naszym serwerze za pomocą OpenStreetMap (zob. litery d2 i j). Podstawa prawna: art. 6 ust. 1
+      lit. b RODO.</p>
+    <h3>c) Dokumentacja zleceń</h3>
+    <p>Przy dokumentowaniu zlecenia zapisujemy czas, czynność, materiał do posypywania, opcjonalne
+      notatki i zdjęcia, aktualną pozycję urządzenia (pieczątka GPS) oraz sytuację pogodową przy obiekcie.
+      Dane te służą udokumentowaniu wykonania obowiązku odśnieżania i posypywania (cel dowodowy).
+      Podstawa prawna: art. 6 ust. 1 lit. b i f RODO (prawnie uzasadniony interes polegający na weryfikowalnej
+      dokumentacji).</p>
+    <p><strong>Kod weryfikacyjny, sumy kontrolne zdjęć i stan na miejscu.</strong> Przy odbiorze serwer tworzy z pól raportu
+      zlecenia lub przejazdu kod weryfikacyjny (SHA-256). W przypadku nowszych wpisów uwzględniane są dodatkowo suma kontrolna
+      (SHA-256) każdego zdjęcia, którą aplikacja oblicza na urządzeniu przed przesłaniem (wartość liczbowa bez treści obrazu), oraz
+      dobrowolna informacja „Stan na miejscu” (sucho, mokro, szron/lód, śnieg lub marznący deszcz). Podstawa prawna jak wyżej;
+      celem jest możliwość późniejszego sprawdzenia, czy raport pozostał niezmieniony (litera l).</p>
+    <p><strong>Koordynacja w zespole.</strong> Członkowie Państwa firmy widzą w aplikacji, kiedy obiekt był ostatnio
+      dokumentowany i przez kogo (imię i nazwisko z pola „Osoba dokumentująca”), a także kto rozpoczął nową rundę (imię i nazwisko oraz
+      godzina). Gdy członek otworzy formularz zlecenia dla obiektu lub dotrze do niego w trakcie trasy po obiektach, pozostali
+      członkowie firmy widzą komunikat „… jest na miejscu” – dopóki formularz jest otwarty lub dana osoba pozostaje w
+      pobliżu, najdłużej przez 20 minut od ostatniego sygnału aktywności aplikacji. W tym celu zapisujemy tylko obiekt, konto,
+      imię i nazwisko oraz godzinę – bez współrzędnych, bez historii; nie analizujemy tych informacji. Podstawa prawna: art. 6
+      ust. 1 lit. b i f RODO (koordynacja w zespole, unikanie podwójnych zleceń). Administratorem danych pracowników jest
+      firma; przetwarzamy je w jej imieniu (zob.
+      <a href="/pl/dpa.html">Umowa powierzenia przetwarzania danych</a>). Firmy z jednym kontem nie wysyłają tego komunikatu.</p>
+    <p><strong>Przydzielenie zlecenia i przypisanie osób odpowiedzialnych (dobrowolnie, od wersji aplikacji 0.7.29).</strong> Gdy właściciel lub
+      kierownik przydziela zlecenie, zapisujemy, kto i kiedy je przydzielił, od kiedy obowiązuje, wybrane
+      obiekty lub „wszystkie”, do kogo zostało skierowane (konta), opcjonalną notatkę (maksymalnie 300 znaków), czy i kiedy zostało
+      zakończone oraz do ilu urządzeń doręczono powiadomienie. Gdy członek dotknie „Przyjęto”, zapisujemy konto,
+      wyświetlaną nazwę i godzinę potwierdzenia; właściciel i kierownicy widzą, kto i kiedy potwierdził. Gdy firma określi, kto jest odpowiedzialny za
+      obiekt, zapisujemy obiekt i konto przypisanych członków; członkowie widzą to przypisanie
+      w aplikacji. To, czy obiekty są uznawane za otwarte tylko po przydzieleniu zlecenia, jest ustawieniem firmy bez odniesienia do osób.
+      Podstawa prawna: art. 6 ust. 1 lit. b i f RODO (organizacja zimowego utrzymania w zespole); w odniesieniu do danych
+      pracowników obowiązuje, jak wyżej, zasada, że przetwarzamy je w imieniu firmy.</p>
+
+    <h3>d) Lokalizacja</h3>
+    <p>Lokalizacja jest wykorzystywana w pięciu przypadkach:</p>
+    <ul>
+      <li><strong>Dokumentowanie zlecenia:</strong> jednorazowo aktualna pozycja jako pieczątka GPS raportu.</li>
+      <li><strong>Trasa po obiektach (trasa zbiorcza):</strong> Dopóki trasa po obiektach jest otwarta, a aplikacja działa na pierwszym planie, aplikacja
+        wykorzystuje aktualną pozycję, aby rozpoznać odległość do najbliższego obiektu i dotarcie do niego. Ta pozycja
+        pozostaje na urządzeniu; nie jest ani zapisywana, ani przesyłana do nas. Po dotarciu pozostali
+        członkowie Państwa firmy widzą jedynie komunikat „… jest na miejscu” bez współrzędnych (litera c).</li>
+      <li><strong>Lista obiektów („Jesteś przy: …”, od wersji aplikacji 0.7.19):</strong> Przy otwieraniu listy obiektów oraz gdy
+        przywracają Państwo aplikację na pierwszy plan (nie częściej niż raz na 20 sekund), aplikacja jednorazowo ustala aktualną
+        pozycję – ostatnią znaną pozycję Państwa urządzenia (nie starszą niż 2 minuty) lub pojedyncze nowe ustalenie lokalizacji,
+        które jest przerywane po 8 sekundach. Porównuje tę pozycję na urządzeniu z punktami na mapie Państwa
+        obiektów i wyświetla u góry listy najbliższy jeszcze otwarty obiekt w promieniu ok. 150 m. Dzieje się to tylko wtedy,
+        gdy przyznali już Państwo aplikacji uprawnienie do dokładnej lokalizacji; aplikacja nie prosi o nie w tym celu. Pozycja pozostaje na
+        urządzeniu; nie jest ani zapisywana, ani przesyłana do nas. Bez tego uprawnienia lista pozostaje taka jak dotychczas.</li>
+      <li><strong>„Jazda trasą uliczną” (raport z trasy):</strong> Po dotknięciu „Start” aplikacja rejestruje
+        przejechaną drogę (pozycje z godziną i dokładnością), dopóki nie zakończą Państwo przejazdu lub go nie odrzucą – także
+        wtedy, gdy ekran jest zablokowany lub na chwilę zostanie otwarta inna aplikacja (np. nawigacja, telefon). Podczas
+        rejestracji Android wyświetla stałe powiadomienie, a iOS niebieski wskaźnik lokalizacji.</li>
+      <li><strong>Pogoda w Państwa lokalizacji:</strong> Dopóki dla Państwa firmy nie jest jeszcze znana miejscowość dla podglądu „Dziś w nocy”,
+        aplikacja lub przeglądarka – tylko wtedy, gdy dotkną Państwo „Pokaż pogodę dla mojej lokalizacji” lub
+        przyznali już Państwo uprawnienie do lokalizacji – jednorazowo ustala przybliżoną pozycję, zaokrągla ją do ok. 1 km i za jej pomocą odpytuje
+        nasz serwer o śliskość i temperaturę; tej pozycji nie zapisujemy i nie przypisujemy jej ani do Państwa konta, ani do
+        Państwa firmy; jedynie Państwa urządzenie zapamiętuje wynik wraz z zaokrągloną pozycją na okres do 12 godzin.</li>
+    </ul>
+    <p>Poza rozpoczętym przejazdem <strong>nie odbywa się lokalizacja w tle</strong>; uprawnienie
+      „Lokalizacja zawsze” („Standort immer”) nie jest wykorzystywane. Przejechana droga jest zapisywana wraz z przejazdem (na urządzeniu oraz, w
+      trybie chmury, na Państwa koncie) i służy jako dowód w zakresie obowiązku odśnieżania i posypywania. Podstawa prawna: art. 6 ust. 1
+      lit. b i f RODO. Jeśli z aplikacji korzystają pracownicy firmy, firma informuje ich o rejestracji;
+      rejestracja odbywa się tylko wtedy, gdy dana osoba sama rozpoczęła przejazd. Uprawnienie można w każdej chwili cofnąć w
+      ustawieniach systemowych; aplikacja pozostaje użyteczna (raport wtedy bez pieczątki GPS lub bez
+      trasy).</p>
+    <h3>d2) Korzystanie w przeglądarce (dashboard i „W terenie”)</h3>
+    <p>Z WinterDex można korzystać tym samym kontem także w przeglądarce pod adresem
+      <a href="https://dashboard.dexware.app/app/winterdex" target="_blank" rel="noopener">dashboard.dexware.app</a>: w dashboardzie
+      (analiza na ekranie) oraz w module „W terenie” (rejestrowanie zleceń i tras bezpośrednio na miejscu, np. na iPhonie).
+      Przetwarzane są te same dane co w aplikacji (litery od a do g; powiadomienia push zgodnie z literą f docierają wyłącznie
+      do aplikacji). Szczególne cechy w przeglądarce:</p>
+    <ul>
+      <li><strong>Lokalizacja:</strong> Przeglądarka prosi Państwa o zgodę. Lokalizacja jest wykorzystywana tylko wtedy, gdy rejestrują Państwo
+        zlecenie, nagrywają rozpoczętą przez siebie trasę lub sprawdzają pogodę w swojej lokalizacji – i tylko dopóki strona jest otwarta i
+        widoczna. Lokalizacja w tle lub przy zablokowanym urządzeniu nie odbywa się w przeglądarce; przerwy
+        są odnotowywane w raporcie jako pauza.</li>
+      <li><strong>Pamięć tymczasowa na Państwa urządzeniu:</strong> Aby przy słabym zasięgu nic nie zostało utracone, przeglądarka zapisuje
+        lokalnie na Państwa urządzeniu (pamięć przeglądarki) rozpoczęte i jeszcze nieprzesłane zlecenia i przejazdy (w tym zdjęcia i pozycje),
+        listę obiektów, imię i nazwisko w polu „Osoba dokumentująca” oraz informację o Państwa zalogowaniu.
+        Dane te są wykorzystywane wyłącznie do przesłania na Państwa konto i usuwane z urządzenia po przesłaniu lub odrzuceniu.
+        Jest to technicznie niezbędne dla żądanej przez Państwa usługi (§ 165 Abs. 3 TKG 2021); plików cookie ani
+        pamięci do celów reklamowych lub analitycznych nie ma.</li>
+      <li><strong>Zdjęcia:</strong> Zdjęcia wybierają Państwo samodzielnie za pomocą aparatu lub z galerii; przed przesłaniem są one
+        zmniejszane na Państwa urządzeniu.</li>
+      <li><strong>Wyszukiwanie adresów i import:</strong> Gdy w dashboardzie tworzą Państwo lub edytują obiekt bez lokalizacji albo
+        importują obiekty z listy Excel lub CSV, przeglądarka ustala lokalizację na podstawie adresu obiektu za pomocą
+        usługi wyszukiwania Nominatim z OpenStreetMap (na potrzeby wczesnego ostrzeżenia przed śliskością i odległości GPS; tylko w przypadku adresów z kodem pocztowym i
+        miejscowością). Przesyłany jest adres z pola adresu – z przyczyn technicznych wraz z Państwa adresem IP – a nie
+        nazwa obiektu ani dane kontaktowe czy dane zleceń. Jeśli w polu adresu znajduje się dodatkowo imię lub nazwisko (np. „Fam. Müller”),
+        może ono zostać przesłane wraz z adresem; dlatego imiona i nazwiska należy wpisywać w nazwie obiektu, a nie w adresie. Przy imporcie
+        wyszukiwanie lokalizacji można wyłączyć. Plik importu i wyniki wyszukiwania są przetwarzane wyłącznie w
+        pamięci roboczej Państwa przeglądarki i nie są zapisywane na urządzeniu; zapisywane są tylko utworzone
+        obiekty na Państwa koncie.</li>
+      <li><strong>Mapy:</strong> Na potrzeby map w dashboardzie i w module „W terenie” (np. przejazdy, obiekty, raport PDF)
+        Państwa przeglądarka pobiera kafelki mapy z OpenStreetMap – zob. litera j.</li>
+      <li><strong>Zakup w przeglądarce:</strong> Jeśli kupują Państwo WinterDex Pro w dashboardzie, proces zamówienia Paddle otwiera się
+        jako okno na stronie – zob. litera g.</li>
+      <li><strong>Udostępnianie:</strong> Dashboard jest udostępniany za pośrednictwem GitHub Pages (GitHub Inc., USA); z przyczyn
+        technicznych powstają przy tym dane z dziennika serwera (adres IP, czas). Państwa dane konta, obiektów i zleceń nie są
+        tam przechowywane, lecz – tak jak w aplikacji – w Supabase (UE/Frankfurt).</li>
+    </ul>
+    <p>Podstawa prawna: art. 6 ust. 1 lit. b i f RODO (jak w aplikacji).</p>
+    <h3>e) Dane pogodowe</h3>
+    <p>Na potrzeby sytuacji pogodowej, wczesnego ostrzeżenia przed śliskością (litera f), przewodnika pogodowego, podglądu „Dziś w nocy” i
+      przebiegu pogody w raporcie nasz serwer (Cloudflare Workers) pobiera dane pogodowe dla lokalizacji Państwa obiektów,
+      tras, przejazdów i miejsc zleceń – zaokrąglonych do ok. 1 km i bez nazw, adresów czy identyfikatorów Państwa
+      firmy – z GeoSphere Austria, z Deutscher Wetterdienst (dla miejsc w Niemczech) i z Open-Meteo. Państwa
+      urządzenie przesyła w tym celu współrzędne miejsca zlecenia do naszego serwera; dopiero on zaokrągla je do środka
+      siatki o oczku ok. 1 km. Deutscher Wetterdienst otrzymuje przy tym dla każdego pola siatki tylko raz jego środek (w celu
+      odświeżenia sporadycznie ponownie), abyśmy znali przynależną gminę i jej wysokość nad poziomem morza; jego
+      prognozy opadów śniegu, jego prognozę pogody dla dróg i prognozy poszczególnych stacji meteorologicznych nasz
+      serwer pobiera bez przesyłania Państwa lokalizacji (w przypadku każdej stacji tylko jej publiczny identyfikator). Jego urzędowe ostrzeżenia
+      nasz serwer odpytuje dla poszczególnych gmin; Deutscher Wetterdienst otrzymuje przy tym tylko publiczne identyfikatory
+      gmin, w których leżą Państwa lokalizacje. Dla miejsc w Szwajcarii nasz serwer korzysta dodatkowo z
+      bieżących wartości pomiarowych stacji meteorologicznych MeteoSchweiz; pobiera je jako jeden plik dla wszystkich stacji,
+      a MeteoSchweiz nie otrzymuje przy tym żadnych informacji o Państwa lokalizacjach. W celu bieżącej kontroli trafności prognoz nasz
+      serwer pobiera ponadto wartości pomiarowe publicznych stacji meteorologicznych GeoSphere Austria i Deutscher Wetterdienst – tylko
+      z publicznym identyfikatorem danej stacji, bez informacji o Państwa lokalizacjach; to, które stacje są odpytywane, wynika z przybliżonego położenia Państwa lokalizacji. Nowo ustalane wysokości lokalizacji nasz
+      serwer oblicza na podstawie modelu wysokościowego Copernicus (GLO-30), zapisanego na naszym serwerze; w tym celu nie odpytuje
+      już o dane wysokościowe żadnej innej usługi, a już zapisane wysokości wykorzystuje nadal. Aby temperatura była obliczana dla właściwej wysokości, Open-Meteo
+      otrzymuje przy swoich zapytaniach pogodowych dodatkowo wysokość lokalizacji nad poziomem morza, zaokrągloną do 25 m. Usługi pogodowe
+      otrzymują z przyczyn technicznych adres IP naszego serwera, a nie Państwa. Źródłami danych pogodowych są GeoSphere
+      Austria, Deutscher Wetterdienst, MeteoSchweiz i Open-Meteo (otwarte dane na
+      licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>),
+      a w zakresie przypisania miejsc w Niemczech do ich gminy – granice gmin © GeoBasis-DE / BKG 2021 (dane
+      zmodyfikowane); analizuje je WinterDex, a wymienione podmioty nie uczestniczą w tym. Informacje pogodowe należące do
+      raportu przechowujemy tak długo jak raport. Podstawa prawna: art. 6 ust. 1 lit. b RODO.</p>
+    <h3>f) Wczesne ostrzeżenie przed śliskością i przewodnik pogodowy (powiadomienia push)</h3>
+    <p>Z Pro (własna subskrypcja, okres próbny lub przez Państwa zespół) aplikacja w trybie chmury sama konfiguruje powiadomienia push,
+      gdy tylko powiadomienia dla WinterDex są dozwolone – jeśli brakuje zgody, aplikacja prosi o nią jeden raz (w
+      Androidzie do wersji 12 powiadomienia są dozwolone z góry; wersje aplikacji starsze niż 0.7.14 konfigurują je tylko po
+      włączeniu w ustawieniach). W tym celu zapisujemy identyfikator urządzenia dla
+      powiadomień push (token push) przypisany do Państwa firmy; aplikacja odnawia go przy uruchomieniu i przy powrocie do aplikacji.
+      Do każdego urządzenia zapisujemy ponadto platformę (Android lub iOS), wersję aplikacji, wybrane
+      rodzaje powiadomień i ich ustawienia (np. ilość, przedział czasowy i porę budzika na śnieg), informację, czy na urządzeniu skonfigurowano dźwięk budzenia dla opcji „Budź w nocy”, kiedy aplikacja ostatnio zsynchronizowała urządzenie z naszym serwerem, czas ostatniego
+      udanego doręczenia oraz ewentualnie ostatni błąd doręczenia. Istnieją następujące powiadomienia:</p>
+    <ul>
+      <li><strong>Wczesne ostrzeżenie przed śliskością:</strong> w razie zagrożenia śliskością w miejscach Państwa zleceń wczesnym rankiem o godzinie
+        ustawionej w firmie oraz poprzedniego wieczoru jako ostrzeżenie wstępne. To, czy WinterDex budzi Państwa w nocy (od godz. 22 do 6) dźwiękiem
+        („Budź w nocy”), ustawiają Państwo dla każdego urządzenia: domyślnie opcja jest włączona; członków zespołu z rolą
+        Pracownik aplikacja pyta o to za pierwszym razem. Gdy opcja jest włączona, wczesne ostrzeżenie przed śliskością – w nocy także
+        ostrzeżenie przed gołoledzią przy marznącym deszczu lub przy śliskości zmierzonej na pobliskiej stacji meteorologicznej – dzwoni na urządzeniach z Androidem jak budzik (z głośnością budzika, także przy wyciszeniu i w trybie „Nie
+        przeszkadzać”). Gdy opcja jest wyłączona, powiadomienia przychodzą w nocy bez dźwięku i są dostępne rano.</li>
+      <li><strong>Budzik na śnieg:</strong> na życzenie dźwięk budzenia, gdy w miejscach Państwa zleceń zaczyna padać śnieg lub opady śniegu są oczekiwane w
+        ciągu najbliższej godziny; od jakiej ilości, w jakich godzinach i czy godzinę wcześniej, czy w chwili rozpoczęcia opadów,
+        ustawiają Państwo dla każdego urządzenia. Domyślnie jest on włączony tylko na urządzeniu właściciela. Tryb „Nie
+        przeszkadzać” pomija on tylko wtedy, gdy zezwolą Państwo na to w ustawieniach swojego urządzenia.</li>
+      <li><strong>Przydzielenie zlecenia:</strong> gdy właściciel lub kierownik Państwa firmy przydzieli zlecenie
+        (litera c), wybrani członkowie zespołu otrzymują powiadomienie przez osobny
+        kanał powiadomień. Zawiera ono tylko liczbę obiektów i godzinę, od której zlecenie obowiązuje – notatka i
+        obiekty są widoczne tylko w aplikacji.</li>
+      <li><strong>Przewodnik pogodowy:</strong> dalsze wskazówki dotyczące zjawisk pogodowych w miejscach Państwa zleceń, także w ciągu dnia, a w
+        pilnych przypadkach (np. marznący deszcz) także w nocy – na przykład o początku i końcu opadów śniegu, o marznącym
+        deszczu oraz o urzędowych ostrzeżeniach pogodowych GeoSphere Austria. Przewodnik pogodowy wprowadzamy stopniowo; dostępne
+        rodzaje powiadomień pokazuje aplikacja.</li>
+      <li><strong>Powiadomienia testowe,</strong> które wywołują Państwo samodzielnie w aplikacji.</li>
+    </ul>
+    <p>Powiadomienia zawierają tylko rodzaj zjawiska pogodowego, godziny i ilości, liczbę obiektów
+      i tras, których dotyczą (przy „Koniec opadów śniegu” także, przy ilu z tych obiektów nie zarejestrowano dziś jeszcze zlecenia), oraz
+      ewentualnie gminę lub treść urzędowego ostrzeżenia – żadnych nazw ani adresów obiektów
+      lub tras i żadnych informacji o tym, kto, kiedy i gdzie pracował. Nasz serwer wysyła je za pośrednictwem usługi push Expo, która przekazuje je w celu doręczenia do
+      Google Firebase Cloud Messaging (Android) lub Apple Push Notification Service (iPhone/iPad);
+      przesyłane są przy tym tylko token push, tytuł i tekst powiadomienia (wersja skrócona do wyświetlenia i
+      pełny tekst, aby aplikacja mogła go pokazać po dotknięciu bez dalszego zapytania) oraz informacje techniczne potrzebne do
+      wyświetlenia (np. rodzaj i numer kolejny powiadomienia, kanał powiadomień, okres ważności). Jako lokalizacje dla powiadomień służą
+      Państwa obiekty, do 4 punktów na każdą aktywną trasę oraz – jeśli Państwa firma nie ma aktywnej trasy –
+      do 4 punktów z przejazdów z ostatnich 30 dni (najwyżej 8 przejazdów); przejechana droga jest więc w tym celu wykorzystywana dodatkowo,
+      poza raportem. Dla tych lokalizacji serwer pobiera dane pogodowe z GeoSphere Austria, z Deutscher
+      Wetterdienst i z Open-Meteo, a dla miejsc w Szwajcarii korzysta dodatkowo z wartości pomiarowych MeteoSchweiz (wyłącznie
+      współrzędne zaokrąglone do ok. 1 km, do Open-Meteo dodatkowo wysokość zaokrąglona do 25 m, do Deutscher Wetterdienst tylko
+      raz dla każdego pola siatki jego środek, a na potrzeby urzędowych ostrzeżeń identyfikatory gmin, do MeteoSchweiz
+      żadnych danych o lokalizacji, zob. litera e); jeśli
+      obiekt nie ma punktu na mapie, serwer ustala go na podstawie adresu (litera j).</p>
+    <p>Dla każdej firmy prowadzimy dziennik powiadomień i powiązanych z nimi zjawisk pogodowych (czas, rodzaj,
+      tytuł, wersja skrócona i tekst, liczba urządzeń, status) – także w odniesieniu do powiadomień, które w okresie wprowadzania są generowane wyłącznie w celu sprawdzenia
+      i nie są wysyłane. Potwierdzenia doręczenia z Expo rejestrujemy dla każdego urządzenia. Nie zapisujemy, czy i kiedy powiadomienie
+      zostało otwarte. Członkowie Państwa firmy widzą wysłane powiadomienia firmy
+      z ostatnich 30 dni na liście powiadomień (dzwonek) w aplikacji i w dashboardzie; to, które z nich już Państwo obejrzeli,
+      zapamiętuje tylko Państwa urządzenie lub Państwa przeglądarka (pamięć lokalna) i nie jest to przesyłane do nas.
+      Właściciele i kierownicy widzą ponadto dla każdego członka zespołu (adres e-mail i rola) tylko, czy powiadomienia są aktywne na
+      jednym z jego urządzeń, czy ostatnie doręczenie się nie powiodło lub czy nie otrzymuje on powiadomień, oraz czy
+      WinterDex budzi go w nocy dźwiękiem („Budź w nocy” tak/nie) – bez godzin, typu urządzenia ani tokenu push.</p>
+    <p>W ustawieniach aplikacji w sekcji „Budzik na śliskość (wczesne ostrzeżenie)” (w nowszych wersjach aplikacji „Powiadomienia”)
+      mogą Państwo w każdej chwili wyłączyć powiadomienia na swoim urządzeniu: wtedy token push zostaje usunięty, a aplikacja
+      nie zarejestruje urządzenia ponownie samoczynnie, dopóki nie włączą Państwo tam powiadomień z powrotem. W nowszych wersjach aplikacji mogą
+      Państwo tam również wyłączyć poszczególne rodzaje powiadomień, wyłączyć opcję „Budź w nocy” i ustawić budzik na śnieg; tego wyboru dokonuje wyłącznie osoba korzystająca z urządzenia, a nie
+      właściciel firmy.
+      Podstawa prawna: art. 6 ust. 1 lit. b RODO (powiadomienia są częścią usługi Pro); dodatkowo art. 6
+      ust. 1 lit. f RODO w odniesieniu do wykorzystywania poszczególnych punktów przejazdów jako miejsc ostrzeżeń (prawnie uzasadniony interes polegający na
+      terminowym ostrzeżeniu na własnym obszarze działania – cel zgodny z celem udokumentowania, art. 6 ust. 4 RODO; do
+      usług pogodowych trafiają przy tym wyłącznie zaokrąglone współrzędne lub identyfikatory gmin bez godziny i bez odniesienia do osób) oraz w odniesieniu do dziennika,
+      potwierdzeń doręczenia i przeglądu urządzeń (prawnie uzasadniony interes Państwa firmy i nasz polegający na możliwości sprawdzenia,
+      jakie powiadomienia zostały wysłane i czy docierają). Okres przechowywania: zob. punkt 5.</p>
+    <p><strong>Bezpłatne ostrzeżenie próbne przed śliskością:</strong> Firmy bez Pro mogą w aplikacji w sekcji „Powiadomienia”
+      raz na zimę (od 1 października do 30 kwietnia) bezpłatnie wypróbować ostrzeżenie przed śliskością. Jeśli właściciel zarejestruje się
+      w tym celu, zapisujemy, która firma i która osoba zarejestrowała się na którą zimę, kiedy to nastąpiło i kiedy
+      ostrzeżenie zostało wysłane. Nie zapisujemy przy tym żadnych treści ani lokalizacji. Ostrzeżenie trafia wyłącznie na urządzenia
+      tej osoby. Dzięki tym informacjom zapewniamy, że ostrzeżenie próbne przychodzi do każdej firmy i osoby tylko raz w ciągu zimy.
+      Są one usuwane po zakończeniu zimy (od 1 maja). Rejestrację można do chwili wysłania ostrzeżenia cofnąć w aplikacji
+      („Jednak nie”). Podstawa prawna: art. 6 ust. 1 lit. b RODO (usługa świadczona na życzenie
+      użytkownika).</p>
+    <p>Jeśli korzystają Państwo z WinterDex w aplikacji zbiorczej „Dexware – Prüfung &amp; Doku”, obowiązują te same zasady z następującymi różnicami:
+      token push należy do aplikacji Dexware (własny identyfikator w Expo i Google Firebase Cloud Messaging, ten sam dla wszystkich narzędzi
+      aplikacji Dexware). Do urządzenia zapisujemy dodatkowo informację, że korzysta ono z WinterDex w aplikacji Dexware, aby nasz
+      serwer doręczał powiadomienia oddzielnie od aplikacji WinterDex. Powiadomienia zaczynają się tam od „WinterDex:”; jako
+      informacja techniczna przesyłana jest dodatkowo nazwa narzędzia, aby aplikacja Dexware przypisała je do WinterDex i po
+      dotknięciu otwierała WinterDex. Powiadomienia mogą Państwo wyłączyć także w aplikacji Dexware w sekcji Ustawienia → Powiadomienia
+      [Einstellungen → Benachrichtigungen] (przełącznik WinterDex): wtedy – a także gdy wylogują się Państwo w aplikacji Dexware z WinterDex –
+      aplikacja wyrejestrowuje urządzenie, a token push zostaje u nas usunięty. Zob. również
+      <a href="https://dexware.app/pl/datenschutz.html">politykę prywatności aplikacji Dexware</a>.</p>
+    <h3>g) Zakupy, Dexware Suite i program poleceń</h3>
+    <p>Subskrypcje są rozliczane za pośrednictwem Google Play lub Apple App Store; sklepy przetwarzają dane płatnicze na
+      własną odpowiedzialność, a my nie otrzymujemy danych płatniczych. Do zarządzania statusem zakupu korzystamy z RevenueCat. Aby
+      subskrypcja obowiązywała we wszystkich aplikacjach (w przypadku WinterDex także subskrypcja Dexware Suite zawarta do 26.11.2026 włącznie),
+      jako identyfikatora zakupu używamy nieodwracalnej wartości kontrolnej (SHA-256) Państwa adresu e-mail zamiast samego adresu. W przypadku
+      takich subskrypcji Suite ta wartość kontrolna znajduje się dodatkowo na liście dotychczasowych subskrypcji na naszym serwerze Suite (Supabase, UE),
+      aby WinterDex pozostał dla nich odblokowany.</p>
+    <p>Zakup w przeglądarce: W dashboardzie (dashboard.dexware.app) mogą Państwo również bezpośrednio kupić WinterDex Pro. Wówczas
+      proces zamówienia naszego partnera handlowego Paddle (Paddle.com Market Limited, Zjednoczone Królestwo;
+      decyzja Komisji Europejskiej stwierdzająca odpowiedni stopień ochrony; przy zakupach z USA: Paddle.com Inc., USA; przy zakupach z Kanady: Paddle.com (Canada) Ltd., Kanada) otwiera się jako okno na stronie; w tym celu Państwa przeglądarka dopiero po kliknięciu
+      planu pobiera kod programu i formularz zamówienia z serwerów Paddle. Przy tym zakupie sprzedawcą jest Paddle, który
+      przetwarza dane dotyczące zakupu i płatności jako odrębny administrator; nie otrzymujemy danych płatniczych. Aby
+      zakup został przypisany do Państwa konta i nie musieli Państwo ponownie wpisywać adresu, RevenueCat i Paddle otrzymują
+      przy tym, oprócz identyfikatora zakupu, również adres e-mail Państwa konta. Podstawa prawna: art. 6 ust. 1 lit. b RODO.
+      Szczegóły: <a href="https://dexware.app/pl/datenschutz.html">dexware.app/datenschutz.html</a>, punkt 7a.</p>
+    <p>Program poleceń („Poleć i zyskaj 3 miesiące gratis”): Każda firma ma kod polecający. Gdy nowa
+      firma wpisze kod, zapisujemy, która firma poleciła którą, identyfikatory kont obu właścicieli
+      oraz identyfikator zakupu (SHA-256 adresu e-mail) właściciela poleconej firmy. Za jego pomocą nasz serwer sprawdza w RevenueCat, czy
+      polecona firma ma opłaconą subskrypcję, i następnie przyznaje firmie polecającej 3 miesiące Pro. Nazwy, nazwiska ani
+      adresy e-mail nie są zapisywane w dzienniku; firma polecająca widzi tylko liczby. Podstawa prawna: art. 6 ust. 1
+      lit. b RODO.</p>
+
+    <p>Pakiet całoroczny i cena pakietowa (wyłącznie dla firm z siedzibą w Niemczech, Austrii, Szwajcarii lub Liechtensteinie, w niemieckojęzycznej wersji aplikacji i dashboardu Dexware): Aby zakup pakietu obowiązywał w WinterDex i ObjektDex, a cena pakietowa była oferowana tylko
+      klientom z roczną subskrypcją drugiej aplikacji, nasz serwer Suite (Supabase, UE) sprawdza za pomocą identyfikatora zakupu (SHA-256
+      adresu e-mail), czy dla tego konta trwa subskrypcja w WinterDex lub ObjektDex. Zapisywane są tylko informacje o subskrypcji
+      (produkt, okres obowiązywania, sklep lub Paddle, rodzaj okresu, w przypadku ceny pakietowej numer zamówienia) – żadnych treści z
+      aplikacji; oba konta aplikacji pozostają oddzielne. Jeśli roczna subskrypcja drugiej aplikacji się zakończy, nasz serwer wyłącza za pośrednictwem
+      interfejsu Google Play lub – w przypadku zakupów w dashboardzie Dexware – Paddle automatyczne przedłużanie
+      subskrypcji pakietowej (numer zamówienia, żadnych innych danych). Jeśli kupują Państwo pakiet lub subskrypcję w cenie pakietowej w dashboardzie Dexware
+      (dashboard.dexware.app), sprzedawcą jest nasz partner handlowy Paddle (Paddle.com Market Limited, Zjednoczone Królestwo;
+      decyzja Komisji Europejskiej stwierdzająca odpowiedni stopień ochrony; przy zakupach z USA: Paddle.com Inc., USA; przy zakupach z Kanady: Paddle.com (Canada) Ltd., Kanada), który przetwarza dane dotyczące zakupu i płatności jako odrębny
+      administrator; nie otrzymujemy danych płatniczych. Aby zakup został przypisany do Państwa konta, RevenueCat i
+      Paddle otrzymują przy tym identyfikator zakupu i adres e-mail Państwa konta (szczegóły:
+      <a href="https://dexware.app/pl/datenschutz.html">dexware.app/datenschutz.html</a>, punkt 7a). Podstawa prawna: art. 6 ust. 1 lit. b RODO. Okres przechowywania: dopóki trwa subskrypcja,
+      a następnie do 13 miesięcy (dowód w przypadku zwrotów i zapytań).</p>
+
+    <h3>h) E-maile od nas</h3>
+    <p>E-maile dotyczące logowania, potwierdzenia i hasła wysyłamy za pośrednictwem usługi wysyłkowej Brevo (Sendinblue SAS, Francja).</p>
+    <p>Jeśli są Państwo zalogowani w co najmniej jednej aplikacji Dexware, otrzymują Państwo ponadto w poniedziałki krótkie podsumowanie
+      zadań przypadających do wykonania i zaległych, a na początku miesiąca podsumowanie zleceń zakończonych w poprzednim miesiącu. Aby
+      otrzymywali Państwo tylko jeden e-mail, łączymy w tym celu informacje ze wszystkich aplikacji Dexware, w których są Państwo zalogowani tym samym
+      adresem e-mail; w tym celu porównujemy Państwa adres e-mail między bazami danych tych aplikacji.
+      E-maile mogą zawierać nazwy obiektów, urządzeń, pojazdów lub osób zarejestrowanych w Państwa firmie.
+      Podsumowanie tygodniowe może ponadto zawierać krótkie informacje o innych aplikacjach Dexware. Wysyłka przez Resend (Plus Five Five,
+      Inc., USA) na podstawie standardowych klauzul umownych UE. Podstawa prawna: nasz prawnie uzasadniony interes polegający na przypominaniu Państwu
+      o terminach i dodatkowym zabezpieczaniu Państwa raportów w skrzynce pocztowej (art. 6 ust. 1 lit. f RODO). Mogą Państwo w każdej chwili
+      zrezygnować z podsumowań za pomocą linku w każdym e-mailu i w każdej chwili wnieść sprzeciw wobec informacji o innych
+      aplikacjach (w dowolnej formie na adres support@dexware.app); rezygnację zapisujemy jako wartość kontrolną (hash) Państwa
+      adresu e-mail.</p>
+    <h3>i) Zgłoszenia („Zgłoś błąd”, „Zaproponuj ulepszenie”)</h3>
+    <p>Gdy wysyłają nam Państwo zgłoszenie w aplikacji lub w dashboardzie, zapisujemy Państwa tekst, czas, wersję aplikacji,
+      typ urządzenia i system operacyjny oraz identyfikator Państwa konta i firmy, abyśmy mogli odpowiedzieć i ewentualnie
+      podziękować (np. dodatkowymi dniami Pro dla Państwa firmy). Przy „Zgłoś błąd” aplikacja (od wersji 0.7.19)
+      dołącza ponadto ostatnie techniczne komunikaty o błędach, które zapisała na urządzeniu (nie starsze niż 14 dni,
+      np. dlaczego nie udało się dodać zdjęcia: czas, obszar, treść błędu, rozmiar obrazu) – bez zdjęć,
+      nazwisk, lokalizacji ani ścieżek plików; załącznik jest widoczny w wysłanym przez Państwa zgłoszeniu. Dane są zapisywane w bazie danych aplikacji w Supabase
+      (centrum danych UE/Frankfurt). Prosimy nie wpisywać do wiadomości danych innych osób. Podstawa prawna:
+      art. 6 ust. 1 lit. b i f RODO (wsparcie i ulepszanie aplikacji). Zgłoszenia przechowujemy tak długo, jak są nam
+      potrzebne do obsługi i dalszego rozwoju; jeśli usuną Państwo swoje konto, zgłoszenie zostaje odłączone od Państwa
+      konta. Na życzenie usuwamy je całkowicie (e-mail na adres datenschutz@dexware.app).</p>
+    <h3>j) OpenStreetMap: mapy, lokalizacja na podstawie adresu i nazwy ulic</h3>
+    <p>Na potrzeby map, punktów na mapie i nazw ulic korzystamy z otwartych usług społeczności OpenStreetMap. Do tych
+      usług przekazujemy wyłącznie adresy, współrzędne lub wycinki mapy, jak opisano poniżej – żadnych nazw obiektów,
+      danych kontaktowych, adresów e-mail, identyfikatorów kont lub firm, zdjęć ani treści zleceń. To, co znajduje się w polu adresu
+      obiektu, trafia jako adres do usługi wyszukiwania; dlatego imiona i nazwiska osób należy wpisywać w nazwie obiektu,
+      a nie w adresie.</p>
+    <ul>
+      <li><strong>Mapa w raporcie z przejazdu i w przeglądarce:</strong> Gdy tworzą Państwo raport PDF z przejazdu, aplikacja pobiera
+        potrzebne kafelki mapy z serwera map OpenStreetMap Foundation (tile.openstreetmap.org); w dashboardzie i
+        w module „W terenie” Państwa przeglądarka pobiera kafelki wyświetlanych map. Z przyczyn technicznych przesyłane są przy tym Państwa
+        adres IP i obszar mapy (numery kafelków), a nie sam ślad przejazdu – linię rysuje Państwa
+        urządzenie. Kafelki dostarcza OpenStreetMap Foundation za pośrednictwem światowej sieci serwerów pośredniczących
+        (Content Delivery Network). Pobrane kafelki aplikacja przechowuje do 14 dni w pamięci podręcznej Państwa urządzenia,
+        aby kolejny raport dotyczący tej samej okolicy nie pobierał ich ponownie.</li>
+      <li><strong>Rysowanie trasy ulicznej w dashboardzie:</strong> Gdy właściciele lub kierownicy tworzą w dashboardzie trasę uliczną
+        na mapie lub ją tam edytują, Państwa przeglądarka pobiera sieć dróg wyświetlanej okolicy bezpośrednio z
+        serwera Overpass ovp.dresel.systems (Christian Dresel, Fürth, Niemcy), a w razie jego awarii z
+        overpass.private.coffee (stowarzyszenie Private.coffee, Austria) – aby rysowana linia podążała wzdłuż ulic i
+        proponowana była nazwa ulicy. Odpytywane są prostokąty z tej samej stałej siatki mapy co przy
+        dopasowaniu do mapy opisanym poniżej (każdy ok. 550 × 550 m); z przyczyn technicznych przesyłane są przy tym Państwa adres IP i te prostokąty
+        – żadnych nazw, przejazdów, obiektów ani identyfikatorów Państwa firmy. Pobrana sieć dróg pozostaje wyłącznie w
+        pamięci roboczej Państwa przeglądarki, dopóki nie opuszczą Państwo strony. Jeśli na stronie wyłączona jest opcja „Przyciągaj do ulic”,
+        Państwa przeglądarka nie wysyła już żadnych zapytań.</li>
+      <li><strong>Lokalizacja na podstawie adresu (wczesne ostrzeżenie przed śliskością):</strong> Jeśli obiekt nie ma jeszcze punktu na mapie,
+        nasz serwer ustala jego lokalizację za pomocą usługi wyszukiwania Nominatim OpenStreetMap Foundation – wyłącznie w przypadku firm, które
+        otrzymują ostrzeżenia przed śliskością w formie powiadomień push, i tylko w przypadku adresów z kodem pocztowym i miejscowością. Przesyłany jest
+        wyłącznie adres w formie „ulica numer domu, kod pocztowy miejscowość”: nazwa obiektu nigdy nie jest przesyłana, a dodatki
+        oddzielone przecinkiem przed ulicą (np. „Fam. Müller, …”) są odcinane. Jeśli imię lub nazwisko znajduje się w tej samej części
+        co ulica lub miejscowość (np. „Hauptstraße 5 bei Müller” lub „8010 Graz (Fam. Müller)”), zostaje ono przesłane – dlatego imiona i nazwiska
+        należy wpisywać w nazwie obiektu, a nie w adresie. Zapytanie wysyła nasz serwer; Państwa adres IP nie jest
+        przy tym przesyłany.
+        Jeśli wynik jest dokładny co do budynku i jednoznaczny, wpisujemy go jako punkt na mapie w obiekcie (istniejącego
+        punktu na mapie nigdy nie nadpisujemy); w przeciwnym razie służy on wyłącznie do ostrzeżenia przed śliskością i znajduje się w
+        pamięci tymczasowej w Państwa bazie danych (tam zamiast adresu tylko wartość kontrolna). Jeśli sami ustawią Państwo punkt na mapie
+        obiektu, dla tego obiektu nie jest przeprowadzane wyszukiwanie.</li>
+      <li><strong>Nazwy ulic w raporcie z przejazdu:</strong> Aby raport pokazywał, kiedy przejazd odbywał się po której ulicy,
+        nasz serwer po przesłaniu przejazdu (tryb chmury) ustala ulice i gminy na podstawie OpenStreetMap:
+        <br/>(1) Dopasowanie do mapy (przypadek standardowy): Funkcja serwerowa w Supabase (wykonywana w regionie UE Frankfurt am
+        Main) pobiera sieć dróg dla prostokątów z
+        kafelków stałej siatki mapy (każdy ok. 550 × 550 m), przez które prowadzi przejazd – a nie sam ślad; prostokąty
+        pozwalają rozpoznać jedynie przybliżoną okolicę, a już zapisane kafelki nie są pobierane ponownie. Odpytywany
+        jest serwer Overpass ovp.dresel.systems (Christian Dresel, Fürth, Niemcy), a w razie jego awarii
+        overpass.private.coffee (stowarzyszenie Private.coffee, Austria). W celu ustalenia gminy funkcja odpytuje usługę wyszukiwania
+        Nominatim pod adresem nominatim.dresel.systems (również Christian Dresel) o pojedyncze punkty, których gmina nie jest
+        jeszcze znana (zwykle nieliczne na przejazd).
+        <br/>(2) Zapytania wzdłuż śladu (procedura zastępcza): Jeśli 6 minut po przesłaniu przejazd nadal nie ma
+        nazw ulic (np. dlatego, że dopasowanie do mapy jest zakłócone lub zbyt wolne), nasz serwer w Cloudflare wysyła punkty
+        wzdłuż przejechanego śladu do usługi wyszukiwania Nominatim OpenStreetMap Foundation (nominatim.openstreetmap.org)
+        – do ok. 60 na przejazd, mniej więcej co 200 m, na skrętach oraz w celu dokładniejszego ustalenia
+        zmiany ulicy. Zapytania dotyczące jednego przejazdu są wysyłane krótko po sobie; łącznie punkty odzwierciedlają przybliżony
+        przebieg przejazdu. Jeśli dopasowanie do mapy jest tymczasowo wyłączone (np. po awarii), dzieje się
+        to dla każdego przejazdu bezpośrednio po przesłaniu. Gdy tylko dopasowanie do mapy znów działa, wynik jest obliczany ponownie zgodnie z (1).
+        Punktów wzdłuż śladu nie wysyłamy do usług, których operatorem jest Christian Dresel.
+        <br/>W obu przypadkach przekazywane są wyłącznie współrzędne lub prostokąty – bez godziny, nazw ani identyfikatorów Państwa
+        firmy. Zapytania wysyłają nasze serwery (Supabase lub Cloudflare), a nie Państwa urządzenie; Państwa adres IP nie jest
+        przesyłany. Zgodnie z wymogami operatorów zapytania zawierają identyfikator programu z naszym
+        adresem kontaktowym i odesłaniem do naszej strony internetowej. Ustalone nazwy ulic zapisujemy wraz z przejazdem na Państwa
+        koncie; nie są one częścią kodu weryfikacyjnego przejazdu.</li>
+    </ul>
+    <p>OpenStreetMap Foundation (Zjednoczone Królestwo), Christian Dresel (operator ovp.dresel.systems i
+      nominatim.dresel.systems, Fürth, Niemcy) oraz stowarzyszenie Private.coffee (Austria) przetwarzają zapytania
+      jako samodzielni administratorzy zgodnie z własnymi warunkami korzystania i zasadami ochrony danych (OpenStreetMap:
+      <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">osmfoundation.org/wiki/Privacy_Policy</a>;
+      dresel.systems: <a href="https://nominatim.dresel.systems/impressum.html#datenschutz" target="_blank" rel="noopener">nominatim.dresel.systems/impressum.html#datenschutz</a>
+      – tam m.in. dziennik serwera WWW zawierający wywołany adres wraz ze współrzędnymi, adres IP naszego serwera (przy rysowaniu trasy ulicznej w dashboardzie: Państwa adres IP)
+      i identyfikator programu, usuwany po 14 dniach; zapytania przez IPv4 przekazuje w formie zaszyfrowanej poprzedzający serwer
+      w Niemczech, który nie jest przez niego prowadzony); nie są one naszymi podmiotami przetwarzającymi. W odniesieniu do
+      Zjednoczonego Królestwa obowiązuje decyzja Komisji Europejskiej stwierdzająca odpowiedni stopień ochrony (art. 45 RODO, w grudniu 2025 r. przedłużona do
+      końca 2031 r.). Pobraną z OpenStreetMap
+      sieć dróg i granice gmin przechowujemy tymczasowo bez powiązania z przejazdami, firmami ani kontami
+      i wykorzystujemy je ponownie dla wszystkich przejazdów w tej samej okolicy. Podstawa prawna: art. 6 ust. 1
+      lit. b RODO (wykorzystywane przez Państwa funkcje: ostrzeżenie przed śliskością, raport z przejazdu i rysowanie trasy ulicznej) oraz art. 6 ust. 1 lit. f RODO
+      (nasz prawnie uzasadniony interes polegający na udostępnianiu map i nazw ulic w sposób oszczędny pod względem danych, z wykorzystaniem wolnych danych kartograficznych zamiast komercyjnych
+      usług map). W zakresie, w jakim rejestrują Państwo dane osób trzecich (np. adresy Państwa zleceniodawców), przekazujemy
+      je w Państwa imieniu (zob. <a href="/pl/dpa.html">Umowa powierzenia przetwarzania danych</a>).</p>
+
+    <h3 id="kunden-link">k) Link dla klienta przeznaczony dla Państwa zleceniodawcy</h3>
+    <p>W WinterDex Pro właściciele i kierownicy firmy mogą dla każdego obiektu wygenerować tajny link i przekazać go swojemu
+      zleceniodawcy (np. zarządcy nieruchomości, właścicielowi nieruchomości, gminie). Osoba, która otworzy link, widzi w przeglądarce, bez konta,
+      udokumentowane zlecenia tego jednego obiektu: datę i godzinę, czynność, materiał do posypywania, sytuację pogodową w chwili
+      wykonania zlecenia, informację, czy pieczątka GPS przy obiekcie została potwierdzona, zdjęcia, kod weryfikacyjny i czas odbioru na serwerze, a także nazwę i
+      adres obiektu oraz firmy (przy brandingu Pro – logo). Nie są wyświetlane współrzędne GPS i ślady przejazdów,
+      notatki, powody anulowania, dane kontaktowe oraz – o ile firma wyraźnie nie włączy opcji „Inicjały” lub „Nazwisko”
+      – imiona i nazwiska pracowników.</p>
+    <ul>
+      <li><strong>Przekazanie na Państwa polecenie:</strong> Generując i przekazując link, polecają nam Państwo udostępnienie tych
+        informacji każdemu, kto zna link. Prosimy przekazywać go wyłącznie osobom, które mają widzieć raporty. Mogą
+        Państwo w każdej chwili go unieważnić lub wygenerować ponownie (dotychczasowy przestaje wtedy natychmiast obowiązywać) oraz ustawić
+        datę wygaśnięcia. Jeśli WinterDex Pro się zakończy, link po okresie dodatkowym wynoszącym 3 dni pokazuje już tylko „Raporty są
+        obecnie wstrzymane” („Nachweise ruhen derzeit”).</li>
+      <li><strong>Imiona i nazwiska pracowników:</strong> Jeśli firma włączy inicjały lub imiona i nazwiska, informuje o tym swoich
+        pracowników (zob. <a href="/pl/dpa.html">Umowa powierzenia przetwarzania danych</a>, § 4a).</li>
+      <li><strong>Przy wywołaniu</strong> zapisujemy dla każdego linku tylko liczbę wywołań i czas ostatniego wywołania
+        (widoczne dla właściciela i kierowników firmy). W celu ochrony przed odgadywaniem linków metodą prób przetwarzamy
+        adres IP wywołania (w przypadku IPv6 tylko zakres sieci /64) wyłącznie jako soloną wartość kontrolną na potrzeby
+        ograniczenia liczby wywołań i usuwamy ją najpóźniej po dwóch dniach. Nie zbieramy imienia i nazwiska, adresu e-mail ani innych danych
+        osoby wywołującej. Zdjęcia są udostępniane za pomocą linków, które tracą ważność po 15 minutach. Strona
+        nie ustawia plików cookie, nie korzysta z usług analitycznych ani reklamowych i nie jest indeksowana przez wyszukiwarki.</li>
+      <li><strong>Technika:</strong> Strona znajduje się pod adresem dashboard.dexware.app (udostępnianie za pośrednictwem GitHub Pages, zob.
+        litera d2). Tajna część linku znajduje się za znakiem „#” i nie jest przesyłana przez przeglądarkę do GitHub;
+        raporty dostarcza funkcja serwerowa w Supabase (Edge Function, region UE Frankfurt).</li>
+    </ul>
+    <p>Podstawa prawna: w przypadku firmy art. 6 ust. 1 lit. b RODO (wykonanie umowy o zimowe utrzymanie zawartej ze
+      zleceniodawcą) lub lit. f RODO (prawnie uzasadniony interes polegający na przedstawieniu dowodów zleceniodawcy); przetwarzamy
+      te dane w jej imieniu (art. 28 RODO, <a href="/pl/dpa.html">Umowa powierzenia przetwarzania danych</a>). W przypadku
+      ograniczenia liczby wywołań – art. 6 ust. 1 lit. f RODO (ochrona przed nadużyciami).</p>
+
+    <h3 id="pruefseite">l) Publiczna strona weryfikacji raportów</h3>
+    <p>Na stronie <a href="/pruefen/">winterdex.dexware.app/pruefen</a> każdy, kto zna kod weryfikacyjny z raportu WinterDex
+      (np. zleceniodawca, ubezpieczyciel lub sąd, któremu firma przekazała raport), może bez konta sprawdzić, czy
+      wpis jest przechowywany na serwerze w niezmienionej postaci. Raporty PDF zawierają w tym celu kod QR i informację o tej stronie.</p>
+    <ul>
+      <li><strong>Wyświetlane są</strong> wyłącznie: czy wpis jest niezmieniony, data i godzina (rozpoczęcie, zakończenie, kopia zapasowa online),
+        czynność, „Stan na miejscu”, czy istnieje pieczątka GPS przy obiekcie (bez współrzędnych), liczba zdjęć i ich
+        sumy kontrolne (bez obrazów), adnotacja o anulowaniu z datą (bez powodu) oraz przybliżona lokalizacja obiektu w postaci
+        kodu pocztowego i miejscowości. W przypadku przejazdów trasy – przejechana długość i pokrycie, bez przejechanej drogi i bez nazwy trasy; w przypadku
+        potwierdzeń pogodowych – krótkie zdanie o sytuacji pogodowej. Nie są wyświetlane imiona i nazwiska pracowników, nazwa firmy ani obiektu,
+        ulica i numer domu, notatki, zdjęcia ani współrzędne.</li>
+      <li><strong>Kod weryfikacyjny raportu:</strong> Gdy członek tworzy w aplikacji raport obiektu lub dziennik przejazdów, zapisujemy
+        kod weryfikacyjny całego raportu wraz z kodami weryfikacyjnymi (lub identyfikatorami) zawartych w nim wpisów, obiektem,
+        oznaczeniem okresu (np. „grudzień 2026”), czasem utworzenia i kontem, z którego utworzono raport. Dzięki temu strona weryfikacji pokazuje również
+        dla całego raportu, czy wszystkie wpisy są niezmienione. Bez połączenia z siecią raport powstaje bez tego wpisu.</li>
+      <li><strong>Przy wywołaniu</strong> nie zapisujemy wprowadzonego kodu. W celu ochrony przed odgadywaniem kodów metodą prób
+        przetwarzamy adres IP wywołania (w przypadku IPv6 tylko zakres sieci /64) wyłącznie jako soloną wartość kontrolną
+        na potrzeby ograniczenia liczby wywołań i usuwamy ją najpóźniej po dwóch dniach. Strona nie ustawia plików cookie i nie korzysta z
+        usług analitycznych ani reklamowych.</li>
+      <li><strong>Technika:</strong> Strona jest częścią niniejszej witryny internetowej (GitHub Pages, zob. punkt 8). Kod weryfikacyjny z
+        kodu QR znajduje się za znakiem „#” i nie jest przesyłany przez przeglądarkę do GitHub; weryfikację przeprowadza funkcja bazy danych
+        w Supabase (region UE Frankfurt); Supabase przetwarza przy tym z przyczyn technicznych Państwa adres IP w swoich dziennikach serwera. Jeśli wybiorą Państwo na stronie zdjęcie do porównania, Państwa przeglądarka oblicza
+        sumę kontrolną na Państwa urządzeniu; zdjęcie nie jest przesyłane.</li>
+    </ul>
+    <p>Podstawa prawna: w przypadku firmy art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes polegający na tym, aby odbiorcy
+      raportu mogli sami sprawdzić, że nie został on zmieniony); przetwarzamy te dane w jej imieniu (art. 28 RODO,
+      <a href="/pl/dpa.html">Umowa powierzenia przetwarzania danych</a>). W przypadku ograniczenia liczby wywołań – art. 6 ust. 1 lit. f RODO (ochrona przed
+      nadużyciami).</p>
+
+    <h3 id="auftraggeber-bericht">m) Raport e-mailem dla Państwa zleceniodawcy</h3>
+    <p>W WinterDex Pro właściciele i kierownicy firmy mogą dla każdego obiektu zapisać adres e-mail swojego zleceniodawcy
+      (np. zarządcy nieruchomości, właściciela nieruchomości, gminy) i włączyć opcję, aby po każdym dniu ze zleceniem otrzymywał on
+      automatycznie raport e-mailem (około godz. 18, najwyżej jeden e-mail dziennie; kilka obiektów dla tego samego
+      adresu trafia w jednym e-mailu). E-mail zawiera dla każdego obiektu nazwę i adres, datę i godzinę zleceń, czynność,
+      materiał do posypywania, sytuację pogodową w chwili wykonania zlecenia, informację, czy pieczątka GPS przy obiekcie została potwierdzona, czy zlecenie zostało dodane
+      później, liczbę zdjęć, kod weryfikacyjny, informację o później anulowanych, już zgłoszonych zleceniach (data i
+      czynność, bez powodu) oraz link do strony z raportami w ramach linku dla klienta (litera k). Zgłaszane są wyłącznie
+      zlecenia od dnia włączenia. E-mail nie zawiera współrzędnych GPS, śladów przejazdów, notatek, powodów anulowania ani
+      – o ile firma nie włączy w linku dla klienta opcji „Inicjały” lub „Nazwisko” – imion i nazwisk pracowników. Bez
+      ważnego linku dla klienta żaden e-mail nie jest wysyłany.</p>
+    <ul>
+      <li><strong>Wysyłka na polecenie firmy:</strong> Włączając tę opcję, firma poleca nam wysyłanie tych informacji na
+        podany adres. Firma zapewnia, że może wysyłać swojemu zleceniodawcy raporty e-mailem
+        (np. jeśli uzgodniono to w umowie o zimowe utrzymanie). Jako nadawca widnieje nazwa firmy z dopiskiem „przez WinterDex” oraz nasz adres support@dexware.app; odpowiedzi na e-mail trafiają bezpośrednio do firmy.</li>
+      <li><strong>Rezygnacja:</strong> Każdy e-mail zawiera link do rezygnacji (także jako rezygnacja jednym kliknięciem w programie pocztowym).
+        Po rezygnacji lub zgłoszeniu spamu na ten adres nie są już wysyłane żadne e-maile; firma nie może ich ponownie
+        włączyć. Wysyłka na adresy, na które nie można doręczyć wiadomości, jest automatycznie wstrzymywana.</li>
+      <li><strong>Zapisywane</strong> są: podany adres, jego status (aktywny, wypisany, niedoręczalny),
+        losowy klucz rezygnacji, czas i liczba e-maili, dziennik wysyłki bez treści oraz informacja, które zlecenia
+        zostały już zgłoszone (terminy zob. punkt 5). Jeśli WinterDex Pro się zakończy, po okresie dodatkowym wynoszącym 3 dni e-maile
+        nie są już wysyłane.</li>
+      <li><strong>Otwarcia i kliknięcia:</strong> Nie analizujemy, czy i kiedy e-mail został otwarty lub czy kliknięto zawarty w nim
+        link. Usługa wysyłkowa Brevo zlicza otwarcia i kliknięcia tych e-maili wyłącznie anonimowo jako liczbę łączną, bez
+        powiązania z adresem odbiorcy. Linki w e-mailu mogą prowadzić przez adres przekierowujący Brevo; Brevo
+        przetwarza przy tym z przyczyn technicznych adres IP wywołania.</li>
+      <li><strong>Technika:</strong> Wysyłka przez Brevo (Sendinblue SAS, Francja, przetwarzanie w UE); funkcja serwerowa
+        działa w Supabase (Edge Function, region UE Frankfurt). Strona rezygnacji znajduje się pod adresem dashboard.dexware.app
+        (udostępnianie za pośrednictwem GitHub Pages, zob. litera d2); klucz rezygnacji znajduje się za znakiem „#” i nie jest przesyłany przez przeglądarkę
+        do GitHub. Strona nie ustawia plików cookie i nie jest indeksowana przez wyszukiwarki.</li>
+    </ul>
+    <p>Podstawa prawna: w przypadku firmy art. 6 ust. 1 lit. b RODO (wykonanie umowy o zimowe utrzymanie zawartej ze
+      zleceniodawcą) lub lit. f RODO (prawnie uzasadniony interes polegający na przedstawieniu dowodów zleceniodawcy); przetwarzamy
+      te dane w jej imieniu (art. 28 RODO, <a href="/pl/dpa.html">Umowa powierzenia przetwarzania danych</a>). W przypadku wstrzymania wysyłki
+      na adresy niedoręczalne i wypisane – art. 6 ust. 1 lit. f RODO (doręczalność, ochrona przed niechcianymi
+      e-mailami).</p>
+
+    <h2>4. Podmioty przetwarzające i odbiorcy</h2>
+    <ul>
+      <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapur; baza danych i logowanie; region danych UE/Frankfurt; standardowe klauzule umowne UE) – przechowuje dane kont, obiektów i zleceń; ponadto za pomocą funkcji serwerowej (Edge Function, wykonywanej również w regionie UE Frankfurt) ustala nazwy ulic dla przejazdów (litera j).</li>
+      <li><strong>Cloudflare</strong> (Cloudflare, Inc., USA; serwer/Workers; standardowe klauzule umowne UE) – techniczne przetwarzanie zapytań pogodowych
+        i zadań wykonywanych według harmonogramu (wczesne ostrzeżenie przed śliskością, pobieranie danych pogodowych, lokalizacja na podstawie adresu, nazwy ulic dla
+        przejazdów).</li>
+      <li><strong>GeoSphere Austria</strong> (federalny instytut geologii, geofizyki, klimatologii i meteorologii, Wiedeń; samodzielny administrator) – dane pogodowe i urzędowe ostrzeżenia pogodowe; otrzymuje od naszego serwera wyłącznie
+        współrzędne zaokrąglone do ok. 1 km, bez nazw, adresów ani identyfikatorów; wartości pomiarowe stacji meteorologicznych nasz serwer pobiera
+        wyłącznie z ich publicznym identyfikatorem (litera e).</li>
+      <li><strong>Open-Meteo</strong> – dane pogodowe; otrzymuje od naszego serwera wyłącznie współrzędne zaokrąglone do ok. 1 km
+        i wysokość zaokrągloną do 25 m (miejsca zleceń; na potrzeby wczesnego ostrzeżenia przed śliskością obiekty oraz pojedyncze punkty
+        tras lub przejazdów). O dane wysokościowe nasz serwer nie odpytuje już Open-Meteo (litera e).</li>
+      <li><strong>Deutscher Wetterdienst</strong> (wyższy urząd federalny, Offenbach am Main, Niemcy; samodzielny
+        administrator) – dane pogodowe, urzędowe ostrzeżenia i przypisanie do gminy dla miejsc w Niemczech; otrzymuje od
+        naszego serwera wyłącznie raz dla każdego pola siatki jego środek (zaokrąglony do ok. 1 km), a na potrzeby urzędowych
+        ostrzeżeń publiczne identyfikatory gmin, których to dotyczy, w każdym przypadku bez nazw, adresów ani identyfikatorów Państwa
+        firmy;
+        prognozy i wartości pomiarowe nasz serwer pobiera bez podawania lokalizacji, w przypadku każdej stacji meteorologicznej wyłącznie z jej publicznym
+        identyfikatorem (litera e).</li>
+      <li><strong>OpenStreetMap Foundation</strong> (Zjednoczone Królestwo; samodzielny administrator; decyzja
+        Komisji Europejskiej stwierdzająca odpowiedni stopień ochrony) – kafelki mapy dla map w raporcie z aplikacji i w przeglądarce (otrzymuje z przyczyn technicznych adres IP i
+        obszar mapy) oraz usługa wyszukiwania Nominatim (otrzymuje adresy obiektów bez nazw obiektów lub – wyłącznie w procedurze zastępczej –
+        współrzędne punktów wzdłuż śladu przejazdu, bez godziny; przy wyszukiwaniu adresów w dashboardzie dodatkowo, z przyczyn
+        technicznych, Państwa adres IP). Zob. litery d2 i j.</li>
+      <li><strong>Christian Dresel</strong> (Fürth, Niemcy; usługi ovp.dresel.systems i nominatim.dresel.systems;
+        samodzielny administrator) – sieć dróg i gminy na potrzeby nazw ulic dla przejazdów; otrzymuje od naszego serwera
+        wyłącznie prostokąty z kafelków stałej siatki mapy oraz współrzędne pojedynczych punktów w celu ustalenia gminy,
+        w każdym przypadku bez godziny – żadnych punktów wzdłuż śladu przejazdu (litera j).</li>
+      <li><strong>Private.coffee</strong> (stowarzyszenie, Austria; samodzielny administrator) – wyłącznie w razie awarii
+        ovp.dresel.systems: sieć dróg dla prostokątów z kafelków stałej siatki mapy (litera j).</li>
+      <li><strong>Expo</strong> (650 Industries, Inc., USA; wyłącznie dopóki powiadomienia push – wczesne ostrzeżenie przed śliskością, budzik na śnieg, przewodnik pogodowy – są włączone na urządzeniu, zob. litera f) – doręczanie powiadomień push; otrzymuje token push, tytuł i tekst powiadomienia (wersja skrócona i pełny tekst, bez nazw ani adresów obiektów lub tras) oraz informacje techniczne potrzebne do wyświetlenia. Przekazywanie w celu doręczenia do Google Firebase Cloud Messaging (Android) lub Apple Push Notification Service (iPhone/iPad). Przekazywanie danych do USA na podstawie standardowych klauzul umownych UE lub ram ochrony danych UE-USA (EU-US Data Privacy Framework).</li>
+      <li><strong>Usługa map</strong> (Android: Google Maps od Google Ireland Ltd.; iPhone: Apple Mapy) – wyświetla mapę
+        obiektów i tras. Państwa urządzenie pobiera przy tym wycinki mapy bezpośrednio od dostawcy (technicznie niezbędne: adres IP i
+        wyświetlany obszar mapy). Przeliczenie adresu obiektu na punkt na mapie w aplikacji przeprowadza
+        usługa lokalizacyjna Państwa urządzenia (Android: Google, iPhone: Apple); adres trafia przy tym do tego dostawcy.</li>
+      <li><strong>Google</strong> (wyłącznie przy korzystaniu z logowania przez Google) – uwierzytelnianie; otrzymujemy adres e-mail oraz imię i nazwisko.</li>
+      <li><strong>Apple</strong> (wyłącznie przy korzystaniu z funkcji „Zaloguj się przez Apple” na iPhonie) – uwierzytelnianie; otrzymujemy identyfikator, Państwa adres e-mail (na życzenie zanonimizowany przez Apple adres przekierowujący) oraz – jeśli zostało udostępnione – Państwa imię i nazwisko.</li>
+      <li><strong>Google Play lub Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; status zakupu z pseudonimowym identyfikatorem; standardowe klauzule umowne UE) – obsługa zakupów w aplikacji (o ile zawierają Państwo subskrypcję); nie otrzymujemy danych płatniczych.</li>
+      <li><strong>Paddle</strong> (Paddle.com Market Limited, Zjednoczone Królestwo; samodzielny administrator; decyzja Komisji Europejskiej stwierdzająca odpowiedni stopień ochrony; przy zakupach z USA: Paddle.com Inc., USA; przy zakupach z Kanady: Paddle.com (Canada) Ltd., Kanada) – wyłącznie przy zakupie w przeglądarce (litera g): sprzedawca, proces zamówienia i obsługa płatności; otrzymuje adres e-mail i identyfikator zakupu Państwa konta, dane wprowadzone w procesie zamówienia oraz, z przyczyn technicznych, Państwa adres IP. RevenueCat przy zakupie w przeglądarce również otrzymuje adres e-mail Państwa konta.</li>
+      <li><strong>Brevo</strong> (Sendinblue SAS, Francja; przetwarzanie w UE) – wysyłka e-maili dotyczących logowania, potwierdzenia i hasła oraz raportów e-mailem do zleceniodawców (litera m).</li>
+      <li><strong>Resend</strong> (Plus Five Five, Inc., USA) – wysyłka tygodniowych i miesięcznych podsumowań e-mailem; standardowe klauzule umowne UE.</li>
+      <li><strong>Google</strong> (Gmail; Google Ireland Ltd., Irlandia, i Google LLC, USA; ramy ochrony danych UE-USA) – wysyłka e-maila z prezentacją do gmin oraz skrzynka pocztowa na odpowiedzi kierowane na adres support@dexware.app (punkt 9).</li>
+      <li><strong>Zleceniodawcy firmy</strong> (wyłącznie gdy właściciel lub kierownik wygeneruje i przekaże link dla klienta, litera k, lub włączy raport e-mailem, litera m) – widzą lub otrzymują wymienione tam informacje dotyczące danego obiektu.</li>
+      <li><strong>Osoby znające kod weryfikacyjny</strong> (np. odbiorcy raportu, litera l) – widzą na stronie weryfikacji wymienione tam podstawowe dane, bez imion i nazwisk i bez adresu.</li>
+    </ul>
+    <p>Korzystanie w przeglądarce (dashboard Dexware, „Na miejscu” („Vor Ort”)): zob.
+      <a href="https://dexware.app/pl/datenschutz.html">dexware.app/datenschutz.html</a>, punkt 6a.</p>
+
+    <h2>5. Okres przechowywania</h2>
+    <p>Państwa dane są przechowywane, dopóki istnieje Państwa konto. Dokumentacja zleceń jest celowo
+      zaprojektowana jako niezmienna (cel dowodowy); wraz z usunięciem konta zostaje ona całkowicie usunięta.
+      Wyjątek – program poleceń: wpis w dzienniku (identyfikatory firm i kont, identyfikator zakupu jako
+      wartość kontrolna SHA-256, bez nazw, nazwisk ani adresów e-mail) jest przechowywany do dwóch lat, aby kod nie mógł zostać
+      wykorzystany wielokrotnie poprzez usunięcie i ponowne utworzenie konta (art. 6 ust. 1 lit. f RODO).
+      Pamięć tymczasowa z wyszukiwania lokalizacji (litera j) jest usuwana wraz z danym obiektem, a nazwy ulic
+      przejazdu – wraz z przejazdem lub z Państwa kontem. Tymczasowo przechowywaną sieć dróg i granice gmin z
+      OpenStreetMap (bez powiązania z przejazdami, firmami ani kontami) usuwamy odpowiednio po 180 i 400 dniach i w razie potrzeby pobieramy
+      je ponownie.
+      Powiadomienia push (litera f): informacje o urządzeniu usuwamy, gdy tylko wyłączą Państwo powiadomienia na urządzeniu
+      lub usługa push zgłosi, że urządzenie nie jest już zarejestrowane, najpóźniej wraz z Państwa kontem; potwierdzenia
+      doręczenia z Expo powiązane z urządzeniem – najpóźniej po 30 dniach (potem pozostają tylko liczby bez powiązania z urządzeniem),
+      a dziennik powiadomień i zjawisk pogodowych – najpóźniej po 13 miesiącach.
+      Komunikat „… jest na miejscu” (litera c) jest usuwany najpóźniej 30 minut po ostatnim sygnale aktywności aplikacji,
+      historia rund (rozpoczęcie, imię i nazwisko) po 400 dniach, podobnie przydzielenia zleceń i ich potwierdzenia; przypisanie
+      odpowiedzialności za obiekt – gdy firma je zmieni lub obiekt zostanie usunięty.
+      Linki dla klienta (litera k): unieważniony lub wygasły link pozostaje jako zablokowany wpis (z liczbą i
+      czasem ostatniego wywołania) do usunięcia obiektu lub Państwa konta, aby ten sam link nigdy nie stał się ponownie
+      ważny; wartości kontrolne ograniczenia liczby wywołań usuwamy najpóźniej po dwóch dniach.
+      Kody weryfikacyjne raportów (litera l) są przechowywane, podobnie jak zlecenia, do usunięcia Państwa konta; wartości kontrolne
+      ograniczenia liczby wywołań strony weryfikacji usuwamy najpóźniej po dwóch dniach.
+      Raport e-mailem (litera m): podany adres dla każdego obiektu jest przechowywany, dopóki firma go nie zmieni
+      lub obiekt nie zostanie usunięty; wpis dla każdego odbiorcy (adres, status, klucz rezygnacji, liczba i czas
+      e-maili) – do usunięcia firmy, aby rezygnacja obowiązywała trwale. Dziennik wysyłki bez treści usuwamy
+      po 400 dniach, a listę zgłoszonych zleceń po 90 dniach.
+      Ustawowe obowiązki przechowywania pozostają nienaruszone.</p>
+
+    <h2>6. Państwa prawa</h2>
+    <p>Mają Państwo prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania,
+      przenoszenia danych oraz prawo sprzeciwu (art. 15–21 RODO), a także prawo wniesienia skargi do
+      austriackiego organu ochrony danych (Datenschutzbehörde; § 24 DSG; <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a>)
+      lub do innego organu nadzorczego w UE lub EOG, w szczególności do organu nadzorczego państwa, w którym Państwo mieszkają lub pracują, w Niemczech np. do organu nadzorczego Państwa kraju związkowego
+      (art. 77 RODO).</p>
+
+    <h2>7. Usuwanie konta</h2>
+    <p>Bezpośrednio w aplikacji w sekcji <strong>Ustawienia → Usuń konto</strong> lub e-mailem –
+      szczegóły: <a href="/pl/delete-account.html">Usuń konto i dane</a>.</p>
+
+    <h2>8. Niniejsza strona internetowa</h2>
+    <p>Niniejsza strona internetowa jest udostępniana za pośrednictwem GitHub Pages (GitHub, Inc., USA). Przy jej wywołaniu GitHub z przyczyn
+      technicznych przetwarza dane z dziennika serwera (adres IP, czas, wywołana strona); nie analizujemy ich. Podstawa prawna:
+      art. 6 ust. 1 lit. f RODO (bezpieczne działanie). Przekazywanie danych do USA na podstawie ram ochrony danych UE-USA
+      lub standardowych klauzul umownych UE. Strona internetowa nie ustawia plików cookie i nie osadza narzędzi śledzących, czcionek
+      ani skryptów podmiotów trzecich.</p>
+    <p id="streuprotokoll-online"><strong>Protokół posypywania online („Streuprotokoll online”).</strong> To, co wpisują Państwo w narzędziu <a href="/streuprotokoll-online.html">Streuprotokoll online</a>
+      (obiekt, zlecenia, imiona i nazwiska, uwagi), zapisuje wyłącznie Państwa przeglądarka na Państwa urządzeniu (Web Storage, „localStorage”), aby
+      dane były dostępne przy następnej wizycie. Nie są one przesyłane ani do nas, ani do podmiotów trzecich; nie mamy do nich wglądu. Wpisy usuwają Państwo
+      za pomocą „Usuń wszystkie zlecenia” („Alle Einsätze löschen”) lub poprzez usunięcie danych przeglądarki. Zapisywanie na Państwa urządzeniu jest bezwzględnie niezbędne
+      dla żądanego przez Państwa narzędzia (§ 25 Abs. 2 Nr. 2 TDDDG lub § 165 Abs. 3 TKG 2021); nie są ustawiane żadne pliki cookie.</p>
+
+    <h2 id="gemeinde-mail">9. Jednorazowy e-mail z prezentacją do gmin</h2>
+    <p>Jednorazowo prezentujemy WinterDex gminom w Austrii, Niemczech i Szwajcarii za pośrednictwem e-maila. W tym celu wykorzystujemy
+      nazwę gminy, kraj i publicznie podany ogólny adres urzędu (np. gemeinde@… lub
+      post@…), a ponadto, na potrzeby wyboru, publicznie znaną liczbę mieszkańców i stronę internetową gminy. Źródłem są
+      strona internetowa gminy i otwarty katalog Wikidata. Adresów poszczególnych pracowników urzędu nie wyszukujemy.</p>
+    <p>Po wysyłce zapisujemy tylko nazwę gminy, kraj, adres e-mail, czas wysyłki i numer załączonej
+      niewiążącej oferty. Dzięki temu żadna gmina nie otrzyma drugiego e-maila z prezentacją, a my możemy przyporządkować odpowiedzi.
+      Jeśli gmina odpowie, przetwarzamy jej wiadomość i podany w niej adres, aby aktywować żądany 7-dniowy test
+      lub odpowiedzieć na jej pytanie. W zakresie korzystania z aplikacji obowiązują wówczas punkty od 3 do 7.</p>
+    <p>Podstawa prawna: nasz prawnie uzasadniony interes polegający na zapoznaniu właściwych jednostek z narzędziem do gminnego zimowego utrzymania
+      oraz na wykluczeniu powtórzeń (art. 6 ust. 1 lit. f RODO). W przypadku testu i oferty na życzenie
+      gminy obowiązuje art. 6 ust. 1 lit. b RODO.</p>
+    <p>Sprzeciw: Mogą Państwo w każdej chwili wnieść sprzeciw wobec wykorzystywania Państwa adresu (art. 21 ust. 2 RODO). Wystarczy odpowiedź o treści
+      „Wypisz” („Abmelden”) na adres support@dexware.app. Adres trafia wtedy na naszą listę blokad, i to wyłącznie po to, abyśmy mogli
+      trwale respektować sprzeciw.</p>
+    <p>Wysyłka i skrzynka pocztowa: Google (Gmail; Google Ireland Ltd., Irlandia, i Google LLC, USA; ramy ochrony danych UE-USA).</p>
+    <p>Okres przechowywania: wpisy bez odpowiedzi usuwamy najpóźniej trzy lata po wysyłce. Wpisy na liście blokad po
+      wniesieniu sprzeciwu pozostają, dopóki wysyłamy takie e-maile. Korespondencję dotyczącą testu lub oferty usuwamy, gdy tylko sprawa
+      zostanie załatwiona; jeśli dojdzie do zawarcia umowy, obowiązują ustawowe okresy przechowywania (7 lat, § 132 BAO).</p>
+
+
+    <a class="back" href="/pl/">← Powrót do strony głównej</a>
+    <nav class="langs" aria-label="Język"><a href="/datenschutz.html" hreflang="de" lang="de">Deutsch</a><a href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/fr/privacy.html" hreflang="fr" lang="fr">Français</a><a href="/it/privacy.html" hreflang="it" lang="it">Italiano</a><a href="/nl/privacy.html" hreflang="nl" lang="nl">Nederlands</a><span lang="pl" aria-current="page">Polski</span><a href="/cs/privacy.html" hreflang="cs" lang="cs">Čeština</a><a href="/hu/privacy.html" hreflang="hu" lang="hu">Magyar</a><a href="/ro/privacy.html" hreflang="ro" lang="ro">Română</a><a href="/bg/privacy.html" hreflang="bg" lang="bg">Български</a><a href="/fi/privacy.html" hreflang="fi" lang="fi">Suomi</a><a href="/sv/privacy.html" hreflang="sv" lang="sv">Svenska</a><a href="/nb/privacy.html" hreflang="nb" lang="nb">Norsk bokmål</a><a href="/da/privacy.html" hreflang="da" lang="da">Dansk</a></nav>
+  </div>
+</body>
+</html>
