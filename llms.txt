@@ -111,7 +111,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 
 English pages (translations for convenience; for the legal pages the German version is legally binding):
 
-- [WinterDex in English](https://winterdex.dexware.app/en/): features, plans and FAQ; prices are shown in the app store in local currency. Weather notices (early ice warning, snow alarm, “Tonight” card, official warnings) exist only for businesses in Germany, Austria and Switzerland; elsewhere WinterDex records the weather at the time of each job for documentation only.
+- [WinterDex in English](https://winterdex.dexware.app/en/): features, plans and FAQ; prices are shown in the app store in local currency. The “Tonight” card (snow, temperature and risk of ice hour by hour, a forecast) is available in every country, and with Pro a notification when snow or freezing rain is forecast; the early ice warning, the snow alarm and official warnings exist only for businesses in Germany, Austria and Switzerland.
 - [Imprint](https://winterdex.dexware.app/en/imprint.html)
 - [Privacy Policy](https://winterdex.dexware.app/en/privacy.html)
 - [Terms and Conditions](https://winterdex.dexware.app/en/terms.html)

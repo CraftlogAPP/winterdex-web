@@ -96,7 +96,7 @@ const DEUTSCH = /Glätte|Frühwarnung|Einsatz|Nachweis|Objekte\b|Streu|Räum|Gem
 const KAPUTT = /undefined|NaN|\{\{|\}\}|TODO|XXX/;
 /** fremde Adressen (Host) — die Wetterdienste nur im DACH-Abschnitt */
 const FREMD_OK = new Set(['dexware.app', 'dashboard.dexware.app', 'play.google.com']);
-const FREMD_DACH = new Set(['data.hub.geosphere.at', 'opendata.dwd.de', 'opendatadocs.meteoswiss.ch', 'open-meteo.com', 'creativecommons.org']);
+const FREMD_DACH = new Set(['data.hub.geosphere.at', 'opendata.dwd.de', 'opendatadocs.meteoswiss.ch', 'open-meteo.com', 'creativecommons.org', 'aviationweather.gov']);
 /** Hinweis „privates Produkt, keine Rechtsberatung“ (en: von Hand, sonst der Store-Satz der Sprache, siehe unten) */
 const HINWEIS_EN = [/private product of Dexware/u, /not legal advice/iu];
 
@@ -194,7 +194,8 @@ function pruefen(dateien, hinweise, app) {
     const dach = html.match(DACH_RE) ?? [];
     if (dach.length > (c === 'en' ? 1 : 0)) f(datei, `${dach.length} DACH-Abschnitte (erlaubt: ${c === 'en' ? 1 : 0})`);
     for (const d of dach) if (!/Germany, Austria and Switzerland/u.test(texte(d).split('.')[0] + texte(d))) f(datei, 'DACH-Abschnitt nennt Deutschland, Österreich und Schweiz nicht');
-    for (const d of dach) if (!/<h2>[^<]*Only for businesses in Germany, Austria and Switzerland/u.test(d)) f(datei, 'DACH-Abschnitt: Überschrift ohne „Only for businesses in Germany, Austria and Switzerland“');
+    // 19.12.2026 Wetter im Ausland: Karte „Tonight“ überall, Frühwarnung/Wecker/amtlich nur DE/AT/CH — die Überschrift nennt die drei Länder
+    for (const d of dach) if (!/<h2>[^<]*only in Germany, Austria and Switzerland/iu.test(d)) f(datei, 'DACH-Abschnitt: Überschrift ohne „… only in Germany, Austria and Switzerland“');
     const ohneDach = html.replace(DACH_RE, ' ');
     const text = texte(ohneDach);
     const textGanz = texte(html);
