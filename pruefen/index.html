@@ -129,6 +129,11 @@
       animation: dreh .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
     @keyframes dreh { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+    .auftraggeber { margin: 30px 0 0; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.025); font-size: 15px; color: #CDDBEA; }
+    .auftraggeber strong { color: var(--text); }
+    .auftraggeber a { font-weight: 700; white-space: nowrap; }
+    @media print { .auftraggeber { display: none; } }
     footer { border-top: 1px solid var(--border); margin-top: 36px; padding: 24px 0 44px;
       display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: var(--muted); font-size: 14px; }
     footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -207,6 +212,8 @@
         <a href="mailto:support@dexware.app">support@dexware.app</a>.
       </p>
     </section>
+
+    <aside class="auftraggeber" data-t="auftraggeber"><p><strong>Du beauftragst einen Winterdienst?</strong> Nachweise wie diesen, mit GPS-Stempel, Fotos und Prüfcode, kannst du von deinen Dienstleistern verlangen. <a href="/ratgeber-winterdienst-nachweis-anfordern.html#vertrag">Mustertext für den Vertrag →</a></p></aside>
 
     <footer>
       <span>© 2026 WinterDex · Dexware</span>
@@ -369,6 +376,7 @@
           // Seitentexte (die deutschen stehen im HTML)
           seite: {
             titel: 'Verify a record | WinterDex',
+            auftraggeber: '<p><strong>Do you hire a winter service contractor?</strong> You can ask your contractors for records like this one, with GPS stamps, photos and a verification code. <a href="/en/">More about WinterDex →</a></p>',
             navStart: 'Home', navDatenschutz: 'Privacy', navImpressum: 'Imprint',
             badge: 'Verify a record · no sign-in',
             h1: '<span class="hl">Verify</span> a WinterDex record',
@@ -467,6 +475,7 @@
           // Seitentexte
           seite: {
             titel: 'Vérifier un justificatif | WinterDex',
+            auftraggeber: '<p><strong>Vous faites appel à un prestataire de service hivernal ?</strong> Vous pouvez exiger de vos prestataires des relevés comme celui-ci, avec tampons GPS, photos et code de vérification. <a href="/fr/">En savoir plus sur WinterDex →</a></p>',
             navStart: 'Accueil', navDatenschutz: 'Confidentialité', navImpressum: 'Mentions légales',
             badge: 'Vérifier un justificatif · sans compte',
             h1: '<span class="hl">Vérifier</span> un justificatif WinterDex',
@@ -560,6 +569,7 @@
           wechsel: 'Italiano',
           seite: {
             titel: 'Verificare un registro | WinterDex',
+            auftraggeber: '<p><strong>Affida il servizio invernale a un’impresa?</strong> Può chiedere ai Suoi fornitori registri come questo, con timbro GPS, foto e codice di verifica. <a href="/it/">Scopra WinterDex →</a></p>',
             navStart: 'Home', navDatenschutz: 'Privacy', navImpressum: 'Note legali',
             badge: 'Verifica di un registro · senza accesso',
             h1: '<span class="hl">Verificare</span> un registro WinterDex',
@@ -653,6 +663,7 @@
           wechsel: 'Nederlands',
           seite: {
             titel: 'Verslag controleren | WinterDex',
+            auftraggeber: '<p><strong>Besteedt u de winterdienst uit?</strong> U kunt van uw dienstverleners verslagen zoals dit vragen, met GPS-stempels, foto’s en controlecode. <a href="/nl/">Meer over WinterDex →</a></p>',
             navStart: 'Start', navDatenschutz: 'Privacy', navImpressum: 'Colofon',
             badge: 'Verslag controleren · zonder inloggen',
             h1: 'WinterDex-verslag <span class="hl">controleren</span>',
@@ -746,6 +757,7 @@
           wechsel: 'Suomi',
           seite: {
             titel: 'Tarkista raportti | WinterDex',
+            auftraggeber: '<p><strong>Ostatteko talvihoidon palveluntarjoajalta?</strong> Voitte vaatia palveluntarjoajiltanne tällaisia raportteja, joissa on GPS-leimat, kuvat ja tarkistuskoodi. <a href="/fi/">Lisätietoja WinterDexistä →</a></p>',
             navStart: 'Etusivu', navDatenschutz: 'Tietosuoja', navImpressum: 'Julkaisutiedot',
             badge: 'Raportin tarkistus · ilman kirjautumista',
             h1: '<span class="hl">Tarkista</span> WinterDex-raportti',
@@ -839,6 +851,7 @@
           wechsel: 'Svenska',
           seite: {
             titel: 'Verifiera en rapport | WinterDex',
+            auftraggeber: '<p><strong>Anlitar du ett företag för vinterunderhåll?</strong> Du kan kräva rapporter som den här av dina leverantörer, med GPS-stämplar, foton och verifieringskod. <a href="/sv/">Mer om WinterDex →</a></p>',
             navStart: 'Start', navDatenschutz: 'Integritetspolicy', navImpressum: 'Företagsinfo',
             badge: 'Verifiera en rapport · utan inloggning',
             h1: '<span class="hl">Verifiera</span> en rapport från WinterDex',
@@ -932,6 +945,7 @@
           wechsel: 'Norsk',
           seite: {
             titel: 'Kontroller dokumentasjon | WinterDex',
+            auftraggeber: '<p><strong>Setter du bort vinterdriften?</strong> Du kan kreve dokumentasjon som denne fra leverandørene dine, med GPS-stempler, bilder og kontrollkode. <a href="/nb/">Mer om WinterDex →</a></p>',
             navStart: 'Start', navDatenschutz: 'Personvern', navImpressum: 'Selskapsinformasjon',
             badge: 'Kontroller dokumentasjon · uten innlogging',
             h1: '<span class="hl">Kontroller</span> dokumentasjon fra WinterDex',
@@ -1025,6 +1039,7 @@
           wechsel: 'Dansk',
           seite: {
             titel: 'Tjek en dokumentation | WinterDex',
+            auftraggeber: '<p><strong>Bruger du et firma til vintertjeneste?</strong> Du kan kræve dokumentation som denne af dine leverandører, med GPS-stempler, fotos og kontrolkode. <a href="/da/">Mere om WinterDex →</a></p>',
             navStart: 'Forside', navDatenschutz: 'Privatliv', navImpressum: 'Juridisk info',
             badge: 'Tjek dokumentation · uden login',
             h1: '<span class="hl">Tjek</span> en WinterDex-dokumentation',
@@ -1131,6 +1146,7 @@
           wechsel: 'Polski',
           seite: {
             titel: 'Weryfikacja raportu | WinterDex',
+            auftraggeber: '<p><strong>Zlecają Państwo zimowe utrzymanie firmie zewnętrznej?</strong> Mogą Państwo wymagać od swoich wykonawców takich raportów, z pieczątkami GPS, zdjęciami i kodem weryfikacyjnym. <a href="/pl/">Więcej o WinterDex →</a></p>',
             navStart: 'Strona główna', navDatenschutz: 'Prywatność', navImpressum: 'Nota prawna',
             badge: 'Weryfikacja raportu · bez logowania',
             h1: '<span class="hl">Weryfikacja</span> raportu WinterDex',
@@ -1224,6 +1240,7 @@
           wechsel: 'Magyar',
           seite: {
             titel: 'Igazolás ellenőrzése | WinterDex',
+            auftraggeber: '<p><strong>Külső céget bíz meg a téli üzemeltetéssel?</strong> Az ilyen igazolásokat GPS-bélyegzőkkel, fotókkal és ellenőrző kóddal megkövetelheti a szolgáltatóitól. <a href="/hu/">Bővebben a WinterDexről →</a></p>',
             navStart: 'Kezdőlap', navDatenschutz: 'Adatvédelem', navImpressum: 'Impresszum',
             badge: 'Igazolás ellenőrzése · bejelentkezés nélkül',
             h1: 'WinterDex-igazolás <span class="hl">ellenőrzése</span>',
@@ -1334,6 +1351,7 @@
           wechsel: 'Čeština',
           seite: {
             titel: 'Ověřit doklad | WinterDex',
+            auftraggeber: '<p><strong>Zadáváte zimní údržbu externí firmě?</strong> Takové výkazy s razítky GPS, fotkami a ověřovacím kódem můžete od svých dodavatelů vyžadovat. <a href="/cs/">Více o WinterDexu →</a></p>',
             navStart: 'Úvod', navDatenschutz: 'Ochrana osobních údajů', navImpressum: 'Provozovatel',
             badge: 'Ověření dokladu · bez přihlášení',
             h1: '<span class="hl">Ověřte</span> doklad WinterDex',
@@ -1442,6 +1460,7 @@
           wechsel: 'Română',
           seite: {
             titel: 'Verificați o dovadă | WinterDex',
+            auftraggeber: '<p><strong>Contractați deszăpezirea cu o firmă?</strong> Puteți cere furnizorilor dumneavoastră evidențe ca aceasta, cu ștampile GPS, fotografii și cod de verificare. <a href="/ro/">Mai multe despre WinterDex →</a></p>',
             navStart: 'Acasă', navDatenschutz: 'Confidențialitate', navImpressum: 'Informații legale',
             badge: 'Verificarea unei dovezi · fără autentificare',
             h1: '<span class="hl">Verificați</span> o dovadă WinterDex',
@@ -1538,6 +1557,7 @@
           wechsel: 'Български',
           seite: {
             titel: 'Проверка на протокол | WinterDex',
+            auftraggeber: '<p><strong>Възлагате ли зимното поддържане на фирма?</strong> Можете да изисквате от изпълнителите си отчети като този, с GPS печати, снимки и код за проверка. <a href="/bg/">Повече за WinterDex →</a></p>',
             navStart: 'Начало', navDatenschutz: 'Поверителност', navImpressum: 'Правна информация',
             badge: 'Проверка на протокол · без вход',
             h1: '<span class="hl">Проверете</span> протокол от WinterDex',

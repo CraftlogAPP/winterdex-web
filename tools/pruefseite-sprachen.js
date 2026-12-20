@@ -214,8 +214,10 @@ const DEUTSCH = new Set(woerter(sichtbar(texteVon(T.de) + ' ' +
 // Wörter, die auch im Englischen stehen (GPS, PDF, online, Browser, Status …), gelten nicht als deutsch;
 // dazu je Sprache die geprüften Wörter, die dort genauso heißen wie im Deutschen
 const ENGLISCH = new Set(woerter(sichtbar(texteVon(T.en))));
+// Seitenfelder (data-t), die es in der Englisch-Momentaufnahme REF noch nicht gab
+const NEUE_FELDER = ['auftraggeber'];
 const WIE_DEUTSCH = {
-  fr: 'des adresse', it: 'foto alle', nl: 'stempel foto als minuten alle waren hier andere kopie beginnen technisch beide datum namen',
+  fr: 'des adresse', it: 'foto alle', nl: 'stempel foto als minuten alle waren hier andere kopie beginnen technisch beide datum namen winterdienst',
   sv: 'den foto originalfoto konto datum ort', nb: 'stempel den alle konto adresse', da: 'stempel fotos den foto alle originalfoto konto adresse',
   pl: 'kopie konto', cs: 'kopie storno datum'
 };
@@ -258,7 +260,15 @@ function pruefeSprache(code, name, r, opt) {
   // auf der deutschen Seite deren Sprache, und die Seite wechselt erst mit der Antwort von dieser Sprache auf Englisch)
   const vergleiche = async (name, opt, ohne) => {
     const a = await lauf(SKRIPT_ALT, opt), b = await lauf(SKRIPT_NEU, opt);
-    for (const k of Object.keys(a)) if (k !== 'vorher' && !(ohne || []).includes(k)) gleich(name + ' ' + k, a[k], b[k]);
+    // Seitenfelder, die nach REF neu dazukamen (20.12.2026: auftraggeber), fehlen in der alten Fassung: dort aus dem
+    // Vergleich nehmen und stattdessen prüfen, dass die neue Fassung auf einer englischen Seite den englischen Text zeigt.
+    const ohneNeue = (x) => Object.assign({}, x, { felder: x.felder.split('§').filter((p) => !NEUE_FELDER.includes(p.split('=')[0])).join('§') });
+    const a2 = ohneNeue(a), b2 = ohneNeue(b);
+    for (const k of Object.keys(a2)) if (k !== 'vorher' && !(ohne || []).includes(k)) gleich(name + ' ' + k, a2[k], b2[k]);
+    if (b.lang === 'en') for (const k of NEUE_FELDER) {
+      const ist = (b.felder.split('§').find((p) => p.split('=')[0] === k) || '').slice(k.length + 1);
+      gleich(name + ' neues Feld ' + k, T.en.seite[k], ist);
+    }
     nEn++;
     return b;
   };
