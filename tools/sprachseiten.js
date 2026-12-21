@@ -118,8 +118,16 @@ function pdfLinks(c, app) {
   }
   // Nur Englisch: Gratis-Werkzeug en/snow-removal-log.html (tools/snow-removal-log-en.js), damit die Seite von der Startseite aus erreichbar ist
   const werkzeug = c === 'en' ? '<a class="doc" href="/en/snow-removal-log.html" hreflang="en"><b>Free snow removal log sheet</b><span>Fill in online, save as PDF or print a blank sheet</span></a>' : '';
-  // Schwedisch: Ratgeber sv/snorojning-ansvar.html (tools/sv-snorojning-ansvar.js)
-  const ratgeber = c === 'sv' ? '<a class="doc" href="/sv/snorojning-ansvar.html" hreflang="sv"><b>Snöröjning: vem ansvarar?</b><span>Trottoar, tak och istappar – lagen i korthet</span></a>' : '';
+  // Länder-Ratgeber „Wer muss räumen?“ (sv: tools/sv-snorojning-ansvar.js)
+  const RATGEBER = {
+    sv: ['snorojning-ansvar.html', 'Snöröjning: vem ansvarar?', 'Trottoar, tak och istappar – lagen i korthet'],
+    // tools/ratgeber-raeumpflicht.js
+    pl: ['odsniezanie-chodnika-obowiazek.html', 'Odśnieżanie chodnika: czyj to obowiązek?', 'Przepisy w skrócie, kary i śnieg na dachu'],
+    da: ['snerydning-pligt.html', 'Snerydning: hvem har pligten?', 'Fortov og trapper – vejloven i korte træk'],
+    fi: ['lumityot-vastuu.html', 'Lumityöt: kenen vastuulla?', 'Jalkakäytävä ja kulkutie – laki lyhyesti'],
+  };
+  const r = RATGEBER[c];
+  const ratgeber = r ? `<a class="doc" href="/${c}/${r[0]}" hreflang="${c}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></a>` : '';
   return link('einfuehrung', PDF_SCHLUESSEL.einfuehrung) + link('fahrer', PDF_SCHLUESSEL.fahrer) + werkzeug + ratgeber;
 }
 

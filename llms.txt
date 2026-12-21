@@ -78,6 +78,9 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - [Free snow removal log sheet (English)](https://winterdex.dexware.app/en/snow-removal-log.html): Fill in plowing and salting visits online, save as PDF or print a blank log sheet. No sign-up, entries stay on the device.
 - [Snow removal records for insurance (English guide)](https://winterdex.dexware.app/en/snow-removal-records-insurance.html): What the Insurance Bureau of Canada suggests snow contractors record, Ontario’s 60-day notice rule (Occupiers’ Liability Act s. 6.1), and a per-visit checklist. With sources.
 - [Snöröjning: vem ansvarar? (Swedish guide)](https://winterdex.dexware.app/sv/snorojning-ansvar.html): Who is responsible for snow clearing, gritting and roof snow in Sweden: lag (1998:814) §§ 2–3, ordningslagen 3 kap. 3 §, examples Malmö and Stockholm. With sources.
+- [Odśnieżanie chodnika: czyj to obowiązek? (Polish guide)](https://winterdex.dexware.app/pl/odsniezanie-chodnika-obowiazek.html): Who must clear sidewalks in Poland: ustawa o utrzymaniu czystości i porządku w gminach art. 5 and 10, Prawo budowlane art. 61. With sources.
+- [Snerydning: hvem har pligten? (Danish guide)](https://winterdex.dexware.app/da/snerydning-pligt.html): Who must clear snow on sidewalks and stairs in Denmark: vejloven §§ 62–69. With source.
+- [Lumityöt: kenen vastuulla? (Finnish guide)](https://winterdex.dexware.app/fi/lumityot-vastuu.html): Who is responsible for sidewalk snow clearing in Finland: laki 669/1978 §§ 3, 4, 8, 16, 17. With source.
 
 ## Ratgeber
 
