@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snow Removal Records for Insurance: What to Log (and Ontario’s 60-Day Rule) | WinterDex</title>
+  <meta name="description" content="What the Insurance Bureau of Canada suggests snow contractors record, what Ontario’s 60-day notice rule means for your logs, and a per-visit checklist." />
+  <meta name="theme-color" content="#0A1520" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://winterdex.dexware.app/en/snow-removal-records-insurance.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WinterDex" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:title" content="Snow removal records for insurance: what to log, and Ontario’s 60-day notice rule" />
+  <meta property="og:description" content="What the Insurance Bureau of Canada suggests snow contractors record, what Ontario’s 60-day notice rule means for your logs, and a per-visit checklist." />
+  <meta property="og:url" content="https://winterdex.dexware.app/en/snow-removal-records-insurance.html" />
+  <meta property="og:image" content="https://winterdex.dexware.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Snow removal records for insurance: what to log, and Ontario’s 60-day notice rule" />
+  <meta name="twitter:description" content="What the Insurance Bureau of Canada suggests snow contractors record, what Ontario’s 60-day notice rule means for your logs, and a per-visit checklist." />
+  <meta name="twitter:image" content="https://winterdex.dexware.app/og-image.png" />
+  <meta name="robots" content="all" />
+
+  <style>
+    :root {
+      --bg: #0A1520; --surface: #122334; --surface2: #0E1C2B; --border: #22374B;
+      --text: #E4EEF7; --muted: #8FA6BA;
+      --blue: #0284C7; --blue-light: #38BDF8; --glow: rgba(56,189,248,.16);
+      --accent: #FB923C; --green: #22C55E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(1100px 620px at 15% -120px, rgba(56,189,248,.18), transparent 65%),
+        radial-gradient(900px 600px at 95% 0%, rgba(2,132,199,.16), transparent 62%),
+        radial-gradient(800px 520px at 50% 115%, rgba(56,189,248,.08), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+      mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    a { color: #7DCBF7; }
+
+    /* Schneefall (dezent, nur ohne Reduced-Motion) */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .snow i { position: absolute; top: -12px; border-radius: 50%; background: rgba(228,238,247,.55);
+      animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(105vh) translateX(6vw); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+    /* Sticky glass header */
+    .sitehead {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10,21,32,.72);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    header { padding: 14px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 38px; height: 38px; background: linear-gradient(150deg, var(--blue-light), var(--blue) 55%, #0A2540);
+      border-radius: 10px; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(2,132,199,.4); }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; color: var(--text); }
+    header nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+    header nav a { color: var(--muted); text-decoration: none; }
+    header nav a:hover { color: var(--blue-light); }
+
+    /* Article */
+    .badge { display: inline-block; background: rgba(56,189,248,.12); color: var(--blue-light);
+      border: 1px solid rgba(56,189,248,.3);
+      font-size: 12.5px; font-weight: 700; letter-spacing: .3px; padding: 6px 13px; border-radius: 99px; margin-bottom: 18px; }
+    .article-head { padding: 54px 0 8px; }
+    h1 { font-size: clamp(28px, 4.8vw, 46px); font-weight: 850; letter-spacing: -1.1px; line-height: 1.12; }
+    h1 .hl { background: linear-gradient(120deg, #A5E3FF, var(--blue-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin-top: 18px; font-size: 18px; color: var(--muted); }
+    .meta { margin-top: 16px; font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .meta .dot { opacity: .5; }
+
+    article { padding: 30px 0 10px; }
+    article h2 { font-size: clamp(22px, 3.4vw, 29px); font-weight: 850; letter-spacing: -0.6px; margin: 40px 0 10px; }
+    article h3 { font-size: 18px; font-weight: 750; margin: 26px 0 6px; }
+    article p { font-size: 16.5px; color: #D3E1EE; margin-bottom: 14px; }
+    article ul, article ol { margin: 4px 0 18px; padding-left: 4px; list-style: none; }
+    article li { font-size: 16px; color: #CDDBEA; padding: 5px 0 5px 26px; position: relative; }
+    article ul li::before { content: "❄"; color: var(--blue-light); position: absolute; left: 0; font-size: 13px; top: 8px; }
+    article ol { counter-reset: li; }
+    article ol li { counter-increment: li; }
+    article ol li::before { content: counter(li); color: var(--blue-light); font-weight: 800; position: absolute; left: 0; top: 5px; font-size: 14px; }
+    strong { color: var(--text); font-weight: 750; }
+
+    .toc { background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin: 26px 0; }
+    .toc .t { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--blue-light); margin-bottom: 10px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+    .toc li { counter-increment: toc; padding: 4px 0 4px 26px; position: relative; font-size: 15px; }
+    .toc li::before { content: counter(toc); color: var(--blue-light); font-weight: 800; position: absolute; left: 0; top: 4px; font-size: 13px; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    .callout { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-left: 3px solid var(--blue-light);
+      border-radius: 14px; padding: 18px 20px; margin: 22px 0; }
+    .callout::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(340px 160px at 100% 0%, var(--glow), transparent 70%); opacity: .8; }
+    .callout > * { position: relative; }
+    .callout .cl-t { font-weight: 750; margin-bottom: 4px; color: var(--text); }
+    .callout p { font-size: 15px; margin-bottom: 0; color: var(--muted); }
+
+    /* Checklist card */
+    .checklist { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px 24px 12px; margin: 22px 0; }
+    .checklist::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(340px 160px at 100% 0%, var(--glow), transparent 70%); opacity: .9; }
+    .checklist > * { position: relative; }
+    .checklist h3 { margin-top: 0; }
+    .checklist ul li::before { content: "✓"; color: var(--green); font-weight: 800; top: 6px; }
+
+    /* FAQ */
+    .faq { margin-top: 12px; }
+    .faq details { background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 14px; padding: 4px 20px; margin-bottom: 12px; }
+    .faq details[open] { border-color: var(--blue-light); }
+    .faq summary { list-style: none; cursor: pointer; font-weight: 700; font-size: 16.5px;
+      padding: 16px 30px 16px 0; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 2px; top: 14px; font-size: 22px; color: var(--blue-light); font-weight: 400; transition: transform .2s ease; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { font-size: 15.5px; color: var(--muted); padding-bottom: 16px; margin-bottom: 0; }
+
+    /* CTA */
+    .cta { position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(56,189,248,.12), var(--surface2)); border: 2px solid var(--blue-light);
+      border-radius: 22px; padding: 32px 30px; margin: 40px 0 10px;
+      box-shadow: 0 0 0 1px rgba(56,189,248,.3), 0 24px 60px rgba(2,132,199,.16); }
+    .cta h3 { font-size: 24px; font-weight: 850; letter-spacing: -.5px; margin-bottom: 10px; }
+    .cta p { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
+    .btn { display: inline-block; color: #06283a; font-weight: 750; font-size: 16px;
+      padding: 13px 26px; border-radius: 12px; text-decoration: none;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue));
+      box-shadow: 0 10px 30px rgba(2,132,199,.4);
+      transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(2,132,199,.5); }
+
+    .disclaimer { font-size: 13px; color: var(--muted); margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border); }
+
+    footer { border-top: 1px solid var(--border); margin-top: 30px; padding: 26px 0 46px;
+      display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--blue-light); }
+    /* Vorlage-Tabelle */
+    .sheet { background: #fff; color: #111; border-radius: 14px; padding: 22px; margin: 22px 0; overflow-x: auto; }
+    .sheet h3 { color: #111; margin: 0 0 4px; font-size: 18px; }
+    .sheet .sub { font-size: 13px; color: #444; margin-bottom: 12px; }
+    .sheet .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 13px; margin-bottom: 12px; }
+    .sheet .fields span { border-bottom: 1px solid #999; padding: 6px 0 2px; }
+    .sheet table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 12.5px; }
+    .sheet th, .sheet td { border: 1px solid #777; padding: 6px 5px; text-align: left; vertical-align: top; }
+    .sheet th { background: #e9f3fa; font-weight: 700; }
+    .sheet td { height: 30px; }
+    .sheet .legend { font-size: 12px; color: #444; margin-top: 10px; }
+    .printbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 8px 0 4px; }
+    .btn2 { display: inline-block; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 12px; cursor: pointer;
+      background: transparent; color: var(--blue-light); border: 1.5px solid var(--blue-light); font-family: inherit; }
+    .btn2:hover { background: rgba(56,189,248,.1); }
+    @media (max-width: 560px) { .sheet .fields { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff !important; }
+      body::before, .snow, .sitehead, .article-head, article > *:not(.sheet), footer { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      article { padding: 0; }
+      .sheet { border-radius: 0; padding: 0; margin: 0; }
+      .sheet table { min-width: 0; }
+      @page { size: landscape; margin: 12mm; }
+    }
+  
+    /* Werkzeug Streuprotokoll online */
+    .tool { position: relative; background: linear-gradient(180deg, var(--surface), var(--surface2)); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px 22px 18px; margin: 22px 0; }
+    .tool h2 { margin: 6px 0 12px; font-size: 21px; }
+    .tool h2 .nr { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 50%;
+      background: rgba(56,189,248,.15); color: var(--blue-light); font-size: 15px; vertical-align: 2px; }
+    .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .tgrid .voll { grid-column: 1 / -1; }
+    .tgrid.drei { grid-template-columns: 1fr 1fr 1fr; }
+    .tf label { display: block; font-size: 13.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .tf label small { font-weight: 500; opacity: .85; }
+    .tf input, .tf select { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: #0B1826;
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+    .tf input:focus, .tf select:focus { outline: 2px solid var(--blue-light); outline-offset: 1px; border-color: transparent; }
+    .tf select { appearance: auto; }
+    .tf input[type="date"], .tf input[type="time"] { color-scheme: dark; }
+    .tbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+    .tbtn { font: inherit; font-weight: 750; font-size: 16px; padding: 12px 22px; border-radius: 12px; cursor: pointer; border: 0;
+      color: #06283a; background: linear-gradient(135deg, var(--blue-light), var(--blue)); box-shadow: 0 10px 30px rgba(2,132,199,.35); min-height: 46px; }
+    .tbtn:hover { filter: brightness(1.06); }
+    .tbtn.leise { background: transparent; color: var(--blue-light); border: 1.5px solid var(--blue-light); box-shadow: none; }
+    .tbtn.warn { background: transparent; color: #FCA5A5; border: 1.5px solid rgba(252,165,165,.6); box-shadow: none; }
+    .tbtn.warn.scharf { background: #B91C1C; color: #fff; border-color: #B91C1C; }
+    .tmeld { font-size: 14.5px; color: var(--muted); min-height: 1.4em; margin-top: 10px; }
+    .tmeld.ok { color: #86EFAC; }
+    .tmeld.fehler { color: #FCA5A5; }
+    .tmeld button { font: inherit; font-weight: 700; color: var(--blue-light); background: none; border: 0; cursor: pointer; text-decoration: underline; padding: 0 4px; }
+    .tspeicher { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .sheet .kopf { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; font-size: 13px; margin-bottom: 12px; }
+    .sheet .kopf div { border-bottom: 1px solid #999; padding: 6px 0 2px; min-height: 28px; }
+    .sheet .kopf b { color: #333; font-weight: 600; margin-right: 6px; }
+    .sheet td.leer { color: #666; font-style: italic; text-align: center; height: 46px; }
+    .sheet td.weg { width: 34px; text-align: center; }
+    .sheet td.weg button { font: inherit; font-size: 15px; line-height: 1; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+      border: 1px solid #bbb; background: #fff; color: #9b1c1c; }
+    .sheet .unter { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; font-size: 13px; }
+    .sheet .unter div { border-top: 1px solid #555; padding-top: 4px; color: #333; }
+    .sheet .fuss { font-size: 11.5px; color: #555; margin-top: 14px; }
+    .sheet td { height: auto; }
+    @media (max-width: 640px) { .tgrid, .tgrid.drei { grid-template-columns: 1fr; } .sheet .kopf, .sheet .unter { grid-template-columns: 1fr; } }
+    @media print { .tool, .no-print, .sheet th.weg, .sheet td.weg { display: none !important; } .sheet { color: #000; } }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Snow removal records for insurance: what to log, and Ontario’s 60-day notice rule","description":"What the Insurance Bureau of Canada suggests snow contractors record, what Ontario’s 60-day notice rule means for your logs, and a per-visit checklist.","inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":"https://winterdex.dexware.app/en/snow-removal-records-insurance.html","image":"https://winterdex.dexware.app/og-image.png","author":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"publisher":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WinterDex","item":"https://winterdex.dexware.app/en/"},{"@type":"ListItem","position":2,"name":"Snow removal records for insurance","item":"https://winterdex.dexware.app/en/snow-removal-records-insurance.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a snow removal log include for insurance purposes?","acceptedAnswer":{"@type":"Answer","text":"The Insurance Bureau of Canada suggests logs that record the time of the work, who did it, the location and the customer’s name, and exactly what was done, for example scraping, salting, sanding or a post-work inspection. It also suggests before and after photos of the site."}},{"@type":"Question","name":"What is Ontario’s 60-day notice rule for snow and ice injuries?","acceptedAnswer":{"@type":"Answer","text":"Under section 6.1 of Ontario’s Occupiers’ Liability Act, a person injured by snow or ice must give written notice of the claim within 60 days of the injury, including the date, time and location. The notice goes to the occupier or to the independent contractor hired to remove snow or ice. There are exceptions, for example where a judge finds a reasonable excuse and the defendant is not prejudiced."}},{"@type":"Question","name":"Does the 60-day rule mean I can delete my records after two months?","acceptedAnswer":{"@type":"Answer","text":"No. The 60 days are the period for the written notice, not for the lawsuit itself, and the Act lists exceptions to the notice requirement. Keep your records for several years and ask your broker or lawyer how long is right for you."}},{"@type":"Question","name":"Are site checks without any work worth logging?","acceptedAnswer":{"@type":"Answer","text":"Yes. A visit where you inspected the site and nothing needed doing shows that someone was there and what the conditions were. The Insurance Bureau of Canada names post-work inspections as one of the things a log can record."}},{"@type":"Question","name":"Will good records lower my insurance premium?","acceptedAnswer":{"@type":"Answer","text":"Nobody can promise that. The Insurance Bureau of Canada lists logs, incident reporting and a written code of conduct under ways to minimise risk and premiums, and advises sharing them with your broker, agent or insurer. What an insurer makes of them is its own decision."}},{"@type":"Question","name":"Is a paper log or spreadsheet enough?","acceptedAnswer":{"@type":"Answer","text":"It is far better than nothing, if it is kept promptly and for every visit. Its weak point is that time and place are typed in by hand, so the other side can question when the entries were really made. An app that stamps time and GPS location automatically closes that gap."}}]}</script>
+  <script>/[?&]app=ios(&|$)/.test(location.search)&&document.write('<script src="/assets/app-ansicht.js"><\/script>')</script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <div class="sitehead">
+    <div class="wrap">
+      <header>
+        <span class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
+            <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
+          </svg>
+        </span>
+        <a class="brand" href="/en/">WinterDex</a>
+        <nav>
+          <a href="/en/">Home</a>
+          <a href="/en/#features">Features</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+
+  <div class="wrap">
+    <div class="article-head">
+      <span class="badge">Guide · Canada &amp; Ontario</span>
+      <h1>Snow removal records for insurance: <span class="hl">what to log</span>, and Ontario’s 60-day rule</h1>
+      <p class="lead">
+        When someone slips on a site you service, the first question is what you did there and when. This guide sums up
+        what the Insurance Bureau of Canada suggests snow contractors record, what Ontario’s 60-day notice rule says,
+        and what a useful record of a single visit looks like.
+      </p>
+      <div class="meta">
+        <span>Updated December 21, 2026</span>
+        <span class="dot">·</span>
+        <span>5 min read</span>
+        <span class="dot">·</span>
+        <span>For snow contractors, property managers &amp; maintenance crews</span>
+      </div>
+    </div>
+
+    <article>
+      <div class="toc">
+        <div class="t">On this page</div>
+        <ol>
+          <li><a href="#short">The short version</a></li>
+          <li><a href="#ibc">What the Insurance Bureau of Canada suggests</a></li>
+          <li><a href="#ontario">Ontario: the 60-day notice rule</a></li>
+          <li><a href="#visit">What to record on every visit</a></li>
+          <li><a href="#paper">Paper, spreadsheet or app</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ol>
+      </div>
+
+      <h2 id="short">The short version</h2>
+      <div class="checklist">
+        <ul>
+          <li>Log every visit: time, place, customer, who did the work and what was done.</li>
+          <li>Take photos before and after the work.</li>
+          <li>Log site checks too, even when nothing needed doing.</li>
+          <li>Record incidents separately and tell your broker early.</li>
+          <li>In Ontario, a written notice of a snow or ice injury can reach you up to 60 days after the day in question. Your records need to be complete long before that.</li>
+        </ul>
+      </div>
+
+      <h2 id="ibc">What the Insurance Bureau of Canada suggests</h2>
+      <p>The Insurance Bureau of Canada (IBC), the industry association of Canada’s home, car and business insurers, published
+      guidance for snow clearing operators in November 2025. Under the heading of minimising risk and premiums it lists,
+      among other points:</p>
+      <ul>
+        <li><strong>Work logs.</strong> Comprehensive logs with the time of the work, who performed it, the location and the
+        customer’s name, and exactly what was done. IBC gives scraping, salting, sanding and post-work inspection as examples.</li>
+        <li><strong>Photos.</strong> The condition of the site before and after the work.</li>
+        <li><strong>Incident reporting.</strong> A record of every incident with the claimant’s details and a description of
+        what happened, shared with your broker or agent in good time.</li>
+        <li><strong>A written code of conduct.</strong> Your own procedures for logging, incident reporting and solving
+        problems, written down and followed daily.</li>
+        <li><strong>Contracts.</strong> Consider having a lawyer review a contract before you sign with a new client.</li>
+      </ul>
+      <p>IBC also advises sharing your snow logs, code of conduct and incident reporting procedure with your broker, agent or
+      insurer. The full text, including a sample snow log, is on the
+      <a href="https://www.ibc.ca/news-insights/in-focus/are-you-a-snow-clearing-operator-know-how-to-help-protect-yourself-from-a-lawsuit" rel="noopener">IBC website</a>.</p>
+
+      <h2 id="ontario">Ontario: the 60-day notice rule</h2>
+      <p>Ontario added a notice period for snow and ice injuries to its Occupiers’ Liability Act (section 6.1, added by
+      S.O. 2020, c. 33). In outline:</p>
+      <ul>
+        <li>An action for personal injury caused by snow or ice needs a <strong>written notice of the claim within 60 days</strong>
+        of the injury. The notice must include the date, time and location.</li>
+        <li>It must be served personally or sent by registered mail to the <strong>occupier</strong> or to an
+        <strong>independent contractor</strong> hired by the occupier to remove snow or ice at the time.</li>
+        <li>Whoever receives the notice has to pass a copy on: the occupier to the contractor, the contractor to the occupier.</li>
+        <li>There are <strong>exceptions</strong>. A missing notice does not bar the action if the injured person died as a
+        result of the injury, or if a judge finds a reasonable excuse and the defendant is not prejudiced in its defence.</li>
+      </ul>
+      <p>What this means for your records: the first you hear of a fall may be a letter that arrives weeks later and names
+      a date, a time and a place. Then you need to find that day’s entries for that site quickly, and they need to have
+      been written on the day, not reconstructed from memory.</p>
+      <p>The 60 days are a period for the notice only. The lawsuit itself can follow later, so do not treat 60 days as
+      a date for throwing records away. The wording of the Act is on
+      <a href="https://www.ontario.ca/laws/statute/90o02" rel="noopener">ontario.ca</a>. Rules in other provinces and in US states differ.</p>
+
+      <div class="callout">
+        <div class="cl-t">Property managers: this reaches you too</div>
+        <p>The notice can go to the occupier or to the contractor, and each has to pass it on to the other. If you manage
+        the property, ask your contractor now how visits are logged and how fast you can get the records for one specific day.</p>
+      </div>
+
+      <h2 id="visit">What to record on every visit</h2>
+      <div class="checklist">
+        <h3>Per visit</h3>
+        <ul>
+          <li>Date and time, ideally start and end.</li>
+          <li>Site and the exact area: sidewalk, entrance, parking lot, steps.</li>
+          <li>Customer or property manager.</li>
+          <li>Who did the work.</li>
+          <li>What was done: plowed, shoveled, salted, sanded, pre-treated, or a site check.</li>
+          <li>Material and roughly how much.</li>
+          <li>Weather and surface conditions, with the temperature.</li>
+          <li>Photos before and after.</li>
+          <li>Anything unusual: blocked areas, parked cars, a downspout draining onto the walkway, refreeze.</li>
+        </ul>
+      </div>
+      <p>Need a sheet for this today? Our <a href="/en/snow-removal-log.html">free snow removal log sheet</a> can be filled
+      in online and saved as a PDF, or printed blank. No sign-up.</p>
+
+      <h2 id="paper">Paper, spreadsheet or app</h2>
+      <p>A paper log or a spreadsheet does the job if it is filled in promptly and for every single visit. Both have the
+      same weak point: time and place are written in by hand. In a dispute the other side can ask whether the entries
+      were really made at the stated time, and photos sit on someone’s phone without a link to the entry.</p>
+      <p>WinterDex is built for exactly this record. On each visit the app stamps the time and GPS location automatically,
+      adds weather data with its source, and stores photos with the entry. Entries cannot be edited afterwards, only
+      cancelled with a reason that stays visible. You get a PDF per site for a month or for the whole season. The app is
+      free for 2 sites; the PDF then carries a watermark.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What should a snow removal log include for insurance purposes?</summary>
+          <p>The Insurance Bureau of Canada suggests logs that record the time of the work, who did it, the location and the customer’s name, and exactly what was done, for example scraping, salting, sanding or a post-work inspection. It also suggests before and after photos of the site.</p>
+        </details>
+        <details>
+          <summary>What is Ontario’s 60-day notice rule for snow and ice injuries?</summary>
+          <p>Under section 6.1 of Ontario’s Occupiers’ Liability Act, a person injured by snow or ice must give written notice of the claim within 60 days of the injury, including the date, time and location. The notice goes to the occupier or to the independent contractor hired to remove snow or ice. There are exceptions, for example where a judge finds a reasonable excuse and the defendant is not prejudiced.</p>
+        </details>
+        <details>
+          <summary>Does the 60-day rule mean I can delete my records after two months?</summary>
+          <p>No. The 60 days are the period for the written notice, not for the lawsuit itself, and the Act lists exceptions to the notice requirement. Keep your records for several years and ask your broker or lawyer how long is right for you.</p>
+        </details>
+        <details>
+          <summary>Are site checks without any work worth logging?</summary>
+          <p>Yes. A visit where you inspected the site and nothing needed doing shows that someone was there and what the conditions were. The Insurance Bureau of Canada names post-work inspections as one of the things a log can record.</p>
+        </details>
+        <details>
+          <summary>Will good records lower my insurance premium?</summary>
+          <p>Nobody can promise that. The Insurance Bureau of Canada lists logs, incident reporting and a written code of conduct under ways to minimise risk and premiums, and advises sharing them with your broker, agent or insurer. What an insurer makes of them is its own decision.</p>
+        </details>
+        <details>
+          <summary>Is a paper log or spreadsheet enough?</summary>
+          <p>It is far better than nothing, if it is kept promptly and for every visit. Its weak point is that time and place are typed in by hand, so the other side can question when the entries were really made. An app that stamps time and GPS location automatically closes that gap.</p>
+        </details>
+      </div>
+
+      <div class="cta">
+        <h3>Log every visit in about 30 seconds</h3>
+        <p>WinterDex records time, GPS location, weather data and photos for each visit and turns them into a PDF per site. Free for 2 sites.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=en&amp;referrer=utm_source%3Dwinterdex-web%26utm_medium%3Dweb%26utm_campaign%3Dsnow-records-insurance">WinterDex on Google Play →</a>
+      </div>
+
+      <h2 id="sources" style="font-size:20px">Sources</h2>
+      <ul>
+        <li><a href="https://www.ibc.ca/news-insights/in-focus/are-you-a-snow-clearing-operator-know-how-to-help-protect-yourself-from-a-lawsuit" rel="noopener">Insurance Bureau of Canada: “Are you a snow clearing operator? Know how to help protect yourself from a lawsuit”, November 13, 2025 – ibc.ca</a></li>
+        <li><a href="https://www.ontario.ca/laws/statute/90o02" rel="noopener">Occupiers’ Liability Act, R.S.O. 1990, c. O.2, section 6.1 “Notice period — injury from snow, ice” – ontario.ca</a></li>
+      </ul>
+
+      <p class="disclaimer">
+        Note: this page is general information, not legal or insurance advice. It summarises the sources above as read on
+        December 21, 2026; laws and guidance can change. What applies to you depends on your province or state, your
+        contract, your insurer and the circumstances. WinterDex is a private product by Dexware. It is not a government
+        app and is not affiliated with the Insurance Bureau of Canada, the Government of Ontario or any insurer.
+      </p>
+    </article>
+
+    <footer>
+      <span>© 2026 WinterDex · Dexware</span>
+      <nav>
+        <a href="/en/">Home</a>
+        <a href="/en/snow-removal-log.html">Snow removal log</a>
+        <a href="/en/imprint.html">Imprint</a>
+        <a href="/en/terms.html">Terms</a>
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="/en/delete-account.html">Delete account</a>
+        <a href="/" hreflang="de" lang="de">Deutsch</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        var host = document.querySelector('.snow');
+        for (var i = 0; i < 26; i++) {
+          var f = document.createElement('i');
+          var size = 2 + Math.random() * 3;
+          f.style.width = size + 'px';
+          f.style.height = size + 'px';
+          f.style.left = (Math.random() * 100) + 'vw';
+          f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+          f.style.animationDuration = (9 + Math.random() * 14) + 's';
+          f.style.animationDelay = (-Math.random() * 20) + 's';
+          host.appendChild(f);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

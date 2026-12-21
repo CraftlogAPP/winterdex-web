@@ -249,6 +249,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map
           <li>Save the log as a PDF regularly and keep it for several years. Slip-and-fall claims can arrive long after the season.</li>
         </ul>
       </div>
+      <p>More on this: <a href="/en/snow-removal-records-insurance.html">what insurers suggest snow contractors record, and Ontario’s 60-day notice rule</a>.</p>
 
       <h2 id="faq">Frequently asked questions</h2>
       <div class="faq">
