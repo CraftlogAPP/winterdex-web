@@ -81,6 +81,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - [Odśnieżanie chodnika: czyj to obowiązek? (Polish guide)](https://winterdex.dexware.app/pl/odsniezanie-chodnika-obowiazek.html): Who must clear sidewalks in Poland: ustawa o utrzymaniu czystości i porządku w gminach art. 5 and 10, Prawo budowlane art. 61. With sources.
 - [Snerydning: hvem har pligten? (Danish guide)](https://winterdex.dexware.app/da/snerydning-pligt.html): Who must clear snow on sidewalks and stairs in Denmark: vejloven §§ 62–69. With source.
 - [Lumityöt: kenen vastuulla? (Finnish guide)](https://winterdex.dexware.app/fi/lumityot-vastuu.html): Who is responsible for sidewalk snow clearing in Finland: laki 669/1978 §§ 3, 4, 8, 16, 17. With source.
+- [Snow removal contract templates (sv, pl, nb, fr-CA)](https://winterdex.dexware.app/sv/avtal-snorojning-mall.html): Free printable contract templates for snow clearing and gritting: Swedish /sv/avtal-snorojning-mall.html, Polish /pl/umowa-na-odsniezanie-wzor.html, Norwegian /nb/kontrakt-broyting.html, Québec French /fr/contrat-deneigement-exemple.html (with the consumer-office rules for Québec). General examples, not legal advice.
 
 ## Ratgeber
 

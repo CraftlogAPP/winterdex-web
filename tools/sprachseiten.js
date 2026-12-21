@@ -119,15 +119,16 @@ function pdfLinks(c, app) {
   // Nur Englisch: Gratis-Werkzeug en/snow-removal-log.html (tools/snow-removal-log-en.js), damit die Seite von der Startseite aus erreichbar ist
   const werkzeug = c === 'en' ? '<a class="doc" href="/en/snow-removal-log.html" hreflang="en"><b>Free snow removal log sheet</b><span>Fill in online, save as PDF or print a blank sheet</span></a>' : '';
   // Länder-Ratgeber „Wer muss räumen?“ (sv: tools/sv-snorojning-ansvar.js)
+  // Je Sprache: Ratgeber und Vorlagen [Datei, Titel, Unterzeile] (tools/sv-snorojning-ansvar.js, ratgeber-raeumpflicht.js, vertragsmuster.js)
   const RATGEBER = {
-    sv: ['snorojning-ansvar.html', 'Snöröjning: vem ansvarar?', 'Trottoar, tak och istappar – lagen i korthet'],
-    // tools/ratgeber-raeumpflicht.js
-    pl: ['odsniezanie-chodnika-obowiazek.html', 'Odśnieżanie chodnika: czyj to obowiązek?', 'Przepisy w skrócie, kary i śnieg na dachu'],
-    da: ['snerydning-pligt.html', 'Snerydning: hvem har pligten?', 'Fortov og trapper – vejloven i korte træk'],
-    fi: ['lumityot-vastuu.html', 'Lumityöt: kenen vastuulla?', 'Jalkakäytävä ja kulkutie – laki lyhyesti'],
+    sv: [['snorojning-ansvar.html', 'Snöröjning: vem ansvarar?', 'Trottoar, tak och istappar – lagen i korthet'], ['avtal-snorojning-mall.html', 'Avtal snöröjning: mall', 'Gratis mall att skriva ut och fylla i']],
+    pl: [['odsniezanie-chodnika-obowiazek.html', 'Odśnieżanie chodnika: czyj to obowiązek?', 'Przepisy w skrócie, kary i śnieg na dachu'], ['umowa-na-odsniezanie-wzor.html', 'Umowa na odśnieżanie: wzór', 'Darmowy wzór do wydrukowania i uzupełnienia']],
+    da: [['snerydning-pligt.html', 'Snerydning: hvem har pligten?', 'Fortov og trapper – vejloven i korte træk']],
+    fi: [['lumityot-vastuu.html', 'Lumityöt: kenen vastuulla?', 'Jalkakäytävä ja kulkutie – laki lyhyesti']],
+    nb: [['kontrakt-broyting.html', 'Kontrakt brøyting: mal', 'Gratis mal til utskrift og utfylling']],
+    fr: [['contrat-deneigement-exemple.html', 'Contrat de déneigement : exemple', 'Modèle gratuit à imprimer (Québec)']],
   };
-  const r = RATGEBER[c];
-  const ratgeber = r ? `<a class="doc" href="/${c}/${r[0]}" hreflang="${c}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></a>` : '';
+  const ratgeber = (RATGEBER[c] ?? []).map((r) => `<a class="doc" href="/${c}/${r[0]}" hreflang="${c}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></a>`).join('');
   return link('einfuehrung', PDF_SCHLUESSEL.einfuehrung) + link('fahrer', PDF_SCHLUESSEL.fahrer) + werkzeug + ratgeber;
 }
 
