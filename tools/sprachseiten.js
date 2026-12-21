@@ -118,7 +118,9 @@ function pdfLinks(c, app) {
   }
   // Nur Englisch: Gratis-Werkzeug en/snow-removal-log.html (tools/snow-removal-log-en.js), damit die Seite von der Startseite aus erreichbar ist
   const werkzeug = c === 'en' ? '<a class="doc" href="/en/snow-removal-log.html" hreflang="en"><b>Free snow removal log sheet</b><span>Fill in online, save as PDF or print a blank sheet</span></a>' : '';
-  return link('einfuehrung', PDF_SCHLUESSEL.einfuehrung) + link('fahrer', PDF_SCHLUESSEL.fahrer) + werkzeug;
+  // Schwedisch: Ratgeber sv/snorojning-ansvar.html (tools/sv-snorojning-ansvar.js)
+  const ratgeber = c === 'sv' ? '<a class="doc" href="/sv/snorojning-ansvar.html" hreflang="sv"><b>Snöröjning: vem ansvarar?</b><span>Trottoar, tak och istappar – lagen i korthet</span></a>' : '';
+  return link('einfuehrung', PDF_SCHLUESSEL.einfuehrung) + link('fahrer', PDF_SCHLUESSEL.fahrer) + werkzeug + ratgeber;
 }
 
 // ------------------------------------------------------------------------------------------------ Langbeschreibung zerlegen
