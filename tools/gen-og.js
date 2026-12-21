@@ -47,7 +47,7 @@ const html = `<!doctype html><html lang="${LANG || (EN ? 'en' : 'de')}"><head><m
   <div class="row">
     <div class="tile"><img src="${icon}" alt=""></div>
     <div><div class="word">WinterDex</div>
-      <div class="tag">${TAG ? esc(TAG) : EN ? 'Document winter service jobs without gaps' : 'Winterdienst-Einsätze lückenlos dokumentieren'}</div>
+      <div class="tag">${TAG ? esc(TAG) : EN ? 'Document winter service jobs' : 'Winterdienst-Einsätze dokumentieren'}</div>
       <div><span class="pill">winterdex.dexware.app</span></div></div>
   </div>
   <div class="bar"></div>
