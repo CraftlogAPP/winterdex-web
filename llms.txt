@@ -75,6 +75,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 ## Gratis-Werkzeuge
 
 - [Streuprotokoll online ausfüllen – gratis als PDF](https://winterdex.dexware.app/streuprotokoll-online.html): Räum- und Streuprotokoll kostenlos online ausfüllen: Einsätze eintragen, als PDF speichern oder drucken. Ohne Anmeldung, Daten bleiben auf deinem Gerät.
+- [Free snow removal log sheet (English)](https://winterdex.dexware.app/en/snow-removal-log.html): Fill in plowing and salting visits online, save as PDF or print a blank log sheet. No sign-up, entries stay on the device.
 
 ## Ratgeber
 
