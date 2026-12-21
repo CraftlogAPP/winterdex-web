@@ -233,12 +233,21 @@ const STIL = `
     .doc b{display:block;font-size:16px;font-weight:650;color:var(--accent-text)}
     .doc span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}`;
 
+// Seitentitel mit dem Wort „App“, wo Googles Suchvorschläge am 21.12.2026 die Suche „<Schneewort> app“ zeigen
+// (snöröjning app, brøyting app, snerydning app, application déneigement). Sonst: Anfang der Kurzbeschreibung.
+const SEITEN_TITEL = {
+  sv: 'App för snöröjning: logg med GPS, foton och PDF | WinterDex',
+  nb: 'App for brøyting og strøing: logg med GPS og PDF | WinterDex',
+  da: 'App til snerydning og saltning: log med GPS og PDF | WinterDex',
+  fr: 'Application de déneigement : registre GPS et PDF | WinterDex',
+};
+
 function seite(c, d, app) {
   const sp = SPRACHEN[c];
   const t = zerlegen(c, d.lang);
   const url = `${BASIS}/${c}/`;
   const kopfzeile = d.kurz.split(/\s*:\s/u)[0];
-  const titelSeite = `${kopfzeile} | WinterDex`;
+  const titelSeite = SEITEN_TITEL[c] ?? `${kopfzeile} | WinterDex`;
   const ogBild = fs.existsSync(path.join(ROOT, c, 'og-image.png')) ? `${BASIS}/${c}/og-image.png` : `${BASIS}/en/og-image.png`;
   const schrift = sp.latin1 ? "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" : "system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
   const ld = {
