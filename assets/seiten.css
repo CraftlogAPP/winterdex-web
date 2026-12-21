@@ -77,6 +77,8 @@ html.dxu .pt { --pa: var(--knopf); --pa-w: color-mix(in oklab, var(--akz) 24%, v
 .dxu table { font-variant-numeric: tabular-nums; }
 .dxu footer nav { row-gap: 8px; }
 .dxu :is(details) summary { transition: color .2s; }
+.dxu :is(.lang, .dxu-lang) button { min-height: 34px; padding-inline: 12px; }
+.dxu details:not([class]) > summary { padding-block: 5px; }
 .dxu details summary:hover { color: var(--akz-text); }
 .dxu-breit { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 760px) {
