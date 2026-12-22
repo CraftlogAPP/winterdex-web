@@ -41,3 +41,6 @@
     }
   } catch (e) { /* sehr alter Browser: normaler Umbruch */ }
 })();
+if (/[?&]utm_medium=cpc(&|$)/.test(location.search)) document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+  a.href = a.href.replace('-ratgeber%26utm_medium%3Dweb', '-anzeige%26utm_medium%3Dcpc');
+});
