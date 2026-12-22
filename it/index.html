@@ -96,6 +96,76 @@
     .doc b{display:block;font-size:16px;font-weight:650;color:var(--accent-text)}
     .doc span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
   </style>
+  <!-- dxs:stil --><script>document.documentElement.classList.add('js')</script><style>
+    :root{--card:var(--surface);--radius:14px;--knopf:#0EA5E9;--on-accent:#03202f}
+    .dxs .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:32px 40px;align-items:center;padding-bottom:24px}
+    .dxs h1{font-size:clamp(33px,4.3vw,54px);text-wrap:balance}
+    .dxs-b{position:relative;height:510px;margin:0 -120px 0 -50px;-webkit-mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+    .dxs-h{position:absolute;top:14px;left:50%;width:270px;margin-left:-135px;padding:7px;border-radius:38px;background:linear-gradient(160deg,#34363d,#0c0d10 42%);box-shadow:0 0 0 1px rgba(255,255,255,.09) inset,0 44px 80px -30px #000}
+    .dxs-h img{display:block;width:100%;height:auto;border-radius:31px}
+    .dxs-v{z-index:3}
+    .dxs-l{transform:translate(-56%,44px) rotate(-8deg) scale(.86)}
+    .dxs-r{transform:translate(56%,44px) rotate(8deg) scale(.86)}
+    .dxs-l img,.dxs-r img{opacity:.5}
+    #probieren{padding:76px 0}
+    #probieren .eyebrow{font-size:13px;font-weight:650;color:var(--accent-text);margin-bottom:12px}
+    #probieren .head{margin-bottom:34px}
+    #probieren .btn.sm{height:42px;padding:0 18px;font-size:15px}
+    @media (prefers-reduced-motion:no-preference){
+      .dxs-h{animation:dxs .9s cubic-bezier(.16,.84,.24,1) backwards}
+      .dxs-l,.dxs-r{animation-name:dxs-s;animation-delay:.12s}
+      @keyframes dxs{from{opacity:0;transform:translateY(46px)}}
+      @keyframes dxs-s{from{opacity:0;transform:translate(0,60px) scale(.8)}}
+    }
+    @media (max-width:1180px){.dxs-b{margin-right:-24px;margin-left:-24px}}
+    @media (max-width:900px){.dxs .wrap{grid-template-columns:minmax(0,1fr)}.dxs-b{height:430px;margin:6px -24px 0;overflow:hidden}.dxs-h{width:232px;margin-left:-116px}#probieren{padding:56px 0}}
+    /* Selbst ausprobieren (probe.js) */
+    html:not(.js) #probieren { display: none; }
+    #probieren .head { max-width: 760px; }
+    #probieren .head h2 { text-wrap: balance; }
+    .pb { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+    .pb-tun { background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); padding: 8px; }
+    .pb-ding { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 14px 16px 12px; }
+    .pb-ding b { font-size: 18px; font-weight: 700; letter-spacing: -.015em; } .pb-ding span { font-size: 14px; color: var(--muted); }
+    .pb-ding i { margin-left: auto; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+    .pb-p { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border); }
+    .pb-n b { display: block; font-size: 15.5px; font-weight: 620; line-height: 1.35; } .pb-n small { display: block; margin-top: 1px; font-size: 13.5px; font-weight: 450; color: var(--muted); }
+    .pb-w { display: flex; gap: 6px; } .pb-w.voll { grid-column: 1 / -1; } .pb-w.voll button { flex: 1; }
+    .pb button { font: inherit; font-size: 14px; font-weight: 600; line-height: 1.25; min-height: 42px; padding: 8px 14px; border: 0; border-radius: calc(var(--radius) * .6); cursor: pointer; color: var(--ink);
+      background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--border); transition: transform .15s; }
+    .pb button:active { transform: scale(.96); } .pb button:focus-visible, .pb input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+    .pb button[aria-pressed="true"] { background: var(--f, var(--knopf)); color: var(--ft, var(--on-accent)); box-shadow: none; }
+    .pb button:disabled { opacity: .38; cursor: default; }
+    .pb [data-s="g"] { --f: #15803d; --ft: #fff; } .pb [data-s="o"] { --f: #b45309; --ft: #fff; } .pb [data-s="r"] { --f: #b91c1c; --ft: #fff; }
+    .pb-st { grid-column: 1 / -1; display: none; gap: 6px; } .pb-p.mangel .pb-st { display: flex; } .pb-st button { flex: 1; font-size: 13px; padding: 7px 8px; }
+    .pb-st button::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--p); } .pb-st button[aria-pressed="true"]::before { background: #fff; }
+    .pb-st [data-s="g"] { --p: #4ade80; } .pb-st [data-s="o"] { --p: #fb923c; } .pb-st [data-s="r"] { --p: #f87171; }
+    .pb-tipp { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; width: calc(100% + 16px); margin: -4px -8px; padding: 8px 10px !important; text-align: left; background: none !important; box-shadow: none !important; color: var(--ink) !important; }
+    .pb-tipp i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent) 65%, transparent); color: transparent; }
+    .pb-tipp i .i { width: 18px; height: 18px; } .pb-tipp[aria-pressed="true"] i { background: var(--knopf); color: var(--on-accent); box-shadow: none; }
+    .pb-r { grid-column: 1 / -1; } .pb-r input { width: 100%; height: 40px; margin: 0; cursor: pointer; background: none; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+    .pb-r input::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: var(--bahn); } .pb-r input::-moz-range-track { height: 10px; border-radius: 99px; background: var(--bahn); }
+    .pb-r input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 10px rgba(0,0,0,.55), inset 0 0 0 9px #fff, inset 0 0 0 20px var(--knopf); } .pb-r input::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.55), inset 0 0 0 9px #fff, inset 0 0 0 20px var(--knopf); }
+    .pb output { font-size: 20px; font-weight: 720; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pb-bild { position: sticky; top: 92px; }
+    .pb-blatt { position: relative; overflow: hidden; border-radius: 6px; background: #fff; color: #17181c; padding: 0 26px 26px; box-shadow: 0 34px 70px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06); transform: rotate(-.7deg); }
+    .pb-blatt header { position: relative; margin: 0 -26px 16px; padding: 20px 26px 18px; display: flex; align-items: center; gap: 13px; background: var(--knopf); color: var(--on-accent); }
+    .pb-blatt header::after { content: ''; position: absolute; inset: 0; opacity: .16; background: currentColor; --mb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M34 22v24M23.6 28l20.8 12M23.6 40l20.8-12M34 22l-3 3M34 22l3 3M34 46l-3-3M34 46l3-3'/%3E%3Cpath d='M104 88v16M97 92l14 8M97 100l14-8'/%3E%3Ccircle cx='82' cy='30' r='1.6'/%3E%3Ccircle cx='20' cy='104' r='2'/%3E%3Ccircle cx='122' cy='128' r='1.4'/%3E%3C/g%3E%3C/svg%3E"); --mg: 140px 140px; --mo: 0.16; -webkit-mask-image: var(--mb); mask-image: var(--mb); -webkit-mask-size: var(--mg); mask-size: var(--mg); }
+    .pb-blatt header img { width: 38px; height: 38px; border-radius: 9px; } .pb-blatt header b { font-size: 18px; font-weight: 720; letter-spacing: -.015em; line-height: 1.2; }
+    .pb-kopf { display: grid; grid-template-columns: auto 1fr; gap: 3px 16px; font-size: 13.5px; margin-bottom: 14px; } .pb-kopf dt { color: #5b5f69; } .pb-kopf dd { font-weight: 600; }
+    .pb-z { list-style: none; border-top: 1.5px solid #17181c; } .pb-z li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; min-height: 37px; padding: 8px 0; border-bottom: 1px solid #e3e5ea; font-size: 14px; line-height: 1.4; }
+    .pb-z li > span { transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); } .pb-z li > span:last-child { text-align: right; } .pb-z em { font-style: normal; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .pb-z li:not(.da) em { color: #6b7078; font-weight: 500; } .pb-z li.da em { color: var(--zf, #17181c); } .pb-z small { display: block; font-size: 12px; color: #5b5f69; }
+    .pb-z.still li:not(.da) > span { opacity: 0; transform: translateY(6px); }
+    .pb-u { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; min-height: 74px; padding-top: 14px; font-size: 13.5px; color: #4a4e57; } .pb-u b { display: block; font-size: 16px; color: #17181c; font-variant-numeric: tabular-nums; }
+    .pb-u .pb-b { display: block; width: 130px; height: 8px; margin-top: 7px; border-radius: 9px; background: #e3e5ea; overflow: hidden; } .pb-u .pb-b i { display: block; height: 100%; background: var(--knopf); transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+    .pb-stempel { padding: 7px 13px; border: 2.5px solid currentColor; border-radius: 7px; font-size: 15px; font-weight: 800; line-height: 1.2; text-align: center; color: #15803d; opacity: 0; transform: rotate(-6deg) scale(1.9); }
+    .pb-stempel.an { opacity: .94; transform: rotate(-6deg); transition: transform .28s cubic-bezier(.3,1.5,.5,1), opacity .12s; } .pb-stempel [data-f] { display: none; } .pb-stempel[data-z="gut"] [data-f="gut"], .pb-stempel[data-z="g"] [data-f="g"], .pb-stempel[data-z="o"] [data-f="o"], .pb-stempel[data-z="r"] [data-f="r"], .pb-stempel[data-z="schlecht"] [data-f="schlecht"] { display: inline; }
+    .pb-stempel[data-z="o"] { color: #b45309; } .pb-stempel[data-z="r"], .pb-stempel[data-z="schlecht"] { color: #b91c1c; }
+    .pb-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 26px; font-size: 14px; color: var(--muted); } .pb-fuss button { font: inherit; font-weight: 600; padding: 9px 0; border: 0; background: none; color: var(--accent-text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    @media (max-width: 860px) { .pb { grid-template-columns: minmax(0, 1fr); gap: 22px; } .pb-bild { position: static; } .pb-blatt { transform: none; padding: 0 18px 20px; } .pb-blatt header { margin: 0 -18px 14px; padding: 15px 18px; } .pb-p { padding: 10px 12px; } .pb-ding { padding: 10px 12px; } }
+    @media (prefers-reduced-motion: reduce) { .pb *, .pb-stempel.an { transition: none !important; } }
+  </style><!-- /dxs:stil -->
 </head>
 <body>
   <header class="top">
@@ -106,16 +176,48 @@
   </header>
 
   <main>
-    <div class="hero">
-      <div class="wrap">
+    <div class="hero dxs">
+      <div class="wrap"><!-- dxs:text --><div>
         <span class="kicker">Registro sgombero neve e salatura</span>
-        <h1>WinterDex – Sgombero neve</h1>
+        <h1>WinterDex&nbsp;– Sgombero neve</h1>
         <p class="sub">Documenta lo sgombero neve e la salatura dal telefono: WinterDex è il registro del servizio invernale per chi sgombera e sala marciapiedi, accessi, parcheggi e strade.</p>
         <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=it&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Dit-kopf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Google Play</a></div>
-        <p class="note">Dopo una caduta, le contestazioni arrivano spesso settimane dopo. In quel momento conta ciò che puoi mostrare: quando hai sgomberato e trattato. WinterDex sostituisce il registro cartaceo con voci che riportano orario, posizione GPS, meteo e foto – e che non si possono modificare in seguito.</p>
+        <p class="note">Dopo una caduta, le contestazioni arrivano spesso settimane dopo. In quel momento conta ciò che puoi mostrare: quando hai sgomberato e trattato. WinterDex sostituisce il registro cartaceo con voci che riportano orario, posizione GPS, meteo e foto – e che non si possono modificare in seguito.</p><!-- /dxs:text --><!-- dxs:kopf --></div><div class="dxs-b"><div class="dxs-h dxs-l"><img src="/assets/shots/sprachen/it-2.webp" width="540" height="1023" alt="" decoding="async" /></div><div class="dxs-h dxs-r"><img src="/assets/shots/sprachen/it-3.webp" width="540" height="1023" alt="" decoding="async" /></div><div class="dxs-h dxs-v"><img src="/assets/shots/sprachen/it-1.webp" width="540" height="1023" alt="WinterDex sul telefono" fetchpriority="high" decoding="async" /></div></div><!-- /dxs:kopf -->
       </div>
     </div>
 
+    <!-- dxs:block --><section id="probieren">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Provalo subito</p>
+          <h2>Tocca «Sgombero». Sul posto basta questo.</h2>
+          <p class="lead">Ogni tocco finisce subito nel registro con l’ora, anche un controllo senza neve.</p>
+        </div>
+        <div class="pb rv" data-pb>
+          <div class="pb-tun">
+            <p class="pb-ding"><b>Condominio Le Betulle</b><span>Marciapiede e accesso</span><i role="status"></i></p>
+            <div class="pb-p" data-i="0"><button type="button" class="pb-tipp" aria-pressed="false"><span class="pb-n"><b id="pb-n0">Sgombero</b><small>Marciapiede e accesso</small></span><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i></button></div>
+            <div class="pb-p" data-i="1"><button type="button" class="pb-tipp" aria-pressed="false"><span class="pb-n"><b id="pb-n1">Spargimento</b><small>Graniglia</small></span><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i></button></div>
+            <div class="pb-p" data-i="2"><button type="button" class="pb-tipp" aria-pressed="false"><span class="pb-n"><b id="pb-n2">Foto</b><small>Del passaggio sgomberato</small></span><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i></button></div>
+            <div class="pb-p" data-i="3"><button type="button" class="pb-tipp" aria-pressed="false"><span class="pb-n"><b id="pb-n3">Controllato</b><small>Niente da fare? Vale anche questo.</small></span><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i></button></div>
+          </div>
+          <div class="pb-bild">
+            <div class="pb-blatt">
+              <header><img src="/assets/apps/winterdex.webp" alt="" width="38" height="38" loading="lazy" /><b>Registro del servizio invernale</b></header>
+              <dl class="pb-kopf"><dt>Data</dt><dd data-heute></dd><dt>Meteo</dt><dd>−2 °C, neve</dd></dl>
+              <ul class="pb-z still">
+                <li data-i="0"><span>Sgombero</span><span><em>da fare</em></span></li>
+                <li data-i="1"><span>Spargimento · Graniglia</span><span><em>da fare</em></span></li>
+                <li data-i="2"><span>Foto</span><span><em>da fare</em></span></li>
+                <li data-i="3"><span>Controllato, nessun intervento necessario</span><span><em>da fare</em></span></li>
+              </ul>
+              <div class="pb-u"><span></span><p class="pb-stempel" aria-hidden="true"><span data-f="gut">Registrato</span></p></div>
+            </div>
+          </div>
+        </div>
+        <p class="pb-fuss"><a class="btn sm" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=it&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Dit-probieren" target="_blank" rel="noopener">Scarica WinterDex gratis</a><button type="button" data-neu>Ricomincia</button><span>Esempio, qui non viene salvato nulla.</span></p>
+      </div>
+    </section><!-- /dxs:block -->
     <section id="ablauf" class="soft">
       <div class="wrap">
         <h2>Come funziona</h2>
@@ -174,5 +276,64 @@
       <nav class="langs"><a href="/" hreflang="de" lang="de">Deutsch</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><span lang="it" aria-current="page">Italiano</span><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/cs/" hreflang="cs" lang="cs">Čeština</a><a href="/hu/" hreflang="hu" lang="hu">Magyar</a><a href="/ro/" hreflang="ro" lang="ro">Română</a><a href="/bg/" hreflang="bg" lang="bg">Български</a><a href="/fi/" hreflang="fi" lang="fi">Suomi</a><a href="/sv/" hreflang="sv" lang="sv">Svenska</a><a href="/nb/" hreflang="nb" lang="nb">Norsk bokmål</a><a href="/da/" hreflang="da" lang="da">Dansk</a></nav>
     </div>
   </footer>
+  <!-- dxs:skript --><script>
+    (function () {
+      var w = document.querySelector('[data-pb]'); if (!w) return;
+      var P = [].slice.call(w.querySelectorAll('.pb-p')), Z = [].slice.call(w.querySelectorAll('.pb-z li')), leer = Z[0].querySelector('em').innerHTML;
+      var stand = w.querySelector('[role=status]'), stempel = w.querySelector('.pb-stempel'), F = { g: '#15803d', o: '#b45309', r: '#b91c1c' }, S = [];
+      var folge = 'folge' in w.dataset, neutral = 'neutral' in w.dataset, sprich = 'sprich' in w.dataset, fragen = 'fragen' in w.dataset;
+      var L = function () { return document.documentElement.lang || 'de'; }, en = function () { return L() === 'en'; };
+      var zahl = function (n) { return n.toLocaleString(L(), { maximumFractionDigits: 2 }); };
+      var tag = function (d) { return d.toLocaleDateString(en() ? 'en-GB' : L(), { day: 'numeric', month: 'long', year: 'numeric' }); };
+      var druck = function (l, b) { l.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); };
+      function regler(i) {
+        var r = P[i].querySelector('input'), v = +r.value, o = JSON.parse(r.dataset.ok), gut = o[1] === 'bis' ? v <= o[0] : v >= o[0];
+        var s = gut ? ['g', o[2]] : o[5] != null && v > o[5] ? [o[7], o[6]] : [o[4], o[3]], t = zahl(v) + '\u00a0' + r.dataset.e;
+        P[i].querySelector('output').textContent = t; P[i].querySelector('output').style.color = { g: '#4ade80', o: '#fb923c', r: '#f87171' }[s[0]];
+        r.setAttribute('aria-valuetext', t + ', ' + s[1]); S[i] = { f: s[0], t: t + '<small>' + s[1] + '</small>', ok: gut };
+      }
+      function malen() {
+        var fertig = 0, schlimm = '', sum = [0, 0], alle = 0;
+        Z.forEach(function (z, i) {
+          var s = S[i], w0 = +(z.dataset.wert || 0); z.classList.toggle('da', !!s); z.querySelector('em').innerHTML = s ? s.t : leer; z.style.setProperty('--zf', s && s.f && !neutral ? F[s.f] : '');
+          if (s) { fertig++; sum[s.k || 0] += w0; alle++; if (!s.ok && 'gor'.indexOf(s.f) >= 'gor'.indexOf(schlimm || 'g')) schlimm = s.f; }
+          if (folge) P[i].querySelector('button').disabled = i > 0 && !S[i - 1];
+        });
+        stand.textContent = fertig + ({ de: ' von ', en: ' of ' }[L()] || ' / ') + Z.length;
+        [].forEach.call(w.querySelectorAll('[data-sum]'), function (b) { b.textContent = zahl(sum[+b.dataset.sum || 0]) + '\u00a0' + EINHEIT(); });
+        var bal = w.querySelector('.pb-b i'); if (bal) bal.style.transform = 'scaleX(' + fertig / Z.length + ')';
+        var so = w.querySelector('[data-soll]'); if (so) so.textContent = Z.length + ' / ' + fertig;
+        var voll = fertig === Z.length, a = !schlimm ? 'gut' : stempel.querySelector('[data-f="' + schlimm + '"]') ? schlimm : 'schlecht';
+        if (voll) stempel.dataset.z = a; stempel.classList.toggle('an', voll);
+      }
+      function EINHEIT() { var e = w.dataset.einheit || ''; e = e.split('|'); return en() && e[1] ? e[1] : e[0]; }
+      function start() {
+        S = []; P.forEach(function (p, i) { p.classList.remove('mangel'); druck([].slice.call(p.querySelectorAll('button')), null); var r = p.querySelector('input'); if (r) { r.value = r.defaultValue; regler(i); } });
+        malen();
+      }
+      P.forEach(function (p, i) {
+        var r = p.querySelector('input'); if (r) r.addEventListener('input', function () { regler(i); malen(); });
+        p.addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          if (b.classList.contains('pb-tipp')) {
+            var an = !S[i]; if (!an && folge) return;
+            b.setAttribute('aria-pressed', an ? 'true' : 'false');
+            S[i] = an ? { ok: true, t: sprich ? '✓' : +(Z[i].dataset.wert || 0) || Z[i].dataset.wert ? zahl(+Z[i].dataset.wert) + '\u00a0' + EINHEIT() : new Date().toLocaleTimeString(en() ? 'en-GB' : L(), { hour: '2-digit', minute: '2-digit' }) } : null;
+          } else if (b.closest('.pb-st')) {
+            druck([].slice.call(p.querySelectorAll('.pb-st button')), b); S[i] = { f: b.dataset.s, t: b.innerHTML, ok: false };
+          } else {
+            var k = +b.dataset.k, st = p.querySelector('.pb-st'); druck([].slice.call(p.querySelectorAll('.pb-w button')), b);
+            if (st) { p.classList.toggle('mangel', k === 1); druck([].slice.call(st.querySelectorAll('button')), null); }
+            S[i] = st && k ? null : { k: k, f: b.dataset.s || '', t: b.innerHTML, ok: neutral || b.dataset.s === 'g' };
+          }
+          malen();
+        });
+      });
+      w.parentNode.querySelector('[data-neu]').addEventListener('click', start);
+      var h = new Date(), f = w.querySelector('[data-frist]'); w.querySelector('[data-heute]').textContent = tag(h);
+      if (f) { var d = new Date(h); d.setDate(d.getDate() + +f.dataset.frist); f.textContent = tag(d); }
+      start(); if (!w.querySelector('input') && !folge) { var b = P[0].querySelector('button'); if (!fragen && !neutral) b.click(); }
+    })();
+  </script><!-- /dxs:skript -->
 </body>
 </html>

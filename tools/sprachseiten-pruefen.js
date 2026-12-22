@@ -36,7 +36,7 @@ const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, SCHLUESSEL, appTexteLesen } = require(
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
-const DE_REF = 'eb65424'; // 18.12.2026: iPhone und iPad neutral beschrieben, Abschnitt „Kontakt und Hilfe“
+const DE_REF = '9da7cee'; // 22.12.2026: Landing neues Niveau (Selbst ausprobieren)
 const CODES = ['de', 'en', 'fr', 'it', 'nl', 'pl', 'cs', 'hu', 'ro', 'bg', 'fi', 'sv', 'nb', 'da'];
 const SEITEN = CODES.filter((c) => c !== 'de');
 const HL = { en: 'en', fr: 'fr', it: 'it', nl: 'nl', pl: 'pl', cs: 'cs', hu: 'hu', ro: 'ro', bg: 'bg', fi: 'fi', sv: 'sv', nb: 'no', da: 'da' };
@@ -58,7 +58,7 @@ const PDF_EN_EXTRA = ['/assets/beispiel-nachweis.pdf'];
 /** Wetter-Funktionen, die es nur für Betriebe in DE/AT/CH gibt (Frühwarnung, Wecker, Wetter-Guide, amtliche Warnungen …) */
 const WETTER_ALLE = /GeoSphere|\bDWD\b|Deutscher Wetterdienst|MeteoSwiss|MeteoSchweiz|ICON-D2|Open-Meteo|Heute Nacht|Glätte|Schnee-Wecker|Frühwarnung|Wetter-Guide/iu;
 const WETTER = {
-  en: /ice warning|early warning|snow alarm|black ice|frost warning|forecast|weather (?:alert|notice|warning|guide)|official warning|tonight|alarm|\bwake/iu,
+  en: /ice warning|early warning|snow alarm|black ice|frost warning|forecast|weather (?:alert|notice|warning|guide)|official warning|tonight|alarm(?! clock at the job time)|\bwake/iu,
   fr: /préalerte|alerte|guide météo|avertissement|réveil|prévision/iu,
   it: /preallerta|allerta|guida meteo|avvisi ufficiali|sveglia|previsio/iu,
   nl: /waarschuwing|weergids|wekker|voorspelling/iu,
