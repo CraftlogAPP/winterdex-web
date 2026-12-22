@@ -19,8 +19,9 @@
   <meta property="og:image" content="https://winterdex.dexware.app/og-image.png" />
   <meta name="referrer" content="no-referrer" />
   <style>
+    @font-face { font-family: 'Inter'; src: url('/assets/inter-latin-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
     :root {
-      --bg: #0A1520; --surface: #122334; --surface2: #0E1C2B; --border: #22374B;
+      --bg: #08111A; --surface: #101E2C; --surface2: #0C1824; --border: #1E3143;
       --text: #E4EEF7; --muted: #8FA6BA;
       --blue: #0284C7; --blue-light: #38BDF8; --glow: rgba(56,189,248,.16);
       --green: #22C55E; --green-soft: rgba(34,197,94,.12); --red: #F87171; --red-soft: rgba(248,113,113,.12);
@@ -34,17 +35,19 @@
         var(--bg);
       background-attachment: fixed;
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65; -webkit-font-smoothing: antialiased;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
     }
+    /* Diese Sprachen haben Buchstaben, die in unserer Schriftdatei fehlen: ganz in der Systemschrift statt gemischt */
+    html:is([lang|=pl], [lang|=cs], [lang|=hu], [lang|=ro], [lang|=bg]) body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; }
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
     a { color: #7DCBF7; }
     .sitehead { position: sticky; top: 0; z-index: 50; background: rgba(10,21,32,.78);
       -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
     header { padding: 14px 0; display: flex; align-items: center; gap: 12px; }
-    .logo { width: 38px; height: 38px; background: linear-gradient(150deg, var(--blue-light), var(--blue) 55%, #0A2540);
-      border-radius: 10px; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(2,132,199,.4); }
-    .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; color: var(--text); }
+    .logo { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--text); }
+    .brand b { font-weight: 700; color: var(--blue-light); }
     header nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
     header nav a { color: var(--muted); text-decoration: none; }
     header nav a:hover { color: var(--blue-light); }
@@ -52,7 +55,7 @@
     .kopf { padding: 46px 0 6px; }
     .badge { display: inline-block; background: rgba(56,189,248,.12); color: var(--blue-light); border: 1px solid rgba(56,189,248,.3);
       font-size: 12.5px; font-weight: 700; letter-spacing: .3px; padding: 6px 13px; border-radius: 99px; margin-bottom: 16px; }
-    h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 850; letter-spacing: -1px; line-height: 1.15; }
+    h1 { font-size: clamp(31px, 5.4vw, 50px); font-weight: 760; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
     h1 .hl { background: linear-gradient(120deg, #A5E3FF, var(--blue-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .lead { margin-top: 14px; font-size: 17px; color: var(--muted); }
 
@@ -119,7 +122,7 @@
     .foto-erg { margin-top: 10px; font-size: 15px; min-height: 1.4em; }
     .foto-erg.g { color: #86EFAC; } .foto-erg.r { color: #FCA5A5; }
 
-    .info h2 { font-size: 22px; font-weight: 850; letter-spacing: -.4px; margin: 34px 0 8px; }
+    .info h2 { font-size: 24px; font-weight: 740; letter-spacing: -.025em; margin: 34px 0 8px; }
     .info p, .info li { font-size: 15.5px; color: #CDDBEA; }
     .info p { margin-bottom: 12px; }
     .info ul { list-style: none; margin: 4px 0 14px; }
@@ -146,13 +149,8 @@
   <div class="sitehead">
     <div class="wrap">
       <header>
-        <span class="logo">
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round">
-            <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/>
-          </svg>
-        </span>
-        <a class="brand" href="/" data-t-href="/en/">WinterDex</a>
+        <img class="logo" src="/assets/apps/winterdex-192.webp" alt="" width="36" height="36" />
+        <a class="brand" href="/" data-t-href="/en/">Winter<b>Dex</b></a>
         <nav>
           <a href="/" data-t="navStart" data-t-href="/en/">Start</a>
           <a href="/datenschutz.html" data-t="navDatenschutz" data-t-href="/en/privacy.html">Datenschutz</a><a id="sprache" href="?l=en" hidden></a>
