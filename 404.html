@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de" class="dxu dxu-fehler">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seite nicht gefunden | WinterDex</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#08111a" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" /><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" /><link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" /><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="stylesheet" href="/assets/seiten.css" />
+  <style>
+    .dxu-fehler body { min-height: 100svh; display: flex; flex-direction: column; }
+    .fehler { flex: 1; display: grid; align-content: center; justify-items: center; text-align: center; padding: 48px 20px 64px; }
+    .fehler .zahl { display: flex; align-items: center; gap: clamp(8px, 2vw, 22px); font-size: clamp(110px, 24vw, 240px); line-height: .9; font-weight: 780; letter-spacing: -.05em; color: color-mix(in oklab, var(--akz) 26%, var(--grund)); }
+    .fehler .zahl img { width: .74em; height: .74em; border-radius: .17em; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 90px -20px color-mix(in oklab, var(--akz) 80%, transparent); }
+    .fehler h1 { margin: 34px 0 0; font-size: clamp(28px, 4.4vw, 46px); }
+    .fehler p { margin: 14px 0 0; font-size: 17.5px; color: var(--text); max-width: 34em; }
+    .fehler .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; margin-top: 28px; font-size: 16px; text-decoration: none; }
+    .fehler nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin-top: 34px; max-width: 760px; }
+    .fehler nav a { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--linie); color: var(--tinte); font-size: 14.5px; text-decoration: none; transition: border-color .2s; }
+    .fehler nav a:hover { border-color: var(--akz-text); }
+    @media (prefers-reduced-motion: no-preference) { .fehler .zahl img { animation: schwebt 5s ease-in-out infinite; } @keyframes schwebt { 50% { transform: translateY(-10px) rotate(-3deg); } } }
+  </style>
+</head>
+<body>
+  <!-- dxu:kopf --><div class="dxu-top"><div class="dxu-in"><a class="dxu-brand" href="/"><img src="/assets/apps/winterdex-192.webp" alt="" width="34" height="34" /><span>Winter<b>Dex</b></span></a><nav class="dxu-nav" aria-label="Seiten"><a href="/#funktionen">Funktionen</a><a href="/#preise">Preise</a><a href="/#faq">FAQ</a><a href="/ratgeber-raeum-streupflicht.html">Ratgeber</a><a class="dxu-btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;referrer=utm_source%3Dwinterdex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3D404" target="_blank" rel="noopener">App laden</a></nav></div></div><!-- /dxu:kopf -->
+  <main class="fehler">
+    <div class="zahl" aria-hidden="true"><span>4</span><img src="/assets/apps/winterdex-192.webp" alt="" width="180" height="180" /><span>4</span></div>
+    <h1>Diese Seite gibt es nicht.</h1>
+    <p>Vielleicht wurde sie verschoben oder die Adresse ist vertippt.</p>
+    <a class="btn" href="/">Zur Startseite</a>
+    <nav aria-label="Ratgeber"><a href="/ratgeber-raeum-streupflicht.html">Ratgeber</a><a href="/ratgeber-streuprotokoll-vorlage.html">Streuprotokoll-Vorlage</a><a href="/ratgeber-streupflicht-uhrzeiten.html">Streupflicht-Uhrzeiten</a><a href="/ratgeber-schneetag-winterdienst.html">Schneetag Schritt für Schritt</a></nav>
+  </main>
+  <script>
+    (function () {
+      var T = {"en":["This page doesn’t exist.","It may have moved, or the address has a typo.","Go to the home page"],"fr":["Cette page n’existe pas.","Elle a peut-être été déplacée, ou l’adresse contient une erreur.","Aller à l’accueil"],"it":["Questa pagina non esiste.","Forse è stata spostata o l’indirizzo contiene un errore.","Vai alla pagina iniziale"],"nl":["Deze pagina bestaat niet.","Misschien is ze verplaatst of zit er een typfout in het adres.","Naar de startpagina"],"pl":["Ta strona nie istnieje.","Być może została przeniesiona albo w adresie jest literówka.","Przejdź do strony głównej"],"cs":["Tato stránka neexistuje.","Možná byla přesunuta, nebo je v adrese překlep.","Na úvodní stránku"],"hu":["Ez az oldal nem létezik.","Lehet, hogy áthelyezték, vagy elírás van a címben.","Ugrás a kezdőlapra"],"ro":["Această pagină nu există.","Poate a fost mutată sau adresa conține o greșeală.","La pagina principală"],"bg":["Тази страница не съществува.","Може да е преместена или в адреса да има грешка.","Към началната страница"],"fi":["Tätä sivua ei ole.","Se on ehkä siirretty tai osoitteessa on kirjoitusvirhe.","Siirry etusivulle"],"sv":["Den här sidan finns inte.","Den kan ha flyttats eller så är adressen felskriven.","Till startsidan"],"nb":["Denne siden finnes ikke.","Den kan være flyttet, eller adressen er skrevet feil.","Til forsiden"],"da":["Denne side findes ikke.","Den er måske flyttet, eller der er en tastefejl i adressen.","Til forsiden"]}, l = location.pathname.split('/')[1], t = T[l]; if (!t) return;
+      var q = function (s) { return document.querySelector(s); }, b = q('.fehler .btn'); document.documentElement.lang = l; document.title = t[0].replace(/\.$/, '') + ' | WinterDex';
+      q('.fehler h1').textContent = t[0]; q('.fehler p').textContent = t[1]; b.textContent = t[2]; b.href = q('.dxu-brand').href = '/' + l + '/';
+      [].forEach.call(document.querySelectorAll('.fehler nav, .dxu-nav'), function (n) { n.remove(); });
+    })();
+  </script>
+</body>
+</html>

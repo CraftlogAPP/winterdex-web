@@ -7,6 +7,8 @@
  *
  * Voraussetzung: Microsoft Edge (Windows). Pfad über $EDGE überschreibbar.
  */
+// Abgelöst (22.12.2026): Die Teilen-Bilder kommen aus dem Landing-Baukasten (landing-system/teilenbild.js <repo-ordner>).
+if (!process.argv.includes('--alt')) { console.error('Abgelöst: landing-system/teilenbild.js <repo-ordner> (alte Fassung mit --alt)'); process.exit(1); }
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
