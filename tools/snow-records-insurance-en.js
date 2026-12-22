@@ -13,7 +13,7 @@ const schnee = zwischen(vorlage, '  <script>\n    (function () {\n      var redu
 const kopfLeiste = zwischen(vorlage, '  <div class="sitehead">', '  <div class="wrap">\n    <div class="article-head">').replace('  <div class="wrap">\n    <div class="article-head">', '');
 
 const URL = 'https://winterdex.dexware.app/en/snow-removal-records-insurance.html';
-const TITEL = 'Snow Removal Records for Insurance: What to Log (and Ontario’s 60-Day Rule) | WinterDex';
+const TITEL = 'Snow Removal Records for Insurance: What to Log | WinterDex';
 const OGT = 'Snow removal records for insurance: what to log, and Ontario’s 60-day notice rule';
 const BESCHR = 'What the Insurance Bureau of Canada suggests snow contractors record, what Ontario’s 60-day notice rule means for your logs, and a per-visit checklist.';
 const IBC = 'https://www.ibc.ca/news-insights/in-focus/are-you-a-snow-clearing-operator-know-how-to-help-protect-yourself-from-a-lawsuit';

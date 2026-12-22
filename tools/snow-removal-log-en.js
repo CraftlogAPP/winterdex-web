@@ -72,7 +72,7 @@ const erlaubt = rest.filter((r) => !/\\wäöüÄÖÜß/.test(r) && !/−–/.tes
 if (erlaubt.length) throw new Error('Deutscher Text im Skript übrig: ' + erlaubt.join(' | '));
 
 const URL = 'https://winterdex.dexware.app/en/snow-removal-log.html';
-const TITEL = 'Free Snow Removal Log Sheet – fill in online, print or PDF | WinterDex';
+const TITEL = 'Free Snow Removal Log Sheet: online, print or PDF | WinterDex';
 const BESCHR = 'Free snow removal log: fill in each plowing and salting visit online, save it as a PDF or print a blank log sheet. No sign-up, your entries stay on your device.';
 const OGT = 'Free snow removal log sheet: fill in online, print or save as PDF';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=en&amp;referrer=utm_source%3Dwinterdex-web%26utm_medium%3Dweb%26utm_campaign%3Dsnow-removal-log';

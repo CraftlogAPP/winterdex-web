@@ -14,7 +14,7 @@ const stil = zwischen(vorlage, '  <style>', '</style>');
 const schnee = zwischen(vorlage, '  <script>\n    (function () {\n      var reduced', '</script>');
 
 const URL = 'https://winterdex.dexware.app/sv/snorojning-ansvar.html';
-const TITEL = 'Snöröjning: vem ansvarar? Fastighetsägarens ansvar för trottoar och tak | WinterDex';
+const TITEL = 'Snöröjning: vem ansvarar för trottoar och tak? | WinterDex';
 const OGT = 'Snöröjning: vem ansvarar för trottoar, tak och istappar?';
 const BESCHR = 'Vem ansvarar för snöröjning och halkbekämpning – kommunen eller fastighetsägaren? Lagen i korthet, exempel från Malmö och Stockholm, och vad du bör anteckna.';
 const LAG = 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1998814-med-sarskilda-bestammelser-om_sfs-1998-814/';

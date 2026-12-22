@@ -29,7 +29,7 @@ const FI_LAKI = 'https://www.finlex.fi/fi/lainsaadanto/1978/669';
 const SEITEN = {
   pl: {
     datei: 'odsniezanie-chodnika-obowiazek.html', locale: 'pl_PL',
-    titel: 'Odśnieżanie chodnika: czyj to obowiązek? Przepisy i kary | WinterDex',
+    titel: 'Odśnieżanie chodnika: czyj obowiązek? Przepisy i kary | WinterDex',
     og: 'Odśnieżanie chodnika: czyj to obowiązek?',
     beschr: 'Kto musi odśnieżyć chodnik przy posesji – właściciel czy gmina? Przepisy w skrócie, kary, śnieg na dachu i lista tego, co warto zapisywać.',
     badge: 'Poradnik · Polska',
@@ -84,7 +84,7 @@ const SEITEN = {
   },
   da: {
     datei: 'snerydning-pligt.html', locale: 'da_DK',
-    titel: 'Snerydning: hvem har pligten? Grundejerens ansvar for fortov | WinterDex',
+    titel: 'Snerydning: hvem har pligten? Grundejerens ansvar | WinterDex',
     og: 'Snerydning: hvem har pligten?',
     beschr: 'Hvem skal rydde sne og bekæmpe glat føre på fortovet – kommunen eller grundejeren? Vejlovens regler i korte træk, og hvad du bør notere.',
     badge: 'Guide · Danmark',
@@ -137,7 +137,7 @@ const SEITEN = {
   },
   fi: {
     datei: 'lumityot-vastuu.html', locale: 'fi_FI',
-    titel: 'Lumityöt: kenen vastuulla? Tontinomistajan ja taloyhtiön velvollisuudet | WinterDex',
+    titel: 'Lumityöt: kenen vastuulla? Kunta vai tontinomistaja | WinterDex',
     og: 'Lumityöt: kenen vastuulla jalkakäytävä on?',
     beschr: 'Kuka vastaa lumitöistä ja liukkauden torjunnasta jalkakäytävällä – kunta vai tontinomistaja? Laki lyhyesti ja mitä jokaisesta käynnistä kannattaa kirjata.',
     badge: 'Opas · Suomi',

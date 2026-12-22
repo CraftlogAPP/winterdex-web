@@ -187,7 +187,7 @@ const SEITEN = {
     datei: 'contrat-deneigement-exemple.html', lang: 'fr-CA', locale: 'fr_CA', start: 'Accueil',
     titel: 'Contrat de déneigement : exemple à imprimer (gratuit) | WinterDex',
     og: 'Contrat de déneigement : exemple gratuit à imprimer',
-    beschr: 'Exemple gratuit de contrat de déneigement pour le Québec : surfaces, accumulation en cm, heures, prix, registre et assurance. À imprimer ou à enregistrer en PDF.',
+    beschr: 'Exemple gratuit de contrat de déneigement pour le Québec : surfaces, accumulation en cm, heures, prix, registre, assurance. À imprimer ou enregistrer en PDF.',
     badge: 'Modèle gratuit · Québec',
     h1: 'Contrat de déneigement : <span class="hl">exemple à imprimer</span>',
     lead: 'Un modèle de contrat de déneigement entre un client et un entrepreneur en déneigement. Imprimez-le, remplissez les espaces et rayez ce qui ne s’applique pas. Gratuit et sans compte.',
