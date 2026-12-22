@@ -27,3 +27,17 @@
   function an() { if (!wartet) { wartet = true; requestAnimationFrame(lauf); } }
   addEventListener('scroll', an, { passive: true }); addEventListener('resize', an); lauf();
 })();
+
+/* Zahl und Einheit bleiben zusammen (feste-stuecke.js): „30 Tage“, „§ 14“, „149 € im Jahr“ brechen am Handy nicht um. */
+(function () {
+  'use strict';
+  try {
+    var regeln = [["(\\d)[ \\t\\r\\n]+(?=(?:€|EUR|CHF|Fr\\.|£|kr\\.?|zł|Kč|Ft|lei|RON|лв\\.?|%|‰|°C|°|km/h|km|cm|mm|m²|m³|m|kg|mg/l|mg|g|ml|l|dB|MB|GB|kB|V|mA|MΩ|Ω|kN|kW|Std\\.|Min\\.|Sek\\.|h|min|Uhr|uur|óra|Apps|mg/kg|км|м|кг|г\\.|ч\\.|Tage?n?|Wochen?|Monate?n?|Jahre?n?|Kalenderjahre?n?|Stunden?|Minuten?|Sekunden?|days?|weeks?|months?|years?|hours?|minutes?|seconds?|jours?|semaines?|mois|ans?|heures?|secondes?|giorn[io]|settiman[ae]|mes[ei]|ann[io]|or[ae]|minut[io]|second[io]|dag(?:en)?|we(?:ek|ken)|maand(?:en)?|jaar|uren|minuten|seconden|dag(?:e|ar|er)|ug(?:er|e)|veck(?:or|a)|uk(?:er|e)|måned(?:er)?|månad(?:er)?|år|tim(?:er|mar|e)|minutter|sekunder|dni|dzień|tygodni[ea]?|miesi(?:ąc|ące|ęcy)|lata?|godzin[ya]?|minut[ay]?|sekund[ay]?|dn[íůy]|den|týdn[ůy]|měsíc[eůi]?|let|rok[yu]?|hodin[ay]?|nap(?:on|ig|os)?|hét|hónap(?:ig|os|ot)?|év(?:ig|es)?|perc(?:ig|es)?|órá(?:n|ig)|másodperc|zile|săptămâni|lun[iă]|an[i]?|minute|secunde|дни|дена|седмици|месец[аи]?|годин[аи]|час[аа]?|минути|секунди|päiv(?:ää|än)|viikko?[an]|viikkoa|kuukau(?:tta|den)|vuo(?:tta|den)|tun(?:tia|nin)|minuut(?:tia|in)|sekuntia)(?![\\p{L}\\d]))","gu","$1$N"],["(\\d\\.)[ \\t\\r\\n]+(?=(?:Jänner|Januar|januari|Februar|februari|März|marts|mars|maart|April|Mai|mei|maj|Juni|Juli|August|augusti|September|Oktober|November|Dezember|desember|december)(?![\\p{L}\\d]))","giu","$1$N"],["(\\d{1,2}\\.)[ \\t\\r\\n]+(?=\\d{1,2}\\.(?:[ \\t\\r\\n]+|\\u00a0)?\\d{4}(?!\\d))","gu","$1$N"],["(\\d\\.\\u00a0?\\d{1,2}\\.)[ \\t\\r\\n]+(?=\\d{4}(?!\\d))","gu","$1$N"],["(^|[^\\p{L}\\d])(€|£|CHF|EUR)[ \\t\\r\\n]+(?=\\d)","gu","$1$2$N"],["(^|[^\\p{L}])(€|EUR|£|CHF|zł|Kč|Ft|lei|kr\\.?|лв\\.?)([ \\t\\r\\n]+|\\u00a0)(im|pro|je|per|/)[ \\t\\r\\n]+(?=\\p{L})","gu","$1$2$N$4$N"],["(^|[^\\p{L}\\d])(DIN|§§?|Art\\.|Abs\\.|Nr\\.|Ziff\\.|Z|Satz|EN|ISO|VDE|IEC|A)[ \\t\\r\\n]+(?=\\d)","gu","$1$2$N"],["(^|[^\\p{L}\\d])DIN[ \\t\\r\\n]+(?=(?:EN|VDE|ISO|SPEC)(?![\\p{L}\\d]))","gu","$1DIN$N"]].map(function (r) { return [new RegExp(r[0], r[1]), r[2].replace(/\$N/g, '\u00a0')]; });
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (!/\d/.test(n.data) || /^(SCRIPT|STYLE|TEXTAREA|PRE|OPTION|NOSCRIPT)$/.test(n.parentNode.tagName)) continue;
+      var t = n.data; for (var i = 0; i < regeln.length; i++) t = t.replace(regeln[i][0], regeln[i][1]);
+      if (t !== n.data) n.data = t;
+    }
+  } catch (e) { /* sehr alter Browser: normaler Umbruch */ }
+})();
