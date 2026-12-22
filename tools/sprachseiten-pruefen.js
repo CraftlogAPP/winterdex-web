@@ -36,7 +36,7 @@ const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, SCHLUESSEL, appTexteLesen } = require(
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
-const DE_REF = '8c07f12'; // 22.12.2026: Abschnitt „In Bildern“, Wetter-Abschnitt mit aktuellen Bildschirmen
+const DE_REF = 'a773180'; // 22.12.2026: echte App-Ausschnitte im Abschnitt „Für wen“
 const CODES = ['de', 'en', 'fr', 'it', 'nl', 'pl', 'cs', 'hu', 'ro', 'bg', 'fi', 'sv', 'nb', 'da'];
 const SEITEN = CODES.filter((c) => c !== 'de');
 const HL = { en: 'en', fr: 'fr', it: 'it', nl: 'nl', pl: 'pl', cs: 'cs', hu: 'hu', ro: 'ro', bg: 'bg', fi: 'fi', sv: 'sv', nb: 'no', da: 'da' };
