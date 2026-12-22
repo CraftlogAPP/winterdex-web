@@ -36,7 +36,7 @@ const { PDF_SCHLUESSEL, RECHT_SCHLUESSEL, SCHLUESSEL, appTexteLesen } = require(
 
 const ROOT = path.join(__dirname, '..');
 const BASIS = 'https://winterdex.dexware.app';
-const DE_REF = '17f6ab9'; // 22.12.2026: Winterlandschaft als Bild, kein bewegter Hintergrund (Wortlaut gleich)
+const DE_REF = '8c07f12'; // 22.12.2026: Abschnitt „In Bildern“, Wetter-Abschnitt mit aktuellen Bildschirmen
 const CODES = ['de', 'en', 'fr', 'it', 'nl', 'pl', 'cs', 'hu', 'ro', 'bg', 'fi', 'sv', 'nb', 'da'];
 const SEITEN = CODES.filter((c) => c !== 'de');
 const HL = { en: 'en', fr: 'fr', it: 'it', nl: 'nl', pl: 'pl', cs: 'cs', hu: 'hu', ro: 'ro', bg: 'bg', fi: 'fi', sv: 'sv', nb: 'no', da: 'da' };
@@ -198,11 +198,14 @@ function pruefen(dateien, hinweise, app) {
     for (const d of dach) if (!/<h2>[^<]*only in Germany, Austria and Switzerland/iu.test(d)) f(datei, 'DACH-Abschnitt: Überschrift ohne „… only in Germany, Austria and Switzerland“');
     const ohneDach = html.replace(DACH_RE, ' ');
     const text = texte(ohneDach);
+    // 22.12.2026: Die Karte „Heute Nacht“ gibt es überall. Nur ihr Bild im Abschnitt #bilder (Bild 2 je Sprache, Wortlaut wie im Store)
+    // darf eine Vorhersage nennen; Frühwarnung, Wecker und amtliche Warnungen bleiben auch dort verboten (WETTER_ALLE).
+    const textWetter = texte(ohneDach.replace(new RegExp(`<figure class="sk-f">(?:(?!</figure>)[\\s\\S])*?/sprachen/${c}-2\\.webp(?:(?!</figure>)[\\s\\S])*?</figure>`), ' '));
     const textGanz = texte(html);
     // --- Wörter
     const treffer = (re, t) => { const m = t.match(re); return m ? `„${m[0]}“ … ${t.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/gu, ' ')}` : null; };
     let x;
-    if ((x = treffer(WETTER_ALLE, text)) || (x = treffer(WETTER[c], text))) f(datei, `Wetter-Funktion außerhalb des DACH-Abschnitts: ${x}`);
+    if ((x = treffer(WETTER_ALLE, text)) || (x = treffer(WETTER[c], textWetter))) f(datei, `Wetter-Funktion außerhalb des DACH-Abschnitts: ${x}`);
     if ((x = treffer(RECHT_ALLE, textGanz)) || (x = treffer(RECHT[c], textGanz))) f(datei, `Rechtsbehauptung: ${x}`);
     if ((x = treffer(PREIS, textGanz))) f(datei, `Preis: ${x}`);
     if ((x = treffer(KI, textGanz))) f(datei, `KI-Hinweis: ${x}`);
