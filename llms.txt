@@ -65,7 +65,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - [WinterDex im Überblick](https://dexware.app/winterdex/): Produktseite auf dexware.app: Funktionen, für wen, Preise
 - [Preise](https://winterdex.dexware.app/#preise): Gratis, Pro, Team und Team XL
 - [Häufige Fragen](https://winterdex.dexware.app/#faq): Nachweis, Strecken, Glätte-Frühwarnung, Team, Streuprotokoll
-- [Papier-Streubuch oder App](https://winterdex.dexware.app/ratgeber-streuprotokoll-vorlage.html#digital): Vergleich im Ratgeber Streuprotokoll-Vorlage
+- [Papier-Streubuch oder App](https://dexware.app/winterdex/ratgeber-streuprotokoll-vorlage.html#digital): Vergleich im Ratgeber Streuprotokoll-Vorlage
 - [Ratgeber zum Winterdienst](https://winterdex.dexware.app/#wissen): alle Ratgeber zu Räum- und Streupflicht in Deutschland, Österreich und der Schweiz
 - [WinterDex am iPhone](https://winterdex.dexware.app/#iphone): im Browser
 - [Dexware-Dashboard](https://dashboard.dexware.app/app/winterdex): Auswertung am PC mit demselben Konto
@@ -98,12 +98,12 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - [Schneetag im Winterdienst: Schritt für Schritt](https://winterdex.dexware.app/ratgeber-schneetag-winterdienst.html): Winterdienst am Schneetag: was am Vorabend, in der Nacht, beim Morgeneinsatz und danach zu tun ist. Mit Checkliste, Uhrzeiten und Nachweis je Runde.
 - [Streupflicht auf Parkplatz und Firmengelände](https://winterdex.dexware.app/ratgeber-streupflicht-parkplatz-firmengelaende.html): Kundenparkplatz, Zufahrt, Weg zum Eingang: was Betriebe bei Glätte räumen müssen – mit BGH-Urteil zum Marktparkplatz, Arbeitsstättenregeln und § 93 StVO.
 - [Streupflicht-Uhrzeit: ab wann muss geräumt sein?](https://winterdex.dexware.app/ratgeber-streupflicht-uhrzeiten.html): Ab wann morgens geräumt sein muss und bis wann die Streupflicht abends gilt: die übliche Regel, Beispiele aus München, Stuttgart, Hamburg und Österreich.
-- [Streuprotokoll-Vorlage zum Ausdrucken](https://winterdex.dexware.app/ratgeber-streuprotokoll-vorlage.html): Kostenlose Streuprotokoll-Vorlage zum Ausdrucken: welche Angaben ein Streuprotokoll braucht, wie lange man es aufbewahrt und warum Papier oft nicht reicht.
+- [Streuprotokoll-Vorlage zum Ausdrucken](https://dexware.app/winterdex/ratgeber-streuprotokoll-vorlage.html): Kostenlose Streuprotokoll-Vorlage zum Ausdrucken: welche Angaben ein Streuprotokoll braucht, wie lange man es aufbewahrt und warum Papier oft nicht reicht.
 - [Streusalz auf dem Gehweg: erlaubt oder verboten?](https://winterdex.dexware.app/ratgeber-streusalz-verbot.html): Darf man auf dem Gehweg Salz streuen? Regeln in München, Stuttgart, Hamburg, Berlin, Österreich (§ 93 StVO) und Basel – mit Ausnahmen, Bußgeld und Alternativen.
 - [Winterdienst abrechnen: Pauschale oder Einsatz](https://winterdex.dexware.app/ratgeber-winterdienst-abrechnen.html): Winterdienst abrechnen: Saisonpauschale oder nach Einsatz, was in die Rechnung gehört und welcher Nachweis Hausverwaltungen überzeugt. Mit Checkliste.
 - [Winterdienst in Gemeinden: Streuplan, Prioritäten, Streubuch](https://winterdex.dexware.app/ratgeber-winterdienst-gemeinde.html): Winterdienst für Gemeinden und Bauhöfe in DE und AT: Rechtsgrundlagen, Räum- und Streuplan mit Prioritäten, Übertragung auf Anlieger und Streubuch.
 - [Winterdienst-Firma: Haftung, Vertrag, Nachweis](https://winterdex.dexware.app/ratgeber-winterdienst-haftung-dienstleister.html): Wer den Winterdienst übernimmt, haftet selbst: BGH-Urteile, § 93 Abs. 5 StVO, Mitarbeiter und Subunternehmer, Vertrag, Versicherung und Nachweis.
-- [Winterdienst für Hausverwaltungen: Pflichten und Nachweis](https://winterdex.dexware.app/ratgeber-winterdienst-hausverwaltung.html): Winterdienst für Hausverwaltungen in DE und AT: Verantwortung trotz Dienstleister, Leistungsverzeichnis, Kontrolle, Nachweis je Objekt und Kostenumlage.
+- [Winterdienst für Hausverwaltungen: Pflichten und Nachweis](https://dexware.app/winterdex/ratgeber-winterdienst-hausverwaltung.html): Winterdienst für Hausverwaltungen in DE und AT: Verantwortung trotz Dienstleister, Leistungsverzeichnis, Kontrolle, Nachweis je Objekt und Kostenumlage.
 - [Winterdienst-Nachweis anfordern: Mustertext](https://winterdex.dexware.app/ratgeber-winterdienst-nachweis-anfordern.html): Einsatznachweise vom Winterdienst anfordern: was im Vertrag stehen sollte, Mustertext, Prüfliste und was tun, wenn die Firma nichts liefert.
 - [Winterdienst-Tourenplan: Muster und Tipps](https://winterdex.dexware.app/ratgeber-winterdienst-tourenplan.html): Winterdienst-Tourenplan erstellen: Objekte nach Pflichtzeiten ordnen, Kontrollrunden bei Frost, Abendrunde, Vertretung und Doku je Runde. Mit Muster-Plan.
 
