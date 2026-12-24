@@ -2,7 +2,8 @@
    Die App öffnet unsere Seiten mit „?app=ios“. Dann zeigen Rechtstexte und Ratgeber nur ihren Inhalt: ohne Kauf über andere
    Wege, ohne andere Läden und ohne Weg zur Startseite. Die Kennung wandert beim Weiterklicken mit.
    Ohne Kennung lädt keine Seite diese Datei (siehe die eine Zeile im <head>). Nichts wird gespeichert, kein Cookie.
-   Rechtstexte: Es wird nur ausgeblendet, nie umgeschrieben; oben steht dann ein Hinweis auf die vollständige Fassung. */
+   Rechtstexte: Es wird nur ausgeblendet, nie umgeschrieben; oben steht dann ein Hinweis auf die vollständige Fassung.
+   Löschseite: Beim laufenden Abo steht der Weg über Apple (ABO). Prüfseite: ohne Hinweis für Auftraggeber. */
 (function () {
   'use strict';
   var KENNUNG = 'app=ios';
@@ -11,7 +12,7 @@
 
   var stil = document.createElement('style');
   stil.textContent =
-    '.app-ios [hidden],.app-ios a.back,.app-ios .cta,.app-ios .sitehead nav{display:none!important}' +
+    '.app-ios [hidden],.app-ios a.back,.app-ios .cta,.app-ios .auftraggeber,.app-ios .sitehead nav{display:none!important}' +
     '.app-ios a:not([href]){color:inherit;text-decoration:none;cursor:default}';
   document.head.appendChild(stil);
 
@@ -204,6 +205,25 @@
     bg: 'Версия за приложението на iPhone и iPad. Пълна версия: '
   };
 
+  // Löschseite, Absatz „Laufendes Abo“ nach dem fetten Wort: im App Store gekaufte Abos kündigt man in den Geräte-Einstellungen
+  // (Namen der Menüpunkte nach support.apple.com/118428); {mail} = der Link, der dort schon steht
+  var ABO = {
+    de: 'Das Löschen des Kontos beendet ein Abo nicht. Bitte kündigen Sie es separat: auf dem iPhone oder iPad unter Einstellungen → Ihr Name → Abonnements. Läuft es nicht über Apple, schreiben Sie bitte an {mail}.',
+    en: 'Deleting the account does not end a subscription. Please cancel it separately: on your iPhone or iPad under Settings → your name → Subscriptions. If it isn’t billed by Apple, please write to {mail}.',
+    fr: 'la suppression du compte ne met pas fin à un abonnement. Veuillez le résilier séparément : sur votre iPhone ou iPad, dans Réglages → votre nom → Abonnements. S’il ne passe pas par Apple, veuillez écrire à {mail}.',
+    it: 'l’eliminazione dell’account non termina un abbonamento. La preghiamo di disdirlo separatamente: su iPhone o iPad, in Impostazioni → il Suo nome → Abbonamenti. Se non passa da Apple, scriva a {mail}.',
+    nl: 'het verwijderen van het account beëindigt een abonnement niet. Zeg het afzonderlijk op: op uw iPhone of iPad via Instellingen → uw naam → Abonnementen. Loopt het niet via Apple, stuur dan een e-mail naar {mail}.',
+    nb: 'sletting av kontoen avslutter ikke et abonnement. Si det opp separat: på iPhone eller iPad under Innstillinger → navnet ditt → Abonnementer. Går det ikke via Apple, skriv til {mail}.',
+    da: 'sletning af kontoen afslutter ikke et abonnement. Opsig det separat: på iPhone eller iPad under Indstillinger → dit navn → Abonnementer. Kører det ikke via Apple, så skriv til {mail}.',
+    sv: 'när kontot raderas avslutas inte prenumerationen. Säg upp den separat: på din iPhone eller iPad under Inställningar → ditt namn → Abonnemang. Går den inte via Apple, skriv till {mail}.',
+    fi: 'tilin poistaminen ei päätä tilausta. Peru se erikseen: iPhonessa tai iPadissa kohdassa Asetukset → oma nimesi → Tilaukset. Jos se ei kulje Applen kautta, kirjoita osoitteeseen {mail}.',
+    pl: 'usunięcie konta nie kończy subskrypcji. Prosimy anulować ją osobno: na iPhonie lub iPadzie w Ustawienia → imię i nazwisko → Subskrypcje. Jeśli nie jest prowadzona przez Apple, prosimy napisać na adres {mail}.',
+    cs: 'smazáním účtu předplatné nekončí. Zrušte je prosím samostatně: v iPhonu nebo iPadu v Nastavení → vaše jméno → Předplatná. Pokud neběží přes Apple, napište prosím na {mail}.',
+    hu: 'a fiók törlése nem szünteti meg az előfizetést. Kérjük, mondja le külön: iPhone-on vagy iPaden a Beállítások → az Ön neve → Előfizetések menüpontban. Ha nem az Apple-ön keresztül fut, kérjük, írjon a következő címre: {mail}.',
+    ro: 'ștergerea contului nu încheie un abonament. Vă rugăm să îl anulați separat: pe iPhone sau iPad, în Configurări → numele dumneavoastră → Abonamente. Dacă nu este prin Apple, vă rugăm să scrieți la {mail}.',
+    bg: 'изтриването на профила не прекратява абонамента. Моля, прекратете го отделно: на iPhone или iPad в Настройки → вашето име → Абонаменти. Ако не е през Apple, моля, пишете на {mail}.'
+  };
+
   var alle = function (wahl, in_) {
     return Array.prototype.slice.call((in_ || document).querySelectorAll(wahl));
   };
@@ -279,6 +299,32 @@
     }
   }
 
+  function loeschseite() {
+    var satz = ABO[(wurzel.lang || 'de').slice(0, 2)];
+    alle('.wrap p').forEach(function (p) {
+      if (!/Google Play/.test(p.textContent)) return;
+      var fett = p.querySelector('strong');
+      var mail = p.querySelector('a[href^="mailto:"]');
+      if (!satz || !fett || !mail) {
+        p.hidden = true;
+        return;
+      }
+      while (fett.nextSibling) p.removeChild(fett.nextSibling);
+      var teile = satz.split('{mail}');
+      p.appendChild(document.createTextNode(' ' + teile[0]));
+      p.appendChild(mail);
+      p.appendChild(document.createTextNode(teile[1]));
+    });
+  }
+
+  /** Prüfseite: Sie setzt ihre Links in der Sprache der Antwort neu, danach gelten hier wieder dieselben Regeln */
+  function pruefseite() {
+    if (!window.MutationObserver) return;
+    new MutationObserver(function () {
+      alle('a[href]').forEach(link);
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
+  }
+
   /** Ratgeber: Abschnitte und Fragen zu WinterDex selbst (Pakete, Preise) — die App ist ja schon da */
   function ratgeber() {
     alle('article h2[id="app"],article h2[id="preis"],article h2[id="vergleich"]').forEach(function (h) {
@@ -312,10 +358,13 @@
       else a.removeAttribute('href');
     } else if (hier && /(\.html|\/)$/.test(u.pathname)) {
       if (u.search.slice(1).split('&').indexOf(KENNUNG) < 0) u.search += (u.search ? '&' : '?') + KENNUNG;
-      a.setAttribute('href', u.host === location.host ? u.pathname + u.search + u.hash : u.href);
+      var neu = u.host === location.host ? u.pathname + u.search + u.hash : u.href;
+      if (a.getAttribute('href') !== neu) a.setAttribute('href', neu);
     } else if (u.host === 'play.google.com') {
       a.hidden = true;
     } else if (!hier && /(^|\.)(dexware\.app|paddle\.net|paddle\.com)$/.test(u.host)) {
+      // Leiste am Seitenende: Eintrag weg (umgezogene Ratgeber), im Text bleibt nur das Wort
+      if (a.closest('nav')) a.hidden = true;
       a.removeAttribute('href');
       a.removeAttribute('target');
     }
@@ -323,6 +372,8 @@
 
   function los() {
     if (/\/(agb|datenschutz|[a-z]{2}\/(terms|privacy))(\.html)?$/.test(location.pathname)) rechtstext();
+    else if (/\/(konto-loeschung|[a-z]{2}\/delete-account)(\.html)?$/.test(location.pathname)) loeschseite();
+    else if (/^\/pruefen\//.test(location.pathname)) pruefseite();
     else ratgeber();
     alle('a[href]').forEach(link);
   }
