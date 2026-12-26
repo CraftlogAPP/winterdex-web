@@ -91,7 +91,7 @@
     <h2>2. In sintesi</h2>
     <ul>
       <li>Nessuna pubblicità, nessun tracciamento pubblicitario, nessuna vendita di dati.</li>
-      <li>La posizione viene salvata <strong>solo quando si documenta un intervento</strong> e <strong>durante un giro su un tragitto avviato da Lei</strong> — mai in altri casi. Nel percorso immobili aperto e all’apertura dell’elenco degli immobili l’app la utilizza solo sul Suo dispositivo (arrivo presso l’immobile o indicazione «Sei presso …»), senza salvarla né trasmetterla.</li>
+      <li>La posizione viene salvata <strong>solo quando si documenta un intervento</strong> e <strong>durante un giro su un tragitto avviato da Lei</strong>, nonché, premendo un pulsante, come posizione di un immobile — mai in altri casi. Nel percorso immobili aperto e all’apertura dell’elenco degli immobili l’app la utilizza solo sul Suo dispositivo (arrivo presso l’immobile o indicazione «Sei presso …»), senza salvarla né trasmetterla.</li>
       <li>I Suoi dati si trovano nel Suo account (data center nell’UE) e appartengono a Lei.</li>
       <li>Eliminazione dell’account in qualsiasi momento direttamente nell’app (Impostazioni → Elimina account).</li>
       <li>Link cliente (Pro, facoltativo): il Suo committente vede i registri di un immobile senza account — senza coordinate GPS, senza note, i nomi dei collaboratori solo se Lei li attiva.</li>
@@ -140,9 +140,9 @@
       Base giuridica: art. 6, par. 1, lett. b) e f) GDPR (organizzazione del servizio invernale nel team); per i dati dei
       dipendenti vale, come sopra, che li trattiamo per conto dell’azienda.</p>
     <h3>d) Posizione</h3>
-    <p>La posizione viene utilizzata in cinque casi:</p>
+    <p>La posizione viene utilizzata nei seguenti casi:</p>
     <ul>
-      <li><strong>Documentare un intervento:</strong> una sola volta la posizione attuale come timbro GPS del registro.</li>
+      <li><strong>Documentare un intervento:</strong> Finché il modulo è aperto, l’app determina la posizione attuale. Come timbro GPS del registro vengono salvati al massimo due punti: uno dell’inizio e uno del momento del salvataggio.</li>
       <li><strong>Percorso immobili (itinerario che raggruppa più immobili):</strong> Finché il percorso immobili è aperto e l’app è in primo piano, l’app utilizza
         la posizione attuale per rilevare la distanza dall’immobile successivo e l’arrivo presso di esso. Questa posizione
         resta sul dispositivo; non viene né salvata né trasmessa a noi. All’arrivo gli altri membri della Sua azienda
@@ -165,6 +165,9 @@
         essa interroga il nostro server su ghiaccio e temperatura; questa posizione non la salviamo e non la associamo né
         al Suo account né alla Sua azienda; solo il Suo dispositivo memorizza il risultato, insieme alla posizione
         arrotondata, per un massimo di 12 ore.</li>
+      <li><strong>Pianificare un percorso immobili:</strong> Per stabilire l’ordine degli immobili, l’app determina una sola volta la posizione attuale. Questa resta sul dispositivo.</li>
+      <li><strong>Mappa:</strong> Quando apre la mappa, questa mostra la Sua posizione, se ne ha consentito l’uso all’app. Non salviamo questa posizione.</li>
+      <li><strong>Impostare la posizione di un immobile:</strong> Se nell’immobile tocca «Imposta qui la posizione (sul posto)», l’app determina la posizione attuale. Viene salvata come posizione di quell’immobile.</li>
     </ul>
     <p>Al di fuori di un giro avviato <strong>non ha luogo alcuna localizzazione in background</strong>; l’autorizzazione
       «Posizione sempre» non viene utilizzata. Il tracciato viene salvato insieme al giro (sul dispositivo e, in
@@ -180,8 +183,7 @@
       su iPhone). Vengono trattati gli stessi dati dell’app (lettere da a a g; le notifiche push di cui alla lettera f
       arrivano solo nell’app). Particolarità nel browser:</p>
     <ul>
-      <li><strong>Posizione:</strong> Il browser Le chiede l’autorizzazione. La posizione viene utilizzata solo mentre Lei
-        inserisce un intervento, registra un tragitto da Lei avviato o richiama il meteo nella Sua posizione — e solo finché la pagina è aperta e
+      <li><strong>Posizione:</strong> Il browser Le chiede l’autorizzazione. La posizione viene utilizzata solo per gli scopi indicati alla lettera d — e solo finché la pagina è aperta e
         visibile. Nel browser non ha luogo alcuna localizzazione in background o a dispositivo bloccato; le interruzioni
         vengono annotate nel registro come pausa.</li>
       <li><strong>Memoria temporanea sul Suo dispositivo:</strong> Affinché nulla vada perso in caso di scarsa ricezione,
@@ -607,7 +609,7 @@
         mappa degli immobili e dei tragitti. In tale contesto il Suo dispositivo carica porzioni di mappa direttamente dal
         fornitore (tecnicamente necessari: indirizzo IP e area della mappa visualizzata). La conversione dell’indirizzo di
         un immobile in un punto sulla mappa nell’app è effettuata dal servizio di localizzazione del Suo dispositivo
-        (Android: Google, iPhone: Apple); in tale contesto l’indirizzo viene trasmesso a questo fornitore. Questo servizio cerca anche il nome di una strada che Lei percorre in un percorso stradale; gli viene trasmesso un punto per ogni strada (lettera j).</li>
+        (Android: Google, iPhone: Apple); in tale contesto l’indirizzo viene trasmesso a questo fornitore. Per verificare il codice postale e la località, l’app (dalla versione 1.1.11) richiede poi l’indirizzo relativo a questo punto sulla mappa; in tale contesto le relative coordinate vengono trasmesse allo stesso fornitore. Questo servizio cerca anche il nome di una strada che Lei percorre in un percorso stradale; gli viene trasmesso un punto per ogni strada (lettera j).</li>
       <li><strong>Google</strong> (solo in caso di utilizzo dell’accesso con Google) — autenticazione; riceviamo indirizzo e-mail e nome.</li>
       <li><strong>Apple</strong> (solo in caso di utilizzo di «Accedi con Apple» su iPhone) — autenticazione; riceviamo un identificativo, il Suo indirizzo e-mail (a scelta un indirizzo di inoltro reso anonimo da Apple) e – se condiviso – il Suo nome.</li>
       <li><strong>Google Play o Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; stato degli acquisti con identificativo pseudonimo; clausole contrattuali tipo dell’UE) — gestione degli acquisti in-app (qualora Lei sottoscriva un abbonamento); non riceviamo dati di pagamento. All’apertura l’app si collega a RevenueCat, anche senza abbonamento e senza accesso a un account. Per ragioni tecniche viene trasmesso l’indirizzo IP del dispositivo. RevenueCat ne ricava il Paese e, secondo quanto dichiara, non conserva l’indirizzo IP. RevenueCat non rileva la posizione precisa. Vediamo il Paese anche nelle nostre statistiche su RevenueCat. Base giuridica: art. 6, par. 1, lett. b) GDPR (gestione dell’abbonamento) e art. 6, par. 1, lett. f) GDPR (riconoscere se esiste un abbonamento, e statistiche).</li>

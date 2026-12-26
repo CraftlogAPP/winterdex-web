@@ -91,7 +91,7 @@
     <h2>2. Stručný přehled</h2>
     <ul>
       <li>Žádná reklama, žádné reklamní sledování, žádný prodej údajů.</li>
-      <li>Poloha se ukládá <strong>pouze při zaznamenání zásahu</strong> a <strong>během jízdy po trase ulic, kterou sami spustíte</strong> – jinak nikdy. Při otevřené trase objektů a při otevření seznamu objektů ji aplikace používá pouze ve vašem zařízení (příjezd k objektu, resp. upozornění „Na místě: …“), aniž by ji ukládala nebo předávala.</li>
+      <li>Poloha se ukládá <strong>pouze při zaznamenání zásahu</strong> a <strong>během jízdy po trase ulic, kterou sami spustíte</strong>, a po stisknutí tlačítka také jako poloha objektu – jinak nikdy. Při otevřené trase objektů a při otevření seznamu objektů ji aplikace používá pouze ve vašem zařízení (příjezd k objektu, resp. upozornění „Na místě: …“), aniž by ji ukládala nebo předávala.</li>
       <li>Vaše údaje jsou uloženy ve vašem účtu (datové centrum v EU) a patří vám.</li>
       <li>Smazání účtu kdykoli přímo v aplikaci (Nastavení → Smazat účet).</li>
       <li>Zákaznický odkaz (Pro, dobrovolné): váš zákazník vidí doklady k objektu bez účtu – bez souřadnic GPS, bez poznámek, jména pracovníků pouze tehdy, pokud je zapnete.</li>
@@ -139,9 +139,9 @@
       Právní základ: čl. 6 odst. 1 písm. b) a f) GDPR (organizace zimní údržby v týmu); pro údaje
       zaměstnanců platí jako výše, že je zpracováváme z pověření firmy.</p>
     <h3>d) Poloha</h3>
-    <p>Poloha se používá v pěti případech:</p>
+    <p>Poloha se používá v těchto případech:</p>
     <ul>
-      <li><strong>Zaznamenání zásahu:</strong> jednorázově aktuální poloha jako razítko GPS dokladu.</li>
+      <li><strong>Zaznamenání zásahu:</strong> Dokud je formulář otevřený, aplikace zjišťuje aktuální polohu. Jako razítko GPS dokladu se ukládají nejvýše dva body: jeden ze začátku a jeden z okamžiku uložení.</li>
       <li><strong>Trasa objektů (celková trasa):</strong> Dokud je trasa objektů otevřená a aplikace běží v popředí, používá
         aplikace aktuální polohu k rozpoznání vzdálenosti k dalšímu objektu a příjezdu k němu. Tato poloha
         zůstává v zařízení; není ukládána ani nám předávána. Při příjezdu vidí ostatní
@@ -162,6 +162,9 @@
         jste polohu již povolili – jednorázově přibližnou polohu, zaokrouhlí ji na přibližně 1 km a dotáže se s ní
         našeho serveru na náledí a teplotu; tuto polohu neukládáme a nepřiřazujeme ji ani k vašemu účtu, ani
         k vaší firmě, pouze vaše zařízení si pamatuje výsledek včetně zaokrouhlené polohy až 12 hodin.</li>
+      <li><strong>Plánování trasy objektů:</strong> Pro určení pořadí objektů zjistí aplikace jednorázově aktuální polohu. Ta zůstává v zařízení.</li>
+      <li><strong>Mapa:</strong> Když otevřete mapu, zobrazí vaši polohu, pokud jste ji aplikaci povolili. Tuto polohu neukládáme.</li>
+      <li><strong>Určení polohy objektu:</strong> Když u objektu klepnete na „Určit polohu zde (na místě)“, zjistí aplikace aktuální polohu. Uloží se jako poloha tohoto objektu.</li>
     </ul>
     <p>Mimo spuštěnou jízdu <strong>neprobíhá žádné určování polohy na pozadí</strong>; oprávnění
       „Poloha vždy“ se nepoužívá. Projetá cesta se ukládá spolu s jízdou (v zařízení a v
@@ -176,8 +179,7 @@
       Zpracovávají se stejné údaje jako v aplikaci (písmena a až g; push oznámení podle písmene f přicházejí pouze
       v aplikaci). Zvláštnosti v prohlížeči:</p>
     <ul>
-      <li><strong>Poloha:</strong> Prohlížeč vás požádá o povolení. Poloha se používá pouze tehdy, když
-        zaznamenáváte zásah, nahráváte trasu ulic, kterou jste sami spustili, nebo zjišťujete počasí ve vaší poloze – a pouze dokud je stránka otevřená a
+      <li><strong>Poloha:</strong> Prohlížeč vás požádá o povolení. Poloha se používá pouze k účelům uvedeným pod písmenem d – a pouze dokud je stránka otevřená a
         viditelná. Určování polohy na pozadí nebo při zamčeném zařízení v prohlížeči neprobíhá; přerušení
         se v dokladu vyznačí jako pauza.</li>
       <li><strong>Mezipaměť ve vašem zařízení:</strong> Aby se při slabém signálu nic neztratilo, ukládá
@@ -575,7 +577,7 @@
       <li><strong>Expo</strong> (650 Industries, Inc., USA; pouze dokud jsou v zařízení zapnuta push oznámení – včasné varování před náledím, sněhový budík, průvodce počasím –, viz písmeno f) – doručování push oznámení; obdrží push token, nadpis a text oznámení (zkrácenou verzi a plný text, bez názvů nebo adres objektů či tras ulic) a technické údaje pro zobrazení. Předávání k doručení službě Google Firebase Cloud Messaging (Android), resp. Apple Push Notification Service (iPhone/iPad). Předání do USA na základě standardních smluvních doložek EU, resp. rámce EU–USA pro ochranu osobních údajů (EU-US Data Privacy Framework).</li>
       <li><strong>Mapová služba</strong> (Android: Google Maps od Google Ireland Ltd.; iPhone: Apple Mapy) – zobrazuje mapu objektů a tras ulic. Vaše zařízení přitom načítá výřezy mapy přímo od poskytovatele (technicky nezbytné: IP adresa a
         zobrazená oblast mapy). Převod adresy objektu na mapový bod v aplikaci zajišťuje
-        lokalizační služba vašeho zařízení (Android: Google, iPhone: Apple); adresa přitom putuje k tomuto poskytovateli. Tato služba zjišťuje také název ulice, kterou projíždíte na trase ulic; předává se jí přitom jeden bod na ulici (písmeno j).</li>
+        lokalizační služba vašeho zařízení (Android: Google, iPhone: Apple); adresa přitom putuje k tomuto poskytovateli. Pro kontrolu PSČ a obce si aplikace (od verze 1.1.11) poté vyžádá adresu k tomuto mapovému bodu; jeho souřadnice přitom putují ke stejnému poskytovateli. Tato služba zjišťuje také název ulice, kterou projíždíte na trase ulic; předává se jí přitom jeden bod na ulici (písmeno j).</li>
       <li><strong>Google</strong> (pouze při použití přihlášení přes Google) – autentizace; obdržíme e-mailovou adresu a jméno.</li>
       <li><strong>Apple</strong> (pouze při použití „Přihlásit přes Apple“ [„Mit Apple anmelden“] na iPhonu) – autentizace; obdržíme identifikátor, vaši e-mailovou adresu (na přání přeposílací adresu anonymizovanou společností Apple) a – pokud ho uvolníte – vaše jméno.</li>
       <li><strong>Google Play, resp. Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; stav nákupu s pseudonymním identifikátorem; standardní smluvní doložky EU) – vyřizování nákupů v aplikaci (pokud uzavřete předplatné); žádné platební údaje nedostáváme. Při otevření se aplikace připojí k RevenueCat, i bez předplatného a bez přihlášení. Z technických důvodů se přitom přenáší IP adresa zařízení. RevenueCat z ní odvozuje zemi a podle vlastních údajů IP adresu neukládá. Přesnou polohu RevenueCat nezjišťuje. Zemi vidíme také ve svých statistikách v RevenueCat. Právní základ: čl. 6 odst. 1 písm. b) GDPR (správa předplatného) a čl. 6 odst. 1 písm. f) GDPR (zjištění, zda existuje předplatné, a statistiky).</li>

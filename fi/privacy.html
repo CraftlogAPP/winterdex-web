@@ -91,7 +91,7 @@
     <h2>2. Lyhyt yleiskatsaus</h2>
     <ul>
       <li>Ei mainoksia, ei mainosseurantaa, ei tietojen myyntiä.</li>
-      <li>Sijainti tallennetaan <strong>vain käyntiä dokumentoitaessa</strong> ja <strong>itse aloittamasi katureittiajon aikana</strong> — muulloin ei koskaan. Avatulla kohdereitillä ja kohdeluetteloa avattaessa sovellus käyttää sitä vain laitteellasi (kohteeseen saapuminen tai ilmoitus ”Olet kohteessa …”) tallentamatta tai välittämättä sitä.</li>
+      <li>Sijainti tallennetaan <strong>vain käyntiä dokumentoitaessa</strong> ja <strong>itse aloittamasi katureittiajon aikana</strong> sekä painiketta painamalla kohteen sijainniksi — muulloin ei koskaan. Avatulla kohdereitillä ja kohdeluetteloa avattaessa sovellus käyttää sitä vain laitteellasi (kohteeseen saapuminen tai ilmoitus ”Olet kohteessa …”) tallentamatta tai välittämättä sitä.</li>
       <li>Tietosi ovat tililläsi (EU:ssa sijaitseva konesali) ja kuuluvat sinulle.</li>
       <li>Tilin voi poistaa milloin tahansa suoraan sovelluksessa (Asetukset → Poista tili).</li>
       <li>Asiakaslinkki (Pro, vapaaehtoinen): tilaajasi näkee kohteen raportit ilman tiliä — ilman GPS-koordinaatteja, ilman muistiinpanoja, työntekijöiden nimet vain, jos otat ne käyttöön.</li>
@@ -140,9 +140,9 @@
       Oikeusperuste: tietosuoja-asetuksen 6 artiklan 1 kohdan b ja f alakohta (talvihoidon organisointi tiimissä); työntekijöiden
       tietoihin sovelletaan samaa kuin edellä, eli käsittelemme niitä yrityksen lukuun.</p>
     <h3>d) Sijainti</h3>
-    <p>Sijaintia käytetään viidessä tapauksessa:</p>
+    <p>Sijaintia käytetään seuraavissa tapauksissa:</p>
     <ul>
-      <li><strong>Käynnin dokumentointi:</strong> kerran nykyinen sijainti todisteen GPS-leimaksi.</li>
+      <li><strong>Käynnin dokumentointi:</strong> Niin kauan kuin lomake on auki, sovellus määrittää nykyisen sijainnin. Todisteen GPS-leimaksi tallennetaan enintään kaksi pistettä: yksi aloituksesta ja yksi tallennushetkeltä.</li>
       <li><strong>Kohdereitti (yhteisreitti):</strong> Niin kauan kuin kohdereitti on auki ja sovellus on etualalla, sovellus
         käyttää nykyistä sijaintia tunnistaakseen etäisyyden seuraavaan kohteeseen ja sinne saapumisen. Tämä sijainti
         pysyy laitteella; sitä ei tallenneta eikä välitetä meille. Saapuessasi yrityksesi muut jäsenet näkevät
@@ -163,6 +163,9 @@
         olet jo sallinut sijainnin – määrittää kerran likimääräisen sijainnin, pyöristää sen noin 1 km:n tarkkuuteen ja kysyy sen avulla
         palvelimeltamme liukkautta ja lämpötilaa; tätä sijaintia emme tallenna emmekä liitä sitä tiliisi tai
         yritykseesi, vain laitteesi muistaa tuloksen pyöristettyine sijainteineen enintään 12 tuntia.</li>
+      <li><strong>Kohdereitin suunnittelu:</strong> Kohteiden järjestystä varten sovellus määrittää nykyisen sijainnin kerran. Se pysyy laitteella.</li>
+      <li><strong>Kartta:</strong> Kun avaat kartan, se näyttää sijaintisi, jos olet sallinut sen sovellukselle. Emme tallenna tätä sijaintia.</li>
+      <li><strong>Kohteen sijainnin asettaminen:</strong> Jos napautat kohteessa ”Aseta sijainti tähän (paikan päällä)”, sovellus määrittää nykyisen sijainnin. Se tallennetaan kyseisen kohteen sijainniksi.</li>
     </ul>
     <p>Aloitetun ajon ulkopuolella <strong>taustapaikannusta ei tehdä</strong>; lupaa
       ”Sijainti aina” ei käytetä. Ajoreitti tallennetaan ajon mukana (laitteelle ja
@@ -177,8 +180,7 @@
       Käsiteltävät tiedot ovat samat kuin sovelluksessa (kohdat a–g; kohdan f mukaiset push-ilmoitukset tulevat vain
       sovellukseen). Selainkäytön erityispiirteet:</p>
     <ul>
-      <li><strong>Sijainti:</strong> Selain kysyy sinulta lupaa. Sijaintia käytetään vain, kun kirjaat
-        käyntiä, tallennat itse aloittamaasi katureittiä tai haet sään sijainnissasi — ja vain niin kauan kuin sivu on auki ja
+      <li><strong>Sijainti:</strong> Selain kysyy sinulta lupaa. Sijaintia käytetään vain kohdassa d mainittuihin tarkoituksiin — ja vain niin kauan kuin sivu on auki ja
         näkyvissä. Selaimessa ei tehdä paikannusta taustalla eikä laitteen ollessa lukittuna; katkokset
         merkitään todisteeseen taukona.</li>
       <li><strong>Välimuisti laitteellasi:</strong> Jotta mitään ei katoa huonon yhteyden aikana, selain tallentaa
@@ -574,7 +576,7 @@
       <li><strong>Expo</strong> (650 Industries, Inc., Yhdysvallat; vain niin kauan kuin push-ilmoitukset — liukkauden ennakkovaroitus, lumiherätys, sääopas — ovat käytössä laitteella, ks. kohta f) — push-ilmoitusten toimitus; saa push-tokenin, ilmoituksen otsikon ja tekstin (tiivistelmä ja koko teksti, ilman kohteiden tai katureittien nimiä tai osoitteita) ja näyttämiseen liittyvät tekniset tiedot. Välitys toimitettavaksi Google Firebase Cloud Messagingille (Android) tai Apple Push Notification Servicelle (iPhone/iPad). Siirto Yhdysvaltoihin EU:n vakiosopimuslausekkeiden tai EU:n ja Yhdysvaltojen välisen tietosuojakehyksen perusteella.</li>
       <li><strong>Karttapalvelu</strong> (Android: Google Maps, tarjoaja Google Ireland Ltd.; iPhone: Apple Kartat) — näyttää kohteiden ja katureittien kartan. Tällöin laitteesi lataa kartta-alueet suoraan palveluntarjoajalta (teknisesti välttämätöntä: IP-osoite ja
         näytettävä kartta-alue). Kohteen osoitteen muuntamisen karttapisteeksi sovelluksessa hoitaa laitteesi
-        sijaintipalvelu (Android: Google, iPhone: Apple); tällöin osoite välitetään tälle palveluntarjoajalle. Tämä palvelu hakee myös katureitillä ajamasi kadun nimen; tällöin sille välitetään yksi piste katua kohden (kohta j).</li>
+        sijaintipalvelu (Android: Google, iPhone: Apple); tällöin osoite välitetään tälle palveluntarjoajalle. Postinumeron ja paikkakunnan tarkistamiseksi sovellus (versiosta 1.1.11 alkaen) hakee tämän jälkeen karttapisteen osoitteen; tällöin pisteen koordinaatit välitetään samalle palveluntarjoajalle. Tämä palvelu hakee myös katureitillä ajamasi kadun nimen; tällöin sille välitetään yksi piste katua kohden (kohta j).</li>
       <li><strong>Google</strong> (vain Google-kirjautumista käytettäessä) — todennus; saamme sähköpostiosoitteen ja nimen.</li>
       <li><strong>Apple</strong> (vain käytettäessä iPhonessa toimintoa ”Kirjaudu Applella”) — todennus; saamme tunnisteen, sähköpostiosoitteesi (halutessasi Applen anonymisoiman edelleenlähetysosoitteen) ja – jos sallit sen – nimesi.</li>
       <li><strong>Google Play tai Apple App Store / RevenueCat</strong> (RevenueCat, Inc., Yhdysvallat; oston tila pseudonyymillä tunnisteella; EU:n vakiosopimuslausekkeet) — sovelluksen sisäisten ostojen käsittely (jos teet tilauksen); emme saa maksutietoja. Kun sovellus avataan, se muodostaa yhteyden RevenueCatiin, myös ilman tilausta ja kirjautumista. Samalla laitteen IP-osoite välittyy teknisistä syistä. RevenueCat päättelee siitä maan eikä oman ilmoituksensa mukaan tallenna IP-osoitetta. RevenueCat ei kerää tarkkaa sijaintia. Näemme maan myös RevenueCatin tilastoissamme. Oikeusperuste: tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta (tilauksen hallinta) ja tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta (sen selvittäminen, onko tilaus olemassa, sekä tilastot).</li>
