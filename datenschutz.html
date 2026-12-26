@@ -70,7 +70,7 @@
     <h2>2. Kurzüberblick</h2>
     <ul>
       <li>Keine Werbung, kein Werbe-Tracking, kein Verkauf von Daten.</li>
-      <li>Standort wird <strong>nur beim Dokumentieren eines Einsatzes</strong> und <strong>während einer von Ihnen gestarteten Streckenfahrt</strong> gespeichert — sonst nie. In der geöffneten Tour und beim Öffnen der Objekt-Liste nutzt die App ihn nur auf Ihrem Gerät (Ankunft am Objekt bzw. Hinweis „Du bist bei …“), ohne ihn zu speichern oder zu übermitteln.</li>
+      <li>Standort wird <strong>nur beim Dokumentieren eines Einsatzes</strong> und <strong>während einer von Ihnen gestarteten Streckenfahrt</strong> gespeichert, außerdem auf Knopfdruck als Standort eines Objekts — sonst nie. In der geöffneten Tour und beim Öffnen der Objekt-Liste nutzt die App ihn nur auf Ihrem Gerät (Ankunft am Objekt bzw. Hinweis „Du bist bei …“), ohne ihn zu speichern oder zu übermitteln.</li>
       <li>Ihre Daten liegen in Ihrem Konto (EU-Rechenzentrum) und gehören Ihnen.</li>
       <li>Konto-Löschung jederzeit direkt in der App (Einstellungen → Konto löschen).</li>
       <li>Kunden-Link (Pro, freiwillig): Ihr Auftraggeber sieht die Nachweise eines Objekts ohne Konto — ohne GPS-Koordinaten, ohne Notizen, Mitarbeiternamen nur, wenn Sie sie einschalten.</li>
@@ -120,9 +120,9 @@
       Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO (Organisation des Winterdienstes im Team); für die Daten der
       Beschäftigten gilt wie oben, dass wir sie im Auftrag des Betriebs verarbeiten.</p>
     <h3>d) Standort</h3>
-    <p>Der Standort wird in fünf Fällen verwendet:</p>
+    <p>Der Standort wird in diesen Fällen verwendet:</p>
     <ul>
-      <li><strong>Einsatz dokumentieren:</strong> einmalig die aktuelle Position als GPS-Stempel des Nachweises.</li>
+      <li><strong>Einsatz dokumentieren:</strong> Solange das Formular geöffnet ist, bestimmt die App die aktuelle Position. Gespeichert werden höchstens zwei Punkte als GPS-Stempel des Nachweises: einer vom Beginn und einer vom Speichern.</li>
       <li><strong>Tour (Sammelroute):</strong> Solange die Tour geöffnet ist und die App im Vordergrund läuft, nutzt die
         App die aktuelle Position, um den Abstand zum nächsten Objekt und die Ankunft dort zu erkennen. Diese Position
         bleibt auf dem Gerät; sie wird weder gespeichert noch an uns übermittelt. Bei der Ankunft sehen die anderen
@@ -143,6 +143,9 @@
         den Standort bereits erlaubt haben – einmalig die ungefähre Position, rundet sie auf etwa 1 km und fragt damit bei
         unserem Server Glätte und Temperatur ab; diese Position speichern wir nicht und ordnen sie weder Ihrem Konto noch
         Ihrem Betrieb zu, nur Ihr Gerät merkt sich das Ergebnis samt gerundeter Position bis zu 12 Stunden.</li>
+      <li><strong>Tour planen:</strong> Für die Reihenfolge der Objekte bestimmt die App einmalig die aktuelle Position. Sie bleibt auf dem Gerät.</li>
+      <li><strong>Karte:</strong> Öffnen Sie die Karte, zeigt sie Ihren Standort an, wenn Sie ihn der App erlaubt haben. Wir speichern diese Position nicht.</li>
+      <li><strong>Standort eines Objekts festlegen:</strong> Tippen Sie am Objekt auf „Standort hier festlegen (vor Ort)“, bestimmt die App die aktuelle Position. Gespeichert wird sie als Standort dieses Objekts.</li>
     </ul>
     <p>Außerhalb einer gestarteten Fahrt findet <strong>keine Hintergrund-Ortung</strong> statt; die Erlaubnis
       „Standort immer“ wird nicht verwendet. Der Fahrweg wird mit der Fahrt gespeichert (auf dem Gerät und im
@@ -158,8 +161,7 @@
       Verarbeitet werden dieselben Daten wie in der App (Buchstaben a bis g; Push-Mitteilungen nach Buchstabe f kommen nur
       in der App an). Besonderheiten im Browser:</p>
     <ul>
-      <li><strong>Standort:</strong> Der Browser fragt Sie um Erlaubnis. Der Standort wird nur verwendet, während Sie einen
-        Einsatz erfassen, eine von Ihnen gestartete Strecke aufzeichnen oder das Wetter an Ihrem Standort abrufen — und nur, solange die Seite geöffnet und
+      <li><strong>Standort:</strong> Der Browser fragt Sie um Erlaubnis. Der Standort wird nur für die Zwecke verwendet, die unter Buchstabe d stehen — und nur, solange die Seite geöffnet und
         sichtbar ist. Eine Ortung im Hintergrund oder bei gesperrtem Gerät findet im Browser nicht statt; Unterbrechungen
         werden im Nachweis als Pause vermerkt.</li>
       <li><strong>Zwischenspeicher auf Ihrem Gerät:</strong> Damit bei schlechtem Empfang nichts verloren geht, speichert der
@@ -564,7 +566,7 @@
       <li><strong>Kartendienst</strong> (Android: Google Maps von Google Ireland Ltd.; iPhone: Apple Karten) — zeigt die Karte der
         Objekte und Strecken. Dabei lädt Ihr Gerät Kartenausschnitte direkt beim Anbieter (technisch nötig: IP-Adresse und der
         angezeigte Kartenbereich). Die Umrechnung einer Objektadresse in einen Kartenpunkt in der App übernimmt der
-        Standortdienst Ihres Geräts (Android: Google, iPhone: Apple); dabei geht die Adresse an diesen Anbieter. Auch den Namen einer Straße, die Sie auf einer Straßen-Tour fahren, schlägt dieser Dienst nach; dabei geht je Straße ein Punkt an ihn (Buchstabe j).</li>
+        Standortdienst Ihres Geräts (Android: Google, iPhone: Apple); dabei geht die Adresse an diesen Anbieter. Zum Prüfen von Postleitzahl und Ort fragt die App (ab Version 1.1.11) anschließend die Adresse zu diesem Kartenpunkt ab; dabei gehen dessen Koordinaten an denselben Anbieter. Auch den Namen einer Straße, die Sie auf einer Straßen-Tour fahren, schlägt dieser Dienst nach; dabei geht je Straße ein Punkt an ihn (Buchstabe j).</li>
       <li><strong>Google</strong> (nur bei Nutzung der Google-Anmeldung) — Authentifizierung; wir erhalten E-Mail-Adresse und Namen.</li>
       <li><strong>Apple</strong> (nur bei Nutzung von „Mit Apple anmelden“ auf dem iPhone) — Authentifizierung; wir erhalten eine Kennung, Ihre E-Mail-Adresse (auf Wunsch eine von Apple anonymisierte Weiterleitungsadresse) und – falls freigegeben – Ihren Namen.</li>
       <li><strong>Google Play bzw. Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; Kaufstatus mit pseudonymer Kennung; EU-Standardvertragsklauseln) — Abwicklung von In-App-Käufen (sofern Sie ein Abo abschließen); wir erhalten keine Zahlungsdaten. Die App verbindet sich beim Öffnen mit RevenueCat, auch ohne Abo und ohne Anmeldung. Dabei wird technisch bedingt die IP-Adresse des Geräts übertragen. RevenueCat leitet daraus das Land ab und speichert die IP-Adresse nach eigenen Angaben nicht. Einen genauen Standort erfasst RevenueCat nicht. Das Land sehen wir auch in unserer Auswertung bei RevenueCat. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Abo verwalten) und Art. 6 Abs. 1 lit. f DSGVO (erkennen, ob ein Abo besteht, und Auswertung).</li>

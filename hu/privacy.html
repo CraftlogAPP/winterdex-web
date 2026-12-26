@@ -92,7 +92,7 @@
     <h2>2. Rövid áttekintés</h2>
     <ul>
       <li>Nincs reklám, nincs reklámcélú nyomkövetés, nincs adatértékesítés.</li>
-      <li>A helyadatok tárolása <strong>csak egy munka rögzítésekor</strong> és <strong>egy Ön által elindított útvonalmenet közben</strong> történik — máskor soha. A megnyitott körben és az ingatlanlista megnyitásakor az app csak az Ön készülékén használja őket (érkezés az ingatlanhoz, illetve az „Itt vagy: …” jelzés), anélkül hogy tárolná vagy továbbítaná őket.</li>
+      <li>A helyadatok tárolása <strong>csak egy munka rögzítésekor</strong> és <strong>egy Ön által elindított útvonalmenet közben</strong> történik, továbbá gombnyomásra egy ingatlan helyeként — máskor soha. A megnyitott körben és az ingatlanlista megnyitásakor az app csak az Ön készülékén használja őket (érkezés az ingatlanhoz, illetve az „Itt vagy: …” jelzés), anélkül hogy tárolná vagy továbbítaná őket.</li>
       <li>Adatai az Ön fiókjában vannak (uniós adatközpont), és az Önéi.</li>
       <li>Fiók törlése bármikor, közvetlenül az appban (Beállítások → Fiók törlése).</li>
       <li>Ügyféllink (Pro, önkéntes): megrendelője fiók nélkül látja egy ingatlan igazolásait — GPS-koordináták és jegyzetek nélkül, a munkatársak nevét pedig csak akkor, ha Ön ezt bekapcsolja.</li>
@@ -141,9 +141,9 @@
       Jogalap: GDPR 6. cikk (1) bekezdés b) és f) pont (a téli üzemeltetés csapaton belüli megszervezése); a munkavállalók
       adataira a fentiekhez hasonlóan az vonatkozik, hogy azokat a cég megbízásából kezeljük.</p>
     <h3>d) Helyadatok</h3>
-    <p>A helyadatok felhasználása öt esetben történik:</p>
+    <p>A helyadatok felhasználása a következő esetekben történik:</p>
     <ul>
-      <li><strong>Munka rögzítése:</strong> egyszer az aktuális pozíció, az igazolás GPS-bélyegzőjeként.</li>
+      <li><strong>Munka rögzítése:</strong> Amíg az űrlap nyitva van, az app meghatározza az aktuális pozíciót. Az igazolás GPS-bélyegzőjeként legfeljebb két pontot tárol: egyet a kezdésről és egyet a mentés pillanatáról.</li>
       <li><strong>Kör (több ingatlan egymás utáni bejárása):</strong> Amíg a kör meg van nyitva, és az app az előtérben fut, az
         app az aktuális pozíciót használja, hogy felismerje a következő ingatlantól való távolságot és az oda érkezést. Ez a pozíció
         a készüléken marad; sem tárolásra, sem hozzánk továbbításra nem kerül. Érkezéskor cége többi
@@ -164,6 +164,9 @@
         a helyadatokat már engedélyezte – egyszer meghatározza a hozzávetőleges pozíciót, kb. 1 km-re kerekíti, és ezzel lekérdezi
         szerverünktől a síkosságot és a hőmérsékletet; ezt a pozíciót nem tároljuk, és sem fiókjához, sem
         cégéhez nem rendeljük hozzá, csak készüléke jegyzi meg az eredményt a kerekített pozícióval együtt legfeljebb 12 órán át.</li>
+      <li><strong>Kör tervezése:</strong> Az ingatlanok sorrendjéhez az app egyszer meghatározza az aktuális pozíciót. Ez a készüléken marad.</li>
+      <li><strong>Térkép:</strong> Ha megnyitja a térképet, az megjeleníti az Ön helyét, amennyiben ezt az appnak engedélyezte. Ezt a pozíciót nem tároljuk.</li>
+      <li><strong>Ingatlan helyének megadása:</strong> Ha az ingatlannál a „Hely megadása itt (helyszínen)” gombra koppint, az app meghatározza az aktuális pozíciót. Ez az adott ingatlan helyeként kerül tárolásra.</li>
     </ul>
     <p>Elindított meneten kívül <strong>nincs háttérben történő helymeghatározás</strong>; a „Helyadatok mindig” („Standort immer”)
       engedélyt nem használjuk. A megtett utat a menettel együtt tároljuk (a készüléken és
@@ -179,8 +182,7 @@
       Ugyanazokat az adatokat kezeljük, mint az appban (az a)–g) pont; az f) pont szerinti push értesítések csak
       az appban érkeznek meg). A böngészőre vonatkozó sajátosságok:</p>
     <ul>
-      <li><strong>Helyadatok:</strong> A böngésző engedélyt kér Öntől. A helyadatok felhasználása csak addig történik, amíg Ön egy
-        munkát rögzít, egy Ön által elindított útvonalat vesz fel, vagy lekérdezi az időjárást az Ön helyén — és csak addig, amíg az oldal nyitva van és
+      <li><strong>Helyadatok:</strong> A böngésző engedélyt kér Öntől. A helyadatok felhasználása csak a d) pontban felsorolt célokra történik — és csak addig, amíg az oldal nyitva van és
         látható. A böngészőben nincs háttérben vagy zárolt készüléknél történő helymeghatározás; a megszakításokat
         az igazolás szünetként tünteti fel.</li>
       <li><strong>Átmeneti tárolás az Ön készülékén:</strong> Hogy gyenge térerőnél semmi ne vesszen el, a
@@ -583,7 +585,7 @@
       <li><strong>Térképszolgáltatás</strong> (Android: a Google Ireland Ltd. Google Maps szolgáltatása; iPhone: Apple Térképek) — megjeleníti az
         ingatlanok és útvonalak térképét. Ennek során készüléke a térképrészleteket közvetlenül a szolgáltatótól tölti le (technikailag szükséges: IP-cím és a
         megjelenített térképterület). Egy ingatlancím térképi ponttá alakítását az appban
-        készüléke helymeghatározó szolgáltatása végzi (Android: Google, iPhone: Apple); ennek során a cím ehhez a szolgáltatóhoz kerül. Ez a szolgáltatás kérdezi le annak az utcának a nevét is, amelyen utcakör közben halad; ennek során utcánként egy pont kerül hozzá (lásd a j) pontot).</li>
+        készüléke helymeghatározó szolgáltatása végzi (Android: Google, iPhone: Apple); ennek során a cím ehhez a szolgáltatóhoz kerül. Az irányítószám és a település ellenőrzéséhez az app (az 1.1.11-es verziótól) ezután lekérdezi az ehhez a térképi ponthoz tartozó címet; ennek során a pont koordinátái ugyanehhez a szolgáltatóhoz kerülnek. Ez a szolgáltatás kérdezi le annak az utcának a nevét is, amelyen utcakör közben halad; ennek során utcánként egy pont kerül hozzá (lásd a j) pontot).</li>
       <li><strong>Google</strong> (csak Google-bejelentkezés használata esetén) — hitelesítés; megkapjuk az e-mail-címet és a nevet.</li>
       <li><strong>Apple</strong> (csak a „Belépés Apple-fiókkal” („Mit Apple anmelden”) iPhone-on történő használata esetén) — hitelesítés; megkapunk egy azonosítót, az Ön e-mail-címét (kérésre egy az Apple által anonimizált továbbító címet) és – ha engedélyezi – az Ön nevét.</li>
       <li><strong>Google Play, illetve Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; vásárlási állapot pszeudonim azonosítóval; uniós általános adatvédelmi kikötések) — az appon belüli vásárlások lebonyolítása (amennyiben Ön előfizetést köt); fizetési adatokat nem kapunk. Megnyitáskor az app kapcsolódik a RevenueCathez, előfizetés és bejelentkezés nélkül is. Ennek során technikai okokból továbbítja az eszköz IP-címét. A RevenueCat ebből állapítja meg az országot, és saját közlése szerint nem tárolja az IP-címet. Pontos helyadatot a RevenueCat nem gyűjt. Az országot a RevenueCatnél vezetett statisztikáinkban is látjuk. Jogalap: GDPR 6. cikk (1) bekezdés b) pont (az előfizetés kezelése) és GDPR 6. cikk (1) bekezdés f) pont (annak megállapítása, hogy van-e előfizetés, valamint statisztika).</li>
