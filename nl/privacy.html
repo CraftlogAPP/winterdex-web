@@ -97,7 +97,7 @@
     <ul>
       <li>Geen advertenties, geen advertentietracking, geen verkoop van gegevens.</li>
 
-      <li>De locatie wordt <strong>alleen bij het vastleggen van een inzet</strong> en <strong>tijdens een door u gestarte trajectrit</strong> opgeslagen — anders nooit. In de geopende objectroute en bij het openen van de objectenlijst gebruikt de app de locatie alleen op uw apparaat (aankomst bij het object resp. de aanduiding ‘Je bent bij …’), zonder deze op te slaan of te verzenden.</li>
+      <li>De locatie wordt <strong>alleen bij het vastleggen van een inzet</strong> en <strong>tijdens een door u gestarte trajectrit</strong> opgeslagen, en met een druk op de knop als locatie van een object — anders nooit. In de geopende objectroute en bij het openen van de objectenlijst gebruikt de app de locatie alleen op uw apparaat (aankomst bij het object resp. de aanduiding ‘Je bent bij …’), zonder deze op te slaan of te verzenden.</li>
 
       <li>Uw gegevens staan in uw account (EU-datacenter) en zijn van u.</li>
 
@@ -166,10 +166,10 @@
 
     <h3>d) Locatie</h3>
 
-    <p>De locatie wordt in vijf gevallen gebruikt:</p>
+    <p>De locatie wordt in de volgende gevallen gebruikt:</p>
 
     <ul>
-      <li><strong>Inzet vastleggen:</strong> eenmalig de actuele positie als GPS-stempel van het bewijs.</li>
+      <li><strong>Inzet vastleggen:</strong> Zolang het formulier geopend is, bepaalt de app de actuele positie. Er worden hoogstens twee punten opgeslagen als GPS-stempel van het bewijs: één van het begin en één van het moment van opslaan.</li>
 
       <li><strong>Objectroute (verzamelroute):</strong> Zolang de objectroute geopend is en de app op de voorgrond draait, gebruikt de
         app de actuele positie om de afstand tot het volgende object en de aankomst daar te herkennen. Deze positie
@@ -195,6 +195,9 @@
         onze server gladheid en temperatuur op; deze positie slaan wij niet op en koppelen wij noch aan uw account noch aan
         uw bedrijf, alleen uw apparaat onthoudt het resultaat inclusief afgeronde positie maximaal 12 uur.</li>
 
+      <li><strong>Objectroute plannen:</strong> Voor de volgorde van de objecten bepaalt de app eenmalig de actuele positie. Deze blijft op het apparaat.</li>
+      <li><strong>Kaart:</strong> Als u de kaart opent, toont deze uw locatie als u de app daarvoor toestemming hebt gegeven. Wij slaan deze positie niet op.</li>
+      <li><strong>Locatie van een object vastleggen:</strong> Als u bij het object op ‘Locatie hier vastleggen (ter plaatse)’ tikt, bepaalt de app de actuele positie. Deze wordt opgeslagen als locatie van dat object.</li>
     </ul>
 
     <p>Buiten een gestarte rit vindt <strong>geen plaatsbepaling op de achtergrond</strong> plaats; de toestemming
@@ -214,8 +217,7 @@
       in de app binnen). Bijzonderheden in de browser:</p>
 
     <ul>
-      <li><strong>Locatie:</strong> De browser vraagt u om toestemming. De locatie wordt alleen gebruikt terwijl u een
-        inzet vastlegt, een door u gestart traject registreert of het weer op uw locatie opvraagt — en alleen zolang de pagina geopend en
+      <li><strong>Locatie:</strong> De browser vraagt u om toestemming. De locatie wordt alleen gebruikt voor de doeleinden die onder letter d staan — en alleen zolang de pagina geopend en
         zichtbaar is. Een plaatsbepaling op de achtergrond of bij een vergrendeld apparaat vindt in de browser niet plaats; onderbrekingen
         worden in het bewijs als pauze vermeld.</li>
 
@@ -695,7 +697,7 @@
       <li><strong>Kaartdienst</strong> (Android: Google Maps van Google Ireland Ltd.; iPhone: Apple Kaarten) — toont de kaart van de
         objecten en trajecten. Daarbij laadt uw apparaat kaartuitsneden direct bij de aanbieder (technisch noodzakelijk: IP-adres en het
         getoonde kaartgebied). Het omzetten van een objectadres in een kaartpunt in de app gebeurt door de
-        locatiedienst van uw apparaat (Android: Google, iPhone: Apple); daarbij gaat het adres naar deze aanbieder. Deze dienst zoekt ook de naam op van een straat die u op een straatroute rijdt; daarbij gaat per straat één punt naar deze dienst (letter j).</li>
+        locatiedienst van uw apparaat (Android: Google, iPhone: Apple); daarbij gaat het adres naar deze aanbieder. Om postcode en plaats te controleren, vraagt de app (vanaf versie 1.1.11) vervolgens het adres bij dit kaartpunt op; daarbij gaan de coördinaten ervan naar dezelfde aanbieder. Deze dienst zoekt ook de naam op van een straat die u op een straatroute rijdt; daarbij gaat per straat één punt naar deze dienst (letter j).</li>
 
       <li><strong>Google</strong> (alleen bij gebruik van de Google-aanmelding) — authenticatie; wij ontvangen e-mailadres en naam.</li>
 

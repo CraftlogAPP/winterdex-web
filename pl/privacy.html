@@ -91,7 +91,7 @@
     <h2>2. Krótki przegląd</h2>
     <ul>
       <li>Brak reklam, brak śledzenia reklamowego, brak sprzedaży danych.</li>
-      <li>Lokalizacja jest zapisywana <strong>wyłącznie podczas dokumentowania zlecenia</strong> oraz <strong>w trakcie rozpoczętego przez Państwa przejazdu trasy</strong> – poza tym nigdy. Na otwartej trasie po obiektach oraz przy otwieraniu listy obiektów aplikacja wykorzystuje ją wyłącznie na Państwa urządzeniu (dotarcie do obiektu lub komunikat „Jesteś przy: …”), bez jej zapisywania ani przesyłania.</li>
+      <li>Lokalizacja jest zapisywana <strong>wyłącznie podczas dokumentowania zlecenia</strong> oraz <strong>w trakcie rozpoczętego przez Państwa przejazdu trasy</strong>, a także po naciśnięciu przycisku jako lokalizacja obiektu – poza tym nigdy. Na otwartej trasie po obiektach oraz przy otwieraniu listy obiektów aplikacja wykorzystuje ją wyłącznie na Państwa urządzeniu (dotarcie do obiektu lub komunikat „Jesteś przy: …”), bez jej zapisywania ani przesyłania.</li>
       <li>Państwa dane znajdują się na Państwa koncie (centrum danych w UE) i należą do Państwa.</li>
       <li>Usunięcie konta w każdej chwili bezpośrednio w aplikacji (Ustawienia → Usuń konto).</li>
       <li>Link dla klienta (Pro, dobrowolnie): Państwa zleceniodawca widzi raporty dotyczące obiektu bez konta – bez współrzędnych GPS, bez notatek, a imiona i nazwiska pracowników tylko wtedy, gdy Państwo je włączą.</li>
@@ -141,9 +141,9 @@
       pracowników obowiązuje, jak wyżej, zasada, że przetwarzamy je w imieniu firmy.</p>
 
     <h3>d) Lokalizacja</h3>
-    <p>Lokalizacja jest wykorzystywana w pięciu przypadkach:</p>
+    <p>Lokalizacja jest wykorzystywana w następujących przypadkach:</p>
     <ul>
-      <li><strong>Dokumentowanie zlecenia:</strong> jednorazowo aktualna pozycja jako pieczątka GPS raportu.</li>
+      <li><strong>Dokumentowanie zlecenia:</strong> Dopóki formularz jest otwarty, aplikacja ustala aktualną pozycję. Jako pieczątka GPS raportu zapisywane są najwyżej dwa punkty: jeden z początku i jeden z momentu zapisania.</li>
       <li><strong>Trasa po obiektach (trasa zbiorcza):</strong> Dopóki trasa po obiektach jest otwarta, a aplikacja działa na pierwszym planie, aplikacja
         wykorzystuje aktualną pozycję, aby rozpoznać odległość do najbliższego obiektu i dotarcie do niego. Ta pozycja
         pozostaje na urządzeniu; nie jest ani zapisywana, ani przesyłana do nas. Po dotarciu pozostali
@@ -164,6 +164,9 @@
         przyznali już Państwo uprawnienie do lokalizacji – jednorazowo ustala przybliżoną pozycję, zaokrągla ją do ok. 1 km i za jej pomocą odpytuje
         nasz serwer o śliskość i temperaturę; tej pozycji nie zapisujemy i nie przypisujemy jej ani do Państwa konta, ani do
         Państwa firmy; jedynie Państwa urządzenie zapamiętuje wynik wraz z zaokrągloną pozycją na okres do 12 godzin.</li>
+      <li><strong>Planowanie trasy po obiektach:</strong> Aby ustalić kolejność obiektów, aplikacja jednorazowo sprawdza aktualną pozycję. Pozostaje ona na urządzeniu.</li>
+      <li><strong>Mapa:</strong> Po otwarciu mapa pokazuje Państwa lokalizację, jeśli zezwolili Państwo na to aplikacji. Nie zapisujemy tej pozycji.</li>
+      <li><strong>Ustawianie lokalizacji obiektu:</strong> Jeśli w obiekcie dotkną Państwo „Ustaw lokalizację tutaj (na miejscu)”, aplikacja ustala aktualną pozycję. Zostaje ona zapisana jako lokalizacja tego obiektu.</li>
     </ul>
     <p>Poza rozpoczętym przejazdem <strong>nie odbywa się lokalizacja w tle</strong>; uprawnienie
       „Lokalizacja zawsze” („Standort immer”) nie jest wykorzystywane. Przejechana droga jest zapisywana wraz z przejazdem (na urządzeniu oraz, w
@@ -179,8 +182,7 @@
       Przetwarzane są te same dane co w aplikacji (litery od a do g; powiadomienia push zgodnie z literą f docierają wyłącznie
       do aplikacji). Szczególne cechy w przeglądarce:</p>
     <ul>
-      <li><strong>Lokalizacja:</strong> Przeglądarka prosi Państwa o zgodę. Lokalizacja jest wykorzystywana tylko wtedy, gdy rejestrują Państwo
-        zlecenie, nagrywają rozpoczętą przez siebie trasę lub sprawdzają pogodę w swojej lokalizacji – i tylko dopóki strona jest otwarta i
+      <li><strong>Lokalizacja:</strong> Przeglądarka prosi Państwa o zgodę. Lokalizacja jest wykorzystywana tylko do celów wymienionych pod literą d – i tylko dopóki strona jest otwarta i
         widoczna. Lokalizacja w tle lub przy zablokowanym urządzeniu nie odbywa się w przeglądarce; przerwy
         są odnotowywane w raporcie jako pauza.</li>
       <li><strong>Pamięć tymczasowa na Państwa urządzeniu:</strong> Aby przy słabym zasięgu nic nie zostało utracone, przeglądarka zapisuje
@@ -583,7 +585,7 @@
       <li><strong>Usługa map</strong> (Android: Google Maps od Google Ireland Ltd.; iPhone: Apple Mapy) – wyświetla mapę
         obiektów i tras. Państwa urządzenie pobiera przy tym wycinki mapy bezpośrednio od dostawcy (technicznie niezbędne: adres IP i
         wyświetlany obszar mapy). Przeliczenie adresu obiektu na punkt na mapie w aplikacji przeprowadza
-        usługa lokalizacyjna Państwa urządzenia (Android: Google, iPhone: Apple); adres trafia przy tym do tego dostawcy. Ta usługa sprawdza również nazwę ulicy, którą jadą Państwo na trasie ulicznej; trafia do niej przy tym jeden punkt na ulicę (litera j).</li>
+        usługa lokalizacyjna Państwa urządzenia (Android: Google, iPhone: Apple); adres trafia przy tym do tego dostawcy. Aby sprawdzić kod pocztowy i miejscowość, aplikacja (od wersji 1.1.11) pyta następnie o adres tego punktu na mapie; jego współrzędne trafiają przy tym do tego samego dostawcy. Ta usługa sprawdza również nazwę ulicy, którą jadą Państwo na trasie ulicznej; trafia do niej przy tym jeden punkt na ulicę (litera j).</li>
       <li><strong>Google</strong> (wyłącznie przy korzystaniu z logowania przez Google) – uwierzytelnianie; otrzymujemy adres e-mail oraz imię i nazwisko.</li>
       <li><strong>Apple</strong> (wyłącznie przy korzystaniu z funkcji „Zaloguj się przez Apple” na iPhonie) – uwierzytelnianie; otrzymujemy identyfikator, Państwa adres e-mail (na życzenie zanonimizowany przez Apple adres przekierowujący) oraz – jeśli zostało udostępnione – Państwa imię i nazwisko.</li>
       <li><strong>Google Play lub Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; status zakupu z pseudonimowym identyfikatorem; standardowe klauzule umowne UE) – obsługa zakupów w aplikacji (o ile zawierają Państwo subskrypcję); nie otrzymujemy danych płatniczych. Przy otwieraniu aplikacja łączy się z RevenueCat, także bez subskrypcji i bez logowania. Z przyczyn technicznych przekazywany jest przy tym adres IP urządzenia. RevenueCat ustala na jego podstawie kraj i według własnych informacji nie zapisuje adresu IP. RevenueCat nie zbiera dokładnej lokalizacji. Kraj widzimy także w naszych statystykach w RevenueCat. Podstawa prawna: art. 6 ust. 1 lit. b RODO (zarządzanie subskrypcją) oraz art. 6 ust. 1 lit. f RODO (ustalenie, czy istnieje subskrypcja, oraz statystyki).</li>

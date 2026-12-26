@@ -91,7 +91,7 @@
     <h2>2. Pe scurt</h2>
     <ul>
       <li>Fără publicitate, fără urmărire în scop publicitar, fără vânzare de date.</li>
-      <li>Locația este stocată <strong>numai la documentarea unei intervenții</strong> și <strong>în timpul unei curse pe traseu pornite de dumneavoastră</strong> — altfel niciodată. În traseul de obiective deschis și la deschiderea listei de obiective, aplicația o folosește numai pe dispozitivul dumneavoastră (sosirea la obiectiv, respectiv indicația „Sunteți la …”), fără a o stoca sau a o transmite.</li>
+      <li>Locația este stocată <strong>numai la documentarea unei intervenții</strong> și <strong>în timpul unei curse pe traseu pornite de dumneavoastră</strong>, precum și, la apăsarea unui buton, ca poziție a unui obiectiv — altfel niciodată. În traseul de obiective deschis și la deschiderea listei de obiective, aplicația o folosește numai pe dispozitivul dumneavoastră (sosirea la obiectiv, respectiv indicația „Sunteți la …”), fără a o stoca sau a o transmite.</li>
       <li>Datele dumneavoastră se află în contul dumneavoastră (centru de date din UE) și vă aparțin.</li>
       <li>Ștergerea contului oricând, direct în aplicație (Setări → Ștergeți contul).</li>
       <li>Link client (Pro, facultativ): clientul dumneavoastră vede dovezile unui obiectiv fără cont — fără coordonate GPS, fără note, numele angajaților doar dacă le activați.</li>
@@ -140,9 +140,9 @@
       Temei juridic: art. 6 alin. (1) lit. (b) și (f) din RGPD (organizarea deszăpezirii în echipă); pentru datele
       angajaților se aplică, la fel ca mai sus, faptul că le prelucrăm în numele firmei.</p>
     <h3>d) Locația</h3>
-    <p>Locația este folosită în cinci situații:</p>
+    <p>Locația este folosită în următoarele situații:</p>
     <ul>
-      <li><strong>Documentarea unei intervenții:</strong> o singură dată, poziția actuală, ca marcaj GPS al dovezii.</li>
+      <li><strong>Documentarea unei intervenții:</strong> Cât timp formularul este deschis, aplicația determină poziția actuală. Ca marcaj GPS al dovezii sunt stocate cel mult două puncte: unul de la început și unul din momentul salvării.</li>
       <li><strong>Traseu de obiective (rută care grupează mai multe obiective):</strong> Cât timp traseul de obiective este deschis și aplicația rulează în prim-plan,
         aplicația folosește poziția actuală pentru a recunoaște distanța până la următorul obiectiv și sosirea acolo. Această poziție
         rămâne pe dispozitiv; nu este nici stocată, nici transmisă nouă. La sosire, ceilalți
@@ -163,6 +163,9 @@
         ați permis deja accesul la locație – determină o singură dată poziția aproximativă, o rotunjește la aproximativ 1 km și interoghează cu ea
         serverul nostru privind poleiul și temperatura; această poziție nu o stocăm și nu o atribuim nici contului dumneavoastră, nici
         firmei dumneavoastră, doar dispozitivul dumneavoastră reține rezultatul, inclusiv poziția rotunjită, timp de până la 12 ore.</li>
+      <li><strong>Planificarea unui traseu de obiective:</strong> Pentru ordinea obiectivelor, aplicația determină o singură dată poziția actuală. Aceasta rămâne pe dispozitiv.</li>
+      <li><strong>Hartă:</strong> Când deschideți harta, aceasta afișează locația dumneavoastră, dacă ați permis acest lucru aplicației. Nu stocăm această poziție.</li>
+      <li><strong>Setarea poziției unui obiectiv:</strong> Dacă atingeți „Setați poziția aici (pe teren)” la obiectiv, aplicația determină poziția actuală. Aceasta este stocată ca poziție a obiectivului respectiv.</li>
     </ul>
     <p>În afara unei curse pornite nu are loc <strong>nicio localizare în fundal</strong>; permisiunea
       „Locație întotdeauna” nu este folosită. Drumul parcurs este stocat împreună cu cursa (pe dispozitiv și, în
@@ -178,8 +181,7 @@
       Sunt prelucrate aceleași date ca în aplicație (literele a până la g; notificările push conform literei f ajung numai
       în aplicație). Particularități în browser:</p>
     <ul>
-      <li><strong>Locație:</strong> Browserul vă cere permisiunea. Locația este folosită numai în timp ce înregistrați o
-        intervenție, înregistrați un traseu pornit de dumneavoastră sau consultați vremea la locația dumneavoastră — și numai cât timp pagina este deschisă și
+      <li><strong>Locație:</strong> Browserul vă cere permisiunea. Locația este folosită numai în scopurile menționate la litera d — și numai cât timp pagina este deschisă și
         vizibilă. În browser nu are loc nicio localizare în fundal sau cu dispozitivul blocat; întreruperile
         sunt menționate în dovadă ca pauză.</li>
       <li><strong>Memorie intermediară pe dispozitivul dumneavoastră:</strong> Pentru ca nimic să nu se piardă în caz de semnal slab,
@@ -580,7 +582,7 @@
       <li><strong>Serviciul de hărți</strong> (Android: Google Maps de la Google Ireland Ltd.; iPhone: Apple Hărți) — afișează harta
         obiectivelor și a traseelor. În acest proces, dispozitivul dumneavoastră încarcă extrase de hartă direct de la furnizor (necesar din punct de vedere tehnic: adresa IP și
         zona de hartă afișată). Conversia adresei unui obiectiv într-un punct pe hartă în aplicație este efectuată de
-        serviciul de localizare al dispozitivului dumneavoastră (Android: Google, iPhone: Apple); în acest proces, adresa este transmisă acestui furnizor. Acest serviciu caută și numele unei străzi pe care o parcurgeți într-un traseu de străzi; i se transmite câte un punct pentru fiecare stradă (litera j).</li>
+        serviciul de localizare al dispozitivului dumneavoastră (Android: Google, iPhone: Apple); în acest proces, adresa este transmisă acestui furnizor. Pentru a verifica codul poștal și localitatea, aplicația (începând cu versiunea 1.1.11) solicită apoi adresa acestui punct de pe hartă; coordonatele acestuia sunt transmise aceluiași furnizor. Acest serviciu caută și numele unei străzi pe care o parcurgeți într-un traseu de străzi; i se transmite câte un punct pentru fiecare stradă (litera j).</li>
       <li><strong>Google</strong> (doar la utilizarea conectării cu Google) — autentificare; primim adresa de e-mail și numele.</li>
       <li><strong>Apple</strong> (doar la utilizarea opțiunii „Conectați-vă cu Apple” („Mit Apple anmelden”) pe iPhone) — autentificare; primim un identificator, adresa dumneavoastră de e-mail (la cerere, o adresă de redirecționare anonimizată de Apple) și – dacă ați permis acest lucru – numele dumneavoastră.</li>
       <li><strong>Google Play, respectiv Apple App Store / RevenueCat</strong> (RevenueCat, Inc., SUA; starea achizițiilor cu identificator pseudonim; clauzele contractuale standard ale UE) — gestionarea achizițiilor în aplicație (în cazul în care încheiați un abonament); nu primim date de plată. La deschidere, aplicația se conectează la RevenueCat, chiar și fără abonament și fără autentificare. Din motive tehnice, se transmite astfel adresa IP a dispozitivului. RevenueCat deduce din aceasta țara și, conform propriilor informații, nu stochează adresa IP. RevenueCat nu colectează locația exactă. Vedem țara și în statisticile noastre din RevenueCat. Temei juridic: art. 6 alin. (1) lit. (b) din RGPD (gestionarea abonamentului) și art. 6 alin. (1) lit. (f) din RGPD (a stabili dacă există un abonament și statistici).</li>

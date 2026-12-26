@@ -91,7 +91,7 @@
     <h2>2. Kort oversikt</h2>
     <ul>
       <li>Ingen reklame, ingen reklamesporing, ikke noe salg av data.</li>
-      <li>Posisjonen lagres <strong>bare når et oppdrag dokumenteres</strong> og <strong>under en strekningskjøring du selv har startet</strong> — ellers aldri. I den åpne ruten og når eiendomslisten åpnes, bruker appen den bare på enheten din (ankomst ved eiendommen eller meldingen «Du er ved …»), uten å lagre eller overføre den.</li>
+      <li>Posisjonen lagres <strong>bare når et oppdrag dokumenteres</strong> og <strong>under en strekningskjøring du selv har startet</strong>, og med et trykk på en knapp som posisjonen til en eiendom — ellers aldri. I den åpne ruten og når eiendomslisten åpnes, bruker appen den bare på enheten din (ankomst ved eiendommen eller meldingen «Du er ved …»), uten å lagre eller overføre den.</li>
       <li>Dataene dine ligger i kontoen din (datasenter i EU) og tilhører deg.</li>
       <li>Sletting av kontoen når som helst direkte i appen (Innstillinger → Slett konto).</li>
       <li>Kundelenke (Pro, frivillig): Oppdragsgiveren din ser dokumentasjonen for en eiendom uten konto — uten GPS-koordinater, uten notater, og navn på medarbeidere bare hvis du slår dem på.</li>
@@ -141,9 +141,9 @@
       ansatte gjelder som ovenfor at vi behandler dem på bedriftens vegne.</p>
 
     <h3>d) Posisjon</h3>
-    <p>Posisjonen brukes i fem tilfeller:</p>
+    <p>Posisjonen brukes i følgende tilfeller:</p>
     <ul>
-      <li><strong>Dokumentere oppdrag:</strong> én gang den aktuelle posisjonen som GPS-stempel for dokumentasjonen.</li>
+      <li><strong>Dokumentere oppdrag:</strong> Så lenge skjemaet er åpent, henter appen den aktuelle posisjonen. Høyst to punkter lagres som GPS-stempel for dokumentasjonen: ett fra starten og ett fra når du lagrer.</li>
       <li><strong>Rute (samlerute):</strong> Så lenge ruten er åpen og appen kjører i forgrunnen, bruker
         appen den aktuelle posisjonen til å gjenkjenne avstanden til neste eiendom og ankomsten dit. Denne posisjonen
         forblir på enheten; den verken lagres eller overføres til oss. Ved ankomst ser de andre
@@ -164,6 +164,9 @@
         allerede har tillatt posisjon – én gang den omtrentlige posisjonen, runder den av til ca. 1 km og bruker den til å
         hente opplysninger om glatt føre og temperatur fra serveren vår; denne posisjonen lagrer vi ikke, og vi knytter den verken til kontoen din eller
         til bedriften din; bare enheten din husker resultatet sammen med den avrundede posisjonen i opptil 12 timer.</li>
+      <li><strong>Planlegge rute:</strong> For rekkefølgen på eiendommene henter appen den aktuelle posisjonen én gang. Den blir på enheten.</li>
+      <li><strong>Kart:</strong> Når du åpner kartet, viser det posisjonen din hvis du har tillatt det for appen. Vi lagrer ikke denne posisjonen.</li>
+      <li><strong>Angi posisjonen til en eiendom:</strong> Hvis du trykker på «Angi posisjonen her (på stedet)» på eiendommen, henter appen den aktuelle posisjonen. Den lagres som posisjonen til denne eiendommen.</li>
     </ul>
     <p>Utenfor en startet kjøring skjer det <strong>ingen posisjonsbestemmelse i bakgrunnen</strong>; tillatelsen
       «Posisjon alltid» brukes ikke. Kjøreveien lagres sammen med kjøringen (på enheten og i
@@ -179,8 +182,7 @@
       De samme dataene behandles som i appen (bokstav a til g; push-varsler etter bokstav f kommer bare frem
       i appen). Særtrekk i nettleseren:</p>
     <ul>
-      <li><strong>Posisjon:</strong> Nettleseren ber deg om tillatelse. Posisjonen brukes bare mens du
-        registrerer et oppdrag, tar opp en strekning du selv har startet, eller henter været på posisjonen din — og bare så lenge siden er åpen og
+      <li><strong>Posisjon:</strong> Nettleseren ber deg om tillatelse. Posisjonen brukes bare til formålene som er nevnt under bokstav d — og bare så lenge siden er åpen og
         synlig. Posisjonsbestemmelse i bakgrunnen eller når enheten er låst, skjer ikke i nettleseren; avbrudd
         noteres i dokumentasjonen som pause.</li>
       <li><strong>Mellomlagring på enheten din:</strong> For at ingenting skal gå tapt ved dårlig dekning, lagrer
@@ -586,7 +588,7 @@
       <li><strong>Karttjeneste</strong> (Android: Google Maps fra Google Ireland Ltd.; iPhone: Apple Kart) — viser kartet over
         eiendommene og strekningene. I den forbindelse laster enheten din kartutsnitt direkte fra leverandøren (teknisk nødvendig: IP-adresse og
         kartområdet som vises). Omregningen av en eiendomsadresse til et kartpunkt i appen utføres av
-        posisjonstjenesten på enheten din (Android: Google, iPhone: Apple); i den forbindelse sendes adressen til denne leverandøren. Denne tjenesten slår også opp navnet på en gate du kjører på en veirute; da sendes ett punkt per gate til den (bokstav j).</li>
+        posisjonstjenesten på enheten din (Android: Google, iPhone: Apple); i den forbindelse sendes adressen til denne leverandøren. For å kontrollere postnummer og sted henter appen (fra versjon 1.1.11) deretter adressen til dette kartpunktet; i den forbindelse sendes koordinatene til punktet til den samme leverandøren. Denne tjenesten slår også opp navnet på en gate du kjører på en veirute; da sendes ett punkt per gate til den (bokstav j).</li>
       <li><strong>Google</strong> (bare ved bruk av Google-innlogging) — autentisering; vi mottar e-postadresse og navn.</li>
       <li><strong>Apple</strong> (bare ved bruk av «Logg inn med Apple» på iPhone) — autentisering; vi mottar en identifikator, e-postadressen din (på ønske en videresendingsadresse anonymisert av Apple) og – hvis du har delt det – navnet ditt.</li>
       <li><strong>Google Play eller Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; kjøpsstatus med pseudonym identifikator; EUs standard personvernbestemmelser) — håndtering av kjøp i appen (hvis du tegner et abonnement); vi mottar ingen betalingsdata. Når appen åpnes, kobler den seg til RevenueCat, også uten abonnement og uten innlogging. Av tekniske årsaker overføres da enhetens IP-adresse. RevenueCat utleder landet fra den og lagrer ifølge egne opplysninger ikke IP-adressen. RevenueCat samler ikke inn nøyaktig posisjon. Vi ser også landet i statistikken vår hos RevenueCat. Rettslig grunnlag: GDPR art. 6 nr. 1 bokstav b (administrere abonnementet) og GDPR art. 6 nr. 1 bokstav f (å se om det finnes et abonnement, og statistikk).</li>
