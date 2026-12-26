@@ -87,7 +87,7 @@
     <h2>2. Overview</h2>
     <ul>
       <li>No advertising, no advertising tracking, no sale of data.</li>
-      <li>Location is stored <strong>only when a job is logged</strong> and <strong>during a route drive you have started</strong> — never otherwise. On the open property route and when the property list is opened, the app uses it only on your device (arrival at the property or the notice “You are at …”), without storing or transmitting it.</li>
+      <li>Location is stored <strong>only when a job is logged</strong> and <strong>during a route drive you have started</strong>, and at the tap of a button as the location of a property — never otherwise. On the open property route and when the property list is opened, the app uses it only on your device (arrival at the property or the notice “You are at …”), without storing or transmitting it.</li>
       <li>Your data is in your account (EU data centre) and belongs to you.</li>
       <li>Account deletion at any time directly in the app (Settings → Delete account).</li>
       <li>Client link (Pro, optional): your client sees the records of a property without an account — without GPS coordinates, without notes, names of team members only if you switch them on.</li>
@@ -137,9 +137,9 @@
       Legal basis: Art. 6(1)(b) and (f) GDPR (organisation of winter service in the team); for the data of
       employees, as above, we process it on behalf of the business.</p>
     <h3>d) Location</h3>
-    <p>Location is used in five cases:</p>
+    <p>Location is used in the following cases:</p>
     <ul>
-      <li><strong>Logging a job:</strong> once, the current position as the GPS stamp of the record.</li>
+      <li><strong>Logging a job:</strong> As long as the form is open, the app determines the current position. At most two points are stored as the GPS stamp of the record: one from the start and one from the moment of saving.</li>
       <li><strong>Property route (route covering several properties):</strong> As long as the property route is open and the app is running in the foreground, the
         app uses the current position to detect the distance to the next property and the arrival there. This position
         stays on the device; it is neither stored nor transmitted to us. On arrival, the other
@@ -160,6 +160,9 @@
         have already allowed location – determines the approximate position once, rounds it to about 1 km and uses it to query
         our server for ice and temperature; we do not store this position and assign it neither to your account nor to
         your business; only your device remembers the result together with the rounded position for up to 12 hours.</li>
+      <li><strong>Planning a property route:</strong> To work out the order of the properties, the app determines the current position once. It stays on the device.</li>
+      <li><strong>Map:</strong> When you open the map, it shows your location if you have allowed the app to use it. We do not store this position.</li>
+      <li><strong>Setting the location of a property:</strong> If you tap “Set location here (on site)” in the property, the app determines the current position. It is stored as the location of that property.</li>
     </ul>
     <p>Outside a started drive, there is <strong>no background location tracking</strong>; the permission
       “Allow all the time” is not used. The route driven is stored with the drive (on the device and, in
@@ -175,8 +178,7 @@
       The same data is processed as in the app (letters a to g; push notifications under letter f only arrive
       in the app). Special features in the browser:</p>
     <ul>
-      <li><strong>Location:</strong> The browser asks you for permission. Location is only used while you
-        log a job, record a route you have started or retrieve the weather at your location — and only as long as the page is open and
+      <li><strong>Location:</strong> The browser asks you for permission. Location is only used for the purposes listed under letter d — and only as long as the page is open and
         visible. There is no location tracking in the background or with a locked device in the browser; interruptions
         are noted in the record as a pause.</li>
       <li><strong>Temporary storage on your device:</strong> So that nothing is lost with poor reception, the
@@ -451,7 +453,7 @@
       job, whether the GPS stamp at the property was confirmed, photos, verification code and server receipt, as well as the name and
       address of the property and business (with Pro branding the logo). Not shown are GPS coordinates and tracks,
       notes, cancellation reasons, contact data and — unless the business expressly switches on “Initials”
-      or “Name” — the names of team members.</p>
+      or “Full name” — the names of team members.</p>
     <ul>
       <li><strong>Disclosure on your instruction:</strong> By creating and passing on the link, you instruct us to provide this
         information to anyone who knows the link. Only pass it on to persons who are meant to see the records.
@@ -511,7 +513,7 @@
       afterwards, the number of photos, the verification code, a notice of jobs that were cancelled afterwards and had already been reported (date and
       action, without reason) and a link to the record page of the client link (letter k). Only
       jobs from the day it was switched on are reported. Not included are GPS coordinates, tracks, notes, cancellation reasons and
-      – unless the business switches on “Initials” or “Name” for the client link – the names of team members. Without a
+      – unless the business switches on “Initials” or “Full name” for the client link – the names of team members. Without a
       valid client link, no email is sent.</p>
     <ul>
       <li><strong>Sending on the instruction of the business:</strong> By switching it on, the business instructs us to send this information to the
@@ -577,7 +579,7 @@
       <li><strong>Map service</strong> (Android: Google Maps by Google Ireland Ltd.; iPhone: Apple Maps) — shows the map of the
         properties and routes. Your device loads map sections directly from the provider (technically necessary: IP address and the
         map area displayed). The conversion of a property address into a map point in the app is handled by the
-        location service of your device (Android: Google, iPhone: Apple); the address goes to this provider. This service also looks up the name of a street that you drive on a street route; one point per street is sent to it (letter j).</li>
+        location service of your device (Android: Google, iPhone: Apple); the address goes to this provider. To check the postcode and town, the app (from version 1.1.11) then looks up the address for this map point; in doing so, its coordinates go to the same provider. This service also looks up the name of a street that you drive on a street route; one point per street is sent to it (letter j).</li>
       <li><strong>Google</strong> (only when using Google sign-in) — authentication; we receive the email address and name.</li>
       <li><strong>Apple</strong> (only when using “Sign in with Apple” on the iPhone) — authentication; we receive an identifier, your email address (on request a forwarding address anonymised by Apple) and – if shared – your name.</li>
       <li><strong>Google Play or Apple App Store / RevenueCat</strong> (RevenueCat, Inc., USA; purchase status with a pseudonymous identifier; EU Standard Contractual Clauses) — processing of in-app purchases (if you take out a subscription); we do not receive any payment data. When it is opened, the app connects to RevenueCat, even without a subscription and without signing in. For technical reasons, the device’s IP address is transmitted in the process. RevenueCat derives the country from it and, according to its own information, does not store the IP address. RevenueCat does not collect a precise location. We also see the country in our statistics at RevenueCat. Legal basis: Art. 6(1)(b) GDPR (managing the subscription) and Art. 6(1)(f) GDPR (recognising whether there is a subscription, and statistics).</li>
