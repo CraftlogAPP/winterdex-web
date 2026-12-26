@@ -199,8 +199,7 @@
         selaimesi lataa karttaruutuja OpenStreetMapista — ks. kohta j.</li>
       <li><strong>Osto selaimessa:</strong> Kun ostat WinterDex Pro -tilauksen verkkohallinnassa, Paddlen tilausprosessi avautuu
         ikkunana sivulla — ks. kohta g.</li>
-      <li><strong>Toimitus:</strong> Verkkohallinta toimitetaan GitHub Pagesin (GitHub Inc., Yhdysvallat) kautta; tällöin syntyy
-        teknisistä syistä palvelimen lokitietoja (IP-osoite, ajankohta). Tili-, kohde- ja käyntitietosi eivät ole
+      <li><strong>Toimitus:</strong> Verkkohallinta sijaitsee GitHub Pagesissa (GitHub, Inc., Yhdysvallat; EU:n ja Yhdysvaltojen välinen tietosuojakehys) ja suunnitellun siirron jälkeen Cloudflare Pagesissa (Cloudflare, Inc., Yhdysvallat; EU:n ja Yhdysvaltojen välinen tietosuojakehys ja EU:n vakiosopimuslausekkeet). Tällöin kyseiselle palveluntarjoajalle kertyy palvelimen lokitietoja (IP-osoite, ajankohta, avattu sivu). Tili-, kohde- ja käyntitietosi eivät ole
         siellä, vaan sovelluksen tapaan Supabasessa (EU/Frankfurt).</li>
     </ul>
     <p>Oikeusperuste: tietosuoja-asetuksen 6 artiklan 1 kohdan b ja f alakohta (kuten sovelluksessa).</p>
@@ -467,8 +466,7 @@
         rajoittamista varten ja poistamme sen viimeistään kahden päivän kuluttua. Avaajan nimeä, sähköpostiosoitetta tai muita
         tietoja emme kerää. Valokuvat toimitetaan linkkien kautta, jotka vanhenevat 15 minuutin kuluttua. Sivu
         ei aseta evästeitä, ei käytä analytiikka- tai mainospalveluja, eivätkä hakukoneet indeksoi sitä.</li>
-      <li><strong>Tekniikka:</strong> Sivu sijaitsee osoitteessa dashboard.dexware.app (toimitus GitHub Pagesin kautta, ks.
-        kohta d2). Linkin salainen osa on merkin ”#” jälkeen, eikä selain välitä sitä GitHubille; raportit
+      <li><strong>Tekniikka:</strong> Sivu sijaitsee osoitteessa dashboard.dexware.app (toimitus: ks. kohta d2). Linkin salainen osa on merkin ”#” jälkeen, eikä selain välitä sitä verkkopalvelimelle; raportit
         toimittaa palvelintoiminto Supabasessa (Edge Function, EU-alue Frankfurt).</li>
     </ul>
     <p>Oikeusperuste: Yrityksen osalta tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta (tilaajan kanssa tehdyn talvihoitosopimuksen
@@ -496,7 +494,7 @@
         hakujen rajoittamista varten ja poistamme sen viimeistään kahden päivän kuluttua. Sivu ei aseta evästeitä eikä käytä
         analytiikka- tai mainospalveluja.</li>
       <li><strong>Tekniikka:</strong> Sivu kuuluu tähän verkkosivustoon (GitHub Pages, ks. kohta 8). QR-koodin
-        tarkistuskoodi on merkin ”#” jälkeen, eikä selain välitä sitä GitHubille; tarkistuksen hoitaa tietokantatoiminto
+        tarkistuskoodi on merkin ”#” jälkeen, eikä selain välitä sitä verkkopalvelimelle; tarkistuksen hoitaa tietokantatoiminto
         Supabasessa (EU-alue Frankfurt); Supabase käsittelee tällöin teknisistä syistä IP-osoitettasi palvelinlokeissaan. Jos valitset sivulla valokuvan vertailua varten, selaimesi laskee
         tarkistussumman laitteellasi; valokuvaa ei välitetä.</li>
     </ul>
@@ -532,8 +530,8 @@
         Brevo käsittelee teknisistä syistä avauksen IP-osoitetta.</li>
       <li><strong>Tekniikka:</strong> Lähetys Brevon kautta (Sendinblue SAS, Ranska, käsittely EU:ssa); palvelintoiminto
         toimii Supabasessa (Edge Function, EU-alue Frankfurt). Vastaanoton lopettamissivu sijaitsee osoitteessa dashboard.dexware.app
-        (toimitus GitHub Pagesin kautta, ks. kohta d2); vastaanoton lopettamisavain on merkin ”#” jälkeen, eikä selain
-        välitä sitä GitHubille. Sivu ei aseta evästeitä, eivätkä hakukoneet indeksoi sitä.</li>
+        (toimitus: ks. kohta d2); vastaanoton lopettamisavain on merkin ”#” jälkeen, eikä selain
+        välitä sitä verkkopalvelimelle. Sivu ei aseta evästeitä, eivätkä hakukoneet indeksoi sitä.</li>
     </ul>
     <p>Oikeusperuste: Yrityksen osalta tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta (tilaajan kanssa tehdyn talvihoitosopimuksen
       täyttäminen) tai f alakohta (oikeutettu etu esittää todisteet tilaajalle); käsittelemme

@@ -201,8 +201,7 @@
         böngészője térképcsempéket tölt le az OpenStreetMaptől — lásd a j) pontot.</li>
       <li><strong>Vásárlás a böngészőben:</strong> Ha a WinterDex Pro-t az irányítópulton vásárolja meg, a Paddle rendelési folyamata
         ablakként nyílik meg az oldalon — lásd a g) pontot.</li>
-      <li><strong>Kiszolgálás:</strong> Az irányítópultot a GitHub Pages (GitHub Inc., USA) szolgálja ki; ennek során
-        technikai okokból szervernapló-adatok (IP-cím, időpont) keletkeznek. Fiók-, ingatlan- és munkaadatai nem
+      <li><strong>Kiszolgálás:</strong> Az irányítópult a GitHub Pages-en fut (GitHub, Inc., USA; EU–USA adatvédelmi keret), egy tervezett költöztetés után pedig a Cloudflare Pages-en (Cloudflare, Inc., USA; EU–USA adatvédelmi keret és uniós általános adatvédelmi kikötések). Ennek során az adott szolgáltatónál szervernapló-adatok (IP-cím, időpont, lekért oldal) keletkeznek. Fiók-, ingatlan- és munkaadatai nem
         ott vannak, hanem – az apphoz hasonlóan – a Supabase-nél (EU/Frankfurt).</li>
     </ul>
     <p>Jogalap: GDPR 6. cikk (1) bekezdés b) és f) pont (mint az appban).</p>
@@ -471,8 +470,7 @@
         korlátozásához, és legkésőbb két nap után töröljük. A megnyitó személy nevét, e-mail-címét vagy egyéb adatait
         nem gyűjtjük. A fotókat olyan linkeken keresztül szolgáljuk ki, amelyek 15 perc után érvényüket vesztik. Az
         oldal nem használ sütiket, sem elemző- vagy reklámszolgáltatásokat, és a keresőmotorok nem indexelik.</li>
-      <li><strong>Technika:</strong> Az oldal a dashboard.dexware.app címen található (kiszolgálás a GitHub Pages-en keresztül, lásd
-        a d2) pontot). A link titkos része a „#” jel után áll, és ezt a böngésző nem továbbítja a GitHubnak; az
+      <li><strong>Technika:</strong> Az oldal a dashboard.dexware.app címen található (a kiszolgálásról lásd a d2) pontot). A link titkos része a „#” jel után áll, és ezt a böngésző nem továbbítja a webszervernek; az
         igazolásokat egy Supabase-nél futó szerverfunkció (Edge Function, EU-régió: Frankfurt) szolgáltatja.</li>
     </ul>
     <p>Jogalap: a cég számára a GDPR 6. cikk (1) bekezdés b) pontja (a megrendelővel kötött téli üzemeltetési szerződés
@@ -500,7 +498,7 @@
         a lekérések korlátozásához, és legkésőbb két nap után töröljük. Az oldal nem használ sütiket, sem
         elemző- vagy reklámszolgáltatásokat.</li>
       <li><strong>Technika:</strong> Az oldal ehhez a weboldalhoz tartozik (GitHub Pages, lásd a 8. pontot). A
-        QR-kódból származó ellenőrző kód a „#” jel után áll, és ezt a böngésző nem továbbítja a GitHubnak; az ellenőrzést egy
+        QR-kódból származó ellenőrző kód a „#” jel után áll, és ezt a böngésző nem továbbítja a webszervernek; az ellenőrzést egy
         Supabase-nél futó adatbázis-funkció végzi (EU-régió: Frankfurt); a Supabase ennek során technikai okokból kezeli az Ön IP-címét a szervernaplóiban. Ha az oldalon kiválaszt egy fotót összehasonlításra, böngészője az Ön készülékén számítja ki az
         ellenőrzőösszeget; a fotó nem kerül továbbításra.</li>
     </ul>
@@ -538,8 +536,8 @@
         a Brevo technikai okokból kezeli a lekérés IP-címét.</li>
       <li><strong>Technika:</strong> Küldés a Brevón keresztül (Sendinblue SAS, Franciaország, adatkezelés az EU-ban); a szerverfunkció
         a Supabase-nél fut (Edge Function, EU-régió: Frankfurt). A leiratkozási oldal a dashboard.dexware.app címen található
-        (kiszolgálás a GitHub Pages-en keresztül, lásd a d2) pontot); a leiratkozási kulcs a „#” jel után áll, és ezt a böngésző
-        nem továbbítja a GitHubnak. Az oldal nem használ sütiket, és a keresőmotorok nem indexelik.</li>
+        (a kiszolgálásról lásd a d2) pontot); a leiratkozási kulcs a „#” jel után áll, és ezt a böngésző
+        nem továbbítja a webszervernek. Az oldal nem használ sütiket, és a keresőmotorok nem indexelik.</li>
     </ul>
     <p>Jogalap: a cég számára a GDPR 6. cikk (1) bekezdés b) pontja (a megrendelővel kötött téli üzemeltetési szerződés
       teljesítése), illetve f) pontja (jogos érdek a megrendelő felé történő igazoláshoz); ezeket az adatokat a cég
