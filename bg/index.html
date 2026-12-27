@@ -64,15 +64,16 @@
     h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;font-weight:750;letter-spacing:-.03em;max-width:820px}
     .sub{margin-top:20px;font-size:18px;color:var(--muted);max-width:720px}
     .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    section{padding:60px 0}
+    .ios{display:inline-block;margin-top:16px;font-size:15px}
+    section{padding:60px 0;scroll-margin-top:24px}
     section.soft{background:var(--soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
     h2{font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:650;letter-spacing:-.025em;max-width:780px}
     .lead{margin-top:14px;font-size:17px;color:var(--muted);max-width:760px}
-    ul.liste{list-style:none;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 28px}
+    ul.liste{list-style:none;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px}
     ul.liste li{font-size:15.5px;padding-left:24px;position:relative;color:var(--muted)}
     ul.liste li b{color:var(--ink);font-weight:600}
     ul.liste li::before{content:'✓';position:absolute;left:0;color:var(--accent-text);font-weight:800}
-    .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 40px}
+    .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px}
     .zwei ul.liste{grid-template-columns:1fr}
     ol.steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px}
     ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 22px;font-size:15px;color:var(--muted)}
@@ -185,6 +186,7 @@
         <h1>WinterDex&nbsp;– Зимно поддържане</h1>
         <p class="sub">Документирайте почистването на сняг и опесъчаването от телефона си: WinterDex е дневникът за зимно поддържане за всички, които почистват и опесъчават тротоари, входове, паркинги и улици.</p>
         <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=bg&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Dbg-kopf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Google Play</a></div>
+        <a class="ios" href="#iphone">На iPhone и iPad: направо в браузъра</a>
         <p class="note">След падане претенциите често идват чак след седмици. Тогава е важно какво можете да покажете: кога сте почистили и посипали. WinterDex заменя хартиения дневник със записи с час, GPS позиция, времето и снимки – които не могат да се променят впоследствие.</p><!-- /dxs:text --><!-- dxs:kopf --></div><div class="dxs-b"><div class="dxs-h dxs-l"><img src="/assets/shots/sprachen/bg-4.webp" width="540" height="1011" alt="" decoding="async" /></div><div class="dxs-h dxs-r"><img src="/assets/shots/sprachen/bg-3.webp" width="540" height="1011" alt="" decoding="async" /></div><div class="dxs-h dxs-v"><img src="/assets/shots/sprachen/bg-1.webp" width="540" height="1011" alt="WinterDex на телефона" fetchpriority="high" decoding="async" /></div></div><!-- /dxs:kopf -->
       </div>
 <!-- wl:kopf --><div class="wl" aria-hidden="true"><picture><source media="(max-width: 900px)" srcset="/assets/winter-land-m.webp" width="1500" height="547"><img class="wl-land" src="/assets/winter-land.webp" alt="" width="2880" height="499" decoding="async" fetchpriority="low"></picture><img class="wl-wagen" src="/assets/winter-wagen.webp" alt="" width="500" height="208" decoding="async" fetchpriority="low"></div><!-- /wl:kopf -->
@@ -227,6 +229,15 @@
             </div></div>
       </div>
     </section><!-- /dxs:block -->
+    <section id="iphone">
+      <div class="wrap">
+        <h2>На iPhone и iPad: направо в браузъра</h2>
+        <p class="lead">На iPhone и iPad WinterDex работи в Safari като приложение на началния екран: записвайте обслужванията и карайте маршрутите по улици – със същия профил и същите протоколи.</p>
+        <div class="cta"><a class="btn" href="https://dashboard.dexware.app/app/winterdex/aussendienst?l=bg&amp;konto=neu">Отворете в браузъра</a></div>
+        <p class="note">Докато записвате маршрут, страницата трябва да остане отворена, а екранът включен. Браузърът не може да записва във фонов режим.</p>
+      </div>
+    </section>
+
     <section id="ablauf" class="soft">
       <div class="wrap">
         <h2>Как работи</h2>
@@ -259,7 +270,7 @@
     <section id="tarife" class="soft">
       <div class="wrap">
         <h2>Безплатно и Pro</h2>
-        <div class="plan"><ul class="liste"><li><b>Безплатно:</b> 2 обекта и 1 маршрут по улици с всички основни функции</li><li><b>WinterDex Pro:</b> неограничен брой обекти и маршрути, екип, PDF протокол без воден знак и със собствено лого – месечно или годишно</li><li><b>По-големи бригади:</b> нивата Team и Team XL</li></ul></div>
+        <div class="plan"><ul class="liste"><li><b>Безплатно:</b> 2 обекта и 1 маршрут с до 3 улици – с GPS, време, снимки и PDF с воден знак</li><li><b>WinterDex Pro:</b> неограничен брой обекти и маршрути, екип, PDF протокол без воден знак и със собствено лого – месечно или годишно</li><li><b>По-големи бригади:</b> нивата Team и Team XL</li></ul></div>
         <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=bg&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Dbg-abschluss" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Google Play</a></div>
       </div>
     </section>

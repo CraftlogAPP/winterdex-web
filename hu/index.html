@@ -64,15 +64,16 @@
     h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;font-weight:750;letter-spacing:-.03em;max-width:820px}
     .sub{margin-top:20px;font-size:18px;color:var(--muted);max-width:720px}
     .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    section{padding:60px 0}
+    .ios{display:inline-block;margin-top:16px;font-size:15px}
+    section{padding:60px 0;scroll-margin-top:24px}
     section.soft{background:var(--soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
     h2{font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:650;letter-spacing:-.025em;max-width:780px}
     .lead{margin-top:14px;font-size:17px;color:var(--muted);max-width:760px}
-    ul.liste{list-style:none;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 28px}
+    ul.liste{list-style:none;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px}
     ul.liste li{font-size:15.5px;padding-left:24px;position:relative;color:var(--muted)}
     ul.liste li b{color:var(--ink);font-weight:600}
     ul.liste li::before{content:'✓';position:absolute;left:0;color:var(--accent-text);font-weight:800}
-    .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 40px}
+    .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px}
     .zwei ul.liste{grid-template-columns:1fr}
     ol.steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px}
     ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 22px;font-size:15px;color:var(--muted)}
@@ -185,6 +186,7 @@
         <h1>WinterDex&nbsp;– Téli üzemeltetés</h1>
         <p class="sub">Rögzítsd a hóeltakarítást és a szórást a telefonodon: a WinterDex a téli üzemeltetés naplója mindenkinek, aki járdát, behajtót, parkolót vagy utcát takarít és szór.</p>
         <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=hu&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Dhu-kopf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Google Play</a></div>
+        <a class="ios" href="#iphone">iPhone-on és iPaden: közvetlenül a böngészőben</a>
         <p class="note">Egy elesés után a követelések gyakran csak hetekkel később érkeznek. Akkor az számít, amit meg tudsz mutatni: mikor takarítottál és szórtál. A WinterDex a papíralapú naplót olyan bejegyzésekkel váltja ki, amelyekben benne van az időpont, a GPS-hely, az időjárás és a fotók – és utólag nem módosíthatók.</p><!-- /dxs:text --><!-- dxs:kopf --></div><div class="dxs-b"><div class="dxs-h dxs-l"><img src="/assets/shots/sprachen/hu-4.webp" width="540" height="1011" alt="" decoding="async" /></div><div class="dxs-h dxs-r"><img src="/assets/shots/sprachen/hu-3.webp" width="540" height="1011" alt="" decoding="async" /></div><div class="dxs-h dxs-v"><img src="/assets/shots/sprachen/hu-1.webp" width="540" height="1011" alt="WinterDex a telefonon" fetchpriority="high" decoding="async" /></div></div><!-- /dxs:kopf -->
       </div>
 <!-- wl:kopf --><div class="wl" aria-hidden="true"><picture><source media="(max-width: 900px)" srcset="/assets/winter-land-m.webp" width="1500" height="547"><img class="wl-land" src="/assets/winter-land.webp" alt="" width="2880" height="499" decoding="async" fetchpriority="low"></picture><img class="wl-wagen" src="/assets/winter-wagen.webp" alt="" width="500" height="208" decoding="async" fetchpriority="low"></div><!-- /wl:kopf -->
@@ -227,6 +229,15 @@
             </div></div>
       </div>
     </section><!-- /dxs:block -->
+    <section id="iphone">
+      <div class="wrap">
+        <h2>iPhone-on és iPaden: közvetlenül a böngészőben</h2>
+        <p class="lead">iPhone-on és iPaden a WinterDex a Safariban fut, mint egy app a főképernyőn: rögzítsd a munkákat, és járd végig az utcaköröket – ugyanazzal a fiókkal, ugyanazokkal az igazolásokkal.</p>
+        <div class="cta"><a class="btn" href="https://dashboard.dexware.app/app/winterdex/aussendienst?l=hu&amp;konto=neu">Megnyitás a böngészőben</a></div>
+        <p class="note">Egy kör rögzítése közben az oldalnak nyitva, a képernyőnek bekapcsolva kell maradnia. A böngésző a háttérben nem tud rögzíteni.</p>
+      </div>
+    </section>
+
     <section id="ablauf" class="soft">
       <div class="wrap">
         <h2>Így működik</h2>
@@ -259,7 +270,7 @@
     <section id="tarife" class="soft">
       <div class="wrap">
         <h2>Ingyenes és Pro</h2>
-        <div class="plan"><ul class="liste"><li><b>Ingyenes:</b> 2 ingatlan és 1 utcakör az összes alapfunkcióval</li><li><b>WinterDex Pro:</b> korlátlan ingatlan és utcakör, csapat, PDF-igazolás vízjel nélkül és saját logóval – havonta vagy évente</li><li><b>Nagyobb brigádoknak:</b> Team és Team XL csomag</li></ul></div>
+        <div class="plan"><ul class="liste"><li><b>Ingyenes:</b> 2 ingatlan és 1 utcakör legfeljebb 3 utcával – GPS-szel, időjárással, fotókkal és vízjeles PDF-fel</li><li><b>WinterDex Pro:</b> korlátlan ingatlan és utcakör, csapat, PDF-igazolás vízjel nélkül és saját logóval – havonta vagy évente</li><li><b>Nagyobb brigádoknak:</b> Team és Team XL csomag</li></ul></div>
         <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;hl=hu&amp;referrer=utm_source%3Dwinterdex-landing%26utm_medium%3Dweb%26utm_campaign%3Dhu-abschluss" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Google Play</a></div>
       </div>
     </section>
