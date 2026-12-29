@@ -62,6 +62,10 @@
 .hero.mit-film>.wrap{display:block;width:100%;text-align:left;padding-top:48px;padding-bottom:48px;pointer-events:none}.hero.mit-film>.wrap>div:first-child{max-width:min(520px,46%);margin:0;pointer-events:auto}.hero.mit-film h1{font-size:clamp(32px,3.9vw,54px)}.hero.mit-film .sub{margin-left:0;margin-right:0}.hero.mit-film :is(.sub,.hint,.ios-tab small,.kpreis span){color:color-mix(in oklab,var(--ink) 85%,var(--bg))}.hero.mit-film .cta,.hero.mit-film .ticks{justify-content:flex-start}.hero.mit-film .ios-tab{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.film video,.film-knopf{display:none}}
 @media print{.film video,.film-knopf{display:none}}
+/* Ton-Knopf neben dem Knopf zum Anhalten */
+.film-ton{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;min-width:44px;height:44px;padding:0 15px 0 12px;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:rgba(6,12,20,.66);color:#fff;font-family:inherit;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:background .2s,border-color .2s}.film-ton:hover{background:rgba(6,12,20,.9);border-color:rgba(255,255,255,.6)}.film-ton:focus-visible{outline:3px solid var(--accent,#fff);outline-offset:3px}.film-ton svg{flex:none;width:21px;height:21px;fill:currentColor}.film-ton .strich{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.film-ton .an,.film-ton.toent .aus{display:none}.film-ton.toent .an{display:block}
+@media (max-width:900px){.film-hoch .film-ton{right:68px;top:9%}}@media (min-width:561px) and (max-width:900px){.film-hoch .film-ton{right:calc(12% + 52px)}}@media (min-width:901px){.film-breit .film-ton{right:calc(max(22px,50% - 538px) + 52px);top:22px}}.film-karte .film-ton{right:68px;top:16px}
+@media (prefers-reduced-motion:reduce){.film-ton{display:none}}@media print{.film-ton{display:none}}
 @media (min-width:561px) and (max-width:900px){header .btn.sm{white-space:nowrap}}
 </style>
   <script>document.documentElement.classList.add('js');(function(n){if(/iPhone|iPad|iPod/.test(n.userAgent)||n.platform==='MacIntel'&&n.maxTouchPoints>1)document.documentElement.classList.add('ios')})(navigator)</script>
@@ -77,7 +81,7 @@
 
   <main>
     <div class="hero staged mit-film">
-      <div class="film film-breit" data-film="assets/film/breit.mp4" data-halt="Film anhalten" data-spiel="Film abspielen"><div class="film-bild"><picture><source media="(max-width:900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/film/breit.webp" width="1600" height="900" alt="WinterDex auf dem Handy: Startseite mit dem Hinweis, dass heute Nacht Glätte wahrscheinlich ist (Beispiel mit erfundenen Werten)" decoding="async" fetchpriority="high"></picture></div></div>
+      <div class="film film-breit" data-film="assets/film/breit.mp4" data-halt="Film anhalten" data-spiel="Film abspielen" data-ton-an="Ton einschalten" data-ton-aus="Ton ausschalten"><div class="film-bild"><picture><source media="(max-width:900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/film/breit.webp" width="1600" height="900" alt="WinterDex auf dem Handy: Startseite mit dem Hinweis, dass heute Nacht Glätte wahrscheinlich ist (Beispiel mit erfundenen Werten)" decoding="async" fetchpriority="high"></picture></div></div>
       <div class="wrap">
         <div>
           <span class="kicker">Räum- und Streuprotokoll · DE · AT · CH</span>
@@ -89,7 +93,7 @@
             <a class="btn ghost" href="#ablauf">So startest du</a><a class="btn ghost nur-handy" href="#iphone">iPhone &amp; iPad</a>
             <a class="kpreis" href="#preise"><b>2 Objekte gratis, ohne Zeitlimit</b><span>Pro 19,99&nbsp;€&nbsp;im&nbsp;Monat oder 69,99&nbsp;€&nbsp;im&nbsp;Jahr</span></a>
           </div>
-          <div class="film film-hoch" data-film="assets/film/hoch.mp4" data-halt="Film anhalten" data-spiel="Film abspielen"><div class="film-bild"><picture><source media="(min-width:901px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/film/hoch.webp" width="864" height="1080" alt="WinterDex auf dem Handy: Startseite mit dem Hinweis, dass heute Nacht Glätte wahrscheinlich ist (Beispiel mit erfundenen Werten)" decoding="async" fetchpriority="high"></picture></div></div>
+          <div class="film film-hoch" data-film="assets/film/hoch.mp4" data-halt="Film anhalten" data-spiel="Film abspielen" data-ton-an="Ton einschalten" data-ton-aus="Ton ausschalten"><div class="film-bild"><picture><source media="(min-width:901px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/film/hoch.webp" width="864" height="1080" alt="WinterDex auf dem Handy: Startseite mit dem Hinweis, dass heute Nacht Glätte wahrscheinlich ist (Beispiel mit erfundenen Werten)" decoding="async" fetchpriority="high"></picture></div></div>
           <p class="film-text">Im Film: am Abend der Hinweis auf Glätte, in der Nacht die Straßen-Tour, danach „Tour gesichert“. Beispiel mit erfundenen Daten.</p>
           <!-- Geschenkwoche: verschwindet nach dem 04.01.2027 von selbst -->
           <style>.gs{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;max-width:470px;box-sizing:border-box;margin:18px 0 0;padding:10px 14px 10px 10px;border-radius:20px;text-align:left;text-decoration:none!important;color:#EAF0FA!important;background:linear-gradient(135deg,#1A2348,#0E1530);border:1px solid rgba(255,198,99,.42);box-shadow:0 18px 40px -26px rgba(255,180,70,.55);transition:border-color .2s,transform .2s}.gs[hidden],html[data-lang="en"] .gs{display:none}.gs:hover{border-color:rgba(255,198,99,.8);transform:translateY(-1px)}.gs:focus-visible{outline:3px solid #FFC663;outline-offset:3px}.gs img{flex:none;width:74px;height:74px;border-radius:14px}.gs span{flex:1;min-width:0}.gs b,.gs small{display:block}.gs b{font-size:17.5px;line-height:1.25;font-weight:700;color:#fff}.gs b em{font-style:normal;color:#FFC663}.gs small{margin-top:4px;font-size:14px;line-height:1.4;color:#C3CDE2}.gs i{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#FFDf9A,#F6B14A);display:grid;place-items:center}.gs i::after{content:"";width:8px;height:8px;margin-left:-3px;border:solid #1B1304;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}.gs::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:46px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.20) 30%,rgba(255,255,255,.20) 70%,rgba(255,255,255,0));transform:translateX(-90px) skewX(-22deg);animation:gsg 6s ease-in-out 1.2s infinite;pointer-events:none}@keyframes gsg{0%{transform:translateX(-90px) skewX(-22deg)}24%,100%{transform:translateX(560px) skewX(-22deg)}}@media (max-width:480px){.gs br{display:none}}@media (prefers-reduced-motion:reduce){.gs::after{display:none}.gs{transition:none}}</style>
@@ -540,22 +544,36 @@
   <script>
     // Film im Kopf: Das Standbild steht sofort da, der Film lädt erst nach der Seite und nur, solange er im Bild ist.
     // AV1 zuerst (schärfer bei gleicher Größe), sonst H.264. Bei „Bewegung reduzieren“, Datensparen oder langsamem Netz bleibt es beim Standbild. Startet der Film nicht von selbst, steht der Knopf zum Abspielen da.
+    // Ton (nur mit data-ton-an): Der Film startet immer stumm. Der Knopf schaltet den Ton ein und beginnt von vorn. Außer Sicht, im Hintergrund oder wenn ein anderer Film tönt, ist er wieder stumm. Gemerkt wird nichts.
     (function () {
       var ruhig = matchMedia('(prefers-reduced-motion: reduce)'), breit = matchMedia('(min-width:901px)'), netz = navigator.connection || {}, halt = false;
       if (netz.saveData || /2g|3g/.test(netz.effectiveType || '') || matchMedia('(prefers-reduced-data: reduce)').matches) return;
       function bau(f) {
-        var v = document.createElement('video'), q = f.getAttribute('data-film'), k = document.createElement('button'), sicht = !('IntersectionObserver' in window);
+        var v = document.createElement('video'), q = f.getAttribute('data-film'), k = document.createElement('button'), sicht = !('IntersectionObserver' in window), wort = f.getAttribute('data-ton-an'), t = wort && document.createElement('button');
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
         ['muted', 'playsinline', 'disablepictureinpicture', 'disableremoteplayback'].forEach(function (a) { v.setAttribute(a, ''); }); v.setAttribute('aria-hidden', 'true');
         k.type = 'button'; k.innerHTML = '<svg class="halt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="spiel" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-        function zeig() { k.className = 'film-knopf' + (v.paused ? ' steht' : ''); k.setAttribute('aria-label', f.getAttribute(v.paused ? 'data-spiel' : 'data-halt')); if (!k.parentNode) f.appendChild(k); }
-        function los() { if (halt || !sicht || ruhig.matches) return; if (!v.src) v.src = v.canPlayType('video/mp4; codecs="av01.0.08M.08"') ? q.replace('.mp4', '-av1.mp4') : q; var p = v.play(); if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') zeig(); }); }
+        function zeigTon() { if (!t) return; var z = v.muted ? 'an' : 'aus', w = f.getAttribute('data-ton-' + z); t.className = 'film-ton' + (v.muted ? '' : ' toent'); t.lastChild.textContent = w; t.setAttribute('aria-label', f.getAttribute('data-ton-' + z + '-lang') || w); }
+        function stumm() { if (!v.muted) { v.muted = true; zeigTon(); } }
+        function zeig() { k.className = 'film-knopf' + (v.paused ? ' steht' : ''); k.setAttribute('aria-label', f.getAttribute(v.paused ? 'data-spiel' : 'data-halt')); if (!k.parentNode) { if (t) f.appendChild(t); f.appendChild(k); } }
+        function los() { if (halt || !sicht || ruhig.matches) return; if (!v.src) v.src = v.canPlayType('video/mp4; codecs="av01.0.08M.08' + (t ? ', mp4a.40.2' : '') + '"') ? q.replace('.mp4', '-av1.mp4') : q; var p = v.play(); if (p) p.catch(function (e) { if (e.name !== 'NotAllowedError') return; if (!v.muted) { stumm(); return los(); } zeig(); }); }
         v.addEventListener('playing', function () { f.classList.add('laeuft'); zeig(); }); v.addEventListener('pause', zeig);
-        v.addEventListener('error', function () { if (/-av1/.test(v.src)) { v.src = q; return los(); } f.classList.remove('laeuft'); v.remove(); k.remove(); });
+        v.addEventListener('error', function () { if (/-av1/.test(v.src)) { v.src = q; return los(); } f.classList.remove('laeuft'); v.remove(); k.remove(); if (t) t.remove(); });
         k.addEventListener('click', function () { if (v.paused) { halt = false; los(); } else { halt = true; v.pause(); } });
+        if (t) {
+          t.type = 'button'; t.innerHTML = '<svg class="aus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="strich" d="M15.5 9.5l5 5m0-5l-5 5"/></svg><svg class="an" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="strich" d="M15.2 9a4.2 4.2 0 0 1 0 6m2.6-8.6a8 8 0 0 1 0 11.2"/></svg><span></span>'; zeigTon();
+          t.addEventListener('click', function () {
+            if (!v.muted) return stumm();
+            document.dispatchEvent(new CustomEvent('film-ton', { detail: v }));
+            v.muted = false; halt = false; try { v.currentTime = 0; } catch (e) {} zeigTon(); if (sicht) los(); else stumm();
+          });
+          v.addEventListener('volumechange', zeigTon);
+          document.addEventListener('film-ton', function (e) { if (e.detail !== v) stumm(); });
+          document.addEventListener('visibilitychange', function () { if (document.hidden) stumm(); else los(); }); addEventListener('pagehide', stumm);
+        }
         f.querySelector('.film-bild').appendChild(v); f.film = los;
-        if (sicht) los(); else new IntersectionObserver(function (es) { sicht = es[es.length - 1].isIntersecting; if (sicht) los(); else if (!v.paused) v.pause(); }, { threshold: .1 }).observe(f);
-        ruhig.addEventListener('change', function () { if (ruhig.matches) { v.pause(); f.classList.remove('laeuft'); } else los(); });
+        if (sicht) los(); else new IntersectionObserver(function (es) { sicht = es[es.length - 1].isIntersecting; if (sicht) los(); else { stumm(); if (!v.paused) v.pause(); } }, { threshold: .1 }).observe(f);
+        ruhig.addEventListener('change', function () { if (ruhig.matches) { stumm(); v.pause(); f.classList.remove('laeuft'); } else los(); });
       }
       function start() { var f = document.querySelector(breit.matches ? '.film-breit,.film-karte' : '.film-hoch,.film-karte'); if (f && !ruhig.matches) { if (f.film) f.film(); else bau(f); } }
       function dann() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(start); }
