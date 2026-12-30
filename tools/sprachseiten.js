@@ -375,7 +375,7 @@ ${sp.latin1 ? `  <link rel="preload" href="/assets/inter-latin-var.woff2" as="fo
     <div class="wrap">
       <div>
         <a class="brand" href="/${c}/" aria-label="WinterDex"><img src="/assets/apps/winterdex.webp" alt="" width="32" height="32" loading="lazy" /><span class="wm">Winter<span>Dex</span></span></a>
-        <p style="margin-top:10px">© 2026 WinterDex · <a href="https://dexware.app/">Dexware</a></p>
+        <p style="margin-top:10px">© WinterDex · <a href="https://dexware.app/">Dexware</a></p>
       </div>
       <nav>${recht}<a href="mailto:support@dexware.app?subject=WinterDex%20Support">support@dexware.app</a></nav>
       <nav class="langs">${sprachListe(c)}</nav>

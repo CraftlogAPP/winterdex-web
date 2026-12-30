@@ -317,7 +317,7 @@ ${s.quellen.map(([u, t]) => `        <li><a href="${u}" rel="noopener">${escH(t)
     </article>
 
     <footer>
-      <span>© 2026 WinterDex · Dexware</span>
+      <span>© WinterDex · Dexware</span>
       <nav>
         <a href="/${c}/">${s.start}</a>
 ${fussLinks(c)}

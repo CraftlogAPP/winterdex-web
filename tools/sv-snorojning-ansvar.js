@@ -219,7 +219,7 @@ ${FAQ.map(([q, a]) => `        <details>\n          <summary>${escH(q)}</summary
     </article>
 
     <footer>
-      <span>© 2026 WinterDex · Dexware</span>
+      <span>© WinterDex · Dexware</span>
       <nav>
         <a href="/sv/">Start</a>
         <a href="/sv/imprint.html">Företagsinfo</a>
