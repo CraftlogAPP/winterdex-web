@@ -65,6 +65,7 @@ Gemeinden und Bauhöfe, Hausbetreuung und Hausmeisterdienste, Winterdienst-Betri
 - [WinterDex im Überblick](https://dexware.app/winterdex/): Produktseite auf dexware.app: Funktionen, für wen, Preise
 - [Preise](https://winterdex.dexware.app/#preise): Gratis, Pro, Team und Team XL
 - [Häufige Fragen](https://winterdex.dexware.app/#faq): Nachweis, Strecken, Glätte-Frühwarnung, Team, Streuprotokoll
+- [Einführungsvideo](https://winterdex.dexware.app/video/): Die wichtigsten Schritte in der App in kurzen Kapiteln, auf Deutsch.
 - [Papier-Streubuch oder App](https://dexware.app/winterdex/ratgeber-streuprotokoll-vorlage.html#digital): Vergleich im Ratgeber Streuprotokoll-Vorlage
 - [Ratgeber zum Winterdienst](https://winterdex.dexware.app/#wissen): alle Ratgeber zu Räum- und Streupflicht in Deutschland, Österreich und der Schweiz
 - [WinterDex am iPhone](https://winterdex.dexware.app/#iphone): im Browser
