@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Einführungsvideo – WinterDex</title>
+<meta name="description" content="Kurze Videos zu WinterDex: Jedes Kapitel zeigt eine Sache Schritt für Schritt in der App." />
+<meta name="theme-color" content="#08111A" />
+<link rel="canonical" href="https://winterdex.dexware.app/video/" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+<link rel="preload" href="/assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+<script>/[?&]app=ios(&|$)/.test(location.search)&&document.write('<script src="/assets/app-ansicht.js"><\/script>')</script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="WinterDex" />
+<meta property="og:title" content="Einführungsvideo – WinterDex" />
+<meta property="og:description" content="Kurze Videos: Jedes Kapitel zeigt eine Sache Schritt für Schritt." />
+<meta property="og:url" content="https://winterdex.dexware.app/video/" />
+<meta property="og:image" content="https://winterdex.dexware.app/og-image.png" />
+<style>
+@font-face{font-family:Inter;src:url(/assets/inter-latin-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--grund:#08111A;--karte:#122334;--linie:#22374B;--tinte:#EAF2F9;--leise:#9DB2C5;--akz:#5CC0F5;--auf:#04131F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--grund);color:var(--tinte);font:400 17px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+a{color:var(--akz)}
+.oben{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:14px 16px}
+.oben a.marke{display:flex;align-items:center;gap:10px;color:var(--tinte);text-decoration:none;font-weight:660;min-height:44px}
+.oben img{width:34px;height:34px;border-radius:9px;display:block}
+.oben a.laden{margin-left:auto;background:var(--akz);color:var(--auf);font-weight:680;font-size:15px;text-decoration:none;padding:11px 16px;border-radius:12px}
+main{max-width:1240px;margin:0 auto;padding:4px 16px calc(48px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(25px,6.4vw,36px);line-height:1.18;letter-spacing:-.022em;font-weight:760;text-wrap:balance}
+.unter{color:var(--leise);margin-top:6px;text-wrap:pretty}
+.hinweis{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:12px 14px;margin-top:14px}
+[hidden]{display:none!important}
+.brett{display:grid;gap:22px;margin-top:18px}
+.schau{min-width:0;scroll-margin-top:10px}
+.rahmen{position:relative;margin:0 auto;background:#000;border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:78svh;max-width:100%}
+video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.lage{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;background:rgba(3,9,15,.86)}
+.lage p{font-weight:640;font-size:19px;line-height:1.3;text-wrap:balance}
+.start{position:absolute;inset:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;width:100%}
+.start i{position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--akz);display:grid;place-items:center;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.start svg{width:36px;height:36px;margin-left:6px;fill:var(--auf)}
+button{font:inherit;color:inherit}
+.knopf{text-wrap:balance;min-height:52px;border:0;border-radius:14px;padding:12px 20px;background:var(--akz);color:var(--auf);font-weight:700;cursor:pointer;max-width:100%}
+.knopf.still{background:var(--karte);color:var(--tinte);border:1px solid var(--linie);font-weight:600}
+.jetzt{margin-top:12px;font-size:20px;font-weight:700;letter-spacing:-.012em;text-align:center;text-wrap:balance}
+.land{color:var(--leise);font-size:15px;margin-top:4px;text-align:center;text-wrap:balance}
+.liste h2{font-size:15px;font-weight:660;color:var(--leise);margin:22px 0 8px}
+.liste h2:first-child{margin-top:0}
+.liste ul{list-style:none;background:var(--karte);border:1px solid var(--linie);border-radius:16px;overflow:hidden}
+.liste li+li{border-top:1px solid var(--linie)}
+.liste a{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;color:var(--tinte);text-decoration:none;font-weight:560}
+.liste a span{flex:1;min-width:0}
+.liste a small{color:var(--leise);font-size:14px;font-variant-numeric:tabular-nums}
+.liste a svg{width:26px;height:26px;flex:none;fill:var(--akz)}
+.liste a[aria-current]{background:color-mix(in srgb,var(--akz) 17%,transparent)}
+@media (hover:hover){.liste a:hover{background:color-mix(in srgb,var(--akz) 10%,transparent)}}
+:focus-visible{outline:3px solid var(--akz);outline-offset:3px}
+.liste a:focus-visible{outline-offset:-3px}
+.fuss{margin-top:34px;color:var(--leise);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.fuss a{color:var(--leise);min-height:44px;display:inline-flex;align-items:center}
+@media (orientation:landscape) and (max-height:500px){.unter{display:none}h1{font-size:22px}.oben{padding-top:8px;padding-bottom:4px}main{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-content:start}main>*{grid-column:2}.brett{display:contents}.schau{grid-column:1;grid-row:1/span 12;position:sticky;top:12px;align-self:start;scroll-margin-top:12px}.rahmen{height:calc(100svh - 24px);max-height:none}.liste{margin-top:14px}.jetzt,.land{display:none}.start i{width:64px;height:64px}}
+@media (min-width:900px) and (min-height:501px){
+.oben,main{max-width:1180px}
+main{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:52px;align-content:start}
+main>*{grid-column:2}
+.brett{display:contents}
+.schau{grid-column:1;grid-row:1/span 12;position:sticky;top:16px;align-self:start;width:calc((min(100vh,940px) - 136px)*.8)}
+.rahmen{width:100%;max-height:none}
+.liste{margin-top:22px}
+.liste a{min-height:60px;font-size:18px}
+.start i{width:92px;height:92px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="oben"><a class="marke" href="/"><img src="/assets/apps/winterdex-192.webp" alt="" width="34" height="34" /><span>WinterDex</span></a><a class="laden" data-t="laden" href="https://play.google.com/store/apps/details?id=com.winterdex.app&amp;referrer=utm_source%3Dwinterdex-video%26utm_medium%3Dweb%26utm_campaign%3Deinfuehrung" target="_blank" rel="noopener">App laden</a></div>
+<main>
+<h1 data-t="titel">So geht WinterDex</h1>
+<p class="unter" data-t="unter">Wähle, was du brauchst. Jedes Kapitel ist kurz und steht für sich.</p>
+<p class="hinweis" id="sprache" hidden></p>
+<div class="brett" id="brett" hidden>
+<section class="schau" id="schau">
+<div class="rahmen"><video id="film" playsinline preload="none"></video>
+<button class="start" id="start" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.6v16.8c0 .9 1 1.5 1.8 1L20.600 13c.8-.5.8-1.600 0-2L7.800 2.600C7 2.100 6 2.700 6 3.600z"/></svg></i></button>
+<div class="lage" id="weiter" hidden><button class="knopf" id="naechstes" type="button"></button><button class="knopf still" id="nochmal" type="button" data-t="nochmal">Noch einmal ansehen</button></div>
+<div class="lage" id="fehler" hidden role="alert"><p data-t="fehler">Das Video lädt gerade nicht.</p><button class="knopf" id="erneut" type="button" data-t="erneut">Erneut versuchen</button></div>
+</div>
+<p class="jetzt" id="jetzt"></p>
+<p class="land" id="land" hidden></p>
+</section>
+<nav class="liste" id="liste" aria-label="Kapitel"></nav>
+</div>
+<p class="hinweis" id="leer" hidden data-t="leer">Das Video ist gerade nicht erreichbar. Bitte versuche es später noch einmal.</p>
+<noscript><p class="hinweis">Für die Videos muss JavaScript im Browser eingeschaltet sein.</p></noscript>
+<p class="fuss"><a href="/hilfe.html" data-t="hilfe">Hilfe und Kontakt</a><a href="/impressum.html" data-t="impressum">Impressum</a><a href="/datenschutz.html" data-t="datenschutz">Datenschutz</a></p>
+</main>
+<script>
+(function(){
+// Lädt nur seite.json und das angetippte Kapitel, alles von dieser Seite. Kein Zählen, keine Cookies.
+var $=function(i){return document.getElementById(i)},film=$('film'),texte={},liste=[],hier=0,gespielt=false,frage=new URLSearchParams(location.search);
+var S='de en fr it nl pl cs hu ro bg fi sv nb da uk'.split(' '),sprache=S.indexOf(frage.get('l'))>=0?frage.get('l'):'de',ausland=frage.get('land')==='ausland';
+var zeit=function(s){s=Math.round(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+var zeige=function(i,an){$(i).hidden=!an};
+function waehle(i,los,merken){
+  var k=liste[i],f='hoch';hier=i;
+  zeige('weiter',0);zeige('fehler',0);zeige('start',!los);
+  film.controls=!!los;film.poster=k[f].bild||'';film.src=k[f].video;
+  $('jetzt').textContent=k.titel;$('land').textContent=k.land||'';zeige('land',!!k.land);$('start').setAttribute('aria-label',(texte.abspielen||'Abspielen')+': '+k.titel);
+  [].forEach.call(document.querySelectorAll('.liste a'),function(a,n){n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  if(merken&&location.hash!=='#'+k.id)history.pushState(null,'','#'+k.id);
+  if(los)spiele();
+}
+function spiele(){gespielt=true;film.controls=true;zeige('start',0);zeige('weiter',0);zeige('fehler',0);var p=film.play();if(p)p.catch(function(e){if(e&&e.name==='NotAllowedError'){film.controls=false;zeige('start',1)}})}
+function ausAdresse(){var h=decodeURIComponent(location.hash.slice(1));for(var i=0;i<liste.length;i++)if(liste[i].id===h)return i;return 0}
+film.addEventListener('ended',function(){
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
+  film.controls=false;var n=liste[hier+1];$('naechstes').hidden=!n;if(n)$('naechstes').textContent=(texte.weiter||'Als Nächstes: {t}').replace('{t}',n.titel);zeige('weiter',1);(n?$('naechstes'):$('nochmal')).focus({preventScroll:true})});
+film.addEventListener('error',function(){if(gespielt&&film.getAttribute('src')){film.controls=false;zeige('start',0);zeige('fehler',1)}});
+$('start').onclick=function(){if(innerHeight<=500)$('schau').scrollIntoView();spiele()};
+$('nochmal').onclick=function(){film.currentTime=0;spiele()};
+$('naechstes').onclick=function(){waehle(hier+1,true,true)};
+$('erneut').onclick=function(){var t=film.currentTime||0;film.load();if(t)film.addEventListener('loadedmetadata',function(){film.currentTime=t},{once:true});spiele()};
+addEventListener('popstate',function(){film.pause();waehle(ausAdresse(),false,false)});
+fetch('seite.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var suche=function(l){var x=d.fassungen.filter(function(f){return f.sprache===l});return x.filter(function(f){return f.land===(ausland?'ausland':'dach')})[0]||x.filter(function(f){return !f.land})[0]};
+  var f=suche(sprache);
+  if(!f&&sprache!=='de'){f=suche('de');var satz=(d.ersatz||{})[sprache];if(satz){$('sprache').textContent=satz;$('sprache').lang=sprache;zeige('sprache',1)}}
+  if(!f)throw 0;
+  texte=f.texte||{};document.documentElement.lang=f.sprache;
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){var t=texte[e.getAttribute('data-t')];if(t)e.textContent=t});
+  if(texte.seite)document.title=texte.seite;if(texte.kapitel)$('liste').setAttribute('aria-label',texte.kapitel);
+  // Kapitel, die es nur auf Deutsch gibt (Rechnung), stehen nicht auf der Seite einer anderen Sprache
+  liste=f.kapitel.filter(function(k){return !k.nurDeutsch||sprache==='de'});var g=null,ul,mehrere=liste.some(function(k){return k.gruppe!==liste[0].gruppe});
+  liste.forEach(function(k,i){
+    if(k.gruppe!==g||!ul){g=k.gruppe;if(g&&mehrere){var h=document.createElement('h2');h.textContent=g;$('liste').appendChild(h)}ul=document.createElement('ul');$('liste').appendChild(ul)}
+    var li=document.createElement('li'),a=document.createElement('a'),n=document.createElement('span'),z=document.createElement('small');
+    a.href='#'+k.id;a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 1 0 0 21a10.500 10.500 0 0 0 0-21zM9.600 7.400v9.200c0 .6.7 1 1.200.6l6.500-4.600c.4-.3.4-.9 0-1.200l-6.500-4.600c-.5-.4-1.200 0-1.200.6z"/></svg>';
+    n.textContent=k.titel;z.textContent=zeit(k.hoch.sekunden);a.appendChild(n);a.appendChild(z);
+    a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();waehle(i,true,true);if(innerWidth<900||innerHeight<=500)$('schau').scrollIntoView()};
+    li.appendChild(a);ul.appendChild(li)});
+  zeige('brett',1);waehle(ausAdresse(),false,false);
+}).catch(function(){zeige('leer',1)});
+})();
+</script>
+</body>
+</html>

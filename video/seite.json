@@ -1,0 +1,423 @@
+{
+ "v": 1,
+ "ersatz": {
+  "en": "This video is not available in English yet. Here is the German version.",
+  "fr": "Cette vidéo n’existe pas encore en français. Voici la version allemande.",
+  "it": "Questo video non è ancora disponibile in italiano. Ecco la versione tedesca.",
+  "nl": "Deze video is er nog niet in het Nederlands. Hier is de Duitse versie.",
+  "pl": "Tego filmu nie ma jeszcze po polsku. Oto wersja niemiecka.",
+  "cs": "Toto video zatím není v češtině. Tady je německá verze.",
+  "hu": "Ez a videó magyarul még nem érhető el. Itt van a német változat.",
+  "ro": "Acest videoclip nu este încă disponibil în română. Iată versiunea în germană.",
+  "bg": "Това видео още не е налично на български. Ето немската версия.",
+  "fi": "Tätä videota ei ole vielä suomeksi. Tässä on saksankielinen versio.",
+  "sv": "Den här videon finns inte på svenska ännu. Här är den tyska versionen.",
+  "nb": "Denne videoen finnes ikke på norsk ennå. Her er den tyske versjonen.",
+  "da": "Denne video findes ikke på dansk endnu. Her er den tyske version.",
+  "uk": "Цього відео ще немає українською. Ось німецька версія."
+ },
+ "fassungen": [
+  {
+   "sprache": "de",
+   "land": "dach",
+   "texte": {
+    "seite": "Einführungsvideo – WinterDex",
+    "kapitel": "Kapitel",
+    "abspielen": "Abspielen",
+    "weiter": "Als Nächstes: {t}"
+   },
+   "kapitel": [
+    {
+     "id": "ueberblick",
+     "gruppe": "In der App",
+     "titel": "Überblick",
+     "hoch": {
+      "video": "de/ueberblick-2e5521-h.mp4",
+      "bild": "de/ueberblick-bild-7dba9b.webp",
+      "sekunden": 68,
+      "bytes": 4044557,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "objekt-anlegen",
+     "gruppe": "In der App",
+     "titel": "Objekt anlegen",
+     "hoch": {
+      "video": "de/objekt-anlegen-56fa6f-h.mp4",
+      "bild": "de/objekt-anlegen-bild-f7094b.webp",
+      "sekunden": 43,
+      "bytes": 2798450,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "einsatz-speichern",
+     "gruppe": "In der App",
+     "titel": "Einsatz dokumentieren",
+     "hoch": {
+      "video": "de/einsatz-speichern-8ef4f0-h.mp4",
+      "bild": "de/einsatz-speichern-bild-e11d23.webp",
+      "sekunden": 50,
+      "bytes": 3003536,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "offen",
+     "gruppe": "In der App",
+     "titel": "Was heißt „offen“?",
+     "hoch": {
+      "video": "de/offen-221870-h.mp4",
+      "bild": "de/offen-bild-49507a.webp",
+      "sekunden": 43,
+      "bytes": 2851695,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "glaette-warnung",
+     "gruppe": "In der App",
+     "titel": "Glätte-Warnung einschalten",
+     "land": "Für Betriebe in Deutschland, Österreich und der Schweiz.",
+     "hoch": {
+      "video": "de/glaette-warnung-75dcd7-h.mp4",
+      "bild": "de/glaette-warnung-bild-dd3b20.webp",
+      "sekunden": 52,
+      "bytes": 2959933,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "nachweis-schicken",
+     "gruppe": "In der App",
+     "titel": "Nachweis schicken",
+     "hoch": {
+      "video": "de/nachweis-schicken-df106f-h.mp4",
+      "bild": "de/nachweis-schicken-bild-61ea18.webp",
+      "sekunden": 43,
+      "bytes": 3107708,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "einsaetze-ansehen",
+     "gruppe": "In der App",
+     "titel": "Einsätze ansehen",
+     "hoch": {
+      "video": "de/einsaetze-ansehen-d3c8ea-h.mp4",
+      "bild": "de/einsaetze-ansehen-bild-e79120.webp",
+      "sekunden": 32,
+      "bytes": 2260201,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "strassen-tour",
+     "gruppe": "In der App",
+     "titel": "Straßen-Tour fahren",
+     "hoch": {
+      "video": "de/strassen-tour-d2ffce-h.mp4",
+      "bild": "de/strassen-tour-bild-c05a35.webp",
+      "sekunden": 52,
+      "bytes": 3142966,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "karte-objekt-tour",
+     "gruppe": "In der App",
+     "titel": "Karte und Objekt-Tour",
+     "hoch": {
+      "video": "de/karte-objekt-tour-80cfc7-h.mp4",
+      "bild": "de/karte-objekt-tour-bild-32dd21.webp",
+      "sekunden": 47,
+      "bytes": 2783189,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "team-einladen",
+     "gruppe": "In der App",
+     "titel": "Mitarbeiter einladen",
+     "hoch": {
+      "video": "de/team-einladen-b02d99-h.mp4",
+      "bild": "de/team-einladen-bild-d9f4ee.webp",
+      "sekunden": 51,
+      "bytes": 2878180,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "einsatz-anordnen",
+     "gruppe": "In der App",
+     "titel": "Einsatz anordnen",
+     "hoch": {
+      "video": "de/einsatz-anordnen-41e7e2-h.mp4",
+      "bild": "de/einsatz-anordnen-bild-abee55.webp",
+      "sekunden": 43,
+      "bytes": 2766981,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "einstellen",
+     "gruppe": "In der App",
+     "titel": "So passt du die App an",
+     "hoch": {
+      "video": "de/einstellen-8d9a0c-h.mp4",
+      "bild": "de/einstellen-bild-68c175.webp",
+      "sekunden": 39,
+      "bytes": 2577897,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "fragen-einsatz",
+     "gruppe": "Häufige Fragen",
+     "titel": "Wenn etwas nicht passt",
+     "hoch": {
+      "video": "de/fragen-einsatz-ad333d-h.mp4",
+      "bild": "de/fragen-einsatz-bild-621160.webp",
+      "sekunden": 50,
+      "bytes": 2814766,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "fragen-team",
+     "gruppe": "Häufige Fragen",
+     "titel": "Fragen zum Team",
+     "hoch": {
+      "video": "de/fragen-team-21adb8-h.mp4",
+      "bild": "de/fragen-team-bild-d89309.webp",
+      "sekunden": 38,
+      "bytes": 2493968,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "fragen",
+     "gruppe": "Häufige Fragen",
+     "titel": "Gratis, Pro und Hilfe",
+     "hoch": {
+      "video": "de/fragen-df853a-h.mp4",
+      "bild": "de/fragen-bild-6d9ccf.webp",
+      "sekunden": 38,
+      "bytes": 2426723,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    }
+   ]
+  },
+  {
+   "sprache": "de",
+   "land": "ausland",
+   "texte": {
+    "seite": "Einführungsvideo – WinterDex",
+    "kapitel": "Kapitel",
+    "abspielen": "Abspielen",
+    "weiter": "Als Nächstes: {t}"
+   },
+   "kapitel": [
+    {
+     "id": "ueberblick",
+     "gruppe": "In der App",
+     "titel": "Überblick",
+     "hoch": {
+      "video": "de/ueberblick-2e5521-h.mp4",
+      "bild": "de/ueberblick-bild-7dba9b.webp",
+      "sekunden": 68,
+      "bytes": 4044557,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "objekt-anlegen",
+     "gruppe": "In der App",
+     "titel": "Objekt anlegen",
+     "hoch": {
+      "video": "de/objekt-anlegen-56fa6f-h.mp4",
+      "bild": "de/objekt-anlegen-bild-f7094b.webp",
+      "sekunden": 43,
+      "bytes": 2798450,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "einsatz-speichern",
+     "gruppe": "In der App",
+     "titel": "Einsatz dokumentieren",
+     "hoch": {
+      "video": "de/einsatz-speichern-8ef4f0-h.mp4",
+      "bild": "de/einsatz-speichern-bild-e11d23.webp",
+      "sekunden": 50,
+      "bytes": 3003536,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "offen",
+     "gruppe": "In der App",
+     "titel": "Was heißt „offen“?",
+     "hoch": {
+      "video": "de/offen-221870-h.mp4",
+      "bild": "de/offen-bild-49507a.webp",
+      "sekunden": 43,
+      "bytes": 2851695,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "nachweis-schicken",
+     "gruppe": "In der App",
+     "titel": "Nachweis schicken",
+     "hoch": {
+      "video": "de/nachweis-schicken-df106f-h.mp4",
+      "bild": "de/nachweis-schicken-bild-61ea18.webp",
+      "sekunden": 43,
+      "bytes": 3107708,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "einsaetze-ansehen",
+     "gruppe": "In der App",
+     "titel": "Einsätze ansehen",
+     "hoch": {
+      "video": "de/einsaetze-ansehen-d3c8ea-h.mp4",
+      "bild": "de/einsaetze-ansehen-bild-e79120.webp",
+      "sekunden": 32,
+      "bytes": 2260201,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "strassen-tour",
+     "gruppe": "In der App",
+     "titel": "Straßen-Tour fahren",
+     "hoch": {
+      "video": "de/strassen-tour-d2ffce-h.mp4",
+      "bild": "de/strassen-tour-bild-c05a35.webp",
+      "sekunden": 52,
+      "bytes": 3142966,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "karte-objekt-tour",
+     "gruppe": "In der App",
+     "titel": "Karte und Objekt-Tour",
+     "hoch": {
+      "video": "de/karte-objekt-tour-80cfc7-h.mp4",
+      "bild": "de/karte-objekt-tour-bild-32dd21.webp",
+      "sekunden": 47,
+      "bytes": 2783189,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "team-einladen",
+     "gruppe": "In der App",
+     "titel": "Mitarbeiter einladen",
+     "hoch": {
+      "video": "de/team-einladen-b02d99-h.mp4",
+      "bild": "de/team-einladen-bild-d9f4ee.webp",
+      "sekunden": 51,
+      "bytes": 2878180,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "einsatz-anordnen",
+     "gruppe": "In der App",
+     "titel": "Einsatz anordnen",
+     "hoch": {
+      "video": "de/einsatz-anordnen-41e7e2-h.mp4",
+      "bild": "de/einsatz-anordnen-bild-abee55.webp",
+      "sekunden": 43,
+      "bytes": 2766981,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "einstellen",
+     "gruppe": "In der App",
+     "titel": "So passt du die App an",
+     "hoch": {
+      "video": "de/einstellen-8d9a0c-h.mp4",
+      "bild": "de/einstellen-bild-68c175.webp",
+      "sekunden": 39,
+      "bytes": 2577897,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "fragen-einsatz",
+     "gruppe": "Häufige Fragen",
+     "titel": "Wenn etwas nicht passt",
+     "hoch": {
+      "video": "de/fragen-einsatz-ad333d-h.mp4",
+      "bild": "de/fragen-einsatz-bild-621160.webp",
+      "sekunden": 50,
+      "bytes": 2814766,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "fragen-team",
+     "gruppe": "Häufige Fragen",
+     "titel": "Fragen zum Team",
+     "hoch": {
+      "video": "de/fragen-team-21adb8-h.mp4",
+      "bild": "de/fragen-team-bild-d89309.webp",
+      "sekunden": 38,
+      "bytes": 2493968,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    },
+    {
+     "id": "fragen",
+     "gruppe": "Häufige Fragen",
+     "titel": "Gratis, Pro und Hilfe",
+     "hoch": {
+      "video": "de/fragen-df853a-h.mp4",
+      "bild": "de/fragen-bild-6d9ccf.webp",
+      "sekunden": 38,
+      "bytes": 2426723,
+      "breite": 1080,
+      "hoehe": 1350
+     }
+    }
+   ]
+  }
+ ]
+}
